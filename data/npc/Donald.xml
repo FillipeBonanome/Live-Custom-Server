@@ -4,7 +4,7 @@
 	<look type="133" head="51" body="96" legs="40" feet="56" corpse="2212"/>
 	<parameters>
 		<parameter key="module_shop" value="1"/>
-		<parameter key="message_greet" value="Hello |PLAYERNAME|. I sell ham, raspberries,  meat, carrots, apples, brown breads, brown mushrooms and eggs. Everything for 500 gold pieces, just {trade}."/>
-		<parameter key="shop_buyable" value="raspberries,8840,10;brown bread,2691,8;ham,2671,8;carrot,2684,8;meat,2666,8;apple,2674,8;brown mushroom,2789,8;egg,2695,8"/>
+		<parameter key="message_greet" value="Hello |PLAYERNAME|. My food is not just for filling the stomach: every dish gives you a temporary buff (regeneration, skills, magic level, experience...). Brown mushroom, meat, brown bread, carrot, grapes, raspberry, red apple, ham, fish, egg, cookie and cheese. Just {trade}."/>
+		<parameter key="shop_buyable" value="brown mushroom,2789,15;meat,2666,25;brown bread,2691,30;carrot,2684,35;grapes,2681,40;raspberry,8840,40;red apple,2674,40;ham,2671,60;fish,2667,90;egg,2695,120;cookie,2687,150;cheese,2696,200"/>
 	</parameters>
 </npc>
