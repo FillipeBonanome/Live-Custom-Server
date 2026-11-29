@@ -148,7 +148,7 @@ end)
 
 MonsterAI.register("Wyrmlord Azhrakar", withEnrageTimer({
 	initialState = "Descent",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Azhrakar Doom Breath"] = {cooldown = 7000, range = 10},
 		["Azhrakar Wing Gale"] = {cooldown = 12000},
@@ -243,7 +243,7 @@ end)
 
 MonsterAI.register("Countess Sanguessa", withEnrageTimer({
 	initialState = "Court",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Sanguessa Crimson Bats"] = {cooldown = 9000},
 		["Sanguessa Blood Link"] = {cooldown = 18000, say = "Bound by blood!"},
@@ -356,7 +356,7 @@ end)
 
 MonsterAI.register("Warlord Zhardakkan", withEnrageTimer({
 	initialState = "Onslaught",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Zhardak Fire Volley"] = {cooldown = 9000, range = 11},
 		["Zhardak Leaping Slam"] = {cooldown = 12000, range = 9, say = "CRUSH THEM!"},
@@ -455,7 +455,7 @@ end)
 
 MonsterAI.register("Matriarch Ignaria", withEnrageTimer({
 	initialState = "Dawn",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Ignaria Dawn Beam"] = {cooldown = 10000},
 		["Ignaria Flame Shackles"] = {cooldown = 18000, say = "Chained by fire!"},
@@ -564,7 +564,7 @@ end)
 
 MonsterAI.register("Forgelord Vexmar", withEnrageTimer({
 	initialState = "Forging",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Vexmar Toxic Hammer"] = {cooldown = 7000, range = 6},
 		["Vexmar Spore Burst"] = {cooldown = 10000},

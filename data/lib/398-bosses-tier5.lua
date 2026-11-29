@@ -173,7 +173,7 @@ end)
 
 MonsterAI.register("Archfiend Zulkarath", withEnrageTimer({
 	initialState = "Rift",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Zulkarath Hellfire Breath"] = {cooldown = 7000, range = 11},
 		["Zulkarath Rift Beams"] = {cooldown = 12000},
@@ -302,7 +302,7 @@ end)
 
 MonsterAI.register("Deathwyrm Nekhrazul", withEnrageTimer({
 	initialState = "Awakening",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Nekhrazul Grave Breath"] = {cooldown = 7000, range = 12},
 		["Nekhrazul Wing Storm"] = {cooldown = 13000},
@@ -433,7 +433,7 @@ end)
 
 MonsterAI.register("Hellforged Overlord Malgorath", withEnrageTimer({
 	initialState = "Muster",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Malgorath Hellstorm Volley"] = {cooldown = 9000, range = 12},
 		["Malgorath Arc Chain"] = {cooldown = 11000},

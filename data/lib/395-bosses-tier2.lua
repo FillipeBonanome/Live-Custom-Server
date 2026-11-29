@@ -89,7 +89,7 @@ end)
 
 MonsterAI.register("Forgemaster Brokk", {
 	initialState = "Forge",
-	globalCooldown = 1800,
+	globalCooldown = 2150,
 	spells = {
 		["Brokk Hammer Slam"] = {cooldown = 5000, range = 5},
 		["Brokk Powder Keg"] = {cooldown = 11000, say = "Fire in the hole!"},
@@ -164,7 +164,7 @@ end)
 
 MonsterAI.register("Hexlord Mokthar", {
 	initialState = "Ritual",
-	globalCooldown = 1800,
+	globalCooldown = 2150,
 	spells = {
 		["Mokthar Arcane Lines"] = {cooldown = 7000},
 		["Mokthar Hex Bolt"] = {cooldown = 10000, say = "Hexed!"},
@@ -246,7 +246,7 @@ end)
 
 MonsterAI.register("Empress Aethra", {
 	initialState = "Skirmish",
-	globalCooldown = 1800,
+	globalCooldown = 2150,
 	spells = {
 		["Aethra Spear Barrage"] = {cooldown = 6500, range = 9},
 		["Aethra Javelin Rain"] = {cooldown = 8000},
@@ -343,7 +343,7 @@ end)
 
 MonsterAI.register("Captain Blackreef", {
 	initialState = "Broadside",
-	globalCooldown = 1800,
+	globalCooldown = 2150,
 	spells = {
 		["Blackreef Cannon Barrage"] = {cooldown = 7500, say = "Fire the cannons!"},
 		["Blackreef Broadside"] = {cooldown = 11000, say = "BROADSIDE!"},
@@ -417,7 +417,7 @@ end)
 
 MonsterAI.register("Titan Korg", {
 	initialState = "Smash",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Korg Ground Slam"] = {cooldown = 8000, say = "KORG SMASH!"},
 		["Korg Boulder Barrage"] = {cooldown = 9000},
@@ -492,7 +492,7 @@ end)
 
 MonsterAI.register("Hierarch Ssurrak", {
 	initialState = "Ambush",
-	globalCooldown = 1800,
+	globalCooldown = 2150,
 	spells = {
 		["Ssurrak Spear Volley"] = {cooldown = 6500, range = 9},
 		["Ssurrak Venom Cloud"] = {cooldown = 9000},
@@ -563,7 +563,7 @@ end)
 
 MonsterAI.register("Vizier Khalzar", {
 	initialState = "Court",
-	globalCooldown = 1800,
+	globalCooldown = 2150,
 	spells = {
 		["Khalzar Lightning Chain"] = {cooldown = 9000, say = "The lightning finds its own!"},
 		["Khalzar Flame Waves"] = {cooldown = 10000},

@@ -16,7 +16,7 @@ local tree, ready = DecisionTree, Cond.ready
 -- ---------------------------------------------------------------------------------------------------------------------------
 MonsterAI.register("Warlord Ruzad", {
 	initialState = "Assault",
-	globalCooldown = 1800,
+	globalCooldown = 2150,
 
 	-- base cooldowns (the states can only make them longer)
 	spells = {
@@ -113,7 +113,7 @@ MonsterAI.register("Warlord Ruzad", {
 -- ---------------------------------------------------------------------------------------------------------------------------
 MonsterAI.register("Queen Silkara", {
 	initialState = "Hunt",
-	globalCooldown = 1800,
+	globalCooldown = 2150,
 
 	spells = {
 		["Silkara Venom Rain"] = {cooldown = 6500},
@@ -198,7 +198,7 @@ MonsterAI.register("Queen Silkara", {
 -- ---------------------------------------------------------------------------------------------------------------------------
 MonsterAI.register("Chief Grumbak", {
 	initialState = "Warband",
-	globalCooldown = 1900,
+	globalCooldown = 2200,
 
 	spells = {
 		["Grumbak Quake"] = {cooldown = 5000, say = "GRUMBAK SMASH!"},
@@ -280,7 +280,7 @@ MonsterAI.register("Chief Grumbak", {
 -- ---------------------------------------------------------------------------------------------------------------------------
 MonsterAI.register("Fenrak Moonfang", {
 	initialState = "Stalk",
-	globalCooldown = 1600,
+	globalCooldown = 2000,
 
 	spells = {
 		["Fenrak Pounce"] = {cooldown = 7000, range = 8, say = "Prey!"},

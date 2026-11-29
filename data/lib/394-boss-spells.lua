@@ -12,6 +12,7 @@
 --   cone(cid, toPos, o)    cone of `length` tiles towards a position; turns = {0, 2} also hits the opposite side, {0, 1, 2, 3} the four sides
 --   lanes(cid, toPos, o)   parallel lines towards a position (offsets = {-3, 0, 3}, length)
 --   nova(cid, o)           disc of `radius` around the boss with a safe square (`safe` = radius) glued to him
+--   (waves and leap root the hit players 1500 ms: root = ms / false)
 --   waves(cid, o)          bands = {{inner, outer}, ...}: square rings that hit one after the other (reverse = from the outside in)
 --   arms(cid, o)           stages = {BossSpell.STRAIGHT, BossSpell.DIAGONAL...}: the lines around the boss hit stage by stage (length, interval)
 --   stripes(cid, o)        stripes of `width` tiles with a `gap` lane between them, vertical or horizontal at random
@@ -82,6 +83,15 @@ function BS.slow(pid, percent, ms)
 	doAddCondition(pid, condition)
 end
 
+-- root: the player cannot walk for `ms` (can still attack and cast); does not stack, it only refreshes
+function BS.root(pid, ms)
+	doRemoveCondition(pid, CONDITION_ROOT)
+	local condition = createConditionObject(CONDITION_ROOT)
+	setConditionParam(condition, CONDITION_PARAM_TICKS, ms)
+	doAddCondition(pid, condition)
+	doSendMagicEffect(getCreaturePosition(pid), CONST_ME_STUN)
+end
+
 local dotTokens = {}
 
 -- damage over time: `ticks` hits of `damage`, one every `interval` ms (a new dot of the same kind replaces the old one)
@@ -99,7 +109,7 @@ function BS.dot(cid, pid, spec)
 end
 
 local function hitFunction(cid, o)
-	if(not o.slow and not o.dot and not o.onHit and not o.stack) then
+	if(not o.slow and not o.dot and not o.onHit and not o.stack and not o.root) then
 		return nil
 	end
 
@@ -107,6 +117,10 @@ local function hitFunction(cid, o)
 		if(o.slow) then
 			BS.slow(pid, o.slow[1], o.slow[2])
 			doSendMagicEffect(pos, CONST_ME_STUN)
+		end
+
+		if(o.root) then
+			BS.root(pid, o.root)
 		end
 
 		if(o.dot) then
@@ -276,7 +290,17 @@ function BS.nova(cid, o)
 	return true
 end
 
+-- waves and leaps root whoever is hit (default 1500 ms; root = false disables, root = ms changes)
+local ROOT_DEFAULT = 1500
+local function withRoot(o)
+	if(o.root == nil) then
+		o.root = ROOT_DEFAULT
+	end
+	return o
+end
+
 function BS.waves(cid, o)
+	withRoot(o)
 	local center = getCreaturePosition(cid)
 	local bands = {}
 	for i, band in ipairs(o.bands) do
@@ -422,6 +446,7 @@ function BS.chain(cid, o)
 end
 
 function BS.leap(cid, toPos, o)
+	withRoot(o)
 	local center = {x = toPos.x, y = toPos.y, z = toPos.z}
 	local options = withTiles(base(cid, o), area(center, o.radius or 1, o.disc))
 	options.onLand = function()

@@ -123,7 +123,7 @@ end)
 
 MonsterAI.register("Necrarch Mortheus", {
 	initialState = "Gravecall",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Mortheus Grave Hands"] = {cooldown = 8000},
 		["Mortheus Soul Tether"] = {cooldown = 16000, say = "Bound in death!"},
@@ -213,7 +213,7 @@ end)
 
 MonsterAI.register("Pyrothane the Cinderlord", {
 	initialState = "Smolder",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Pyrothane Magma Ring"] = {cooldown = 18000, say = "The ground burns!"},
 		["Pyrothane Ember Stack"] = {cooldown = 16000, say = "Share the flame!"},
@@ -318,7 +318,7 @@ end)
 
 MonsterAI.register("Glaciarch Vorthrax", {
 	initialState = "Chill",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Vorthrax Frost Breath"] = {cooldown = 7000, range = 9},
 		["Vorthrax Whiteout"] = {cooldown = 18000, say = "The blizzard comes!"},
@@ -413,7 +413,7 @@ end)
 
 MonsterAI.register("Iron Overseer Kragmor", {
 	initialState = "Assembly",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Kragmor Piston Slam"] = {cooldown = 8000, range = 10},
 		["Kragmor Steam Vents"] = {cooldown = 18000, say = "Venting steam!"},
@@ -504,7 +504,7 @@ end)
 
 MonsterAI.register("Nightmare Weaver Syrelith", {
 	initialState = "Twilight",
-	globalCooldown = 2000,
+	globalCooldown = 2250,
 	spells = {
 		["Syrelith Nightmare Beam"] = {cooldown = 10000},
 		["Syrelith Dread Mark"] = {cooldown = 15000, say = "I see your fears."},
