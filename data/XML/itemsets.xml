@@ -30,6 +30,43 @@
 		</bonus>
 	</set>
 
+	<!-- Brass Set (starter set): brass helmet, brass armor, brass legs, brass shield -->
+	<set name="Brass Set">
+		<item id="2460"/>
+		<item id="2465"/>
+		<item id="2478"/>
+		<item id="2511"/>
+		<bonus pieces="2">
+			<attribute name="maxhealthpoints" value="20"/>
+		</bonus>
+		<bonus pieces="3">
+			<attribute name="dodge" value="1"/>
+		</bonus>
+		<bonus pieces="4">
+			<attribute name="maxhealthpoints" value="30"/>
+			<attribute name="skillshield" value="1"/>
+		</bonus>
+	</set>
+
+	<!-- Plate Set: steel helmet, plate armor, plate legs, plate shield -->
+	<set name="Plate Set">
+		<item id="2457"/>
+		<item id="2463"/>
+		<item id="2647"/>
+		<item id="2510"/>
+		<bonus pieces="2">
+			<attribute name="maxhealthpoints" value="40"/>
+		</bonus>
+		<bonus pieces="3">
+			<attribute name="dodge" value="2"/>
+			<attribute name="blockcount" value="1"/>
+		</bonus>
+		<bonus pieces="4">
+			<attribute name="maxhealthpoints" value="60"/>
+			<attribute name="skillshield" value="2"/>
+		</bonus>
+	</set>
+
 	<!-- Lightning Set (energy), level 51-89: massive energy elemental, giant spider, lich, war golem -->
 	<set name="Lightning Set">
 		<item id="7901"/>

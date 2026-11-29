@@ -26,6 +26,8 @@ O Crown Set já configurado, completo (4 peças), soma: dodge 3+5, vida +50, cr�
 ## Sets do jogo (chances em % do XML; `rateLoot` 2.0 dobra na prática)
 | Set | Peças | Onde cai (chance) |
 |---|---|---|
+| Brass | helmet, armor, legs, shield | itens iniciais de todos os jogadores (`firstitems.lua`) |
+| Plate | steel helmet, plate armor, plate legs, plate shield | drops/lojas comuns |
 | Crown | helmet, armor, legs, shield | renegade knight, vile grandmaster, hero |
 | Lightning (51–89) | headband, robe, legs, boots | giant spider 0,4 headband · massive energy elemental 0,3 robe + 0,15 headband · lich 0,3 legs · war golem 0,3 boots |
 | Terra (69–137) | hood, mantle, legs, boots | massive earth elemental 0,3 hood · behemoth 0,3 boots · defiler 0,25 legs · medusa 0,25 mantle + 0,1 legs · blightwalker 0,1 mantle/legs |

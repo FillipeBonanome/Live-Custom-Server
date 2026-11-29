@@ -2,51 +2,51 @@ local firstItems = {}
 firstItems[0] =
 {
 2173,
-2525,
+2511,
 3965,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643
 }
 firstItems[1] =
 {
 2173,
-2525,
+2511,
 2190,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643
 }
 firstItems[2] =
 {
 2173,
-2525,
+2511,
 2182,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643
 }
 firstItems[3] =
 {
 2173,
-2525,
+2511,
 2399,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643
 }
 firstItems[4] =
 {
 2173,
-2525,
+2511,
 2428,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643,
 2394,
 }
@@ -55,45 +55,45 @@ firstItems[4] =
 firstItems[9] =
 {
 2173,
-2525,
+2511,
 2190,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643
 }
--- Necromancer: skull staff
+-- Necromancer: wand of vortex
 firstItems[11] =
 {
 2173,
-2525,
-2436,
+2511,
+2190,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643
 }
--- Assassin: two daggers (dual wield)
+-- Assassin: two poison daggers (dual wield)
 firstItems[13] =
 {
 2173,
-2525,
-2379,
-2379,
+2511,
+2411,
+2411,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643
 }
 -- Berserker: orcish axe
 firstItems[15] =
 {
 2173,
-2525,
+2511,
 2428,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643,
 2394
 }
@@ -101,22 +101,22 @@ firstItems[15] =
 firstItems[17] =
 {
 2173,
-2525,
+2511,
 2456,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643
 }
 -- Geomancer: morning star (clubs only)
 firstItems[19] =
 {
 2173,
-2525,
+2511,
 2394,
 2124,
-2457,
-2647,
+2460,
+2478,
 2643
 }
 
@@ -141,9 +141,9 @@ if items == firstItems[17] then
 doPlayerAddItem(cid, 2544, 100)
 end
 if getPlayerSex(cid) == 0 then
-doPlayerAddItem(cid, 2463, 1)
+doPlayerAddItem(cid, 2465, 1)
 else
-doPlayerAddItem(cid, 2463, 1)
+doPlayerAddItem(cid, 2465, 1)
 end
 local bag = doPlayerAddItem(cid, 11235, 1)
 doAddContainerItem(bag, 2152, 2) -- 200gp

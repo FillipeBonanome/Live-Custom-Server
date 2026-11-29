@@ -2474,6 +2474,9 @@
 		<monster name="Bear" x="4" y="2" z="7" spawntime="60" />
 		<monster name="Wolf" x="3" y="3" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="132" centery="35" centerz="7" radius="1">
+		<npc name="Lysander Lightbinder" x="0" y="0" z="7" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="144" centery="44" centerz="7" radius="1">
 		<npc name="Raphael" x="0" y="0" z="7" spawntime="20" />
 	</spawn>

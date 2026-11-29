@@ -18694,12 +18694,8 @@
 	<item id="10310" article="a" name="holy claw">
 		<attribute key="weight" value="80" />
 		<attribute key="attack" value="26" />
-		<attribute key="attackholy" value="22" />
 		<attribute key="weaponType" value="fist" />
 		<attribute key="effectType" value="holydamage" />
-		<attribute key="shrapnelsize" value="3" />
-		<attribute key="shrapnelchance" value="15" />
-		<attribute key="weight" value="1000" />
 	</item>
 	<item id="10311" article="a" name="Winning VIP 15 Days" plural="Winning VIPs">
 		<attribute key="description" value="[Vip 15 Days] Click Sobre a Winning VIP." />

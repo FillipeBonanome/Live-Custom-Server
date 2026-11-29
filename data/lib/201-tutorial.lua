@@ -19,9 +19,23 @@ TUTORIAL_FIRSTITEMS_STORAGE = 30001 -- set by firstitems.lua; characters that al
 --   4 = talk to Huntmaster Kael (topics "advantage": "prey", "contracts" and "bestiary", in any order)
 --   5 = talk to Brannoc (keyword "vocation": explains the vocation the player already has)
 --   6 = first hunt: take a task from Brannoc, kill the creatures and say "reward" (then he explains !autoloot and death)
---   7 = finished
+--   7 = talk to Rashid (say "trade": he buys the equipment the player loots)
+--   8 = talk to Yasir (say "trade": he buys creature products)
+--   9 = talk to the glyph master of the player's vocation (TUTORIAL_GLYPH_MASTERS, keyword "basics")
+--  10 = talk to Durnok again, in the basement under the temple (topics "runes" > "enchantment" > "rarity" > "unique")
+--  11 = talk to King Johnny (keyword "promotion": the promotion and its benefits)
+--  12 = finished (the NPCs of the temple are marked on the player's map, see TUTORIAL_MAP_MARKS)
 -- The NPCs only move the quest forward from the previous step, but their explanation can be heard again any time.
 TUTORIAL_QUEST_STORAGE = 52211
+TUTORIAL_QUEST_LAST = 12 -- value of the storage when the quest is finished
+
+-- Prey pass: Huntmaster Kael gives it in step 4 and it pays ONE prey of the strength TUTORIAL_PREY_PASS_STRENGTH (data/npc/scripts/prey.lua).
+-- storage: -1 = never received, 1 = in the pocket, 2 = already used
+TUTORIAL_PREY_PASS_STORAGE = 52213
+TUTORIAL_PREY_PASS_STRENGTH = "weak"
+
+-- experience given when the player completes a step of the quest (key = step that was completed)
+TUTORIAL_STEP_EXP = {[1] = 30, [2] = 40, [3] = 50, [4] = 60, [5] = 70, [6] = 100, [7] = 80, [8] = 80, [9] = 100, [10] = 120, [11] = 150}
 
 function getPlayerTutorialState(cid)
 	return tonumber(getPlayerStorageValue(cid, TUTORIAL_STORAGE)) or -1
@@ -39,14 +53,134 @@ function doPlayerAdvanceTutorialQuest(cid, fromStep, message)
 		return false
 	end
 
+	message = message or TUTORIAL_UPDATES[fromStep + 1]
 	doCreatureSetStorage(cid, TUTORIAL_QUEST_STORAGE, fromStep + 1)
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_FIREWORK_YELLOW) -- a part of the tutorial is complete
+	local experience = TUTORIAL_STEP_EXP[fromStep]
+	if(experience) then
+		doPlayerAddExperience(cid, experience)
+	end
 	if(message) then
 		Language.send(cid, MESSAGE_STATUS_CONSOLE_BLUE, message) -- blue, in the default chat
 		Language.send(cid, MESSAGE_EVENT_ADVANCE, message) -- white, in the middle of the screen
 	end
 
+	if(fromStep + 1 >= TUTORIAL_QUEST_LAST) then
+		doPlayerMarkTutorialNpcs(cid)
+	end
+
 	return true
+end
+
+-- the NPC moves the quest forward from "fromStep" and, shortly after, says the next step (see getPlayerTutorialHint).
+-- Returns true when the quest moved.
+function doNpcTutorialAdvance(npcHandler, cid, fromStep, npcName, message)
+	if(not doPlayerAdvanceTutorialQuest(cid, fromStep, message)) then
+		return false
+	end
+
+	doNpcTutorialHintLater(npcHandler, cid, npcName)
+	return true
+end
+
+-- Quest log messages of the steps that have no text in the NPC script, indexed by the step that starts. {en, pt}
+TUTORIAL_UPDATES = {
+	[8] = {
+		en = "Quest log updated: Rashid buys the equipment you loot. Now go to Yasir, who buys creature products, and say trade.",
+		pt = "Quest log atualizado: Rashid compra os equipamentos que voce saquear. Agora va a Yasir, que compra produtos de criaturas, e diga negociar."
+	},
+	[9] = {
+		en = "Quest log updated: Yasir buys creature products. Now visit the glyph master of your vocation and ask about the glyphs.",
+		pt = "Quest log atualizado: Yasir compra produtos de criaturas. Agora visite o mestre de glifos da sua vocacao e pergunte sobre os glifos."
+	},
+	[10] = {
+		en = "Quest log updated: you know the glyphs. Now go down to Durnok Runebrand, in the basement under the temple, and ask him about {runes} again: he has more to teach.",
+		pt = "Quest log atualizado: voce conhece os glifos. Agora desca ate Durnok Runebrand, no subsolo abaixo do templo, e pergunte a ele sobre as {runas} de novo: ele tem mais a ensinar."
+	},
+	[11] = {
+		en = "Quest log updated: Durnok taught you about runes, rarity and unique items. The last step: speak with King Johnny about the promotion.",
+		pt = "Quest log atualizado: Durnok lhe ensinou sobre runas, raridade e itens unicos. O ultimo passo: fale com o Rei Johnny sobre a promocao."
+	},
+	[12] = {
+		en = "Quest log updated: tutorial complete! The NPCs of the temple were marked on your map.",
+		pt = "Quest log atualizado: tutorial completo! Os NPCs do templo foram marcados no seu mapa."
+	}
+}
+
+-- Prey pass --------------------------------------------------------------------------------------------------------------
+
+function hasPlayerTutorialPreyPass(cid)
+	return (tonumber(getPlayerStorageValue(cid, TUTORIAL_PREY_PASS_STORAGE)) or -1) == 1
+end
+
+-- gives the pass (only once). Returns true when it was given now.
+function doPlayerGiveTutorialPreyPass(cid)
+	if((tonumber(getPlayerStorageValue(cid, TUTORIAL_PREY_PASS_STORAGE)) or -1) ~= -1) then
+		return false
+	end
+
+	doCreatureSetStorage(cid, TUTORIAL_PREY_PASS_STORAGE, 1)
+	return true
+end
+
+-- the pass was used in a prey
+function doPlayerUseTutorialPreyPass(cid)
+	doCreatureSetStorage(cid, TUTORIAL_PREY_PASS_STORAGE, 2)
+end
+
+-- Map marks --------------------------------------------------------------------------------------------------------------
+
+-- NPCs of the temple marked on the map when the tutorial ends: {pos, mark (MAPMARK_*), text {en, pt}}.
+-- The positions are the ones of data/world/Styller-spawn.xml: update them here if an NPC is moved in the map editor.
+TUTORIAL_MAP_MARKS = {
+	{pos = {x = 156, y = 47, z = 7}, mark = MAPMARK_SWORD, text = {en = "Brannoc - training and tasks", pt = "Brannoc - treino e tasks"}},
+	{pos = {x = 155, y = 44, z = 8}, mark = MAPMARK_STAR, text = {en = "Durnok - runes", pt = "Durnok - runas"}},
+	{pos = {x = 126, y = 49, z = 7}, mark = MAPMARK_SKULL, text = {en = "Huntmaster Kael - prey and contracts", pt = "Huntmaster Kael - prey e contratos"}},
+	{pos = {x = 120, y = 50, z = 7}, mark = MAPMARK_BAG, text = {en = "Rashid - buys equipment", pt = "Rashid - compra equipamentos"}},
+	{pos = {x = 79, y = 34, z = 7}, mark = MAPMARK_DOLLAR, text = {en = "Yasir - buys creature products", pt = "Yasir - compra produtos de criaturas"}},
+	{pos = {x = 161, y = 46, z = 6}, mark = MAPMARK_FLAG, text = {en = "King Johnny - promotion", pt = "Rei Johnny - promocao"}}
+}
+
+-- Teleport that Yasir sends the player to when he finishes his step (marked on the map at that moment). Position of the teleport tile.
+TUTORIAL_TELEPORT_POSITION = {x = 143, y = 52, z = 7}
+
+function doPlayerMarkTutorialTeleport(cid)
+	doPlayerAddMapMark(cid, TUTORIAL_TELEPORT_POSITION, MAPMARK_CROSS, Language.text(cid, {en = "Teleport to hunt", pt = "Teleport para cacar"}))
+end
+
+-- Glyph master of each base vocation: the NPC (name in data/npc) and where he stands (data/world/Styller-spawn.xml)
+TUTORIAL_GLYPH_MASTERS = {
+	[1] = {name = "Thalion Glyphweaver", pos = {x = 84, y = 55, z = 6}},
+	[2] = {name = "Sylvara Rootbinder", pos = {x = 100, y = 52, z = 7}},
+	[3] = {name = "Lysander Lightbinder", pos = {x = 132, y = 35, z = 7}},
+	[4] = {name = "Dorian Ironbinder", pos = {x = 91, y = 55, z = 6}},
+	[9] = {name = "Seraphine Dawnbinder", pos = {x = 87, y = 61, z = 6}},
+	[11] = {name = "Morwen Gravebinder", pos = {x = 101, y = 77, z = 6}},
+	[13] = {name = "Vesper Shadowbinder", pos = {x = 127, y = 31, z = 8}},
+	[15] = {name = "Korgan Bloodbinder", pos = {x = 91, y = 67, z = 6}},
+	[17] = {name = "Lyra Windbinder", pos = {x = 96, y = 43, z = 7}},
+	[19] = {name = "Garrik Stonebinder", pos = {x = 160, y = 44, z = 8}}
+}
+
+-- the glyph master of the vocation of the player (promoted vocations use the one of the base vocation)
+function getPlayerTutorialGlyphMaster(cid)
+	local vocation = getPlayerVocation(cid)
+	local info = getVocationInfo(vocation)
+	if(info and info.fromVocation and info.fromVocation ~= vocation) then
+		vocation = info.fromVocation
+	end
+
+	return TUTORIAL_GLYPH_MASTERS[vocation] or TUTORIAL_GLYPH_MASTERS[1]
+end
+
+-- puts the marks of the NPCs of the temple (and of the glyph master of the player) on the map of the player
+function doPlayerMarkTutorialNpcs(cid)
+	for _, entry in ipairs(TUTORIAL_MAP_MARKS) do
+		doPlayerAddMapMark(cid, entry.pos, entry.mark, Language.text(cid, entry.text))
+	end
+
+	local master = getPlayerTutorialGlyphMaster(cid)
+	doPlayerAddMapMark(cid, master.pos, MAPMARK_EXCLAMATION, master.name .. " - " .. Language.text(cid, {en = "glyphs", pt = "glifos"}))
 end
 
 -- Conversation chains: each NPC explains a step of the quest in small topics, and each topic ends with a hook word that opens
@@ -161,6 +295,7 @@ function doPlayerResetTutorial(cid)
 	doCreatureSetStorage(cid, RACE_STORAGE, -1)
 	doCreatureSetStorage(cid, RACE_COOLDOWN_STORAGE, -1)
 	doCreatureSetStorage(cid, TUTORIAL_MAZE_STORAGE, -1)
+	doCreatureSetStorage(cid, TUTORIAL_PREY_PASS_STORAGE, -1)
 	doPlayerApplyRaceBonus(cid) -- without a race this only removes the bonus condition
 	doPlayerStartTutorial(cid)
 end
@@ -231,12 +366,75 @@ TUTORIAL_NEXT = {
 			pt = "Proximo passo do seu tutorial: a sua primeira caca. Peca-me uma task (diga o nome de uma criatura, como rotworm), mate-as e volte para dizer reward."
 		}
 	}
+,
+	[7] = {
+		npc = "Rashid",
+		other = {
+			en = "Next step of your tutorial: Rashid, the merchant, buys the weapons and armors you loot. Speak with him at the temple and say {trade}.",
+			pt = "Proximo passo do seu tutorial: Rashid, o mercador, compra as armas e armaduras que voce saquear. Fale com ele no templo e diga {negociar}."
+		},
+		same = {
+			en = "Next step of your tutorial: I buy the weapons and armors you loot. Say {trade} to see what I buy.",
+			pt = "Proximo passo do seu tutorial: eu compro as armas e armaduras que voce saquear. Diga {negociar} para ver o que eu compro."
+		}
+	},
+	[8] = {
+		npc = "Yasir",
+		other = {
+			en = "Next step of your tutorial: Yasir buys creature products, like dragon scales, leather and wings. Speak with him and say {trade}.",
+			pt = "Proximo passo do seu tutorial: Yasir compra produtos de criaturas, como escamas de dragao, couro e asas. Fale com ele e diga {negociar}."
+		},
+		same = {
+			en = "Next step of your tutorial: I buy creature products, like dragon scales, leather and wings. Say {trade} to see what I buy.",
+			pt = "Proximo passo do seu tutorial: eu compro produtos de criaturas, como escamas de dragao, couro e asas. Diga {negociar} para ver o que eu compro."
+		}
+	},
+	[9] = function(cid)
+		local master = getPlayerTutorialGlyphMaster(cid)
+		return {
+			npc = master.name,
+			other = {
+				en = "Next step of your tutorial: the glyph master of your vocation, " .. master.name .. ", rewrites your spells. Ask him about the {glyphs}.",
+				pt = "Proximo passo do seu tutorial: o mestre de glifos da sua vocacao, " .. master.name .. ", reescreve as suas magias. Pergunte a ele sobre os {glifos}."
+			},
+			same = {
+				en = "Next step of your tutorial: I rewrite your spells. Ask me about the {glyphs}.",
+				pt = "Proximo passo do seu tutorial: eu reescrevo as suas magias. Pergunte-me sobre os {glifos}."
+			}
+		}
+	end,
+	[10] = {
+		npc = "Durnok Runebrand",
+		other = {
+			en = "Next step of your tutorial: Durnok Runebrand is in the basement, under the temple. Go down to him and ask about {runes} again: he has more to teach about enchanting, rarity and unique items.",
+			pt = "Proximo passo do seu tutorial: Durnok Runebrand esta no subsolo, abaixo do templo. Desca ate ele e pergunte sobre as {runas} de novo: ele tem mais a ensinar sobre encantamentos, raridade e itens unicos."
+		},
+		same = {
+			en = "Next step of your tutorial: ask me about {runes} again, there is more I must teach you about enchanting, rarity and unique items.",
+			pt = "Proximo passo do seu tutorial: pergunte-me sobre as {runas} de novo, ainda tenho a ensinar sobre encantamentos, raridade e itens unicos."
+		}
+	},
+	[11] = {
+		npc = "King Johnny",
+		other = {
+			en = "Next step of your tutorial, the last one: King Johnny, upstairs in the temple, can raise your vocation. Ask him about the {promotion} and its benefits.",
+			pt = "Proximo passo do seu tutorial, o ultimo: o Rei Johnny, no templo, pode elevar a sua vocacao. Pergunte a ele sobre a {promocao}."
+		},
+		same = {
+			en = "Next step of your tutorial, the last one: ask me about the {promotion}.",
+			pt = "Proximo passo do seu tutorial, o ultimo: pergunte-me sobre a {promocao}."
+		}
+	}
 }
 
 -- the line that tells the player the next step of the tutorial, in his language, or nil when he is not in the tutorial quest.
 -- npcName is the NPC who is talking (he says "to me" when the step is with him)
 function getPlayerTutorialHint(cid, npcName)
 	local step = TUTORIAL_NEXT[getPlayerTutorialQuestStep(cid)]
+	if(type(step) == "function") then
+		step = step(cid) -- steps that depend on the player (his vocation)
+	end
+
 	if(not step) then
 		return nil
 	end

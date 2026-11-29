@@ -31,6 +31,22 @@ local BASICS = {
 		en = "Type !bestiary in the chat to read what you learned about each creature you killed: its attacks, its weaknesses and its loot. Knowing the prey is half of the hunt.",
 		pt = "Digite !bestiary no chat para ler o que aprendeu sobre cada criatura que matou: seus ataques, fraquezas e loot. Conhecer a presa e metade da cacada."
 	},
+	preyPass = {
+		en = "Take this prey pass, it is on the house! It pays one weak prey for you, only once. Say {prey} again and choose a monster, a bonus and the {weak} strength: it costs nothing.",
+		pt = "Tome este passe de prey, por conta da casa! Ele paga uma prey fraca para voce, apenas uma vez. Diga {prey} de novo e escolha um monstro, um bonus e a forca {weak}: nao custa nada."
+	},
+	preyPassGot = {
+		en = "You received a prey pass: one weak prey is free. Talk to Huntmaster Kael and say prey to use it.",
+		pt = "Voce recebeu um passe de prey: uma prey fraca e gratis. Fale com Huntmaster Kael e diga prey para usa-lo."
+	},
+	preyPassHint = {
+		en = " You have a prey pass: the weak strength is free for you.",
+		pt = " Voce tem um passe de prey: a forca weak e gratis para voce."
+	},
+	preyPassFree = {
+		en = "With your prey pass, the weak strength costs nothing. Do you accept? {yes} or {no}.",
+		pt = "Com o seu passe de prey, a forca weak nao custa nada. Voce aceita? {yes} ou {no}."
+	},
 	basicsGo = {
 		en = "That is all I have for a beginner. Now go back to Brannoc, the Drillmaster, and ask him about your {calling}.",
 		pt = "Isso e tudo que tenho para um iniciante. Agora volte a Brannoc, o Mestre de Treino, e pergunte a ele sobre o seu {chamado}."
@@ -101,6 +117,12 @@ local function creatureSayCallback(cid, type, msg)
 		npcHandler:say(Language.text(cid, BASICS[node == "advantage" and "advantage" or (node .. "Node")]), cid)
 		if(inTutorial and node ~= "advantage") then
 			doPlayerTutorialHear(cid, 4, node)
+			if(node == "prey" and doPlayerGiveTutorialPreyPass(cid)) then
+				doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_BLUE)
+				Language.send(cid, MESSAGE_STATUS_CONSOLE_BLUE, BASICS.preyPassGot)
+				npcHandler:say(Language.text(cid, BASICS.preyPass), cid)
+			end
+
 			if(hasPlayerTutorialHeardAll(cid, 4, PREY_NODES) and doPlayerAdvanceTutorialQuest(cid, 4, BASICS.questBrannoc)) then
 				npcHandler:say(Language.text(cid, BASICS.basicsGo), cid)
 			end
@@ -149,7 +171,8 @@ local function creatureSayCallback(cid, type, msg)
 			end
 
 			talks[cid] = {step = "monster"}
-			npcHandler:say("Which monster do you want to hunt? Tell me its name (or {cancel}). The bonus lasts " .. hours() .. ".", cid)
+			npcHandler:say("Which monster do you want to hunt? Tell me its name (or {cancel}). The bonus lasts " .. hours() .. "." ..
+				(hasPlayerTutorialPreyPass(cid) and Language.text(cid, BASICS.preyPassHint) or ""), cid)
 			return true
 		end
 
@@ -188,6 +211,13 @@ local function creatureSayCallback(cid, type, msg)
 		end
 
 		talk.strength, talk.step = strength, "confirm"
+		talk.free = hasPlayerTutorialPreyPass(cid) and strength.name == TUTORIAL_PREY_PASS_STRENGTH
+		if(talk.free) then
+			npcHandler:say(talk.type.label .. " +" .. Prey.getBonus(strength) .. "% against " .. talk.monster.name .. " for " .. hours() .. ". " ..
+				Language.text(cid, BASICS.preyPassFree), cid)
+			return true
+		end
+
 		npcHandler:say(talk.type.label .. " +" .. Prey.getBonus(strength) .. "% against " .. talk.monster.name .. " for " .. hours() ..
 			" costs " .. Prey.getPrice(strength) .. " gold. Do you accept? {yes} or {no}.", cid)
 		return true
@@ -200,8 +230,13 @@ local function creatureSayCallback(cid, type, msg)
 			return true
 		end
 
-		local ok, reason = Prey.set(cid, talk.monster.name, talk.type.name, talk.strength.name)
+		local free = talk.free and hasPlayerTutorialPreyPass(cid)
+		local ok, reason = Prey.set(cid, talk.monster.name, talk.type.name, talk.strength.name, free)
 		if(ok) then
+			if(free) then
+				doPlayerUseTutorialPreyPass(cid)
+			end
+
 			doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_BLUE)
 			npcHandler:say("Done! Good hunt. " .. Prey.describe(Prey.get(cid)), cid)
 		else

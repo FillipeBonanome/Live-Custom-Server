@@ -9,6 +9,11 @@ local function openGlobalChannel(cid)
 end
 
 function onLogin(cid)
+	-- the Account Manager does not get the Global channel
+	if(getPlayerAccountManager(cid) ~= MANAGER_NONE) then
+		return true
+	end
+
 	if(doPlayerOpenChannel) then
 		-- a little later: the client is still loading at the moment of the login
 		addEvent(openGlobalChannel, 1000, cid)

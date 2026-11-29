@@ -11,6 +11,9 @@ local talks = {}
 
 -- topics of step 3 of the tutorial (all must be heard)
 local RUNE_NODES = {"rune", "enchantment", "blank", "respect"}
+-- topics of step 10 (second visit, before the king): runes again, rarity and unique items
+local ITEM_NODES = {"rune", "enchantment", "rarity", "unique"}
+local STEP_NODES = {[3] = RUNE_NODES, [10] = ITEM_NODES}
 
 function onCreatureAppear(cid)			npcHandler:onCreatureAppear(cid)			end
 function onCreatureDisappear(cid)		npcHandler:onCreatureDisappear(cid)			end
@@ -22,7 +25,7 @@ local ALIASES = {
 	["proximo"] = "next", ["proxima"] = "next", ["etapa"] = "next", ["passo"] = "next", ["proximo passo"] = "next", ["proxima etapa"] = "next",
 	["nome"] = "name", ["basico"] = "basics", ["encantamento"] = "enchantment", ["encantamentos"] = "enchantments",
 	["profissao"] = "profession", ["ferreiro"] = "runesmith", ["runa em branco"] = "blank rune", ["runa"] = "runes",
-	["runas"] = "runes", ["esculpir"] = "carve", ["respeito"] = "respect", ["missao"] = "mission", ["missoes"] = "missions",
+	["runas"] = "runes", ["raridade"] = "rarity", ["raridades"] = "rarity", ["unico"] = "unique", ["unicos"] = "unique", ["uniques"] = "unique", ["item unico"] = "unique", ["itens unicos"] = "unique", ["esculpir"] = "carve", ["respeito"] = "respect", ["missao"] = "mission", ["missoes"] = "missions",
 	["tarefa"] = "task", ["entregar"] = "deliver", ["pronto"] = "done", ["lista"] = "list", ["preco"] = "price",
 	["precos"] = "prices", ["custo"] = "cost", ["gema"] = "gems", ["gemas"] = "gems", ["geomante"] = "gems",
 	["gema violeta"] = "violet gem", ["gema amarela"] = "yellow gem", ["gema verde"] = "green gem", ["gema vermelha"] = "red gem",
@@ -77,6 +80,30 @@ local TEXTS = {
 	questDone = {
 		en = "Quest log updated: now speak with Huntmaster Kael, who stands to the left of the temple (not inside it), and ask him what gives a hunter an advantage.",
 		pt = "Quest log atualizado: agora fale com Huntmaster Kael, que fica a esquerda do templo (nao dentro dele), e pergunte a ele o que da vantagem a um cacador."
+	},
+	questDone10 = {
+		en = "Quest log updated: now go back up and speak with King Johnny, at the temple, about the promotion.",
+		pt = "Quest log atualizado: agora suba e fale com o Rei Johnny, no templo, sobre a promocao."
+	},
+	basicsEnd10 = {
+		en = "That is all a runesmith can tell you about gear. Now go back up: King Johnny waits at the temple to speak of the {promotion}.",
+		pt = "Isso e tudo que um ferreiro de runas pode dizer sobre equipamentos. Agora suba: o Rei Johnny espera no templo para falar da {promocao}."
+	},
+	rune10 = {
+		en = "Back so soon, young one? Good. Remember: a rune is an {enchantment} carved in stone, and it never leaves the gear it was set on. Now you have seen the monsters and the gold, so listen closely.",
+		pt = "Ja de volta, jovem? Otimo. Lembre-se: uma runa e um {encantamento} esculpido na pedra, e nunca sai do equipamento em que foi posta. Agora voce ja viu os monstros e o ouro, entao escute bem."
+	},
+	enchant10 = {
+		en = "To enchant: get a {blank rune} from the rune merchants, bring it to me with gold and gems, and I carve the rune you name. Then USE the carved rune on a piece of gear with a free slot and the bonus is yours for good. Gear with no free slot cannot take it, and that is where {rarity} comes in.",
+		pt = "Para encantar: pegue uma {runa em branco} com os mercadores de runas, traga-a com ouro e gemas e eu esculpo a runa que voce nomear. Depois USE a runa esculpida em um equipamento com slot livre e o bonus e seu para sempre. Equipamento sem slot livre nao a aceita, e e ai que entra a {raridade}."
+	},
+	rarityNode = {
+		en = "Items dropped by creatures may come with a rarity: Uncommon, Rare, Epic and Legendary, from the most common to the rarest. The higher the rarity, the stronger its bonuses and the more free slots for runes. Ordinary gear has none. Hunters keep an eye out for any glow on the corpse. But there is something above them all: the {unique} items.",
+		pt = "Itens dropados por criaturas podem vir com raridade: Uncommon, Rare, Epic e Legendary, do mais comum ao mais raro. Quanto maior a raridade, mais fortes os bonus e mais slots livres para runas. Equipamento comum nao tem nenhuma. Cacadores ficam de olho em qualquer brilho no corpo. Mas existe algo acima de todas: os itens {unicos}."
+	},
+	uniqueNode = {
+		en = "A unique item has its own name and its own bonuses, made by no forge, and there is only that one kind of it. The bosses of the invasions carry them, and some creatures drop them rarely. If you ever find one, keep it close: it is worth more than gold.",
+		pt = "Um item unico tem nome proprio e bonus proprios, nao feitos por nenhuma forja, e existe so aquele tipo. Os chefes das invasoes os carregam, e algumas criaturas os dropam raramente. Se algum dia achar um, guarde bem: vale mais que ouro."
 	},
 	noTutorial = {
 		en = "You are not in the tutorial, young one. Ask me what a {rune} is, or about a {blank rune}.",
@@ -376,14 +403,17 @@ end
 -- word that opens the next one, and the quest moves on after the player heard all of them.
 local function hearNode(cid, node, texts)
 	say(cid, texts)
-	if(getPlayerTutorialQuestStep(cid) ~= 3) then
+	local step = getPlayerTutorialQuestStep(cid)
+	local nodes = STEP_NODES[step]
+	if(not nodes) then
 		return
 	end
 
-	doPlayerTutorialHear(cid, 3, node)
-	if(hasPlayerTutorialHeardAll(cid, 3, RUNE_NODES) and doPlayerAdvanceTutorialQuest(cid, 3, TEXTS.questDone)) then
+	doPlayerTutorialHear(cid, step, node)
+	local done = (step == 3) and TEXTS.questDone or TEXTS.questDone10
+	if(hasPlayerTutorialHeardAll(cid, step, nodes) and doPlayerAdvanceTutorialQuest(cid, step, done)) then
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_FIREWORK_YELLOW)
-		say(cid, TEXTS.basicsEnd)
+		say(cid, (step == 3) and TEXTS.basicsEnd or TEXTS.basicsEnd10)
 	end
 end
 
@@ -433,9 +463,13 @@ local function creatureSayCallback(cid, type, msg)
 	elseif(msg == "name" or msg == "durnok") then
 		say(cid, TEXTS.name)
 	elseif(msg == "runes" or msg == "rune" or msg == "basics" or msg == "tutorial") then
-		hearNode(cid, "rune", TEXTS.runeNode)
+		hearNode(cid, "rune", getPlayerTutorialQuestStep(cid) == 10 and TEXTS.rune10 or TEXTS.runeNode)
+	elseif(msg == "rarity" and getPlayerTutorialQuestStep(cid) == 10) then
+		hearNode(cid, "rarity", TEXTS.rarityNode)
 	elseif(msg == "enchantment" or msg == "enchantments" or msg == "slot" or msg == "slots" or msg == "rarity") then
-		hearNode(cid, "enchantment", TEXTS.enchantNode)
+		hearNode(cid, "enchantment", getPlayerTutorialQuestStep(cid) == 10 and TEXTS.enchant10 or TEXTS.enchantNode)
+	elseif(msg == "unique") then
+		hearNode(cid, "unique", TEXTS.uniqueNode)
 	elseif(msg == "job" or msg == "occupation" or msg == "profession" or msg == "runesmith") then
 		say(cid, TEXTS.job)
 	elseif(msg == "blank rune" or msg == "blank" or msg == "carve") then

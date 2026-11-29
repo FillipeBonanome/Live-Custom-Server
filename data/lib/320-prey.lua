@@ -153,7 +153,8 @@ function Prey.load(cid)
 end
 
 -- Buys a prey: takes the gold and starts the timer. Returns true, or false and the reason.
-function Prey.set(cid, monsterName, typeName, strengthName)
+-- free = true starts it without charging (the prey pass of the tutorial, see data/lib/201-tutorial.lua).
+function Prey.set(cid, monsterName, typeName, strengthName, free)
 	if(not Prey.isEnabled()) then
 		return false, "The prey system is disabled."
 	end
@@ -167,7 +168,7 @@ function Prey.set(cid, monsterName, typeName, strengthName)
 		return false, "You already have an active prey. Clear it first."
 	end
 
-	local price = Prey.getPrice(strength)
+	local price = free and 0 or Prey.getPrice(strength)
 	if(price > 0 and not doPlayerRemoveMoney(cid, price)) then
 		return false, "You need " .. price .. " gold coins."
 	end

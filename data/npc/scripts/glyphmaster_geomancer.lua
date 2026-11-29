@@ -264,6 +264,15 @@ local function creatureSayCallback(cid, type, msg)
 	msg = msg:lower():trim()
 	msg = ALIASES[msg] or msg
 
+	-- "next": what comes next in the tutorial quest (nothing is said when the player is not in it)
+	if(msg == "next" or msg == "step") then
+		local hint = getPlayerTutorialHint(cid, getCreatureName(getNpcCid()))
+		if(hint) then
+			npcHandler:say(hint, cid)
+			return true
+		end
+	end
+
 	if(not Glyphs.canUse(cid, MASTER)) then
 		say(cid, TEXTS.notSorcerer)
 		return true
@@ -298,6 +307,8 @@ local function creatureSayCallback(cid, type, msg)
 		say(cid, TEXTS.basics1)
 		say(cid, TEXTS.basics2)
 		say(cid, TEXTS.basics3)
+		-- step 9 of the tutorial quest: the glyph master of the vocation of the player explained the glyphs
+		doNpcTutorialAdvance(npcHandler, cid, 9, getCreatureName(getNpcCid()))
 	elseif(msg == "points" or msg == "bestiary") then
 		npcHandler:say(pointsText(cid), cid)
 	elseif(msg == "list" or msg == "spells") then
@@ -346,6 +357,7 @@ local function onGreet(cid)
 	npcHandler:setMessage(MESSAGE_GREET, text(cid, TEXTS.greet))
 	npcHandler:setMessage(MESSAGE_FAREWELL, text(cid, TEXTS.farewell))
 	npcHandler:setMessage(MESSAGE_WALKAWAY, text(cid, TEXTS.walkaway))
+	doNpcTutorialHintLater(npcHandler, cid, getCreatureName(getNpcCid())) -- tells the next step of the tutorial, if the player is in it
 	return true
 end
 

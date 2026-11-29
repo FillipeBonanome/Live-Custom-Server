@@ -16,6 +16,8 @@
 
 FOOD_SUBID = 8210
 FOOD_CATEGORY = "Food"
+FOOD_COOLDOWN = 2 * 60 -- seconds between two foods
+FOOD_COOLDOWN_STORAGE = 8211 -- os.time() when the next food can be eaten
 
 FOOD_DEFAULT = {name = "Light Meal", minutes = 10, health = {4, 3}, text = "+4 health every 3 seconds.", say = "Munch."}
 

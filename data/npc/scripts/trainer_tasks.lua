@@ -94,8 +94,8 @@ local TEXTS = {
 		pt = "Diga !spells no chat para ver tudo o que a sua vocacao pode conjurar. Pergunte sobre o seu {chamado} sempre que precisar ouvir isto de novo."
 	},
 	questDone = {
-		en = "Quest log updated: tutorial complete! You know the races, training, tasks, runes, prey, contracts and your vocation, and you finished your first hunt.",
-		pt = "Quest log atualizado: tutorial completo! Voce conhece as racas, o treino, as tasks, as runas, a prey, os contratos e a sua vocacao, e terminou a sua primeira cacada."
+		en = "Quest log updated: you finished your first hunt! Now sell what you looted: speak with Rashid at the temple and say trade.",
+		pt = "Quest log atualizado: voce terminou a sua primeira cacada! Agora venda o que saqueou: fale com Rashid no templo e diga negociar."
 	},
 	tips1 = {
 		en = "Well hunted, recruit. One last lesson: type !autoloot add gold coin in the chat and what you list is taken from the corpses by itself. Use !autoloot to see the other options. And ask me about {dying}: every hunter should know it.",
@@ -527,7 +527,7 @@ local function creatureSayCallback(cid, type, msg)
 			end
 
 			npcHandler:say(value, cid)
-			-- the first finished task closes the tutorial quest (step 6)
+			-- the first finished task is step 6 of the tutorial quest (the next one is Rashid)
 			if(doPlayerAdvanceTutorialQuest(cid, 6, TEXTS.questDone)) then
 				say(cid, TEXTS.tips1)
 			end
