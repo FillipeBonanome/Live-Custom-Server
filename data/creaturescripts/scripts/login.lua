@@ -53,6 +53,7 @@ registerCreatureEvent(cid, "BuffsLogout")
 registerCreatureEvent(cid, "BuffsDeath")
 registerCreatureEvent(cid, "GodsDeath")
 registerCreatureEvent(cid, "SoulHarvest")
+registerCreatureEvent(cid, "BossTitleKill")
 if (InitArenaScript ~= 0) then
 InitArenaScript = 1
 -- make arena rooms free

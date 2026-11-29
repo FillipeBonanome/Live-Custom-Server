@@ -55,4 +55,69 @@
 	<title id="dragon_slayer" name="Dragon Slayer" type="kill" monster="Dragon" goal="500" buff="melee:2;criticalchance:1"/>
 	<title id="dragon_lord_slayer" name="Dragon Lord Slayer" type="kill" monster="Dragon Lord" goal="500" buff="melee:3;maxhealth:150"/>
 	<title id="demon_hunter" name="Demon Hunter" type="kill" monster="Demon" goal="500" buff="magic:1;criticalchance:2"/>
+	<!-- Kills (bestiary of the character): more creatures -->
+	<title id="orc_berserker" name="Orc Breaker" type="kill" monster="Orc Berserker" goal="1000" buff="club:1"/>
+	<title id="gargoyle" name="Gargoyle Smasher" type="kill" monster="Gargoyle" goal="500" buff="armor:1"/>
+	<title id="frost_giant" name="Frost Giant Slayer" type="kill" monster="Frost Giant" goal="500" buff="ampice:2"/>
+	<title id="elf_arcanist" name="Arcanist Hunter" type="kill" monster="Elf Arcanist" goal="500" buff="maxmana:60"/>
+	<title id="vampire" name="Vampire Hunter" type="kill" monster="Vampire" goal="500" buff="maxhealth:80;dodge:1"/>
+	<title id="bonebeast" name="Bonebreaker" type="kill" monster="Bonebeast" goal="500" buff="club:1;maxhealth:50"/>
+	<title id="lich" name="Lich Bane" type="kill" monster="Lich" goal="500" buff="magic:1"/>
+	<title id="banshee" name="Banshee Silencer" type="kill" monster="Banshee" goal="500" buff="maxmana:100"/>
+	<title id="elder_bonelord" name="Eye Gouger" type="kill" monster="Elder Bonelord" goal="500" buff="distance:2"/>
+	<title id="stone_golem" name="Golem Breaker" type="kill" monster="Stone Golem" goal="500" buff="armor:1;maxhealth:60"/>
+	<title id="fire_elemental" name="Flame Quencher" type="kill" monster="Fire Elemental" goal="500" buff="ampice:2"/>
+	<title id="werewolf" name="Werewolf Hunter" type="kill" monster="Werewolf" goal="500" buff="dodge:2"/>
+	<title id="wyrm" name="Wyrm Slayer" type="kill" monster="Wyrm" goal="300" buff="melee:1;maxhealth:100"/>
+	<title id="war_golem" name="Golem Wrecker" type="kill" monster="War Golem" goal="300" buff="armor:2"/>
+	<title id="hellhound" name="Hellhound Tamer" type="kill" monster="Hellhound" goal="300" buff="defense:1;maxhealth:100"/>
+	<title id="frost_dragon" name="Frost Dragon Slayer" type="kill" monster="Frost Dragon" goal="300" buff="ampice:3;maxhealth:100"/>
+	<title id="serpent_spawn" name="Serpent Slayer" type="kill" monster="Serpent Spawn" goal="300" buff="ampearth:3"/>
+	<title id="nightmare" name="Nightmare Slayer" type="kill" monster="Nightmare" goal="300" buff="ampdeath:3"/>
+	<title id="crypt_warrior" name="Crypt Cleanser" type="kill" monster="Crypt Warrior" goal="300" buff="armor:2;maxhealth:100"/>
+	<title id="sea_serpent" name="Sea Serpent Hunter" type="kill" monster="Sea Serpent" goal="200" buff="ampdrown:3"/>
+	<title id="hellspawn" name="Hellspawn Purger" type="kill" monster="Hellspawn" goal="200" buff="ampholy:3"/>
+	<title id="destroyer" name="Destroyer Slayer" type="kill" monster="Destroyer" goal="200" buff="melee:2"/>
+	<title id="defiler" name="Defiler Purger" type="kill" monster="Defiler" goal="200" buff="ampearth:3;maxhealth:100"/>
+	<title id="fury" name="Fury Tamer" type="kill" monster="Fury" goal="200" buff="ampfire:3"/>
+	<title id="grim_reaper" name="Reaper&apos;s Bane" type="kill" monster="Grim Reaper" goal="200" buff="ampdeath:3;dodge:1"/>
+	<title id="ghastly_dragon" name="Ghastly Slayer" type="kill" monster="Ghastly Dragon" goal="200" buff="ampdeath:3;maxhealth:150"/>
+	<title id="undead_dragon" name="Undead Dragon Slayer" type="kill" monster="Undead Dragon" goal="200" buff="ampholy:4;maxhealth:200"/>
+	<title id="medusa" name="Gorgon&apos;s Bane" type="kill" monster="Medusa" goal="100" buff="magic:1;dodge:2"/>
+	<title id="hand_of_cursed_fate" name="Fate Breaker" type="kill" monster="Hand Of Cursed Fate" goal="100" buff="criticalchance:2"/>
+	<title id="juggernaut" name="Juggernaut Breaker" type="kill" monster="Juggernaut" goal="100" buff="melee:3;maxhealth:200;criticalchance:1"/>
+
+	<!-- Invasion bosses (custom): given by data/lib/407-boss-titles.lua to who deals at least 2% of the life of the boss -->
+	<title id="boss_chief_grumbak" name="Bane of Chief Grumbak" type="custom" buff="ampice:3;maxhealth:100" description="Take down Chief Grumbak (tier 1 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_fenrak_moonfang" name="Bane of Fenrak Moonfang" type="custom" buff="ampphysical:3;maxhealth:100" description="Take down Fenrak Moonfang (tier 1 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_queen_silkara" name="Bane of Queen Silkara" type="custom" buff="ampearth:3;maxhealth:100" description="Take down Queen Silkara (tier 1 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_warlord_ruzad" name="Bane of Warlord Ruzad" type="custom" buff="ampphysical:3;maxhealth:100" description="Take down Warlord Ruzad (tier 1 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_captain_blackreef" name="Bane of Captain Blackreef" type="custom" buff="ampfire:4;maxhealth:150;dodge:1" description="Take down Captain Blackreef (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_empress_aethra" name="Bane of Empress Aethra" type="custom" buff="ampphysical:4;maxhealth:150;dodge:1" description="Take down Empress Aethra (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_forgemaster_brokk" name="Bane of Forgemaster Brokk" type="custom" buff="ampphysical:4;maxhealth:150;dodge:1" description="Take down Forgemaster Brokk (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_hexlord_mokthar" name="Bane of Hexlord Mokthar" type="custom" buff="ampenergy:4;maxhealth:150;dodge:1" description="Take down Hexlord Mokthar (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_hierarch_ssurrak" name="Bane of Hierarch Ssurrak" type="custom" buff="ampearth:4;maxhealth:150;dodge:1" description="Take down Hierarch Ssurrak (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_titan_korg" name="Bane of Titan Korg" type="custom" buff="ampphysical:4;maxhealth:150;dodge:1" description="Take down Titan Korg (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_vizier_khalzar" name="Bane of Vizier Khalzar" type="custom" buff="ampenergy:4;maxhealth:150;dodge:1" description="Take down Vizier Khalzar (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_glaciarch_vorthrax" name="Bane of Glaciarch Vorthrax" type="custom" buff="ampice:5;maxhealth:250;criticalchance:1" description="Take down Glaciarch Vorthrax (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_iron_overseer_kragmor" name="Bane of Iron Overseer Kragmor" type="custom" buff="ampenergy:5;maxhealth:250;criticalchance:1" description="Take down Iron Overseer Kragmor (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_necrarch_mortheus" name="Bane of Necrarch Mortheus" type="custom" buff="ampdeath:5;maxhealth:250;criticalchance:1" description="Take down Necrarch Mortheus (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_nightmare_weaver_syrelith" name="Bane of Nightmare Weaver Syrelith" type="custom" buff="ampdeath:5;maxhealth:250;criticalchance:1" description="Take down Nightmare Weaver Syrelith (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_pyrothane_the_cinderlord" name="Bane of Pyrothane the Cinderlord" type="custom" buff="ampfire:5;maxhealth:250;criticalchance:1" description="Take down Pyrothane the Cinderlord (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_countess_sanguessa" name="Bane of Countess Sanguessa" type="custom" buff="ampdeath:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Countess Sanguessa (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_forgelord_vexmar" name="Bane of Forgelord Vexmar" type="custom" buff="ampearth:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Forgelord Vexmar (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_matriarch_ignaria" name="Bane of Matriarch Ignaria" type="custom" buff="ampfire:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Matriarch Ignaria (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_warlord_zhardakkan" name="Bane of Warlord Zhardakkan" type="custom" buff="ampfire:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Warlord Zhardakkan (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_wyrmlord_azhrakar" name="Bane of Wyrmlord Azhrakar" type="custom" buff="ampdeath:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Wyrmlord Azhrakar (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_archfiend_zulkarath" name="Bane of Archfiend Zulkarath" type="custom" buff="ampfire:10;maxhealth:700;criticalchance:3;criticaldamage:5;experience:2" description="Take down Archfiend Zulkarath (tier 5 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_deathwyrm_nekhrazul" name="Bane of Deathwyrm Nekhrazul" type="custom" buff="ampdeath:10;maxhealth:700;criticalchance:3;criticaldamage:5;experience:2" description="Take down Deathwyrm Nekhrazul (tier 5 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_hellforged_overlord_malgorath" name="Bane of Hellforged Overlord Malgorath" type="custom" buff="ampenergy:10;maxhealth:700;criticalchance:3;criticaldamage:5;experience:2" description="Take down Hellforged Overlord Malgorath (tier 5 invasion boss) dealing at least 2% of its life."/>
+
+	<!-- Boss collections (custom): given when the character has all the boss titles of the tier -->
+	<title id="conqueror_tier_1" name="Warband Breaker" type="custom" buff="maxhealth:200;experience:1" description="Earn the 4 boss titles of tier 1 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_tier_2" name="Siege Breaker" type="custom" buff="maxhealth:300;dodge:2;experience:1" description="Earn the 7 boss titles of tier 2 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_tier_3" name="Calamity Breaker" type="custom" buff="maxhealth:500;criticalchance:2;experience:2" description="Earn the 5 boss titles of tier 3 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_tier_4" name="Legion Breaker" type="custom" buff="maxhealth:800;criticalchance:3;experience:2;criticaldamage:5" description="Earn the 5 boss titles of tier 4 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_tier_5" name="Hellbreaker" type="custom" buff="maxhealth:1200;criticalchance:4;criticaldamage:10;experience:3" description="Earn the 3 boss titles of tier 5 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_all" name="Bane of Invasions" type="custom" hidden="1" buff="maxhealth:1500;experience:5;criticalchance:5;criticaldamage:15;cooldownreduction:3" description="Earn all the boss titles."/>
 </titles>
