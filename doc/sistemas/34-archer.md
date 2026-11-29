@@ -32,7 +32,7 @@ Skills (multiplicador, quanto maior mais lento treinar): **distance 1.1**, fist 
 - **Poder:** `P = distance skill + ataque do arco + ataque da flecha na munição`. Todo dano é `nível/5 + P × fator` (valor aleatório entre mínimo e máximo).
 - **Queimadura** (fire): `nível/25 + P × 0.10` por segundo, 4s, renovada a cada acerto de fogo.
 - **Veneno** (poison): `(nível/30 + P × 0.05) × stacks` por segundo, 6s; até 5 stacks; os stacks somem quando acaba o tempo.
-- **Geada** (ice): -15% de velocidade por stack, até 3, 4s; no 3º stack o alvo **congela por 1,5s** e os stacks zeram.
+- **Geada** (ice): -15% de velocidade por stack, até 3, 4s; no 3º stack o alvo **congela por 1,5s** e os stacks zeram. Depois de qualquer congelamento (geada, Overcharge Shot, Elemental Trap) o alvo fica **imune a novo congelamento por 5s** (`Archer.freezeImmunity`, contados a partir do fim do freeze); nesse tempo a geada fica em no máximo 2 stacks (só a lentidão).
 - **Choque** (energy): 20% de chance (×1 por stack extra) de **saltar** para outro inimigo em até 3 SQM, em linha de visão, com 50% do dano.
 - Os números ficam em `data/lib/376-archer.lua` e no topo de cada script em `data/spells/scripts/archer/`.
 
@@ -83,7 +83,7 @@ Todas com `needlearn="0"`, sem premium. As de ataque têm `needweapon="1"`; as d
 
 | Magia | Fogo | Veneno | Gelo | Raio |
 |---|---|---|---|---|
-| **Elemental Shot** | Queima | +1 stack | +1 de geada | 20% de saltar |
+| **Elemental Shot** | Queima | +1 stack | +1 de geada; se o alvo já está no máximo de geada (não pode congelar de novo, ver imunidade), o tiro explode em **estilhaços** (animação `SMALLICE` nas 8 direções) que dão P × 0.4 a 0.7 nos outros inimigos em 2 SQM do alvo | 20% de saltar |
 | **Piercing Arrow** | Rastro de fogo na linha por 3s (P × 0.15 a 0.25 por segundo) | +1 stack em cada | +1 geada em cada | +10% de dano por criatura já atravessada |
 | **Twin Shot** | A 2ª flecha explode em 3x3 | A 2ª dá 2 stacks | A 2ª dá 2 de geada | A 2ª vai para outro inimigo perto do alvo |
 | **Elemental Trap** | Chão em chamas | Nuvem tóxica (1 stack por segundo) | Prende 2s a quem pisa pela 1ª vez | Atordoa 1s a quem pisa pela 1ª vez |
@@ -113,7 +113,9 @@ Acerta o alvo (alcance 7) e **ricocheteia** para o inimigo mais próximo em até
 Paleta por elemento (vermelho/laranja, verde, azul-claro e amarelo). Perfis registrados com `VFX.register` em `data/lib/376-archer.lua`: `archer_enchant`, `archer_shot`, `archer_pierce`, `archer_rain`, `archer_trap`, `archer_charge`, `archer_reaction`, `archer_surge`, `archer_avatar`, `archer_falcon` e `archer_tempest`. Dá para testá-los com `/vfx <perfil>`; recebem `element` (`fire`, `poison`, `ice`, `energy`) e `from`. As chamadas passam por `Archer.fx`, que nunca interrompe uma magia se uma opção estiver errada.
 
 ## Buffs
-Os encantamentos também dão, em pequena quantidade, os efeitos das flechas elementais nos ataques básicos com arco (`src/weapons.cpp`, constantes `ENCHANT_*`, lendo o storage 54300): Fire = área em cruz (25%, 50% do dano), Poison = condition de veneno (20%, 10% do dano x4), Ice = paralyze (15%, -20% velocidade, 2s), Energy = chain lightning (15%, 30% do dano, 2 pulos). Os valores do encantamento são somados aos dos atributos do item/arco/flecha (sinergia): ex. flecha de veneno + Enchant Poison = 40% do dano, 8 ticks, 100% de chance.
+Os encantamentos também dão, em pequena quantidade, os efeitos das flechas elementais nos ataques básicos com arco (`src/weapons.cpp`, constantes `ENCHANT_*`, lendo o storage 54300): Fire = área em cruz (25%, 50% do dano), Poison = condition de veneno (20%, 10% do dano x4), Ice = paralyze (15%, -20% velocidade, 2s), Energy = chain lightning (15%, 30% do dano, 2 pulos). Os valores do encantamento são somados aos dos atributos do item/arco/flecha (sinergia): ex. flecha de veneno + Enchant Poison = 50% do dano, 12 ticks, 100% de chance.
+
+Flechas (dano base -15%): arrow 21, poison 19 (veneno 40%, 8 ticks), burst 24 (área inalterada), sniper 27, onyx 36, flash 21 (chain 60% / 40% / 4 pulos), shiver 21 (paralyze 40% / 40% / 3,5s), flaming 21 (agora também queima: 30% x5, 70% de chance), earth 21. Bolts não mudaram.
 
 Sub ids `8700` a `8706` (Enchant Fire, Poison, Ice, Energy, Elemental Surge, Elemental Avatar, Spirit Falcon). Usam `addCreatureBuff` e aparecem em `!buffs`.
 
@@ -129,6 +131,7 @@ Sub ids `8700` a `8706` (Enchant Fire, Poison, Ice, Energy, Elemental Surge, Ele
 | `data/talkactions/scripts/vocation.lua` | Descrição no `!vocation` |
 
 ## Observações
+- **Paralyze stacka até 60%** (`Creature::addCondition`): lentidões de fontes diferentes (flecha, encantamento, geada...) somam, mas o total é limitado a 60% da velocidade base; o que passa disso é cortado. Uma única lentidão acima de 60% (o congelamento) não é cortada e substitui as outras. **Piso de velocidade de monstro** (`Creature::getStepSpeed`): nenhum monstro fica abaixo de 100 de velocidade por lentidão; monstros com velocidade base menor que 100 não mudam.
 - As magias ficam disponíveis pelo nível (sem `needlearn`), do nível 8 em diante.
 - As magias de ataque do Archer usam `needweapon="0"`: a source (`Spell::checkSpell`) só aceita espada, clava, machado e punho como "arma", então com `needweapon="1"` o bow (arma de distância) dava "você precisa de uma arma".
 - Novos Archers começam com 300 arrows (3 stacks de 100) em `firstitems.lua`.

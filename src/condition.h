@@ -342,6 +342,10 @@ class ConditionSpeed: public ConditionOutfit
 
 		void setFormulaVars(float _mina, float _minb, float _maxa, float _maxb);
 
+		//speed change this condition causes on the creature (negative = slow); used to compare paralyzes
+		int32_t getSpeedChange(Creature* creature) const;
+		void setSpeedChange(int32_t change) {speedDelta = change;}
+
 		//serialization
 		virtual bool serialize(PropWriteStream& propWriteStream);
 		virtual bool unserializeProp(ConditionAttr_t attr, PropStream& propStream);

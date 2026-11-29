@@ -234,7 +234,7 @@ end
 
 -- slows the target (percent 0.95 = almost stopped) for `ms`; a monster immune to paralysis is not affected
 function Geomancer.slow(target, percent, ms)
-	doRemoveCondition(target, CONDITION_PARALYZE)
+	-- the source keeps only the strongest paralyze (does not stack, a weaker one has no effect)
 	local condition = createConditionObject(CONDITION_PARALYZE)
 	setConditionParam(condition, CONDITION_PARAM_TICKS, ms)
 	setConditionFormula(condition, -percent, 0, -percent, 0)

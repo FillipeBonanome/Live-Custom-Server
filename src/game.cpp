@@ -1817,7 +1817,32 @@ Item* Game::findItemOfType(Cylinder* cylinder, uint16_t itemId,
 
 bool Game::removeItemOfType(Cylinder* cylinder, uint16_t itemId, int32_t count, int32_t subType/* = -1*/, bool onlyContainers/* = false*/)
 {
-	if(!cylinder || ((int32_t)cylinder->__getItemTypeCount(itemId, subType) < count))
+	if(!cylinder)
+		return false;
+
+	if(onlyContainers)
+	{
+		// count only items inside containers (ignore the ones directly in equipment slots)
+		int32_t available = 0;
+		Thing* slotThing = NULL;
+		Item* slotItem = NULL;
+		Container* slotContainer = NULL;
+		for(int32_t i = cylinder->__getFirstIndex(); i < cylinder->__getLastIndex(); ++i)
+		{
+			if(!(slotThing = cylinder->__getThing(i)) || !(slotItem = slotThing->getItem()) || !(slotContainer = slotItem->getContainer()))
+				continue;
+
+			for(ContainerIterator it = slotContainer->begin(), end = slotContainer->end(); it != end; ++it)
+			{
+				if((*it)->getID() == itemId)
+					available += Item::countByType(*it, subType);
+			}
+		}
+
+		if(available < count)
+			return false;
+	}
+	else if((int32_t)cylinder->__getItemTypeCount(itemId, subType) < count)
 		return false;
 
 	if(count <= 0)

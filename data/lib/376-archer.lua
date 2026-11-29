@@ -498,7 +498,7 @@ function Archer.poison(cid, target, stacks)
 end
 
 local function slow(target, percent, ms)
-	doRemoveCondition(target, CONDITION_PARALYZE)
+	-- the source keeps only the strongest paralyze (does not stack, a weaker one has no effect)
 	local condition = createConditionObject(CONDITION_PARALYZE)
 	setConditionParam(condition, CONDITION_PARAM_TICKS, ms)
 	setConditionFormula(condition, -percent, 0, -percent, 0)
@@ -506,9 +506,24 @@ local function slow(target, percent, ms)
 end
 
 -- Freeze/stun: stops the target for `ms`.
+-- After a freeze the target is immune to being frozen again for Archer.freezeImmunity seconds (counted from the end of the
+-- freeze), so the Archer cannot chain freezes and keep a monster locked in place.
+Archer.freezeImmunity = 5
+
+function Archer.canFreeze(target)
+	local state = Archer.state[target]
+	return not (state and state.freezeLock and state.freezeLock > now())
+end
+
 function Archer.freeze(target, ms)
+	if(not Archer.canFreeze(target)) then
+		return false
+	end
+
+	Archer.get(target).freezeLock = now() + ms / 1000 + Archer.freezeImmunity
 	slow(target, 0.95, ms)
 	doSendMagicEffect(getCreaturePosition(target), CONST_ME_STUN)
+	return true
 end
 
 -- Frost: -15% speed per stack (max 3, 4s); the third stack freezes the target for 1.5s and the stacks go away.
@@ -517,10 +532,12 @@ function Archer.chill(cid, target, stacks)
 	state.owner = cid
 	state.chill = math.min(Archer.maxChill, state.chill + (stacks or 1))
 	state.chillEnd = now() + 4
-	if(state.chill >= Archer.maxChill) then
+	if(state.chill >= Archer.maxChill and Archer.canFreeze(target)) then
 		state.chill = 0
 		Archer.freeze(target, 1500)
 	else
+		-- while immune to freezing the stacks stop below the freeze point (only the slow remains)
+		state.chill = math.min(state.chill, Archer.maxChill - 1)
 		slow(target, 0.15 * state.chill, 4000)
 	end
 end
@@ -695,6 +712,40 @@ function Archer.hit(cid, target, fmin, fmax, element, multiplier, options)
 	end
 
 	return damage
+end
+
+-- Frost at the limit: the target already has the maximum stacks of frost and cannot be frozen again (freeze immunity), so
+-- the frost does not grow any more.
+function Archer.chillMaxed(target)
+	local state = Archer.state[target]
+	return state ~= nil and state.chill >= Archer.maxChill - 1 and not Archer.canFreeze(target)
+end
+
+-- Shards: ice shards fly from the target in the 8 directions (CONST_ANI_SMALLICE) and hurt the other enemies around it.
+-- Damage = power x fmin..fmax of each enemy within `radius` of the target (without status, mark or reaction).
+Archer.shardRadius = 2
+
+function Archer.shatter(cid, target, fmin, fmax)
+	if(not isCreature(target)) then
+		return 0
+	end
+
+	local pos = getCreaturePosition(target)
+	for _, direction in ipairs({NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST}) do
+		local v = Archer.vector(direction)
+		local to = {x = pos.x + v[1] * (Archer.shardRadius + 1), y = pos.y + v[2] * (Archer.shardRadius + 1), z = pos.z}
+		doSendDistanceShoot(pos, to, CONST_ANI_SMALLICE)
+	end
+
+	doSendMagicEffect(pos, CONST_ME_ICEAREA)
+	local hit = 0
+	for _, tid in ipairs(Archer.enemies(cid, pos, Archer.shardRadius)) do
+		if(tid ~= target and Archer.hit(cid, tid, fmin, fmax, "ice", nil, {plain = true})) then
+			hit = hit + 1
+		end
+	end
+
+	return hit
 end
 
 function Archer.areaHit(cid, pos, radius, fmin, fmax, element, options, extra)

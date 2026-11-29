@@ -232,14 +232,26 @@ class Creature : public AutoId, virtual public Thing
 
 		int64_t getEventStepTicks(bool onlyDelay = false) const;
 		int64_t getTimeSinceLastMove() const;
-		virtual int32_t getStepSpeed() const {return getSpeed();}
+		virtual int32_t getStepSpeed() const
+		{
+			int32_t speed = getSpeed();
+			//a monster is never slowed below 100 (monsters that are naturally slower than that stay as they are)
+			if(getMonster())
+			{
+				int32_t minSpeed = std::min((int32_t)baseSpeed, (int32_t)100);
+				if(speed < minSpeed)
+					speed = minSpeed;
+			}
+
+			return speed;
+		}
 
 		int32_t getSpeed() const {return baseSpeed + varSpeed;}
 		void setSpeed(int32_t varSpeedDelta)
 		{
-			int32_t oldSpeed = getSpeed();
+			int32_t oldSpeed = getMonster() ? getStepSpeed() : getSpeed();
 			varSpeed = varSpeedDelta;
-			if(getSpeed() <= 0)
+			if((getMonster() ? getStepSpeed() : getSpeed()) <= 0)
 			{
 				stopEventWalk();
 				cancelNextWalk = true;

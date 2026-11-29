@@ -4316,7 +4316,7 @@
     <item id="2544" article="an" name="arrow" plural="arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="25" />
+        <attribute key="attack" value="21" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
@@ -4326,18 +4326,18 @@
     <item id="2545" article="a" name="poison arrow" plural="poison arrows">
         <attribute key="weight" value="80" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="22" />
+        <attribute key="attack" value="19" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="shootType" value="poisonarrow" />
-        <attribute key="poison" value="30,100,6" />
+        <attribute key="poison" value="40,100,8" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="2546" article="a" name="burst arrow" plural="burst arrows">
         <attribute key="weight" value="90" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="28" />
+        <attribute key="attack" value="24" />
         <attribute key="area" value="2" />
         <attribute key="effectType" value="explosionarea,explosion,firearea" />
         <attribute key="hitChance" value="100" />
@@ -12295,7 +12295,7 @@
     <item id="7364" article="a" name="sniper arrow" plural="sniper arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="28" />
+        <attribute key="attack" value="27" />
         <attribute key="maxHitChance" value="100" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
@@ -12307,7 +12307,7 @@
     <item id="7365" article="an" name="onyx arrow" plural="onyx arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="38" />
+        <attribute key="attack" value="36" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
@@ -13957,29 +13957,29 @@
     <item id="7838" article="a" name="flash arrow" plural="flash arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="25" />
+        <attribute key="attack" value="21" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="ammoAction" value="removecount" />
         <attribute key="shootType" value="flasharrow" />
-        <attribute key="chainLightning" value="50,30,3" />
+        <attribute key="chainLightning" value="60,40,4" />
     </item>
     <item id="7839" article="a" name="shiver arrow" plural="shiver arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="25" />
+        <attribute key="attack" value="21" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="ammoAction" value="removecount" />
         <attribute key="shootType" value="shiverarrow" />
-        <attribute key="paralyze" value="30,25,3000" />
+        <attribute key="paralyze" value="40,40,3500" />
     </item>
     <item id="7840" article="a" name="flaming arrow" plural="flaming arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="25" />
+        <attribute key="attack" value="21" />
         <attribute key="area" value="1" />
         <attribute key="effectType" value="firearea,fireattack" />
         <attribute key="maxHitChance" value="90" />
@@ -13987,6 +13987,7 @@
         <attribute key="ammoType" value="arrow" />
         <attribute key="ammoAction" value="removecount" />
         <attribute key="shootType" value="flammingarrow" />
+        <attribute key="burn" value="30,70,5" />
     </item>
     <item id="7841" article="a" name="straw mat">
         <attribute key="type" value="bed" />
@@ -14023,7 +14024,7 @@
     <item id="7850" article="an" name="earth arrow" plural="earth arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="25" />
+        <attribute key="attack" value="21" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />

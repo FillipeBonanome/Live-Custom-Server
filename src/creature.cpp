@@ -1420,6 +1420,45 @@ bool Creature::addCondition(Condition* condition)
 	if(!condition)
 		return false;
 
+	//paralyzes from different sources stack, but the sum of the slows is limited to PARALYZE_STACK_CAP% of the base speed:
+	//what goes over the limit is cut off (and nothing is added once the limit is reached). A single paralyze stronger than the
+	//limit (a freeze) is not cut off, it just replaces the others
+	if(condition->getType() == CONDITION_PARALYZE)
+	{
+		static const int32_t PARALYZE_STACK_CAP = 60;
+		if(ConditionSpeed* incoming = dynamic_cast<ConditionSpeed*>(condition))
+		{
+			int32_t cap = -(int32_t)std::ceil(getBaseSpeed() * PARALYZE_STACK_CAP / 100.);
+			int32_t newChange = incoming->getSpeedChange(this);
+			if(newChange <= cap)
+				removeCondition(CONDITION_PARALYZE);
+			else
+			{
+				//the one with the same id/subId is replaced by the new one, so it does not count
+				int32_t others = 0;
+				for(ConditionList::iterator it = conditions.begin(); it != conditions.end(); ++it)
+				{
+					ConditionSpeed* current = NULL;
+					if((*it)->getType() != CONDITION_PARALYZE || !(current = dynamic_cast<ConditionSpeed*>(*it))
+						|| (current->getId() == incoming->getId() && current->getSubId() == incoming->getSubId()))
+						continue;
+
+					others += current->getSpeedChange(this);
+				}
+
+				int32_t room = cap - others;
+				if(room >= 0)
+				{
+					delete condition;
+					return true;
+				}
+
+				if(newChange < room)
+					incoming->setSpeedChange(room);
+			}
+		}
+	}
+
 	bool hadCondition = hasCondition(condition->getType(), -1, false);
 	if(Condition* previous = getCondition(condition->getType(), condition->getId(), condition->getSubId()))
 	{

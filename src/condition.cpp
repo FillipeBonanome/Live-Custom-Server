@@ -1487,6 +1487,16 @@ void ConditionSpeed::getFormulaValues(int32_t var, int32_t& min, int32_t& max) c
 	max = (int32_t)std::ceil(var * 1.f * maxa + maxb);
 }
 
+int32_t ConditionSpeed::getSpeedChange(Creature* creature) const
+{
+	if(speedDelta)
+		return speedDelta;
+
+	int32_t min, max;
+	getFormulaValues(creature->getBaseSpeed(), min, max);
+	return (min + max) / 2;
+}
+
 bool ConditionSpeed::setParam(ConditionParam_t param, int32_t value)
 {
 	bool ret = ConditionOutfit::setParam(param, value);
