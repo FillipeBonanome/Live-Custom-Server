@@ -18,6 +18,7 @@ DROP TABLE IF EXISTS `player_daily_quests`;
 DROP TABLE IF EXISTS `player_autoloot_filters`;
 DROP TABLE IF EXISTS `player_autoloot`;
 DROP TABLE IF EXISTS `player_bestiary`;
+DROP TABLE IF EXISTS `account_achievements`;
 DROP TABLE IF EXISTS `player_storage`;
 DROP TABLE IF EXISTS `player_viplist`;
 DROP TABLE IF EXISTS `player_spells`;
@@ -229,6 +230,17 @@ CREATE TABLE `player_daily_quests`
 	`reward` BIGINT NOT NULL DEFAULT 0,
 	UNIQUE (`player_id`, `category`),
 	FOREIGN KEY (`player_id`) REFERENCES `players`(`id`) ON DELETE CASCADE
+) ENGINE = InnoDB;
+
+CREATE TABLE `account_achievements`
+(
+	`account_id` INT NOT NULL,
+	`achievement` VARCHAR(64) NOT NULL,
+	`progress` INT UNSIGNED NOT NULL DEFAULT 0,
+	`unlocked_at` BIGINT NOT NULL DEFAULT 0,
+	`player_id` INT NOT NULL DEFAULT 0,
+	PRIMARY KEY (`account_id`, `achievement`),
+	FOREIGN KEY (`account_id`) REFERENCES `accounts`(`id`) ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
 CREATE TABLE `player_prey`
@@ -461,7 +473,7 @@ CREATE TABLE `server_config`
 	UNIQUE (`config`)
 ) ENGINE = InnoDB;
 
-INSERT INTO `server_config` VALUES ('db_version', 31);
+INSERT INTO `server_config` VALUES ('db_version', 32);
 
 CREATE TABLE `server_motd`
 (

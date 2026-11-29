@@ -1197,6 +1197,31 @@ uint32_t DatabaseManager::updateDatabase()
 			return 31;
 		}
 
+		case 31:
+		{
+			std::clog << "> Updating database to version 32 (achievements)..." << std::endl;
+			switch(db->getDatabaseEngine())
+			{
+				case DATABASE_ENGINE_SQLITE:
+				{
+					db->query("CREATE TABLE IF NOT EXISTS `account_achievements` (`account_id` INTEGER NOT NULL, `achievement` VARCHAR(64) NOT NULL, `progress` INTEGER NOT NULL DEFAULT 0, `unlocked_at` BIGINT NOT NULL DEFAULT 0, `player_id` INTEGER NOT NULL DEFAULT 0, UNIQUE (`account_id`, `achievement`), FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`));");
+					break;
+				}
+
+				case DATABASE_ENGINE_MYSQL:
+				{
+					db->query("CREATE TABLE IF NOT EXISTS `account_achievements` (`account_id` INT NOT NULL, `achievement` VARCHAR(64) NOT NULL, `progress` INT UNSIGNED NOT NULL DEFAULT 0, `unlocked_at` BIGINT NOT NULL DEFAULT 0, `player_id` INT NOT NULL DEFAULT 0, PRIMARY KEY (`account_id`, `achievement`), FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`) ON DELETE CASCADE) ENGINE = InnoDB;");
+					break;
+				}
+
+				default:
+					break;
+			}
+
+			registerDatabaseConfig("db_version", 32);
+			return 32;
+		}
+
 		default:
 			break;
 	}

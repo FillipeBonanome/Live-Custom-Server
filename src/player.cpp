@@ -36,6 +36,7 @@
 
 #include "configmanager.h"
 #include "game.h"
+#include "achievements.h"
 #include "chat.h"
 
 extern ConfigManager g_config;
@@ -896,6 +897,7 @@ void Player::addSkillAdvance(skills_t skill, uint32_t count, bool useMultiplier/
 		CreatureEventList advanceEvents = getCreatureEvents(CREATURE_EVENT_ADVANCE);
 		for(CreatureEventList::iterator it = advanceEvents.begin(); it != advanceEvents.end(); ++it)
 			(*it)->executeAdvance(this, skill, (skills[skill][SKILL_LEVEL] - 1), skills[skill][SKILL_LEVEL]);
+		g_achievements->onSkill(this, skill);
 
 		currReqTries = nextReqTries;
 		nextReqTries = vocation->getReqSkillTries(skill, skills[skill][SKILL_LEVEL] + 1);
@@ -2200,6 +2202,7 @@ void Player::addManaSpent(uint64_t amount, bool useMultiplier/* = true*/)
 		CreatureEventList advanceEvents = getCreatureEvents(CREATURE_EVENT_ADVANCE);
 		for(CreatureEventList::iterator it = advanceEvents.begin(); it != advanceEvents.end(); ++it)
 			(*it)->executeAdvance(this, SKILL__MAGLEVEL, (magLevel - 1), magLevel);
+		g_achievements->onSkill(this, SKILL__MAGLEVEL);
 
 		currReqMana = nextReqMana;
 		nextReqMana = vocation->getReqMana(magLevel + 1);
@@ -2243,6 +2246,7 @@ void Player::setSkillLevel(skills_t skill, uint32_t value)
 	CreatureEventList advanceEvents = getCreatureEvents(CREATURE_EVENT_ADVANCE);
 	for(CreatureEventList::iterator it = advanceEvents.begin(); it != advanceEvents.end(); ++it)
 		(*it)->executeAdvance(this, skill, old_level, skills[skill][SKILL_LEVEL]);
+	g_achievements->onSkill(this, skill);
 
 	sendSkills();
 }
@@ -2262,6 +2266,7 @@ void Player::setMagicLevel(uint64_t value)
 	CreatureEventList advanceEvents = getCreatureEvents(CREATURE_EVENT_ADVANCE);
 	for(CreatureEventList::iterator it = advanceEvents.begin(); it != advanceEvents.end(); ++it)
 		(*it)->executeAdvance(this, SKILL__MAGLEVEL, old_level, magLevel);
+	g_achievements->onSkill(this, SKILL__MAGLEVEL);
 
 	sendStats();
 }
@@ -2309,6 +2314,8 @@ void Player::addExperience(uint64_t exp)
 		CreatureEventList advanceEvents = getCreatureEvents(CREATURE_EVENT_ADVANCE);
 		for(CreatureEventList::iterator it = advanceEvents.begin(); it != advanceEvents.end(); ++it)
 			(*it)->executeAdvance(this, SKILL__LEVEL, prevLevel, level);
+
+		g_achievements->onLevel(this);
 	}
 
 	uint64_t currLevelExp = Player::getExpForLevel(level);
@@ -4170,6 +4177,8 @@ void Player::onPlacedCreature()
 	//scripting event - onLogin
 	if(!g_creatureEvents->playerLogin(this))
 		kickPlayer(true, true);
+	else
+		g_achievements->onLogin(this);
 }
 
 void Player::onAttackedCreatureDrain(Creature* target, int32_t points)

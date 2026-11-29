@@ -32,6 +32,7 @@
 
 #include "configmanager.h"
 #include "game.h"
+#include "achievements.h"
 
 extern ConfigManager g_config;
 extern Game g_game;
@@ -820,6 +821,8 @@ bool IOLoginData::savePlayer(Player* player, bool preSave/* = true*/, bool shall
 			player->mana = player->manaMax;
 		}
 	}
+
+	g_achievements->save(player->getAccount());
 
 	Database* db = Database::getInstance();
 	DBQuery query;

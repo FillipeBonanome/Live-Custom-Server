@@ -5,6 +5,7 @@ set(theforgottenserver_SRC
   ${CMAKE_CURRENT_LIST_DIR}/baseevents.cpp
   ${CMAKE_CURRENT_LIST_DIR}/beds.cpp
   ${CMAKE_CURRENT_LIST_DIR}/autoloot.cpp
+  ${CMAKE_CURRENT_LIST_DIR}/achievements.cpp
   ${CMAKE_CURRENT_LIST_DIR}/bestiary.cpp
   ${CMAKE_CURRENT_LIST_DIR}/rewarded.cpp
   ${CMAKE_CURRENT_LIST_DIR}/chat.cpp

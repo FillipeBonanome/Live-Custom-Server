@@ -18,6 +18,11 @@ local ranks = {
 function onSay(cid, words, param)
 
 local msg = string.lower(param)
+if msg == 'achievements' or msg == 'achievement' or msg == 'conquistas' then
+doShowTextDialog(cid, 6500, getAchievementRanking(cid))
+return TRUE
+end
+
 if ranks[msg] ~= nil then
 str = getHighscoreString((ranks[msg][1]))
 else

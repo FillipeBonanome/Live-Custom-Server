@@ -495,6 +495,9 @@ class Player : public Creature, public Cylinder
 		uint32_t getLevel() const {return level;}
 		uint64_t getExperience() const {return experience;}
 		uint32_t getMagicLevel() const {return getPlayerInfo(PLAYERINFO_MAGICLEVEL);}
+		//real values, without temporary bonuses (buffs, equipment): used by the achievements
+		uint32_t getBaseMagicLevel() const {return magLevel;}
+		uint32_t getBaseSkillLevel(skills_t skill) const {return skills[skill][SKILL_LEVEL];}
 		uint64_t getSpentMana() const {return manaSpent;}
 
 		bool isPremium() const;

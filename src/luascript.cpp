@@ -46,6 +46,7 @@
 #include "baseevents.h"
 #include "monsters.h"
 #include "bestiary.h"
+#include "achievements.h"
 #include "rewarded.h"
 #include "autoloot.h"
 #include "rarity.h"
@@ -2256,6 +2257,21 @@ void LuaInterface::registerFunctions()
 	lua_register(m_luaState, "getPlayerBestiaryPoints", LuaInterface::luaGetPlayerBestiaryPoints);
 	//getBestiaryTotalPoints() - the points of every level of every monster
 	lua_register(m_luaState, "getBestiaryTotalPoints", LuaInterface::luaGetBestiaryTotalPoints);
+
+	//doPlayerSendAchievements(cid, param) - "!achievements" (param: empty/page number = list, otherwise the name of an achievement); false when the name is not found
+	lua_register(m_luaState, "doPlayerSendAchievements", LuaInterface::luaDoPlayerSendAchievements);
+	//getAchievementRanking(cid) - text of the ranking of the accounts by achievement points ("!rank achievements")
+	lua_register(m_luaState, "getAchievementRanking", LuaInterface::luaGetAchievementRanking);
+	//doPlayerAddAchievement(cid, id) - unlocks an achievement of the player's account (false if it does not exist or was already unlocked)
+	lua_register(m_luaState, "doPlayerAddAchievement", LuaInterface::luaDoPlayerAddAchievement);
+	//doPlayerAddAchievementProgress(cid, id[, amount = 1]) - adds progress; unlocks it on reaching the goal (returns true when it unlocked)
+	lua_register(m_luaState, "doPlayerAddAchievementProgress", LuaInterface::luaDoPlayerAddAchievementProgress);
+	//hasPlayerAchievement(cid, id)
+	lua_register(m_luaState, "hasPlayerAchievement", LuaInterface::luaHasPlayerAchievement);
+	//getPlayerAchievementProgress(cid, id)
+	lua_register(m_luaState, "getPlayerAchievementProgress", LuaInterface::luaGetPlayerAchievementProgress);
+	//getPlayerAchievementPoints(cid) - points of the unlocked achievements of the account
+	lua_register(m_luaState, "getPlayerAchievementPoints", LuaInterface::luaGetPlayerAchievementPoints);
 	//getMonsterList()
 	lua_register(m_luaState, "getMonsterList", LuaInterface::luaGetMonsterList);
 	//setRewardedMonsters(category, bonusPercent, {names})
@@ -9172,6 +9188,140 @@ int32_t LuaInterface::luaGetBestiaryTotalPoints(lua_State* L)
 {
 	//getBestiaryTotalPoints()
 	lua_pushnumber(L, Bestiary::getInstance()->getTotalPoints());
+	return 1;
+}
+
+int32_t LuaInterface::luaDoPlayerSendAchievements(lua_State* L)
+{
+	//doPlayerSendAchievements(cid, param)
+	std::string param = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	std::string text = g_achievements->getDescription(player, param);
+	if(text.empty())
+	{
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	player->sendFYIBox(text);
+	lua_pushboolean(L, true);
+	return 1;
+}
+
+int32_t LuaInterface::luaGetAchievementRanking(lua_State* L)
+{
+	//getAchievementRanking(cid)
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushstring(L, g_achievements->getRanking(player).c_str());
+	return 1;
+}
+
+int32_t LuaInterface::luaDoPlayerAddAchievement(lua_State* L)
+{
+	//doPlayerAddAchievement(cid, id)
+	std::string id = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushboolean(L, g_achievements->unlock(player, id));
+	return 1;
+}
+
+int32_t LuaInterface::luaDoPlayerAddAchievementProgress(lua_State* L)
+{
+	//doPlayerAddAchievementProgress(cid, id[, amount = 1])
+	uint32_t amount = 1;
+	if(lua_gettop(L) > 2)
+		amount = popNumber(L);
+
+	std::string id = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushboolean(L, g_achievements->addProgress(player, id, amount));
+	return 1;
+}
+
+int32_t LuaInterface::luaHasPlayerAchievement(lua_State* L)
+{
+	//hasPlayerAchievement(cid, id)
+	std::string id = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushboolean(L, g_achievements->has(player->getAccount(), asLowerCaseString(id)));
+	return 1;
+}
+
+int32_t LuaInterface::luaGetPlayerAchievementProgress(lua_State* L)
+{
+	//getPlayerAchievementProgress(cid, id)
+	std::string id = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushnumber(L, g_achievements->getProgress(player->getAccount(), asLowerCaseString(id)));
+	return 1;
+}
+
+int32_t LuaInterface::luaGetPlayerAchievementPoints(lua_State* L)
+{
+	//getPlayerAchievementPoints(cid)
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushnumber(L, g_achievements->getPoints(player->getAccount()));
 	return 1;
 }
 

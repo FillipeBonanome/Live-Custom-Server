@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Achievements (account achievements, shared by all the characters of the account). See doc/sistemas/47-achievements.md.
+	Reload with "/reload items".
+
+	id          unique, never change it after players have it (lower case, up to 60 characters)
+	name        shown to the player
+	description shown in "!achievements <name>"
+	category    optional, only informative
+	type        kill | level | skill | custom (default custom)
+	vocation    optional: only this base vocation (names separated by ";"; promotions count as the base). Works with kill, level and skill
+	skill       skill type only: fist, club, sword, axe, distance, shield, fishing or magic (magic level)
+	goal        kill: number of kills | level/skill: level to reach | custom: progress needed (default 1)
+	monster     kill only: monster names separated by ";" (empty = any monster)
+	points      achievement points of the account (default 1: every achievement gives at least 1 point)
+	hidden      1 = name/description only appear after unlocking
+	gold, exp, item, count   reward, given once per account
+
+	"custom" achievements are unlocked by scripts: doPlayerAddAchievement(cid, "id") or doPlayerAddAchievementProgress(cid, "id", amount).
+-->
+<achievements>
+	<!-- Hunting -->
+	<achievement id="first_blood" name="First Blood" type="kill" goal="1" points="1" category="Hunting" description="Kill your first monster." gold="100"/>
+	<achievement id="monster_hunter" name="Monster Hunter" type="kill" goal="500" points="5" category="Hunting" description="Kill 500 monsters." gold="5000"/>
+	<achievement id="monster_slayer" name="Monster Slayer" type="kill" goal="5000" points="10" category="Hunting" description="Kill 5000 monsters." gold="50000"/>
+	<achievement id="rotworm_exterminator" name="Rotworm Exterminator" type="kill" monster="rotworm;carrion worm" goal="100" points="2" category="Hunting" description="Kill 100 rotworms or carrion worms."/>
+	<achievement id="dragon_killer" name="Dragon Killer" type="kill" monster="dragon" goal="50" points="5" category="Hunting" description="Kill 50 dragons." gold="5000"/>
+	<achievement id="dragon_lord_killer" name="Dragon Lord Killer" type="kill" monster="dragon lord" goal="50" points="8" category="Hunting" description="Kill 50 dragon lords." gold="10000"/>
+
+	<!-- Progression: one set per vocation (the promotion counts as the base vocation) -->
+	<achievement id="level_sorcerer_20" name="Novice Sorcerer" type="level" vocation="Sorcerer" goal="20" points="1" category="Progression" description="Reach level 20 as a Sorcerer."/>
+	<achievement id="level_sorcerer_50" name="Adept Sorcerer" type="level" vocation="Sorcerer" goal="50" points="2" category="Progression" description="Reach level 50 as a Sorcerer."/>
+	<achievement id="level_sorcerer_75" name="Skilled Sorcerer" type="level" vocation="Sorcerer" goal="75" points="3" category="Progression" description="Reach level 75 as a Sorcerer."/>
+	<achievement id="level_sorcerer_100" name="Veteran Sorcerer" type="level" vocation="Sorcerer" goal="100" points="5" category="Progression" description="Reach level 100 as a Sorcerer."/>
+	<achievement id="level_sorcerer_150" name="Elite Sorcerer" type="level" vocation="Sorcerer" goal="150" points="7" category="Progression" description="Reach level 150 as a Sorcerer."/>
+	<achievement id="level_sorcerer_200" name="Master Sorcerer" type="level" vocation="Sorcerer" goal="200" points="10" category="Progression" description="Reach level 200 as a Sorcerer."/>
+	<achievement id="level_sorcerer_250" name="Grandmaster Sorcerer" type="level" vocation="Sorcerer" goal="250" points="12" category="Progression" description="Reach level 250 as a Sorcerer."/>
+	<achievement id="level_sorcerer_300" name="Champion Sorcerer" type="level" vocation="Sorcerer" goal="300" points="15" category="Progression" description="Reach level 300 as a Sorcerer."/>
+	<achievement id="level_sorcerer_400" name="Legend Sorcerer" type="level" vocation="Sorcerer" goal="400" points="20" category="Progression" description="Reach level 400 as a Sorcerer."/>
+	<achievement id="level_sorcerer_500" name="Mythic Sorcerer" type="level" vocation="Sorcerer" goal="500" points="30" category="Progression" description="Reach level 500 as a Sorcerer."/>
+
+	<achievement id="level_druid_20" name="Novice Druid" type="level" vocation="Druid" goal="20" points="1" category="Progression" description="Reach level 20 as a Druid."/>
+	<achievement id="level_druid_50" name="Adept Druid" type="level" vocation="Druid" goal="50" points="2" category="Progression" description="Reach level 50 as a Druid."/>
+	<achievement id="level_druid_75" name="Skilled Druid" type="level" vocation="Druid" goal="75" points="3" category="Progression" description="Reach level 75 as a Druid."/>
+	<achievement id="level_druid_100" name="Veteran Druid" type="level" vocation="Druid" goal="100" points="5" category="Progression" description="Reach level 100 as a Druid."/>
+	<achievement id="level_druid_150" name="Elite Druid" type="level" vocation="Druid" goal="150" points="7" category="Progression" description="Reach level 150 as a Druid."/>
+	<achievement id="level_druid_200" name="Master Druid" type="level" vocation="Druid" goal="200" points="10" category="Progression" description="Reach level 200 as a Druid."/>
+	<achievement id="level_druid_250" name="Grandmaster Druid" type="level" vocation="Druid" goal="250" points="12" category="Progression" description="Reach level 250 as a Druid."/>
+	<achievement id="level_druid_300" name="Champion Druid" type="level" vocation="Druid" goal="300" points="15" category="Progression" description="Reach level 300 as a Druid."/>
+	<achievement id="level_druid_400" name="Legend Druid" type="level" vocation="Druid" goal="400" points="20" category="Progression" description="Reach level 400 as a Druid."/>
+	<achievement id="level_druid_500" name="Mythic Druid" type="level" vocation="Druid" goal="500" points="30" category="Progression" description="Reach level 500 as a Druid."/>
+
+	<achievement id="level_paladin_20" name="Novice Paladin" type="level" vocation="Paladin" goal="20" points="1" category="Progression" description="Reach level 20 as a Paladin."/>
+	<achievement id="level_paladin_50" name="Adept Paladin" type="level" vocation="Paladin" goal="50" points="2" category="Progression" description="Reach level 50 as a Paladin."/>
+	<achievement id="level_paladin_75" name="Skilled Paladin" type="level" vocation="Paladin" goal="75" points="3" category="Progression" description="Reach level 75 as a Paladin."/>
+	<achievement id="level_paladin_100" name="Veteran Paladin" type="level" vocation="Paladin" goal="100" points="5" category="Progression" description="Reach level 100 as a Paladin."/>
+	<achievement id="level_paladin_150" name="Elite Paladin" type="level" vocation="Paladin" goal="150" points="7" category="Progression" description="Reach level 150 as a Paladin."/>
+	<achievement id="level_paladin_200" name="Master Paladin" type="level" vocation="Paladin" goal="200" points="10" category="Progression" description="Reach level 200 as a Paladin."/>
+	<achievement id="level_paladin_250" name="Grandmaster Paladin" type="level" vocation="Paladin" goal="250" points="12" category="Progression" description="Reach level 250 as a Paladin."/>
+	<achievement id="level_paladin_300" name="Champion Paladin" type="level" vocation="Paladin" goal="300" points="15" category="Progression" description="Reach level 300 as a Paladin."/>
+	<achievement id="level_paladin_400" name="Legend Paladin" type="level" vocation="Paladin" goal="400" points="20" category="Progression" description="Reach level 400 as a Paladin."/>
+	<achievement id="level_paladin_500" name="Mythic Paladin" type="level" vocation="Paladin" goal="500" points="30" category="Progression" description="Reach level 500 as a Paladin."/>
+
+	<achievement id="level_knight_20" name="Novice Knight" type="level" vocation="Knight" goal="20" points="1" category="Progression" description="Reach level 20 as a Knight."/>
+	<achievement id="level_knight_50" name="Adept Knight" type="level" vocation="Knight" goal="50" points="2" category="Progression" description="Reach level 50 as a Knight."/>
+	<achievement id="level_knight_75" name="Skilled Knight" type="level" vocation="Knight" goal="75" points="3" category="Progression" description="Reach level 75 as a Knight."/>
+	<achievement id="level_knight_100" name="Veteran Knight" type="level" vocation="Knight" goal="100" points="5" category="Progression" description="Reach level 100 as a Knight."/>
+	<achievement id="level_knight_150" name="Elite Knight" type="level" vocation="Knight" goal="150" points="7" category="Progression" description="Reach level 150 as a Knight."/>
+	<achievement id="level_knight_200" name="Master Knight" type="level" vocation="Knight" goal="200" points="10" category="Progression" description="Reach level 200 as a Knight."/>
+	<achievement id="level_knight_250" name="Grandmaster Knight" type="level" vocation="Knight" goal="250" points="12" category="Progression" description="Reach level 250 as a Knight."/>
+	<achievement id="level_knight_300" name="Champion Knight" type="level" vocation="Knight" goal="300" points="15" category="Progression" description="Reach level 300 as a Knight."/>
+	<achievement id="level_knight_400" name="Legend Knight" type="level" vocation="Knight" goal="400" points="20" category="Progression" description="Reach level 400 as a Knight."/>
+	<achievement id="level_knight_500" name="Mythic Knight" type="level" vocation="Knight" goal="500" points="30" category="Progression" description="Reach level 500 as a Knight."/>
+
+	<achievement id="level_cleric_20" name="Novice Cleric" type="level" vocation="Cleric" goal="20" points="1" category="Progression" description="Reach level 20 as a Cleric."/>
+	<achievement id="level_cleric_50" name="Adept Cleric" type="level" vocation="Cleric" goal="50" points="2" category="Progression" description="Reach level 50 as a Cleric."/>
+	<achievement id="level_cleric_75" name="Skilled Cleric" type="level" vocation="Cleric" goal="75" points="3" category="Progression" description="Reach level 75 as a Cleric."/>
+	<achievement id="level_cleric_100" name="Veteran Cleric" type="level" vocation="Cleric" goal="100" points="5" category="Progression" description="Reach level 100 as a Cleric."/>
+	<achievement id="level_cleric_150" name="Elite Cleric" type="level" vocation="Cleric" goal="150" points="7" category="Progression" description="Reach level 150 as a Cleric."/>
+	<achievement id="level_cleric_200" name="Master Cleric" type="level" vocation="Cleric" goal="200" points="10" category="Progression" description="Reach level 200 as a Cleric."/>
+	<achievement id="level_cleric_250" name="Grandmaster Cleric" type="level" vocation="Cleric" goal="250" points="12" category="Progression" description="Reach level 250 as a Cleric."/>
+	<achievement id="level_cleric_300" name="Champion Cleric" type="level" vocation="Cleric" goal="300" points="15" category="Progression" description="Reach level 300 as a Cleric."/>
+	<achievement id="level_cleric_400" name="Legend Cleric" type="level" vocation="Cleric" goal="400" points="20" category="Progression" description="Reach level 400 as a Cleric."/>
+	<achievement id="level_cleric_500" name="Mythic Cleric" type="level" vocation="Cleric" goal="500" points="30" category="Progression" description="Reach level 500 as a Cleric."/>
+
+	<achievement id="level_necromancer_20" name="Novice Necromancer" type="level" vocation="Necromancer" goal="20" points="1" category="Progression" description="Reach level 20 as a Necromancer."/>
+	<achievement id="level_necromancer_50" name="Adept Necromancer" type="level" vocation="Necromancer" goal="50" points="2" category="Progression" description="Reach level 50 as a Necromancer."/>
+	<achievement id="level_necromancer_75" name="Skilled Necromancer" type="level" vocation="Necromancer" goal="75" points="3" category="Progression" description="Reach level 75 as a Necromancer."/>
+	<achievement id="level_necromancer_100" name="Veteran Necromancer" type="level" vocation="Necromancer" goal="100" points="5" category="Progression" description="Reach level 100 as a Necromancer."/>
+	<achievement id="level_necromancer_150" name="Elite Necromancer" type="level" vocation="Necromancer" goal="150" points="7" category="Progression" description="Reach level 150 as a Necromancer."/>
+	<achievement id="level_necromancer_200" name="Master Necromancer" type="level" vocation="Necromancer" goal="200" points="10" category="Progression" description="Reach level 200 as a Necromancer."/>
+	<achievement id="level_necromancer_250" name="Grandmaster Necromancer" type="level" vocation="Necromancer" goal="250" points="12" category="Progression" description="Reach level 250 as a Necromancer."/>
+	<achievement id="level_necromancer_300" name="Champion Necromancer" type="level" vocation="Necromancer" goal="300" points="15" category="Progression" description="Reach level 300 as a Necromancer."/>
+	<achievement id="level_necromancer_400" name="Legend Necromancer" type="level" vocation="Necromancer" goal="400" points="20" category="Progression" description="Reach level 400 as a Necromancer."/>
+	<achievement id="level_necromancer_500" name="Mythic Necromancer" type="level" vocation="Necromancer" goal="500" points="30" category="Progression" description="Reach level 500 as a Necromancer."/>
+
+	<achievement id="level_assassin_20" name="Novice Assassin" type="level" vocation="Assassin" goal="20" points="1" category="Progression" description="Reach level 20 as a Assassin."/>
+	<achievement id="level_assassin_50" name="Adept Assassin" type="level" vocation="Assassin" goal="50" points="2" category="Progression" description="Reach level 50 as a Assassin."/>
+	<achievement id="level_assassin_75" name="Skilled Assassin" type="level" vocation="Assassin" goal="75" points="3" category="Progression" description="Reach level 75 as a Assassin."/>
+	<achievement id="level_assassin_100" name="Veteran Assassin" type="level" vocation="Assassin" goal="100" points="5" category="Progression" description="Reach level 100 as a Assassin."/>
+	<achievement id="level_assassin_150" name="Elite Assassin" type="level" vocation="Assassin" goal="150" points="7" category="Progression" description="Reach level 150 as a Assassin."/>
+	<achievement id="level_assassin_200" name="Master Assassin" type="level" vocation="Assassin" goal="200" points="10" category="Progression" description="Reach level 200 as a Assassin."/>
+	<achievement id="level_assassin_250" name="Grandmaster Assassin" type="level" vocation="Assassin" goal="250" points="12" category="Progression" description="Reach level 250 as a Assassin."/>
+	<achievement id="level_assassin_300" name="Champion Assassin" type="level" vocation="Assassin" goal="300" points="15" category="Progression" description="Reach level 300 as a Assassin."/>
+	<achievement id="level_assassin_400" name="Legend Assassin" type="level" vocation="Assassin" goal="400" points="20" category="Progression" description="Reach level 400 as a Assassin."/>
+	<achievement id="level_assassin_500" name="Mythic Assassin" type="level" vocation="Assassin" goal="500" points="30" category="Progression" description="Reach level 500 as a Assassin."/>
+
+	<achievement id="level_berserker_20" name="Novice Berserker" type="level" vocation="Berserker" goal="20" points="1" category="Progression" description="Reach level 20 as a Berserker."/>
+	<achievement id="level_berserker_50" name="Adept Berserker" type="level" vocation="Berserker" goal="50" points="2" category="Progression" description="Reach level 50 as a Berserker."/>
+	<achievement id="level_berserker_75" name="Skilled Berserker" type="level" vocation="Berserker" goal="75" points="3" category="Progression" description="Reach level 75 as a Berserker."/>
+	<achievement id="level_berserker_100" name="Veteran Berserker" type="level" vocation="Berserker" goal="100" points="5" category="Progression" description="Reach level 100 as a Berserker."/>
+	<achievement id="level_berserker_150" name="Elite Berserker" type="level" vocation="Berserker" goal="150" points="7" category="Progression" description="Reach level 150 as a Berserker."/>
+	<achievement id="level_berserker_200" name="Master Berserker" type="level" vocation="Berserker" goal="200" points="10" category="Progression" description="Reach level 200 as a Berserker."/>
+	<achievement id="level_berserker_250" name="Grandmaster Berserker" type="level" vocation="Berserker" goal="250" points="12" category="Progression" description="Reach level 250 as a Berserker."/>
+	<achievement id="level_berserker_300" name="Champion Berserker" type="level" vocation="Berserker" goal="300" points="15" category="Progression" description="Reach level 300 as a Berserker."/>
+	<achievement id="level_berserker_400" name="Legend Berserker" type="level" vocation="Berserker" goal="400" points="20" category="Progression" description="Reach level 400 as a Berserker."/>
+	<achievement id="level_berserker_500" name="Mythic Berserker" type="level" vocation="Berserker" goal="500" points="30" category="Progression" description="Reach level 500 as a Berserker."/>
+
+	<achievement id="level_archer_20" name="Novice Archer" type="level" vocation="Archer" goal="20" points="1" category="Progression" description="Reach level 20 as a Archer."/>
+	<achievement id="level_archer_50" name="Adept Archer" type="level" vocation="Archer" goal="50" points="2" category="Progression" description="Reach level 50 as a Archer."/>
+	<achievement id="level_archer_75" name="Skilled Archer" type="level" vocation="Archer" goal="75" points="3" category="Progression" description="Reach level 75 as a Archer."/>
+	<achievement id="level_archer_100" name="Veteran Archer" type="level" vocation="Archer" goal="100" points="5" category="Progression" description="Reach level 100 as a Archer."/>
+	<achievement id="level_archer_150" name="Elite Archer" type="level" vocation="Archer" goal="150" points="7" category="Progression" description="Reach level 150 as a Archer."/>
+	<achievement id="level_archer_200" name="Master Archer" type="level" vocation="Archer" goal="200" points="10" category="Progression" description="Reach level 200 as a Archer."/>
+	<achievement id="level_archer_250" name="Grandmaster Archer" type="level" vocation="Archer" goal="250" points="12" category="Progression" description="Reach level 250 as a Archer."/>
+	<achievement id="level_archer_300" name="Champion Archer" type="level" vocation="Archer" goal="300" points="15" category="Progression" description="Reach level 300 as a Archer."/>
+	<achievement id="level_archer_400" name="Legend Archer" type="level" vocation="Archer" goal="400" points="20" category="Progression" description="Reach level 400 as a Archer."/>
+	<achievement id="level_archer_500" name="Mythic Archer" type="level" vocation="Archer" goal="500" points="30" category="Progression" description="Reach level 500 as a Archer."/>
+
+	<achievement id="level_geomancer_20" name="Novice Geomancer" type="level" vocation="Geomancer" goal="20" points="1" category="Progression" description="Reach level 20 as a Geomancer."/>
+	<achievement id="level_geomancer_50" name="Adept Geomancer" type="level" vocation="Geomancer" goal="50" points="2" category="Progression" description="Reach level 50 as a Geomancer."/>
+	<achievement id="level_geomancer_75" name="Skilled Geomancer" type="level" vocation="Geomancer" goal="75" points="3" category="Progression" description="Reach level 75 as a Geomancer."/>
+	<achievement id="level_geomancer_100" name="Veteran Geomancer" type="level" vocation="Geomancer" goal="100" points="5" category="Progression" description="Reach level 100 as a Geomancer."/>
+	<achievement id="level_geomancer_150" name="Elite Geomancer" type="level" vocation="Geomancer" goal="150" points="7" category="Progression" description="Reach level 150 as a Geomancer."/>
+	<achievement id="level_geomancer_200" name="Master Geomancer" type="level" vocation="Geomancer" goal="200" points="10" category="Progression" description="Reach level 200 as a Geomancer."/>
+	<achievement id="level_geomancer_250" name="Grandmaster Geomancer" type="level" vocation="Geomancer" goal="250" points="12" category="Progression" description="Reach level 250 as a Geomancer."/>
+	<achievement id="level_geomancer_300" name="Champion Geomancer" type="level" vocation="Geomancer" goal="300" points="15" category="Progression" description="Reach level 300 as a Geomancer."/>
+	<achievement id="level_geomancer_400" name="Legend Geomancer" type="level" vocation="Geomancer" goal="400" points="20" category="Progression" description="Reach level 400 as a Geomancer."/>
+	<achievement id="level_geomancer_500" name="Mythic Geomancer" type="level" vocation="Geomancer" goal="500" points="30" category="Progression" description="Reach level 500 as a Geomancer."/>
+
+	<!-- Skills and magic level (real values, buffs do not count). skill = fist, club, sword, axe, distance, shield, fishing or magic -->
+	<achievement id="magic_20" name="Apprentice of the Arcane" type="skill" skill="magic" goal="20" points="3" category="Skills" description="Reach magic level 20."/>
+	<achievement id="magic_60" name="Archmage" type="skill" skill="magic" goal="60" points="8" category="Skills" description="Reach magic level 60." gold="20000"/>
+	<achievement id="sword_60" name="Swordmaster" type="skill" skill="sword" goal="60" points="5" category="Skills" description="Reach sword fighting 60."/>
+	<achievement id="club_60" name="Crusher" type="skill" skill="club" goal="60" points="5" category="Skills" description="Reach club fighting 60."/>
+	<achievement id="axe_60" name="Axe Master" type="skill" skill="axe" goal="60" points="5" category="Skills" description="Reach axe fighting 60."/>
+	<achievement id="distance_60" name="Sharpshooter" type="skill" skill="distance" goal="60" points="5" category="Skills" description="Reach distance fighting 60."/>
+	<achievement id="shield_60" name="Unbreakable" type="skill" skill="shield" goal="60" points="5" category="Skills" description="Reach shielding 60."/>
+	<achievement id="fishing_30" name="Patient Angler" type="skill" skill="fishing" goal="30" points="2" category="Skills" description="Reach fishing 30."/>
+</achievements>

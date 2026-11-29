@@ -680,6 +680,13 @@ class LuaInterface
 		static int32_t luaGetMonsterBestiaryId(lua_State* L);
 		static int32_t luaGetPlayerBestiaryPoints(lua_State* L);
 		static int32_t luaGetBestiaryTotalPoints(lua_State* L);
+		static int32_t luaDoPlayerSendAchievements(lua_State* L);
+		static int32_t luaGetAchievementRanking(lua_State* L);
+		static int32_t luaDoPlayerAddAchievement(lua_State* L);
+		static int32_t luaDoPlayerAddAchievementProgress(lua_State* L);
+		static int32_t luaHasPlayerAchievement(lua_State* L);
+		static int32_t luaGetPlayerAchievementProgress(lua_State* L);
+		static int32_t luaGetPlayerAchievementPoints(lua_State* L);
 		static int32_t luaGetMonsterList(lua_State* L);
 		static int32_t luaSetRewardedMonsters(lua_State* L);
 		static int32_t luaGetRewardedMonsters(lua_State* L);
