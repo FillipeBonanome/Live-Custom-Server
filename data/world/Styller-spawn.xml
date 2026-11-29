@@ -12689,7 +12689,7 @@
 		<monster name="Wyrm" x="6" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="552" centery="354" centerz="10" radius="8">
-		<monster name="Hero" x="0" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Hero" x="2" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Vicious Squire" x="4" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Vile Grandmaster" x="1" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Vicious Squire" x="8" y="1" z="10" spawntime="61" direction="2" />
@@ -12718,7 +12718,7 @@
 		<monster name="Hero" x="-3" y="-6" z="10" spawntime="61" direction="2" />
 		<monster name="Vile Grandmaster" x="2" y="-6" z="10" spawntime="61" direction="2" />
 		<monster name="Renegade Knight" x="0" y="-3" z="10" spawntime="61" direction="2" />
-		<monster name="Vile Grandmaster" x="3" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Vile Grandmaster" x="1" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Vicious Squire" x="1" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="719" centery="355" centerz="10" radius="7">
@@ -13006,10 +13006,10 @@
 		<monster name="Renegade Knight" x="3" y="1" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="584" centery="389" centerz="10" radius="6">
-		<monster name="Renegade Knight" x="-2" y="-4" z="10" spawntime="61" direction="2" />
-		<monster name="Vicious Squire" x="2" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Renegade Knight" x="-4" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Renegade Knight" x="2" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Vile Grandmaster" x="-4" y="-1" z="10" spawntime="61" direction="2" />
-		<monster name="Renegade Knight" x="3" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Vicious Squire" x="-1" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Hero" x="-5" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Hero" x="-2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
@@ -13228,7 +13228,9 @@
 	</spawn>
 	<spawn centerx="480" centery="417" centerz="10" radius="5">
 		<monster name="Carrion Worm" x="-2" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="4" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="-1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="-2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1009" centery="418" centerz="10" radius="7">
 		<monster name="Dawnfire Asura" x="-3" y="-4" z="10" spawntime="61" direction="2" />
@@ -13301,10 +13303,12 @@
 	</spawn>
 	<spawn centerx="522" centery="428" centerz="10" radius="5">
 		<monster name="Rotworm" x="-2" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="0" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="2" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="533" centery="428" centerz="10" radius="5">
 		<monster name="Rotworm" x="-1" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="-5" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="847" centery="428" centerz="10" radius="8">
 		<monster name="Giant Spider" x="-4" y="2" z="10" spawntime="61" direction="2" />
@@ -13331,6 +13335,7 @@
 		<monster name="Rotworm" x="-1" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="2" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Carrion Worm" x="-4" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="1" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="-3" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="867" centery="429" centerz="10" radius="8" />
@@ -13386,6 +13391,8 @@
 		<monster name="Midnight Asura" x="-5" y="0" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="532" centery="437" centerz="10" radius="5">
+		<monster name="Rotworm" x="-1" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="-3" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="3" y="0" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="847" centery="437" centerz="10" radius="8">
@@ -13407,9 +13414,11 @@
 	</spawn>
 	<spawn centerx="510" centery="439" centerz="10" radius="5">
 		<monster name="Rotworm" x="1" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="-3" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Carrion Worm" x="-1" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="521" centery="441" centerz="10" radius="5">
+		<monster name="Rotworm" x="-5" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="1" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="577" centery="441" centerz="10" radius="7">
@@ -13432,7 +13441,10 @@
 		<monster name="Giant Spider" x="3" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="492" centery="443" centerz="10" radius="5">
+		<monster name="Rotworm" x="3" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="-3" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="3" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="964" centery="443" centerz="10" radius="7">
 		<monster name="Orc" x="2" y="-1" z="10" spawntime="61" direction="2" />
@@ -13478,6 +13490,8 @@
 		<monster name="Rotworm" x="-1" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Carrion Worm" x="-1" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="4" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="-3" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="754" centery="449" centerz="10" radius="16">
 		<monster name="Wyvern" x="0" y="13" z="10" spawntime="61" direction="2" />
@@ -13493,7 +13507,9 @@
 	<spawn centerx="482" centery="452" centerz="10" radius="5">
 		<monster name="Rotworm" x="4" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Carrion Worm" x="-2" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="2" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="-3" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="4" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="598" centery="454" centerz="10" radius="17">
 		<monster name="Mummy" x="5" y="-14" z="10" spawntime="61" direction="2" />
@@ -13504,6 +13520,8 @@
 		<monster name="Mummy" x="0" y="-8" z="10" spawntime="61" direction="2" />
 		<monster name="Mummy" x="-3" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Ghoul" x="1" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Ghoul" x="-17" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Mummy" x="-15" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Ghoul" x="11" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Mummy" x="16" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Ghoul" x="1" y="7" z="10" spawntime="61" direction="2" />
@@ -13518,6 +13536,7 @@
 	<spawn centerx="495" centery="455" centerz="10" radius="5">
 		<monster name="Rotworm" x="-3" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Carrion Worm" x="3" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="4" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1011" centery="455" centerz="10" radius="8">
 		<monster name="Lizard Legionnaire" x="-4" y="4" z="10" spawntime="61" direction="2" />
@@ -13529,12 +13548,11 @@
 		<monster name="Lizard Legionnaire" x="7" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="577" centery="456" centerz="10" radius="11">
+		<monster name="Mummy" x="0" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Mummy" x="-8" y="-2" z="10" spawntime="61" direction="2" />
-		<monster name="Mummy" x="-2" y="-2" z="10" spawntime="61" direction="2" />
-		<monster name="Ghoul" x="-7" y="-1" z="10" spawntime="61" direction="2" />
-		<monster name="Mummy" x="-4" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Ghoul" x="-3" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Ghoul" x="-8" y="0" z="10" spawntime="61" direction="2" />
-		<monster name="Ghoul" x="-2" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Mummy" x="0" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="998" centery="456" centerz="10" radius="8" />
 	<spawn centerx="1020" centery="456" centerz="10" radius="8">
@@ -13562,8 +13580,10 @@
 		<monster name="Cyclops Smith" x="5" y="10" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="513" centery="459" centerz="10" radius="5">
+		<monster name="Rotworm" x="5" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="1" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Carrion Worm" x="-2" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Rotworm" x="2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="657" centery="459" centerz="10" radius="12">
 		<monster name="Frost Dragon" x="-12" y="5" z="10" spawntime="61" direction="2" />
@@ -13646,6 +13666,9 @@
 		<monster name="Lizard Legionnaire" x="7" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1072" centery="465" centerz="10" radius="8" />
+	<spawn centerx="514" centery="466" centerz="10" radius="1">
+		<monster name="Rotworm" x="0" y="0" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="801" centery="466" centerz="10" radius="10">
 		<monster name="Cyclops Drone" x="-1" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops" x="0" y="4" z="10" spawntime="61" direction="2" />
