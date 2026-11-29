@@ -130,6 +130,8 @@ Sub ids `8700` a `8706` (Enchant Fire, Poison, Ice, Energy, Elemental Surge, Ele
 
 ## Observações
 - As magias ficam disponíveis pelo nível (sem `needlearn`), do nível 8 em diante.
+- As magias de ataque do Archer usam `needweapon="0"`: a source (`Spell::checkSpell`) só aceita espada, clava, machado e punho como "arma", então com `needweapon="1"` o bow (arma de distância) dava "você precisa de uma arma".
+- Novos Archers começam com 300 arrows (3 stacks de 100) em `firstitems.lua`.
 - A promoção para Ranger usa os NPCs de promoção que já existem (`fromvoc="17"`).
 - Os status (queimadura, veneno, geada) usam timers em Lua, não conditions da source; a geada e o congelamento usam `CONDITION_PARALYZE`, então um monstro imune a paralisia não fica lento.
 - Nada deste sistema precisa recompilar: reinicie o servidor (vocações, magias, armas e globalevents são lidos na inicialização).
@@ -140,3 +142,23 @@ As 14 magias de ataque e buff (10 do Archer e 4 do Ranger) têm 2 glifos cada, d
 ## Munição (magias Forge e NPC Tyoric)
 
 Archer e Ranger têm 13 magias `Forge ...` (spell ids 257 a 269, `exevo sagitta ...`, só mana) que criam cada flecha e bolt do jogo: arrow, bolt, poison, flaming, shiver, earth, flash, burst, sniper, piercing bolt, onyx, power bolt e infernal bolt (nível 10 a 60). O NPC **Tyoric** vende só o `bow` e a `crossbow` básicos e todas essas munições (preços em `data/npc/Tyoric.xml`).
+
+Todas são `conjure` (`event="function"`, `conjureItem`) definidas em `data/spells/spells.xml`, liberadas só para as vocações 17 (Archer) e 18 (Ranger), sem premium, sem `needlearn` (liberadas pelo nível), custam só mana (sem soul), têm cooldown de 2s e grupo `support` (1s). Cada cast cria a quantidade da coluna "Qtd." na mochila.
+
+| Magia | Palavras | Nível | Mana | Qtd. | Munição criada | Item id | Arma |
+|---|---|---|---|---|---|---|---|
+| Forge Arrow | `exevo sagitta` | 10 | 60 | 30 | arrow | 2544 | bow |
+| Forge Bolt | `exevo sagitta bolt` | 10 | 60 | 30 | bolt | 2543 | crossbow |
+| Forge Poison Arrow | `exevo sagitta toxi` | 14 | 90 | 25 | poison arrow | 2545 | bow |
+| Forge Flaming Arrow | `exevo sagitta ignis` | 16 | 100 | 25 | flaming arrow | 7840 | bow |
+| Forge Shiver Arrow | `exevo sagitta glacies` | 18 | 100 | 25 | shiver arrow | 7839 | bow |
+| Forge Earth Arrow | `exevo sagitta terra` | 18 | 100 | 25 | earth arrow | 7850 | bow |
+| Forge Flash Arrow | `exevo sagitta fulmen` | 20 | 110 | 25 | flash arrow | 7838 | bow |
+| Forge Burst Arrow | `exevo sagitta flam` | 24 | 150 | 20 | burst arrow | 2546 | bow |
+| Forge Sniper Arrow | `exevo sagitta hur` | 26 | 130 | 20 | sniper arrow | 7364 | bow |
+| Forge Piercing Bolt | `exevo sagitta grav` | 30 | 150 | 20 | piercing bolt | 7363 | crossbow |
+| Forge Onyx Arrow | `exevo sagitta nox` | 40 | 220 | 20 | onyx arrow | 7365 | bow |
+| Forge Power Bolt | `exevo sagitta vis` | 50 | 300 | 20 | power bolt | 2547 | crossbow |
+| Forge Infernal Bolt | `exevo sagitta inferno` | 60 | 400 | 20 | infernal bolt | 6529 | crossbow |
+
+Spell ids de 257 (Forge Arrow) a 269 (Forge Infernal Bolt), na ordem da tabela. A coluna "Arma" é a arma que usa essa munição (flecha no bow, bolt na crossbow).

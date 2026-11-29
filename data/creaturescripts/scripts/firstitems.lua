@@ -138,7 +138,9 @@ for i = 1, table.maxn(items) do
 doPlayerAddItem(cid, items[i], 1)
 end
 if items == firstItems[17] then
+for _ = 1, 3 do -- 300 arrows (stack max is 100)
 doPlayerAddItem(cid, 2544, 100)
+end
 end
 if getPlayerSex(cid) == 0 then
 doPlayerAddItem(cid, 2465, 1)
