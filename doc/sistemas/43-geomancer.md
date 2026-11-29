@@ -48,10 +48,11 @@ Todas com `needlearn="0"`, sem premium, para as vocações 19 e 20 (o Colossus t
 | Magia | Palavras | Lvl | Mana | Cd | Efeito |
 |---|---|---|---|---|---|
 | Stone Strike | `exori petra` | 8 | 15 | 1,5s | 1 alvo (alcance 3), P × 0.9 a 1.3 |
-| Stone Skin | `utamo petra` | 12 | 60 | 30s | Buff de 20s: +8 armor, +6 defense, 10% menos dano físico; com gema, 25% menos dano do elemento da gema |
+| Stone Skin | `utamo petra` | 12 | 60 | 30s | Buff de 2 min: +8 armor, +6 defense, 10% menos dano físico; com gema, 25% menos dano do elemento da gema |
 | Earthen Mend | `exura terra` | 14 | 40 | 1s | Cura nível/5 + P × 1.2 a 1.8 |
 | Crystal Wall | `exevo lapis lata` | 20 | 50 | 10s | **Parede** de 5 large crystals **atravessada** na direção em que olha (perpendicular), centrada 2 SQM à frente, por 8s. Onde um cristal nasce sob um inimigo, causa P × 0.5 a 0.8 nele (e o tile fica vazio) |
 | Crystal Pillar | `exevo lapis alta` | 20 | 50 | 10s | **Corredor** de 5 large crystals **na direção** em que olha, começando 2 SQM à frente, por 8s. Mesmo dano sob inimigos |
+| Stone Aura | `utevo petra` | 48 | 60 (+8 por stack por segundo) | 2s | Aura de pedras por 15s que fere os inimigos ao redor 1x por segundo (P × 0.2 a 0.3). Recastar renova os 15s e soma 1 stack (máx. 2 + magic level / 20): aumenta o raio (1 +1 a cada 2 stacks, até 5) e o custo de mana por segundo (8 × stacks). Acaba se faltar mana. Buff `Stone Aura` no `!buffs`. Glifos: **Lean Stone** (-35% de mana por segundo) e **Crushing Stone** (raio fixo em 1, +35% de dano por stack além do primeiro) |
 | Stone Roar | `exeta petra` | 22 | 50 | 15s | Raio 4: dano pequeno (P × 0.3 a 0.5) e **provoca** (challenge) todos os monstros |
 | Tremor Wave | `exevo mas terra` | 26 | 70 | 6s | Wave à frente (5 de comprimento, até 5 de largura), P × 0.8 a 1.2; **a linha do centro leva +35%** |
 | Fissure | `exori fissura` | 30 | 70 | 8s | **4 ou 5 random walks** a partir do alvo (alcance 5), em leque ao redor da direção jogador→alvo (reto e ±45° e ±90°): 7 tiles cada, P × 0.25 a 0.4 em cada tile; o alvo leva o golpe inicial uma vez |

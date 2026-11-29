@@ -1325,7 +1325,7 @@ Glyphs.spells = {
 			cracked = {percent = 15, duration = 6000}}
 	}},
 	{name = "Stone Skin", key = "geomancer/stone skin", level = 12, vocation = 19, glyphs = {
-		-- bastion (defense): stronger numbers for the same 20s
+		-- bastion (defense): stronger numbers for the same duration
 		A = {name = "Bastion Skin", description = "+12 armor, +9 defense, 15% less physical damage and 35% less damage of the element of the gem.",
 			descriptionPt = "+12 de armor, +9 de defense, 15% menos dano fisico e 35% menos dano do elemento da gema.",
 			bastion = {armor = 12, defense = 9, physical = 15, element = 35}},
@@ -1453,6 +1453,16 @@ Glyphs.spells = {
 		B = {name = "Gravity Fury", description = "Every creature hit is slowed by 40% for 4 seconds.",
 			descriptionPt = "Toda criatura atingida fica 40% mais lenta por 4 segundos.",
 			gravity = {percent = 0.4, duration = 4000}}
+	}},
+	{name = "Stone Aura", key = "geomancer/stone aura", level = 48, vocation = 19, glyphs = {
+		-- lean (efficiency): the mana cost per second is `percent`% smaller
+		A = {name = "Lean Stone", description = "The aura costs 35% less mana per second.",
+			descriptionPt = "A aura custa 35% menos mana por segundo.",
+			lean = {percent = 35}},
+		-- crushing (damage): the area does not grow with the stacks, every stack makes the hits `damage` times bigger instead (x stacks beyond the first)
+		B = {name = "Crushing Stone", description = "The area no longer grows with each stack. Instead, every stack beyond the first makes the aura deal 35% more damage.",
+			descriptionPt = "A area nao cresce mais a cada stack. Em vez disso, cada stack alem do primeiro faz a aura causar 35% a mais de dano.",
+			crushing = {damage = 0.35}}
 	}}
 }
 

@@ -411,7 +411,7 @@
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="onhitelementalphysical" value="2"/>
 	</unique>
-	<unique name="Rune-forged Cleaver" id="2387" chance="31.7" monsters="Dwarf Guard" description="A double axe that carries the mark of the Dwarf Guard.">
+	<unique name="Rune-forged Cleaver" id="2387" chance="31.6" monsters="Dwarf Guard" description="A double axe that carries the mark of the Dwarf Guard.">
 		<attribute name="skillaxe" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="onhitelementalphysical" value="2"/>
@@ -571,7 +571,7 @@
 		<attribute name="dodge" value="4"/>
 		<attribute name="maxhealthpoints" value="120"/>
 	</unique>
-	<unique name="Ashen Band" id="2167" chance="75" monsters="Infernalist" description="A energy ring that carries the mark of the Infernalist.">
+	<unique name="Ashen Band" id="2167" chance="34" monsters="Infernalist" description="A energy ring that carries the mark of the Infernalist.">
 		<attribute name="speed" value="20"/>
 		<attribute name="criticalchance" value="4"/>
 		<attribute name="elementalpenetrationfire" value="7"/>

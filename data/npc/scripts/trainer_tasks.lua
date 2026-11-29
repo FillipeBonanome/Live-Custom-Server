@@ -9,6 +9,9 @@ NpcSystem.parseParameters(npcHandler)
 -- task key the player is being asked to accept
 local talks = {}
 
+-- players that said "train" and now choose what to train: weapon, shield or both
+local choosing = {}
+
 -- topics of step 2 of the tutorial (all must be heard)
 local BRANNOC_NODES = {"learn", "drill", "task", "points"}
 
@@ -29,6 +32,7 @@ local ALIASES = {
 	["historia"] = "lore", ["nome"] = "lore",
 	["tempo"] = "time", ["tempo de treino"] = "training time",
 	["treinar"] = "train", ["treino"] = "train",
+	["arma"] = "weapon", ["escudo"] = "shield", ["ambos"] = "both", ["arma e escudo"] = "both", ["os dois"] = "both",
 	["sim"] = "yes", ["nao"] = "no",
 	["lista"] = "list", ["criaturas"] = "list", ["monstros"] = "list",
 	["recompensa"] = "reward", ["terminar"] = "reward", ["morrer"] = "dying", ["morte"] = "dying", ["death"] = "dying", ["completar"] = "reward", ["pronto"] = "reward",
@@ -114,12 +118,16 @@ local TEXTS = {
 		pt = "Eu sou Brannoc Ironhand, outrora sargento da guarda de Styller. Treinavamos recrutas neste mesmo patio do templo, ate a guarda ser dissolvida. Desde entao mantenho os velhos treinos vivos, para quem estiver disposto a merece-los."
 	},
 	timeStored = {
-		en = "You have TIME of training time stored. Say {train} to use it with the weapon you are holding.",
-		pt = "Voce tem TIME de tempo de treino guardado. Diga {treinar} para usa-lo com a arma que esta segurando."
+		en = "You have TIME of training time stored. Say {train} to use it on your weapon, your shield or both.",
+		pt = "Voce tem TIME de tempo de treino guardado. Diga {treinar} para usa-lo na sua arma, no seu escudo ou em ambos."
 	},
 	noTime = {
 		en = "You have no training time. Ask me for a {task} to earn some.",
 		pt = "Voce nao tem tempo de treino. Peca-me uma {tarefa} para ganhar um pouco."
+	},
+	chooseTrain = {
+		en = "What will you drill? The {weapon} in your hands, your {shield} only, or {both} (the time is split in half)? You have TIME stored.",
+		pt = "O que voce vai treinar? A {arma} em suas maos, apenas o {escudo}, ou {ambos} (o tempo e dividido ao meio)? Voce tem TIME guardado."
 	},
 	trained = {
 		en = "Hup, hup! Your training with SKILL is done: you gained TOTAL skill tries MANA. You have LEFT left.",
@@ -458,15 +466,25 @@ local function creatureSayCallback(cid, type, msg)
 		say(cid, TEXTS.timeStored, {TIME = timeText(cid, Training.getTime(cid))})
 		return true
 	elseif(msg == "train" or msg == "training") then
-		local weapon = Training.getType(cid)
-		local tries, skill, total = Training.use(cid)
+		if(Training.getTime(cid) < Training.secondsPerTry) then
+			choosing[cid] = nil
+			say(cid, TEXTS.noTime)
+		else
+			choosing[cid] = true
+			say(cid, TEXTS.chooseTrain, {TIME = timeText(cid, Training.getTime(cid))})
+		end
+
+		return true
+	elseif(choosing[cid] and (msg == "weapon" or msg == "shield" or msg == "both")) then
+		choosing[cid] = nil
+		local tries, skill, total, manaSpent = Training.use(cid, msg)
 		if(not tries) then
 			say(cid, TEXTS.noTime)
 		else
 			doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_GREEN)
 			local mana = ""
-			if(weapon.skill == SKILL__MAGLEVEL) then
-				mana = text(cid, TEXTS.trainedMana, {MANA = total * Training.manaPerTry})
+			if(manaSpent) then
+				mana = text(cid, TEXTS.trainedMana, {MANA = manaSpent})
 			end
 
 			say(cid, TEXTS.trained, {SKILL = skill, TOTAL = total, MANA = mana, LEFT = timeText(cid, Training.getTime(cid))})
@@ -594,6 +612,7 @@ end
 
 local function onFarewell(cid)
 	talks[cid] = nil
+	choosing[cid] = nil
 	return true
 end
 

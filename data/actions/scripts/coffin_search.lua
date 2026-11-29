@@ -11,7 +11,7 @@ local LOOT = {
 	{2745, "blue rose"},
 	{2746, "yellow rose"},
 	{2199, "garlic necklace"},
-	-- {ID_AQUI, "bulb of garlic"}, -- esse item nao existe no items.xml do servidor
+	{9114, "bulb of garlic"},
 }
 
 local NEIGHBOURS = {{0,1},{1,0},{0,-1},{-1,0},{1,1},{-1,-1},{1,-1},{-1,1}}

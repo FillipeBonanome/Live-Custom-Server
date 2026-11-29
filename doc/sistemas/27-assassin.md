@@ -52,6 +52,7 @@ Todas com `needlearn="0"`, sem premium. As de corpo a corpo exigem uma espada eq
 | Blade Dance | `exori mas lam` | 35 | 70 | 6s | Gira e acerta tudo em volta (3x3), P × 0.7 a 1.2, **+15% por stack gasto** |
 | Bloodthirst | `utito cruor` | 40 | 80 | 30s | Buff de 12s: +12% life leech e +5% de crítico. É a principal cura do Assassin |
 | Execute | `exori gran lam` | 46 | 120 | 10s | Finalização em 1 alvo adjacente, P × 1.6 a 2.4 (a faca cai 0,4s depois da conjuração), **×1,75 se o alvo estiver com menos de 30% de vida**, +20% por stack gasto |
+| Shadow Sprint | `utani umbra` | 22 | 60 | 20s | Corrida por 8s: +30% de velocidade, +10% de dodge e +5 de fist skill (buff `Shadow Sprint`, sub id `8408`) |
 | Vanish | `utana umbra` | 54 | 150 | 45s | Invisível por 5s; 4s de críticos garantidos. +1 Momentum |
 | Backstab | `exori tergum` | 28 | 90 | 8s | Corte pesado, P × 2.6 a 3.6, **só funciona se você estiver nas costas do alvo** (o alvo precisa estar olhando para longe de você). Fora das costas dá erro e não gasta mana nem cooldown. O Shadow Step vira o alvo para longe e libera o Backstab por 3s. +1 Momentum |
 | Deathblow | `exori finis` | 50 | 130 | 12s | Corte enorme, P × 4.5 a 6.0, **só funciona em alvo com menos de 25% de vida**. Gasta os stacks: +20% por stack |
@@ -73,7 +74,7 @@ As 16 magias (Assassin e Nightblade) têm 2 glifos cada, de tipos diferentes, co
 Paleta preta/roxa (sombra), vermelha (sangue) e verde (veneno), com efeitos curtos. Perfis registrados com `VFX.register` em `data/lib/374-assassin.lua`: `assassin_slash`, `assassin_step`, `assassin_twin`, `assassin_poison`, `assassin_blood`, `assassin_smoke`, `assassin_dance`, `assassin_bloodthirst`, `assassin_execute`, `assassin_vanish`, `assassin_cuts`, `assassin_mark`, `assassin_mark_blast`, `assassin_clone` e `assassin_veil`. Dá para testá-los com `/vfx <perfil>`; os que usam origem e destino recebem `from` pelas magias. As chamadas passam por `Assassin.fx`, que nunca interrompe uma magia se uma opção estiver errada.
 
 ## Buffs
-Sub ids `8400` a `8405` (Momentum, Shadow Dodge, Venom Blade, Bloodthirst, Vanish, Night Veil), `8406` (Assassin's Prey, glifo do Backstab) e `8407` (Veil of Reflection, glifo do Night Veil). Todos usam `addCreatureBuff` e aparecem em `!buffs`.
+Sub ids `8400` a `8405` (Momentum, Shadow Dodge, Venom Blade, Bloodthirst, Vanish, Night Veil), `8406` (Assassin's Prey, glifo do Backstab) e `8407` (Veil of Reflection, glifo do Night Veil) e `8408` (Shadow Sprint). Todos usam `addCreatureBuff` e aparecem em `!buffs`.
 
 ## Arquivos
 | Arquivo | Função |

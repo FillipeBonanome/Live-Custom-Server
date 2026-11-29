@@ -18684,5 +18684,41 @@
     <item id="20028" name="swamp" />
     <item id="20035" name="tea" />
     
+	<item id="9931" article="a" name="baiak shoes">
+		<attribute key="weight" value="750" />
+		<attribute key="armor" value="25" />
+		<attribute key="absorbPercentFire" value="15" />
+		<attribute key="speed" value="90" />
+		<attribute key="slotType" value="feet" />
+	</item>
+	<item id="10310" article="a" name="holy claw">
+		<attribute key="weight" value="80" />
+		<attribute key="attack" value="26" />
+		<attribute key="attackholy" value="22" />
+		<attribute key="weaponType" value="fist" />
+		<attribute key="effectType" value="holydamage" />
+		<attribute key="shrapnelsize" value="3" />
+		<attribute key="shrapnelchance" value="15" />
+		<attribute key="weight" value="1000" />
+	</item>
+	<item id="10311" article="a" name="Winning VIP 15 Days" plural="Winning VIPs">
+		<attribute key="description" value="[Vip 15 Days] Click Sobre a Winning VIP." />
+		<attribute key="weight" value="500" />
+        </item>
+	<item id="10312" article="a" name="Winning VIP 60 Days" plural="Winning VIPs">
+		<attribute key="description" value="[Vip 60 Days] Click Sobre a Winning VIP." />
+		<attribute key="weight" value="500" />
+        </item>
+	<item id="10315" article="a" name="Winning VIP 30 Days" plural="Winning VIPs">
+		<attribute key="description" value="[Vip 30 Days] Click Sobre a Winning VIP." />
+		<attribute key="weight" value="500" />
+	</item>
+	<item id="12609" article="a" name="staff of baiak">
+                <attribute key="weight" value="2300" />
+		<attribute key="weaponType" value="wand" />
+		<attribute key="shootType" value="death" />
+		<attribute key="range" value="3" />
+	</item>
+	<item id="9114" article="a" name="bulb of garlic" />
 </items>
 

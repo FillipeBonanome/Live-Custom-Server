@@ -50,6 +50,10 @@ Assassin.buffs = {
 		name = "Vanish", subId = 8404, duration = 4000, description = "Guaranteed critical hits.",
 		params = {[CONDITION_PARAM_CRITICALCHANCE] = 100}
 	},
+	shadow_sprint = {
+		name = "Shadow Sprint", subId = 8408, duration = 8000, description = "+30% movement speed, +10% dodge and +5 fist skill.",
+		params = {[CONDITION_PARAM_DODGE] = 10, [CONDITION_PARAM_SKILL_FIST] = 5}
+	},
 	night_veil = {
 		name = "Night Veil", subId = 8405, duration = 12000, description = "+25% dodge, +6 armor and +4 defense.",
 		params = {[CONDITION_PARAM_DODGE] = 25, [CONDITION_PARAM_ARMOR] = 6, [CONDITION_PARAM_DEFENSE] = 4}

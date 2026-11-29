@@ -41,6 +41,8 @@ Invasions = {
 	strengthMin = 0.85,
 	strengthMax = 1.5,
 	strengthSpan = 80,
+	-- extra multiplier on the amount of invaders of every wave (2.5 = two and a half times more monsters)
+	countMultiplier = 2.5,
 	-- the amount of invaders also grows by this fraction for each online player after the first (up to the max)
 	playerScaleStep = 0.05,
 	playerScaleMax = 1.5,
@@ -67,7 +69,7 @@ Invasions = {
 	lossRewardRatio = 0.25,
 
 	-- chance (%) of the boss wave when the invasion has a boss and def.boss.chance is not set
-	bossChance = 35,
+	bossChance = 100,
 
 	-- delay between the warning mark and the impact of a strike of the "storm" event (ms), and between strikes
 	strikeDelay = 1500,
@@ -811,7 +813,7 @@ end
 function Invasions.getStrength(def, averageLevel)
 	local span = math.min(def.maxLevel - def.minLevel, Invasions.strengthSpan)
 	local t = span > 0 and math.max(0, math.min(1, (averageLevel - def.minLevel) / span)) or 1
-	return Invasions.strengthMin + (Invasions.strengthMax - Invasions.strengthMin) * t
+	return (Invasions.strengthMin + (Invasions.strengthMax - Invasions.strengthMin) * t) * (Invasions.countMultiplier or 1)
 end
 
 -- average level of the players online (staff accounts are ignored unless they are the only ones) and how many were counted

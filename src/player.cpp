@@ -315,7 +315,11 @@ void Player::setConditionSuppressions(uint32_t conditions, bool remove)
 bool Player::isSlotActive(slots_t slot) const
 {
 	if(slot != SLOT_AMMO)
-		return true;
+	{
+		//ammunition put in any other slot (a hand, for example) does not give its custom attributes
+		const Item* item = (slot >= SLOT_FIRST && slot <= SLOT_AMMO) ? inventory[slot] : NULL;
+		return !item || item->getWeaponType() != WEAPON_AMMO;
+	}
 
 	const Item* ammo = inventory[SLOT_AMMO];
 	if(!ammo || ammo->getAmmoType() == AMMO_NONE)

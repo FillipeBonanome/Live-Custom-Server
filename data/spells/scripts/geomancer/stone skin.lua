@@ -1,9 +1,9 @@
--- Stone Skin: your armor hardens for 20s: +8 armor, +6 defense and 10% less physical damage. With a gem in the ammo slot you also take 25% less
+-- Stone Skin: your armor hardens for 2 minutes: +8 armor, +6 defense and 10% less physical damage. With a gem in the ammo slot you also take 25% less
 -- damage of the element of the gem (violet energy, yellow holy, green poison, red fire, blue ice).
 -- Glyphs (data/lib/403-glyphs.lua):
---   glyph.bastion = {armor, defense, physical, element}   defense: stronger numbers for the same 20s
+--   glyph.bastion = {armor, defense, physical, element}   defense: stronger numbers for the same 2 minutes
 --   glyph.living  = {percent}                             sustain: you recover `percent`% of your maximum health every second while it lasts
-local config = {armor = 8, defense = 6, physical = 10, element = 25, duration = 20000}
+local config = {armor = 8, defense = 6, physical = 10, element = 25, duration = 120000}
 
 function onCastSpell(cid, var)
 	local glyph = Geomancer.glyph(cid, "stone skin")

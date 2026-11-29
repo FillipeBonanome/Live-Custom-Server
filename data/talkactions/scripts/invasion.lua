@@ -8,7 +8,7 @@ function onSay(cid, words, param, channel)
 	end
 
 	if(words == "!invasion") then
-		doPlayerPopupFYI(cid, Invasions.getStatusText(cid))
+		doShowTextDialog(cid, 2160, Invasions.getStatusText(cid))
 		return true
 	end
 
@@ -27,7 +27,7 @@ function onSay(cid, words, param, channel)
 			table.insert(lines, index .. ". " .. def.key .. " - " .. def.name .. " (tier " .. def.tierName .. ", level " .. def.minLevel .. "+, " .. #def.waves .. " waves, boss " .. (def.boss and def.boss.name or "none") .. ")")
 		end
 
-		doPlayerPopupFYI(cid, table.concat(lines, "\n"))
+		doShowTextDialog(cid, 2160, table.concat(lines, "\n"))
 		return true
 	end
 

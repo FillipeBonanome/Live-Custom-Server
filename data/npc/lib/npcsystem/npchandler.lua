@@ -542,6 +542,12 @@ if(NpcHandler == nil) then
 					if(self.queue == nil or not self.queue:greetNext()) then
 						local msg = self:getMessage(MESSAGE_WALKAWAY)
 						local parseInfo = { [TAG_PLAYERNAME] = getPlayerName(cid) }
+						-- the default "How rude!" becomes a random line in the language of the player (data/lib/203-npc-texts.lua)
+						if(msg == "How rude!" and Language and NPC_WALKAWAY_TEXTS) then
+							local lines = NPC_WALKAWAY_TEXTS[Language.list[Language.get(cid)].key] or NPC_WALKAWAY_TEXTS.en
+							msg = lines[math.random(#lines)]
+						end
+
 						msg = self:parseMessage(msg, parseInfo)
 
 						self:say(msg, cid)

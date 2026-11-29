@@ -17,6 +17,8 @@
 
 	<talkaction log="yes" words="/shutdown" access="5" event="script" value="shutdown.lua"/>
 
+	<talkaction log="yes" words="/fechar" access="5" event="script" value="fechar.lua"/>
+
 	<talkaction log="yes" access="5" words="/mode" event="script" value="mode.lua"/>
 
 	
@@ -127,6 +129,7 @@
 	<talkaction words="!frags" event="script" value="frags.lua"/>
 
 	<talkaction words="!spells" event="script" value="spells.lua"/>
+	<talkaction words="!spell" event="script" value="spell.lua"/>
 
 
 	<talkaction words="!online" event="script" value="online.lua"/>

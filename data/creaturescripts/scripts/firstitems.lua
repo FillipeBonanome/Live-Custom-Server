@@ -108,12 +108,12 @@ firstItems[17] =
 2647,
 2643
 }
--- Geomancer: club (clubs only)
+-- Geomancer: morning star (clubs only)
 firstItems[19] =
 {
 2173,
 2525,
-2382,
+2394,
 2124,
 2457,
 2647,

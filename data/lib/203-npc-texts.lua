@@ -276,3 +276,28 @@ Language.add("Do you want to start the task: {kill @ @s} for the reward of {@} a
 	"Quer comecar a task: {kill %1 %2s} pela recompensa de {%3} e %4 pontos de task? {yes} ou {no}.")
 Language.add("Do you want to start the task: {kill @ @s} for the reward of {@} and @ task points? {yes} or {no}. WARNING: your current task (@s, @) will be reset if you accept this one!",
 	"Quer comecar a task: {kill %1 %2s} pela recompensa de {%3} e %4 pontos de task? {yes} ou {no}. AVISO: a sua task atual (%5s, %6) sera zerada se voce aceitar esta!")
+
+-- WALK AWAY: what an NPC says when the player leaves in the middle of the conversation (replaces the default "How rude!", see
+-- NpcHandler:onWalkAway in data/npc/lib/npcsystem/npchandler.lua). One line is picked at random, in the language of the player.
+NPC_WALKAWAY_TEXTS = {
+	en = {
+		"Well, off you go then. I was not finished!",
+		"Leaving in the middle of a chat? How rude!",
+		"Hmpf. Some people have no manners at all.",
+		"Did I say something wrong? Come back any time.",
+		"Hey, where are you going? We were just talking!",
+		"Fine, walk away. The road is long, you will be back.",
+		"No goodbye? Travelers these days...",
+		"Oh, you are in a hurry. Safe travels, then."
+	},
+	pt = {
+		"Ora, la se vai voce. Eu nao tinha terminado!",
+		"Sair no meio da conversa? Que grosseria!",
+		"Hmpf. Tem gente que nao tem modos mesmo.",
+		"Eu disse algo errado? Volte quando quiser.",
+		"Ei, aonde voce vai? A gente estava conversando!",
+		"Tudo bem, va embora. A estrada e longa, voce volta.",
+		"Sem nem um adeus? Viajantes de hoje em dia...",
+		"Ah, voce esta com pressa. Boa viagem, entao."
+	}
+}

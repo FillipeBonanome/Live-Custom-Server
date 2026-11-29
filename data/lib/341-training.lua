@@ -23,7 +23,8 @@ Training = {
 		[4] = {skill = SKILL_DISTANCE, name = "distance fighting"},
 		[7] = {skill = SKILL__MAGLEVEL, name = "magic level"}
 	},
-	fist = {skill = SKILL_FIST, name = "fist fighting"}
+	fist = {skill = SKILL_FIST, name = "fist fighting"},
+	shield = {skill = SKILL_SHIELD, name = "shield defending"}
 }
 
 function Training.getTime(cid)
@@ -70,8 +71,11 @@ function Training.getType(cid)
 	return Training.fist
 end
 
--- converts all the stored time. Returns tries (before the rate), skill name, tries after the server rate (nil when there is no time stored)
-function Training.use(cid)
+-- converts all the stored time. mode = "weapon" (default: the weapon in the hands), "shield" (only the shield skill) or "both"
+-- (the time is split in half between the weapon and the shield).
+-- Returns tries (before the rate), skill name, tries after the server rate, mana spent (only when a wand or rod is trained)
+-- (nil when there is no time stored)
+function Training.use(cid, mode)
 	local seconds = Training.getTime(cid)
 	local tries = math.floor(seconds / Training.secondsPerTry)
 	if(tries < 1) then
@@ -79,17 +83,36 @@ function Training.use(cid)
 	end
 
 	-- the server rates (rateSkill / rateMagic of config.lua, plus the player stage) are applied, like in a normal hunt
-	local weapon = Training.getType(cid)
-	local rate
-	if(weapon.skill == SKILL__MAGLEVEL) then
-		rate = tonumber(getConfigValue("rateMagic")) or 1
-		doPlayerAddSpentMana(cid, tries * Training.manaPerTry, true)
+	local function train(weapon, amount)
+		if(weapon.skill == SKILL__MAGLEVEL) then
+			local mana = amount * Training.manaPerTry
+			doPlayerAddSpentMana(cid, mana, true)
+			return math.floor(amount * (tonumber(getConfigValue("rateMagic")) or 1)), mana
+		end
+
+		doPlayerAddSkillTry(cid, weapon.skill, amount, true)
+		return math.floor(amount * (tonumber(getConfigValue("rateSkill")) or 1))
+	end
+
+	local total, mana, name
+	if(mode == "shield") then
+		name = Training.shield.name
+		total = train(Training.shield, tries)
+	elseif(mode == "both") then
+		local weapon = Training.getType(cid)
+		local half = math.floor(tries / 2)
+		local rest = tries - half -- the odd try goes to the weapon
+		local weaponTotal, weaponMana = train(weapon, rest)
+		local shieldTotal = half > 0 and train(Training.shield, half) or 0
+		name = weapon.name .. " and " .. Training.shield.name
+		total, mana = weaponTotal + shieldTotal, weaponMana
 	else
-		rate = tonumber(getConfigValue("rateSkill")) or 1
-		doPlayerAddSkillTry(cid, weapon.skill, tries, true)
+		local weapon = Training.getType(cid)
+		name = weapon.name
+		total, mana = train(weapon, tries)
 	end
 
 	-- keeps the odd second that did not complete a try
 	doPlayerSetStorageValue(cid, Training.storageTime, seconds - tries * Training.secondsPerTry)
-	return tries, weapon.name, math.floor(tries * rate)
+	return tries, name, total, mana
 end

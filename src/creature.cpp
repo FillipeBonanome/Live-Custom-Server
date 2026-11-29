@@ -565,12 +565,24 @@ void Creature::onCreatureMove(const Creature* creature, const Tile* newTile, con
 			(g_config.getBool(ConfigManager::TELEPORT_PLAYER_SUMMONS) && !getPlayer())))
 		{
 			std::list<Creature*>::iterator cit;
-			std::list<Creature*> despawnList;
+			std::list<Creature*> despawnList, teleportList;
 			for(cit = summons.begin(); cit != summons.end(); ++cit)
 			{
 				const Position pos = (*cit)->getPosition();
 				if((std::abs(pos.z - newPos.z) > 2) || (std::max(std::abs((
 					newPos.x) - pos.x), std::abs((newPos.y - 1) - pos.y)) > 30))
+				{
+					//the summons of a player follow him (teleports, stairs, long distance) instead of vanishing
+					if(getPlayer() && (*cit)->getMonster() && (*cit)->isPlayerSummon())
+						teleportList.push_back(*cit);
+					else
+						despawnList.push_back(*cit);
+				}
+			}
+
+			for(cit = teleportList.begin(); cit != teleportList.end(); ++cit)
+			{
+				if(!(*cit)->getMonster()->teleportSummonToMaster())
 					despawnList.push_back(*cit);
 			}
 

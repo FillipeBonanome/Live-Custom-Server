@@ -77,6 +77,9 @@
 	<outfit id="312" default="no">
 		<list gender="0-3" lookType="312" name="Undead 312"/>
 	</outfit>
+	<outfit id="9" default="no">
+		<list gender="0-3" lookType="9" name="Necromancer"/>
+	</outfit>
 
 	<!-- Dwarf -->
 	<outfit id="66" default="no">

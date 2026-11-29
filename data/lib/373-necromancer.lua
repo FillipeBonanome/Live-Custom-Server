@@ -216,7 +216,11 @@ function Necro.findCorpse(cid, radius, near)
 	for dx = -radius, radius do
 		for dy = -radius, radius do
 			local pos = {x = from.x + dx, y = from.y + dy, z = from.z}
-			local info = getTileInfo(pos)
+			-- quiet ground probe first: getTileInfo logs "Tile not found" for void tiles (map edges, holes)
+			pos.stackpos = 0
+			local ground = getThingFromPos(pos, false)
+			pos.stackpos = nil
+			local info = (type(ground) == 'table' and ground.uid > 0) and getTileInfo(pos) or false
 			if(type(info) == 'table' and info.items > 0 and not info.protection and isSightClear(from, pos, false)) then
 				for stackpos = 1, info.things do
 					pos.stackpos = stackpos

@@ -184,17 +184,21 @@ bool ProtocolGame::login(const std::string& name, uint32_t id, const std::string
 			!IOLoginData::getInstance()->hasCustomFlag(id, PlayerCustomFlag_CanLoginMultipleCharacters))
 		{
 			bool found = false;
+			// contas com char god/gm (logando ou ja online) podem logar com quantos chars quiserem
+			bool staffAccount = player->hasCustomFlag(PlayerCustomFlag_GamemasterPrivileges) || player->getAccess() > 0;
 			PlayerVector tmp = g_game.getPlayersByAccount(id);
 			for(PlayerVector::iterator it = tmp.begin(); it != tmp.end(); ++it)
 			{
+				if((*it)->hasCustomFlag(PlayerCustomFlag_GamemasterPrivileges) || (*it)->getAccess() > 0)
+					staffAccount = true;
+
 				if((*it)->getName() != name)
 					continue;
 
 				found = true;
-				break;
 			}
 
-			if(tmp.size() > 0 && !found)
+			if(!staffAccount && tmp.size() > 0 && !found)
 			{
 				disconnectClient(0x14, "You may only login with one character\nof your account at the same time.");
 				return false;

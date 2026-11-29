@@ -1,5 +1,5 @@
 local config = {
-	broadcast = {120, 30},
+	broadcast = {},
 	shallow = "no",
 	delay = 120,
 	events = 30

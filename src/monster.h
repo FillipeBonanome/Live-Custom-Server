@@ -162,6 +162,9 @@ class Monster : public Creature
 		void addAttackList(std::string name);
 		void setAttackPlayer(bool state);
 
+		//teleports the summon next to its master (used when the master teleports far away)
+		bool teleportSummonToMaster() {return doTeleportToMaster();}
+
 	private:
 		CreatureList targetList;
 		CreatureList friendList;

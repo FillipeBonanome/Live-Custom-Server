@@ -13,6 +13,8 @@
     </channel>
     <channel id="8" name="RL-Chat" level="2"/>
     <channel id="9" name="Help" muted="60" logged="yes"/>
-    <!-- <channel id="10" name="My Custom Channel"/> -->
+    <!-- Global: opened automatically at login (data/creaturescripts/scripts/globalchannel.lua); only level 10+ can speak in it -->
+    <channel id="10" name="Global" level="10"/>
+    <!-- <channel id="11" name="My Custom Channel"/> -->
     <channel id="65535" name="Private Chat Channel"/>
 </channels>
