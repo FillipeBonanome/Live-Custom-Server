@@ -1580,8 +1580,7 @@ function Glyphs.cost(spell)
 		return fixed
 	end
 
-	local budget = getBestiaryTotalPoints() * cfgNumber("glyphBudgetPercent", 20) / 100
-	return math.max(1, math.floor(budget * spell.level / Glyphs.totalLevels(spell.vocation) + 0.5))
+	return math.max(1, math.floor(cfgNumber("glyphPointCost", 100)))
 end
 
 function Glyphs.requiredLevel(spell)

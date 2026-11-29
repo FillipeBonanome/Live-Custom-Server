@@ -291,13 +291,13 @@
 
 	-- Spell glyphs (data/lib/403-glyphs.lua)
 	-- glyphsEnabled: turns the whole system off (the glyphs stop working, nothing is lost).
-	-- glyphBudgetPercent: buying ONE glyph in EVERY spell of the vocation costs this % of all the bestiary points that exist.
+	-- glyphPointCost: fixed price in bestiary points of every glyph (the same for all spells).
 	-- glyphCostOverrides: fixed price in points for some spells instead of the automatic one, "Flame Strike=300, Hells Core=2500".
 	-- glyphLevelMultiplier: player level needed = spell level * this.
 	-- glyphSwapGoldPerSpellLevel: gold to swap a glyph for the other one (no points) = spell level * this.
 	-- glyphStorageBase: first storage key used (points spent + one key per spell, up to +60).
 	glyphsEnabled = true
-	glyphBudgetPercent = 20
+	glyphPointCost = 100
 	glyphCostOverrides = ""
 	glyphLevelMultiplier = 4
 	glyphSwapGoldPerSpellLevel = 50000

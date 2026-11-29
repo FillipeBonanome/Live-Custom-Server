@@ -21,8 +21,8 @@ Gods = {
 	subIdBase = 8600, -- + position of the god: sub id of the attributes condition
 	actionIdBase = 9810, -- + position of the god: action id of the statue
 	resistance = 15, -- percent of elemental resistance (resist gods)
-	lifeLeech = 4, -- percent
-	manaLeech = 4, -- percent
+	lifeLeech = 2, -- percent
+	manaLeech = 1, -- percent
 	magicLevel = 3, -- magic levels
 	skills = 5 -- every skill but fishing
 }

@@ -444,11 +444,14 @@ end
 
 -- the NPC says the next step shortly after his greeting (the greeting itself is sent after the greet callback returns)
 function doNpcTutorialHintLater(npcHandler, cid, npcName)
+	-- an event runs outside the NPC's context: selfSay there would make ANOTHER npc talk (the last one that ran),
+	-- so the NPC is remembered now and speaks through doCreatureSay
+	local npcId = getNpcCid()
 	addEvent(function()
-		if(isPlayer(cid) and npcHandler:isFocused(cid)) then
+		if(isPlayer(cid) and isCreature(npcId) and npcHandler:isFocused(cid)) then
 			local hint = getPlayerTutorialHint(cid, npcName)
 			if(hint) then
-				npcHandler:say(hint, cid)
+				doCreatureSay(npcId, hint, TALKTYPE_PRIVATE_NP, false, cid)
 			end
 		end
 	end, 500)

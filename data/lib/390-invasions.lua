@@ -62,6 +62,9 @@ Invasions = {
 	huntInterval = 6,
 	-- attempts to find a walkable tile for each invader
 	spawnAttempts = 40,
+	-- ambush monsters vanish if, after ambushGrace seconds, no player within ambushFightRange sqm of them is in a fight
+	ambushGrace = 8,
+	ambushFightRange = 10,
 
 	-- top 1/2/3 get this fraction of extra gold and exp
 	rankBonus = {0.5, 0.3, 0.15},
@@ -621,10 +624,10 @@ end
 -- Owner state (globalevent "invasions")
 -- ---------------------------------------------------------------------------------------------------------------------------
 
-local function newMonsterInfo(inv, uid, waveIndex, isBoss)
+local function newMonsterInfo(inv, uid, waveIndex, isBoss, isAmbush)
 	doCreatureSetStorage(uid, S.creature, isBoss and 2 or 1)
 	registerCreatureEvent(uid, "InvasionDeath")
-	inv.monsters[uid] = {wave = waveIndex, maxHealth = getCreatureMaxHealth(uid), boss = isBoss or false}
+	inv.monsters[uid] = {wave = waveIndex, maxHealth = getCreatureMaxHealth(uid), boss = isBoss or false, ambushAt = isAmbush and os.time() or nil}
 	inv.waveAlive[waveIndex] = (inv.waveAlive[waveIndex] or 0) + 1
 	inv.alive = inv.alive + 1
 	inv.total = inv.total + 1
@@ -717,7 +720,15 @@ end
 
 -- AMBUSH: extra monsters of the wave appear next to a random player
 local function runAmbush(inv, event, waveIndex)
-	local targets = getTargets()
+	-- only players near the invasion (same filter as the storm): whoever hunts somewhere else is never ambushed
+	local center = inv.center
+	local targets = {}
+	for _, target in ipairs(getTargets()) do
+		if(target.pos.z == center.z and math.max(math.abs(target.pos.x - center.x), math.abs(target.pos.y - center.y)) <= Invasions.huntRange + 10) then
+			table.insert(targets, target)
+		end
+	end
+
 	if(#targets == 0) then
 		return
 	end
@@ -726,7 +737,39 @@ local function runAmbush(inv, event, waveIndex)
 	for i = 1, event.count do
 		local uid = createAround(target.pos, 2, 4, event.monster)
 		if(uid) then
-			newMonsterInfo(inv, uid, waveIndex, false)
+			newMonsterInfo(inv, uid, waveIndex, false, true)
+		end
+	end
+end
+
+-- ambush monsters (summoned next to a player) vanish when no player near them is fighting, so they don't pile up around idle players
+function Invasions.cleanAmbush()
+	local inv = Invasions.active
+	if(not inv) then
+		return
+	end
+
+	local players = nil
+	for uid, info in pairs(inv.monsters) do
+		if(info.ambushAt and os.time() - info.ambushAt >= Invasions.ambushGrace and isCreature(uid)) then
+			if(not players) then
+				players = getTargets()
+			end
+
+			local pos = getCreaturePosition(uid)
+			local fighting = false
+			for _, player in ipairs(players) do
+				if(player.pos.z == pos.z and math.max(math.abs(player.pos.x - pos.x), math.abs(player.pos.y - pos.y)) <= Invasions.ambushFightRange
+					and getCreatureCondition(player.cid, CONDITION_INFIGHT)) then
+					fighting = true
+					break
+				end
+			end
+
+			if(not fighting) then
+				doSendMagicEffect(pos, CONST_ME_POFF)
+				doRemoveCreature(uid)
+			end
 		end
 	end
 end
@@ -1336,6 +1379,8 @@ function Invasions.update()
 		Invasions.finish(false, "idle")
 		return
 	end
+
+	Invasions.cleanAmbush()
 
 	-- the monsters of the wave appear little by little
 	Invasions.releaseQueue()

@@ -20,8 +20,8 @@ Cada estátua vale um deus. O action id da estátua é `9810 +` a posição do d
 | 9814 | Solanis, a Primeira Luz | sagrado | +15% de resistência a holy |
 | 9815 | Morvaine, o Último Sono | morte | +15% de resistência a death |
 | 9816 | Nerezza, a Voz das Profundezas | afogamento | +15% de resistência a drown |
-| 9817 | Haemora, a Colheita Rubra | vida | +4% de life leech |
-| 9818 | Orrelith, o Bebedor de Estrelas | mana | +4% de mana leech |
+| 9817 | Haemora, a Colheita Rubra | vida | +2% de life leech |
+| 9818 | Orrelith, o Bebedor de Estrelas | mana | +1% de mana leech |
 | 9819 | Azuriel, a Primeira Palavra | magia | +3 magic level |
 | 9820 | Kharzul, o Mestre das Mil Batalhas | combate | +5 em todos os skills (menos fishing) |
 

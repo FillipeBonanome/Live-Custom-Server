@@ -37,7 +37,7 @@
 		<attribute name="elementalpenetrationfire" value="3"/>
 	</enchantment>
 	<enchantment name="Soulburn" item="2308" types="necklace,ring">
-		<attribute name="manaleech" value="2"/>
+		<attribute name="manaleech" value="1"/>
 		<attribute name="maxmanapoints" value="30"/>
 	</enchantment>
 	<enchantment name="Fireball" item="2302" types="sword,club,axe">
