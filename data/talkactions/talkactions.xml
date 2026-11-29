@@ -150,6 +150,7 @@
 	<talkaction words="!bestiary" event="script" value="bestiary.lua"/>
 	<talkaction words="!achievements" event="script" value="achievements.lua"/>
 	<talkaction words="!titles" event="script" value="titles.lua"/>
+	<talkaction log="yes" words="/addtitle" access="4" event="script" value="addtitle.lua"/>
 	<talkaction words="!glyphs" event="script" value="glyphs.lua"/>
 	<talkaction words="!rewarded;!premiadas" event="script" value="rewarded.lua"/>
 	<talkaction words="!daily" event="script" value="daily.lua"/>
