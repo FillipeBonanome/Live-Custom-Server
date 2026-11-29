@@ -22,6 +22,7 @@
 #include "monster.h"
 #include "bestiary.h"
 #include "achievements.h"
+#include "titles.h"
 #include "rewarded.h"
 
 #include "condition.h"
@@ -1295,6 +1296,7 @@ void Creature::onAttackedCreatureKilled(Creature* target)
 		{
 			g_bestiary->onKill(player, monster->getMonsterType());
 			g_achievements->onKill(player, monster->getMonsterType()->name);
+			g_titles->onKill(player, monster->getMonsterType()->bestiaryId);
 			gainExp *= g_bestiary->getExperienceMultiplier(player, monster->getMonsterType());
 
 			//rewarded creature (experience bonus in percent)

@@ -4,7 +4,7 @@ CREATE TABLE "server_config" (
 	UNIQUE ("config")
 );
 
-INSERT INTO "server_config" VALUES ('db_version', 32);
+INSERT INTO "server_config" VALUES ('db_version', 33);
 
 CREATE TABLE "server_motd" (
 	"id" INTEGER NOT NULL,
@@ -334,6 +334,15 @@ CREATE TABLE "account_achievements" (
 	"player_id" INTEGER NOT NULL DEFAULT 0,
 	UNIQUE ("account_id", "achievement"),
 	FOREIGN KEY ("account_id") REFERENCES "accounts" ("id")
+);
+
+CREATE TABLE "player_titles" (
+	"player_id" INTEGER NOT NULL,
+	"title_id" VARCHAR(64) NOT NULL,
+	"unlocked_at" BIGINT NOT NULL DEFAULT 0,
+	"equipped" INTEGER NOT NULL DEFAULT 0,
+	UNIQUE ("player_id", "title_id"),
+	FOREIGN KEY ("player_id") REFERENCES "players" ("id")
 );
 
 CREATE TABLE "player_prey" (

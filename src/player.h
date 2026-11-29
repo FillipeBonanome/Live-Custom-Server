@@ -167,6 +167,7 @@ typedef std::map<uint32_t, War_t> WarMap;
 
 typedef std::map<uint32_t, uint32_t> BestiaryKillMap;
 typedef std::set<uint16_t> AutolootList;
+typedef std::map<std::string, time_t> TitleMap; //title id -> unlock time
 
 //advanced autoloot filters: besides the item list, items that match any filter are picked too (unless ignored)
 struct AutolootFilters
@@ -426,6 +427,12 @@ class Player : public Creature, public Cylinder
 		const BestiaryKillMap& getBestiaryKills() const {return bestiaryKills;}
 		void setBestiaryKills(uint32_t monsterId, uint32_t kills) {bestiaryKills[monsterId] = kills;}
 		uint32_t addBestiaryKill(uint32_t monsterId) {return ++bestiaryKills[monsterId];}
+		//titles (see titles.cpp): unlocked by this character; only one is worn
+		const TitleMap& getTitles() const {return titles;}
+		bool hasTitle(const std::string& id) const {return titles.find(id) != titles.end();}
+		void addTitle(const std::string& id, time_t when) {titles[id] = when;}
+		const std::string& getEquippedTitle() const {return equippedTitle;}
+		void setEquippedTitle(const std::string& id) {equippedTitle = id;}
 		//autoloot: item ids picked automatically from the corpses of the monsters killed by the player
 		const AutolootList& getAutoloot() const {return autoloot;}
 		bool hasAutoloot(uint16_t itemId) const {return autoloot.find(itemId) != autoloot.end();}
@@ -1300,6 +1307,8 @@ class Player : public Creature, public Cylinder
 		uint32_t promotionLevel;
 		uint32_t town;
 		BestiaryKillMap bestiaryKills;
+		TitleMap titles;
+		std::string equippedTitle;
 		AutolootList autoloot;
 		AutolootFilters autolootFilters;
 		bool coinCompactPending;

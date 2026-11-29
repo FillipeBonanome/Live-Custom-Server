@@ -55,6 +55,7 @@
 #include "group.h"
 #include "bestiary.h"
 #include "achievements.h"
+#include "titles.h"
 #include "rarity.h"
 #include "itemsets.h"
 #include "enchants.h"
@@ -6343,6 +6344,7 @@ bool Game::reloadInfo(ReloadInfo_t reload, uint32_t playerId/* = 0*/)
 			//only the item rarity files (data/XML/rarit*.xml) are reloaded, the rest of the items still need a restart
 			bool rarityOk = g_rarity->load(), setsOk = g_itemsets->load(), uniquesOk = g_uniques->load(), enchantsOk = g_enchants->load();
 			g_achievements->load(); //data/XML/achievements.xml
+			g_titles->load(); //data/XML/titles.xml
 			if(rarityOk && setsOk && uniquesOk && enchantsOk)
 				done = true;
 			else

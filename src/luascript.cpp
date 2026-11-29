@@ -47,6 +47,7 @@
 #include "monsters.h"
 #include "bestiary.h"
 #include "achievements.h"
+#include "titles.h"
 #include "rewarded.h"
 #include "autoloot.h"
 #include "rarity.h"
@@ -2262,6 +2263,18 @@ void LuaInterface::registerFunctions()
 	lua_register(m_luaState, "doPlayerSendAchievements", LuaInterface::luaDoPlayerSendAchievements);
 	//getAchievementRanking(cid) - text of the ranking of the accounts by achievement points ("!rank achievements")
 	lua_register(m_luaState, "getAchievementRanking", LuaInterface::luaGetAchievementRanking);
+	//doPlayerAddTitle(cid, id) - unlocks a title for the character (true when it was new)
+	lua_register(m_luaState, "doPlayerAddTitle", LuaInterface::luaDoPlayerAddTitle);
+	//hasPlayerTitle(cid, id)
+	lua_register(m_luaState, "hasPlayerTitle", LuaInterface::luaHasPlayerTitle);
+	//getPlayerTitle(cid) - id of the worn title ("" when none)
+	lua_register(m_luaState, "getPlayerTitle", LuaInterface::luaGetPlayerTitle);
+	//doPlayerSetTitle(cid, param) - wears a title (param: number in getPlayerTitlesText, name or id; "" removes it). Returns the name of the worn title ("" when removed) or false when the player does not have it
+	lua_register(m_luaState, "doPlayerSetTitle", LuaInterface::luaDoPlayerSetTitle);
+	//getPlayerTitlesText(cid) - "[1] Name (bonus), [2] ..." of the titles of the character ("" when none)
+	lua_register(m_luaState, "getPlayerTitlesText", LuaInterface::luaGetPlayerTitlesText);
+	//doPlayerSendTitles(cid, param) - "!titles" (param = page)
+	lua_register(m_luaState, "doPlayerSendTitles", LuaInterface::luaDoPlayerSendTitles);
 	//doPlayerAddAchievement(cid, id) - unlocks an achievement of the player's account (false if it does not exist or was already unlocked)
 	lua_register(m_luaState, "doPlayerAddAchievement", LuaInterface::luaDoPlayerAddAchievement);
 	//doPlayerAddAchievementProgress(cid, id[, amount = 1]) - adds progress; unlocks it on reaching the goal (returns true when it unlocked)
@@ -9230,6 +9243,118 @@ int32_t LuaInterface::luaGetAchievementRanking(lua_State* L)
 	}
 
 	lua_pushstring(L, g_achievements->getRanking(player).c_str());
+	return 1;
+}
+
+int32_t LuaInterface::luaDoPlayerAddTitle(lua_State* L)
+{
+	//doPlayerAddTitle(cid, id)
+	std::string id = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushboolean(L, g_titles->unlock(player, id));
+	return 1;
+}
+
+int32_t LuaInterface::luaHasPlayerTitle(lua_State* L)
+{
+	//hasPlayerTitle(cid, id)
+	std::string id = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushboolean(L, player->hasTitle(asLowerCaseString(id)));
+	return 1;
+}
+
+int32_t LuaInterface::luaGetPlayerTitle(lua_State* L)
+{
+	//getPlayerTitle(cid)
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushstring(L, player->getEquippedTitle().c_str());
+	return 1;
+}
+
+int32_t LuaInterface::luaDoPlayerSetTitle(lua_State* L)
+{
+	//doPlayerSetTitle(cid, param)
+	std::string param = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	std::string name;
+	if(!g_titles->equip(player, param, name))
+	{
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushstring(L, name.c_str());
+	return 1;
+}
+
+int32_t LuaInterface::luaGetPlayerTitlesText(lua_State* L)
+{
+	//getPlayerTitlesText(cid)
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	lua_pushstring(L, g_titles->getOwnedText(player).c_str());
+	return 1;
+}
+
+int32_t LuaInterface::luaDoPlayerSendTitles(lua_State* L)
+{
+	//doPlayerSendTitles(cid, param)
+	std::string param = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	player->sendFYIBox(g_titles->getListText(player, param));
+	lua_pushboolean(L, true);
 	return 1;
 }
 

@@ -727,6 +727,21 @@ bool IOLoginData::loadPlayer(Player* player, const std::string& name, bool preLo
 		result->free();
 	}
 
+	//load titles
+	query.str("");
+	query << "SELECT `title_id`, `unlocked_at`, `equipped` FROM `player_titles` WHERE `player_id` = " << player->getGUID();
+	if((result = db->storeQuery(query.str())))
+	{
+		do
+		{
+			player->addTitle(result->getDataString("title_id"), (time_t)result->getDataLong("unlocked_at"));
+			if(result->getDataInt("equipped"))
+				player->setEquippedTitle(result->getDataString("title_id"));
+		}
+		while(result->next());
+		result->free();
+	}
+
 	//load autoloot
 	query.str("");
 	query << "SELECT `item_id` FROM `player_autoloot` WHERE `player_id` = " << player->getGUID();
@@ -1025,6 +1040,23 @@ bool IOLoginData::savePlayer(Player* player, bool preSave/* = true*/, bool shall
 	{
 		sprintf(buffer, "%u, %u, %s", player->getGUID(), cit->first, db->escapeString(cit->second).c_str());
 		if(!query_insert.addRow(buffer))
+			return false;
+	}
+
+	if(!query_insert.execute())
+		return false;
+
+	query.str("");
+	query << "DELETE FROM `player_titles` WHERE `player_id` = " << player->getGUID();
+	if(!db->query(query.str()))
+		return false;
+
+	query_insert.setQuery("INSERT INTO `player_titles` (`player_id`, `title_id`, `unlocked_at`, `equipped`) VALUES ");
+	for(TitleMap::const_iterator cit = player->getTitles().begin(); cit != player->getTitles().end(); ++cit)
+	{
+		std::stringstream row;
+		row << player->getGUID() << ", " << db->escapeString(cit->first) << ", " << (int64_t)cit->second << ", " << (cit->first == player->getEquippedTitle() ? 1 : 0);
+		if(!query_insert.addRow(row))
 			return false;
 	}
 

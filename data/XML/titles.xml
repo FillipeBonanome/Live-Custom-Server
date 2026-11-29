@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Titles (per character). See doc/sistemas/48-titles.md. Reload with "/reload items".
+	The character unlocks them by its own progress (level, skill, kills) or by scripts, and wears ONE at a time speaking with King Johnny.
+	The worn title gives its buffs and shows when somebody looks at the player.
+
+	id          unique, never change it after players have it (lower case, up to 60 characters)
+	name        shown to the players
+	type        level | skill | kill | custom (default custom)
+	goal        level/skill: the level to reach | kill: number of kills
+	skill       skill type only: fist, club, sword, axe, distance, shield, fishing or magic (magic level). Real values, buffs do not count
+	monster     kill only: monster name (it needs a bestiary id; the kills are the ones of the bestiary of the character)
+	buff        bonuses of the worn title: "key:value;key:value". Values are flat points, or percent for the ones marked (%)
+	            melee fist club sword axe distance shield fishing maxhealth maxmana soul magic armor defense soulamount
+	            armorpercent(%) defensepercent(%) lifeleech(%) manaleech(%) experience(%) loot(%) dodge(%)
+	            criticalchance(%) criticaldamage(%) cooldownreduction(%) ampphysical ampenergy ampearth ampfire ampice ampholy ampdeath ampdrown (%)
+	description text shown in !titles instead of the automatic requirement (use it for "custom")
+	hidden      1 = shown as ??? until unlocked
+
+	"custom" titles are given by scripts: doPlayerAddTitle(cid, "id").
+-->
+<titles>
+	<!-- Level -->
+	<title id="level_20" name="Apprentice" type="level" goal="20" buff="dodge:1"/>
+	<title id="level_50" name="Seasoned" type="level" goal="50" buff="maxhealth:50"/>
+	<title id="level_75" name="Wanderer" type="level" goal="75" buff="maxhealth:50;maxmana:50"/>
+	<title id="level_100" name="Veteran" type="level" goal="100" buff="maxhealth:100;maxmana:100"/>
+	<title id="level_150" name="Elite" type="level" goal="150" buff="experience:1;maxhealth:150"/>
+	<title id="level_200" name="Champion" type="level" goal="200" buff="experience:2;criticalchance:1"/>
+	<title id="level_300" name="Legend" type="level" goal="300" buff="experience:3;criticalchance:2;maxhealth:300"/>
+	<title id="level_400" name="Hero of the Realm" type="level" goal="400" buff="experience:4;criticalchance:3;criticaldamage:5"/>
+	<title id="level_500" name="Mythic" type="level" goal="500" buff="experience:5;criticalchance:4;criticaldamage:10;maxhealth:500"/>
+
+	<!-- Skills and magic level -->
+	<title id="fist_60" name="Iron Fist" type="skill" skill="fist" goal="60" buff="fist:2"/>
+	<title id="club_60" name="Crusher" type="skill" skill="club" goal="60" buff="club:2"/>
+	<title id="sword_60" name="Swordmaster" type="skill" skill="sword" goal="60" buff="sword:2"/>
+	<title id="axe_60" name="Axe Master" type="skill" skill="axe" goal="60" buff="axe:2"/>
+	<title id="distance_60" name="Sharpshooter" type="skill" skill="distance" goal="60" buff="distance:2"/>
+	<title id="shield_60" name="Unbreakable" type="skill" skill="shield" goal="60" buff="shield:3"/>
+	<title id="fishing_30" name="Angler" type="skill" skill="fishing" goal="30" buff="fishing:3"/>
+	<title id="magic_20" name="Apprentice of the Arcane" type="skill" skill="magic" goal="20" buff="magic:1"/>
+	<title id="magic_60" name="Archmage" type="skill" skill="magic" goal="60" buff="magic:2;maxmana:100"/>
+
+	<!-- Kills (bestiary of the character) -->
+	<title id="rotworm_bane" name="Rotworm Bane" type="kill" monster="Rotworm" goal="1000" buff="maxhealth:40"/>
+	<title id="troll_hunter" name="Troll Hunter" type="kill" monster="Troll" goal="1000" buff="loot:2"/>
+	<title id="cyclops_breaker" name="Cyclops Breaker" type="kill" monster="Cyclops" goal="500" buff="shield:2"/>
+	<title id="minotaur_bane" name="Minotaur Bane" type="kill" monster="Minotaur" goal="500" buff="armor:1"/>
+	<title id="ghoul_reaper" name="Ghoul Reaper" type="kill" monster="Ghoul" goal="500" buff="lifeleech:1"/>
+	<title id="spider_crusher" name="Spider Crusher" type="kill" monster="Giant Spider" goal="300" buff="defense:1"/>
+	<title id="wyvern_hunter" name="Wyvern Hunter" type="kill" monster="Wyvern" goal="300" buff="distance:2"/>
+	<title id="hydra_slayer" name="Hydra Slayer" type="kill" monster="Hydra" goal="300" buff="dodge:2"/>
+	<title id="behemoth_slayer" name="Behemoth Slayer" type="kill" monster="Behemoth" goal="300" buff="maxhealth:200"/>
+	<title id="dragon_slayer" name="Dragon Slayer" type="kill" monster="Dragon" goal="500" buff="melee:2;criticalchance:1"/>
+	<title id="dragon_lord_slayer" name="Dragon Lord Slayer" type="kill" monster="Dragon Lord" goal="500" buff="melee:3;maxhealth:150"/>
+	<title id="demon_hunter" name="Demon Hunter" type="kill" monster="Demon" goal="500" buff="magic:1;criticalchance:2"/>
+</titles>

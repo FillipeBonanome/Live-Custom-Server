@@ -1222,6 +1222,31 @@ uint32_t DatabaseManager::updateDatabase()
 			return 32;
 		}
 
+		case 32:
+		{
+			std::clog << "> Updating database to version 33 (titles)..." << std::endl;
+			switch(db->getDatabaseEngine())
+			{
+				case DATABASE_ENGINE_SQLITE:
+				{
+					db->query("CREATE TABLE IF NOT EXISTS `player_titles` (`player_id` INTEGER NOT NULL, `title_id` VARCHAR(64) NOT NULL, `unlocked_at` BIGINT NOT NULL DEFAULT 0, `equipped` INTEGER NOT NULL DEFAULT 0, UNIQUE (`player_id`, `title_id`), FOREIGN KEY (`player_id`) REFERENCES `players` (`id`));");
+					break;
+				}
+
+				case DATABASE_ENGINE_MYSQL:
+				{
+					db->query("CREATE TABLE IF NOT EXISTS `player_titles` (`player_id` INT NOT NULL, `title_id` VARCHAR(64) NOT NULL, `unlocked_at` BIGINT NOT NULL DEFAULT 0, `equipped` TINYINT(1) NOT NULL DEFAULT 0, PRIMARY KEY (`player_id`, `title_id`), FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE) ENGINE = InnoDB;");
+					break;
+				}
+
+				default:
+					break;
+			}
+
+			registerDatabaseConfig("db_version", 33);
+			return 33;
+		}
+
 		default:
 			break;
 	}

@@ -37,6 +37,7 @@
 #include "configmanager.h"
 #include "game.h"
 #include "achievements.h"
+#include "titles.h"
 #include "chat.h"
 
 extern ConfigManager g_config;
@@ -270,6 +271,13 @@ std::string Player::getDescription(int32_t lookDistance) const
 			s << " (" << guildNick << ")";
 
 		s << ".";
+	}
+
+	if(!equippedTitle.empty())
+	{
+		std::string title = g_titles->getName(equippedTitle);
+		if(!title.empty())
+			s << " Title: " << title << ".";
 	}
 
 	return s.str();
@@ -898,6 +906,7 @@ void Player::addSkillAdvance(skills_t skill, uint32_t count, bool useMultiplier/
 		for(CreatureEventList::iterator it = advanceEvents.begin(); it != advanceEvents.end(); ++it)
 			(*it)->executeAdvance(this, skill, (skills[skill][SKILL_LEVEL] - 1), skills[skill][SKILL_LEVEL]);
 		g_achievements->onSkill(this, skill);
+		g_titles->onSkill(this, skill);
 
 		currReqTries = nextReqTries;
 		nextReqTries = vocation->getReqSkillTries(skill, skills[skill][SKILL_LEVEL] + 1);
@@ -2203,6 +2212,7 @@ void Player::addManaSpent(uint64_t amount, bool useMultiplier/* = true*/)
 		for(CreatureEventList::iterator it = advanceEvents.begin(); it != advanceEvents.end(); ++it)
 			(*it)->executeAdvance(this, SKILL__MAGLEVEL, (magLevel - 1), magLevel);
 		g_achievements->onSkill(this, SKILL__MAGLEVEL);
+		g_titles->onSkill(this, SKILL__MAGLEVEL);
 
 		currReqMana = nextReqMana;
 		nextReqMana = vocation->getReqMana(magLevel + 1);
@@ -2247,6 +2257,7 @@ void Player::setSkillLevel(skills_t skill, uint32_t value)
 	for(CreatureEventList::iterator it = advanceEvents.begin(); it != advanceEvents.end(); ++it)
 		(*it)->executeAdvance(this, skill, old_level, skills[skill][SKILL_LEVEL]);
 	g_achievements->onSkill(this, skill);
+	g_titles->onSkill(this, skill);
 
 	sendSkills();
 }
@@ -2267,6 +2278,7 @@ void Player::setMagicLevel(uint64_t value)
 	for(CreatureEventList::iterator it = advanceEvents.begin(); it != advanceEvents.end(); ++it)
 		(*it)->executeAdvance(this, SKILL__MAGLEVEL, old_level, magLevel);
 	g_achievements->onSkill(this, SKILL__MAGLEVEL);
+	g_titles->onSkill(this, SKILL__MAGLEVEL);
 
 	sendStats();
 }
@@ -2316,6 +2328,7 @@ void Player::addExperience(uint64_t exp)
 			(*it)->executeAdvance(this, SKILL__LEVEL, prevLevel, level);
 
 		g_achievements->onLevel(this);
+		g_titles->onLevel(this);
 	}
 
 	uint64_t currLevelExp = Player::getExpForLevel(level);
@@ -4178,7 +4191,10 @@ void Player::onPlacedCreature()
 	if(!g_creatureEvents->playerLogin(this))
 		kickPlayer(true, true);
 	else
+	{
 		g_achievements->onLogin(this);
+		g_titles->onLogin(this);
+	}
 }
 
 void Player::onAttackedCreatureDrain(Creature* target, int32_t points)

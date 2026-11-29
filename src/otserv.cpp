@@ -66,6 +66,7 @@
 #include "monsters.h"
 #include "bestiary.h"
 #include "achievements.h"
+#include "titles.h"
 #include "rarity.h"
 #include "itemsets.h"
 #include "enchants.h"
@@ -621,6 +622,9 @@ void otserv(StringVec, ServiceManager* services)
 
 	std::clog << ">> Loading achievements" << std::endl;
 	g_achievements->load();
+
+	std::clog << ">> Loading titles" << std::endl;
+	g_titles->load();
 
 	std::clog << ">> Loading item rarities" << std::endl;
 	g_rarity->load();

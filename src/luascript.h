@@ -682,6 +682,12 @@ class LuaInterface
 		static int32_t luaGetBestiaryTotalPoints(lua_State* L);
 		static int32_t luaDoPlayerSendAchievements(lua_State* L);
 		static int32_t luaGetAchievementRanking(lua_State* L);
+		static int32_t luaDoPlayerAddTitle(lua_State* L);
+		static int32_t luaHasPlayerTitle(lua_State* L);
+		static int32_t luaGetPlayerTitle(lua_State* L);
+		static int32_t luaDoPlayerSetTitle(lua_State* L);
+		static int32_t luaGetPlayerTitlesText(lua_State* L);
+		static int32_t luaDoPlayerSendTitles(lua_State* L);
 		static int32_t luaDoPlayerAddAchievement(lua_State* L);
 		static int32_t luaDoPlayerAddAchievementProgress(lua_State* L);
 		static int32_t luaHasPlayerAchievement(lua_State* L);
