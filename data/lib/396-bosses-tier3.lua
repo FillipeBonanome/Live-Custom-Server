@@ -73,7 +73,7 @@ local pair = C.playersAround(2, 12)
 -- Necrarch Mortheus (Undead Uprising) - death
 -- ===========================================================================================================================
 def("Mortheus Grave Hands", function(cid, mem)
-	local options = {count = mem.rage and 7 or 5, radius = 1, spread = 1, delay = 1600, interval = 350, combat = COMBAT_DEATHDAMAGE, min = 140, max = 220, effect = CONST_ME_MORTAREA, ani = CONST_ANI_DEATH}
+	local options = {count = mem.rage and 7 or 5, radius = 1, spread = 1, delay = 1600, interval = 350, combat = COMBAT_DEATHDAMAGE, min = 80, max = 125, effect = CONST_ME_MORTAREA, ani = CONST_ANI_DEATH}
 	if(not BS.rain(cid, options)) then return false end
 	if(mem.rage) then
 		-- echo: the hands come back over the same players
@@ -94,7 +94,7 @@ def("Mortheus Death Mark", function(cid, mem)
 end)
 
 def("Mortheus Bone Beam", function(cid, mem)
-	return BS.beam(cid, {arms = 2, steps = mem.rage and 12 or 8, width = mem.rage and 3 or 1, length = 9, interval = 450, delay = 1000, combat = COMBAT_DEATHDAMAGE, min = 170, max = 260, effect = CONST_ME_MORTAREA})
+	return BS.beam(cid, {arms = 2, steps = mem.rage and 12 or 8, width = mem.rage and 3 or 1, length = 9, interval = 450, delay = 1000, combat = COMBAT_DEATHDAMAGE, min = 95, max = 145, effect = CONST_ME_MORTAREA})
 end)
 
 def("Mortheus Raise Dead", function(cid)
@@ -114,10 +114,10 @@ def("Mortheus Requiem", function(cid, mem)
 end)
 
 def("Mortheus Oblivion", function(cid)
-	BS.safeSpots(cid, {radius = 8, spots = 3, delay = 2600, combat = COMBAT_DEATHDAMAGE, min = 330, max = 480, effect = CONST_ME_MORTAREA})
+	BS.safeSpots(cid, {radius = 8, spots = 3, delay = 2600, combat = COMBAT_DEATHDAMAGE, min = 185, max = 270, effect = CONST_ME_MORTAREA})
 	-- the spots change right after the first hit
 	BS.later(cid, 2900, function()
-		BS.safeSpots(cid, {radius = 8, spots = 3, delay = 2200, combat = COMBAT_DEATHDAMAGE, min = 250, max = 380, effect = CONST_ME_MORTAREA})
+		BS.safeSpots(cid, {radius = 8, spots = 3, delay = 2200, combat = COMBAT_DEATHDAMAGE, min = 140, max = 210, effect = CONST_ME_MORTAREA})
 	end)
 end)
 
@@ -164,7 +164,7 @@ MonsterAI.register("Necrarch Mortheus", {
 -- Pyrothane the Cinderlord (Elemental Surge) - fire
 -- ===========================================================================================================================
 def("Pyrothane Magma Ring", function(cid, mem)
-	return BS.field(cid, {inner = 5, outer = 9, ticks = mem.rage and 10 or 7, interval = 1000, delay = 800, combat = COMBAT_FIREDAMAGE, min = 90, max = 140, effect = CONST_ME_FIREAREA})
+	return BS.field(cid, {inner = 5, outer = 9, ticks = mem.rage and 10 or 7, interval = 1000, delay = 800, combat = COMBAT_FIREDAMAGE, min = 55, max = 85, effect = CONST_ME_FIREAREA})
 end)
 
 def("Pyrothane Ember Stack", function(cid, mem)
@@ -172,7 +172,7 @@ def("Pyrothane Ember Stack", function(cid, mem)
 end)
 
 def("Pyrothane Flare Beam", function(cid, mem)
-	return BS.beam(cid, {arms = mem.rage and 2 or 1, steps = 10, width = 3, length = 10, interval = 400, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_FIREDAMAGE, min = 160, max = 240, effect = CONST_ME_FIREAREA})
+	return BS.beam(cid, {arms = mem.rage and 2 or 1, steps = 10, width = 3, length = 10, interval = 400, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_FIREDAMAGE, min = 95, max = 145, effect = CONST_ME_FIREAREA})
 end)
 
 def("Pyrothane Repel", function(cid, mem)
@@ -180,8 +180,8 @@ def("Pyrothane Repel", function(cid, mem)
 end)
 
 def("Pyrothane Eruption", function(cid, mem)
-	local options = {count = 6, radius = 2, disc = true, spread = 2, delay = 1800, interval = 400, combat = COMBAT_FIREDAMAGE, min = 150, max = 230, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
-		dot = {combat = COMBAT_FIREDAMAGE, damage = 30, ticks = 4, interval = 1000, effect = CONST_ME_FIREAREA}}
+	local options = {count = 6, radius = 2, disc = true, spread = 2, delay = 1800, interval = 400, combat = COMBAT_FIREDAMAGE, min = 90, max = 140, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
+		dot = {combat = COMBAT_FIREDAMAGE, damage = 20, ticks = 4, interval = 1000, effect = CONST_ME_FIREAREA}}
 	if(not BS.rain(cid, options)) then return false end
 	if(mem.rage) then
 		BS.later(cid, 2600, function()
@@ -207,7 +207,7 @@ end)
 def("Pyrothane Supernova", function(cid, mem)
 	if(not BS.pull(cid, {to = 2, ani = CONST_ANI_FIRE})) then return false end
 	BS.later(cid, 400, function()
-		BS.nova(cid, {radius = mem.final and 7 or 5, delay = 2200, combat = COMBAT_FIREDAMAGE, min = 280, max = 400, effect = CONST_ME_FIREAREA})
+		BS.nova(cid, {radius = mem.final and 7 or 5, delay = 2200, combat = COMBAT_FIREDAMAGE, min = 170, max = 240, effect = CONST_ME_FIREAREA})
 	end)
 end)
 
@@ -256,7 +256,7 @@ MonsterAI.register("Pyrothane the Cinderlord", {
 def("Vorthrax Frost Breath", function(cid, mem, target)
 	if(not target) then return false end
 	local to = at(target)
-	local options = {length = 9, turns = mem.rage and {0, 2} or {0}, delay = 1500, combat = COMBAT_ICEDAMAGE, min = 180, max = 280, effect = CONST_ME_ICEAREA, ani = CONST_ANI_SMALLICE}
+	local options = {length = 9, turns = mem.rage and {0, 2} or {0}, delay = 1500, combat = COMBAT_ICEDAMAGE, min = 100, max = 155, effect = CONST_ME_ICEAREA, ani = CONST_ANI_SMALLICE}
 	if(not BS.cone(cid, to, options)) then return false end
 	if(mem.rage) then
 		-- the breath comes back, now at wherever the target stands
@@ -272,7 +272,7 @@ end)
 
 -- hazard BAND: staying next to the dragon or far away is safe, the middle is not
 def("Vorthrax Whiteout", function(cid, mem)
-	return BS.field(cid, {inner = 3, outer = 6, ticks = mem.rage and 10 or 7, interval = 1000, delay = 800, combat = COMBAT_ICEDAMAGE, min = 100, max = 150, effect = CONST_ME_ICEAREA})
+	return BS.field(cid, {inner = 3, outer = 6, ticks = mem.rage and 10 or 7, interval = 1000, delay = 800, combat = COMBAT_ICEDAMAGE, min = 55, max = 80, effect = CONST_ME_ICEAREA})
 end)
 
 def("Vorthrax Ice Tether", function(cid, mem)
@@ -285,7 +285,7 @@ end)
 
 -- two grids of hail one after the other: the lane of the first one may be hit by the second
 def("Vorthrax Hail Grid", function(cid, mem)
-	local options = {width = 2, gap = 1, n = 3, span = 9, delay = 1900, combat = COMBAT_ICEDAMAGE, min = 150, max = 230, effect = CONST_ME_ICEAREA}
+	local options = {width = 2, gap = 1, n = 3, span = 9, delay = 1900, combat = COMBAT_ICEDAMAGE, min = 80, max = 125, effect = CONST_ME_ICEAREA}
 	BS.stripes(cid, options)
 	BS.later(cid, 1600, function()
 		options.delay = 1700
@@ -307,11 +307,11 @@ end)
 
 -- the safe squares appear and, right after the hit, a breath at the target catches whoever hides there
 def("Vorthrax Absolute Zero", function(cid, mem, target)
-	BS.safeSpots(cid, {radius = 9, spots = 3, delay = 2600, combat = COMBAT_ICEDAMAGE, min = 330, max = 480, effect = CONST_ME_ICEAREA})
+	BS.safeSpots(cid, {radius = 9, spots = 3, delay = 2600, combat = COMBAT_ICEDAMAGE, min = 180, max = 260, effect = CONST_ME_ICEAREA})
 	BS.later(cid, 2900, function()
 		local again = getCreatureTarget(cid)
 		if(again and again ~= 0 and isCreature(again)) then
-			BS.cone(cid, at(again), {length = 9, delay = 1400, combat = COMBAT_ICEDAMAGE, min = 220, max = 330, effect = CONST_ME_ICEAREA, ani = CONST_ANI_SMALLICE})
+			BS.cone(cid, at(again), {length = 9, delay = 1400, combat = COMBAT_ICEDAMAGE, min = 120, max = 180, effect = CONST_ME_ICEAREA, ani = CONST_ANI_SMALLICE})
 		end
 	end)
 end)
@@ -362,7 +362,7 @@ MonsterAI.register("Glaciarch Vorthrax", {
 def("Kragmor Piston Slam", function(cid, mem, target)
 	if(not target) then return false end
 	local to = at(target)
-	local options = {offsets = {-4, -2, 0, 2, 4}, length = 10, delay = 1500, combat = COMBAT_PHYSICALDAMAGE, min = 170, max = 260, effect = CONST_ME_GROUNDSHAKER, ani = CONST_ANI_LARGEROCK}
+	local options = {offsets = {-4, -2, 0, 2, 4}, length = 10, delay = 1500, combat = COMBAT_PHYSICALDAMAGE, min = 105, max = 160, effect = CONST_ME_GROUNDSHAKER, ani = CONST_ANI_LARGEROCK}
 	if(not BS.lanes(cid, to, options)) then return false end
 	BS.later(cid, 1700, function()
 		options.offsets = {-5, -3, -1, 1, 3, 5}
@@ -373,13 +373,13 @@ end)
 
 -- hazard AROUND the boss: melee range burns
 def("Kragmor Steam Vents", function(cid, mem)
-	return BS.field(cid, {inner = 1, outer = 4, ticks = mem.rage and 10 or 7, interval = 1000, delay = 800, combat = COMBAT_FIREDAMAGE, min = 90, max = 140, effect = CONST_ME_FIREAREA})
+	return BS.field(cid, {inner = 1, outer = 4, ticks = mem.rage and 10 or 7, interval = 1000, delay = 800, combat = COMBAT_FIREDAMAGE, min = 55, max = 85, effect = CONST_ME_FIREAREA})
 end)
 
 def("Kragmor Magnet Pull", function(cid, mem)
 	if(not BS.pull(cid, {to = 2, ani = CONST_ANI_ENERGY})) then return false end
 	BS.later(cid, 400, function()
-		BS.nova(cid, {radius = 5, delay = 2000, combat = COMBAT_ENERGYDAMAGE, min = 240, max = 340, effect = CONST_ME_ENERGYAREA})
+		BS.nova(cid, {radius = 5, delay = 2000, combat = COMBAT_ENERGYDAMAGE, min = 145, max = 210, effect = CONST_ME_ENERGYAREA})
 	end)
 end)
 
@@ -388,7 +388,7 @@ def("Kragmor Overcharge", function(cid, mem)
 end)
 
 def("Kragmor Gear Beam", function(cid, mem)
-	return BS.beam(cid, {arms = 4, steps = mem.rage and 10 or 6, width = 1, length = 9, interval = 500, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_PHYSICALDAMAGE, min = 160, max = 250, effect = CONST_ME_HITAREA})
+	return BS.beam(cid, {arms = 4, steps = mem.rage and 10 or 6, width = 1, length = 9, interval = 500, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_PHYSICALDAMAGE, min = 100, max = 155, effect = CONST_ME_HITAREA})
 end)
 
 def("Kragmor Scrap Call", function(cid)
@@ -454,7 +454,7 @@ MonsterAI.register("Iron Overseer Kragmor", {
 -- Nightmare Weaver Syrelith (Nightmare Horde) - death
 -- ===========================================================================================================================
 def("Syrelith Nightmare Beam", function(cid, mem)
-	return BS.beam(cid, {arms = 2, steps = 10, width = 3, length = 9, interval = 450, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_DEATHDAMAGE, min = 170, max = 260, effect = CONST_ME_MORTAREA})
+	return BS.beam(cid, {arms = 2, steps = 10, width = 3, length = 9, interval = 450, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_DEATHDAMAGE, min = 130, max = 195, effect = CONST_ME_MORTAREA})
 end)
 
 def("Syrelith Dread Mark", function(cid, mem)
@@ -466,10 +466,10 @@ end)
 def("Syrelith Shadow Step", function(cid, mem)
 	local players = MonsterAI.playersAround(cid, 9)
 	if(#players == 0) then return false end
-	return BS.leap(cid, at(players[math.random(#players)]), {radius = 2, delay = 1400, combat = COMBAT_DEATHDAMAGE, min = 150, max = 230, effect = CONST_ME_MORTAREA,
+	return BS.leap(cid, at(players[math.random(#players)]), {radius = 2, delay = 1400, combat = COMBAT_DEATHDAMAGE, min = 115, max = 175, effect = CONST_ME_MORTAREA,
 		after = function(boss)
 			BS.later(boss, 200, function()
-				BS.nova(boss, {radius = 3, delay = 1200, combat = COMBAT_DEATHDAMAGE, min = 170, max = 260, effect = CONST_ME_MORTAREA})
+				BS.nova(boss, {radius = 3, delay = 1200, combat = COMBAT_DEATHDAMAGE, min = 130, max = 195, effect = CONST_ME_MORTAREA})
 			end)
 		end})
 end)

@@ -416,7 +416,7 @@
         <attribute key="weight" value="1500" />
     </item>
     <item id="1294" article="a" name="small stone" plural="small stones">
-        <attribute key="weight" value="100" />
+        <attribute key="weight" value="25" />
         <attribute key="attack" value="5" />
         <attribute key="weaponType" value="distance" />
         <attribute key="shootType" value="smallstone" />

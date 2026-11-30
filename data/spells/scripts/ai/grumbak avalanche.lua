@@ -21,7 +21,7 @@ function onCastSpell(cid, var)
 	MonsterAI.say(cid, "AVALANCHE!", TALKTYPE_MONSTER_YELL)
 	Telegraph.strike{
 		caster = cid, tiles = Telegraph.merge(tiles), delay = 2000, refresh = 2000,
-		combat = COMBAT_ICEDAMAGE, min = 70, max = 130, effect = CONST_ME_ICEAREA
+		combat = COMBAT_ICEDAMAGE, min = 35, max = 65, effect = CONST_ME_ICEAREA
 	}
 
 	return true

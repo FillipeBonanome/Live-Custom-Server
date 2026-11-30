@@ -76,10 +76,10 @@ local function say(cid, texts, replaces)
 	npcHandler:say(text(cid, texts, replaces), cid)
 end
 
-local function raceList()
+local function raceList(cid)
 	local names = {}
-	for _, race in ipairs(RACES) do
-		table.insert(names, "{" .. race.name .. "}")
+	for _, entry in ipairs(getAvailableRaces(cid)) do -- secret races only for who unlocked them
+		table.insert(names, "{" .. entry.race.name .. "}")
 	end
 
 	return table.concat(names, ", ")
@@ -118,7 +118,7 @@ local function creatureSayCallback(cid, type, msg)
 			end
 		else
 			choices[cid] = nil
-			say(cid, TEXTS.declined, {LIST = raceList()})
+			say(cid, TEXTS.declined, {LIST = raceList(cid)})
 		end
 
 		return true
@@ -127,15 +127,15 @@ local function creatureSayCallback(cid, type, msg)
 	if(msg == "race" or msg == "races" or msg == "help") then
 		local left = getPlayerRaceCooldownLeft(cid)
 		if(left > 0) then
-			say(cid, TEXTS.helpWait, {TIME = cooldown(left), LIST = raceList()})
+			say(cid, TEXTS.helpWait, {TIME = cooldown(left), LIST = raceList(cid)})
 		else
-			say(cid, TEXTS.help, {TIME = cooldown(getRaceChangeCooldown()), LIST = raceList()})
+			say(cid, TEXTS.help, {TIME = cooldown(getRaceChangeCooldown()), LIST = raceList(cid)})
 		end
 
 		return true
 	end
 
-	local index, race = getRaceByName(msg)
+	local index, race = getRaceByName(msg, cid)
 	if(not index) then
 		return false
 	end

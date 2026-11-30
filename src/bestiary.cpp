@@ -316,13 +316,15 @@ std::string Bestiary::getDescription(const Player* player, const MonsterType* mT
 		ss << (i ? ", " : "") << levels[i];
 
 	ss << "\n\n";
-	if(!level)
+	// god (access 5): everything is revealed whatever the kills; the progress shown above stays the real one
+	const bool god = player->getAccess() >= 5;
+	if(!level && !god)
 	{
 		ss << "You know nothing about this creature yet. Defeat " << levels[0] << " of them to start learning.";
 		return ss.str();
 	}
 
-	#define BESTIARY_KNOWS(reveal) (level >= std::min<uint32_t>(reveal, maxLevel))
+	#define BESTIARY_KNOWS(reveal) (god || level >= std::min<uint32_t>(reveal, maxLevel))
 	ss << "Hitpoints: " << mType->healthMax << "\n";
 	ss << "Experience: " << mType->experience << "\n";
 	if(BESTIARY_KNOWS(BESTIARY_REVEAL_DEFENSE))
@@ -387,7 +389,9 @@ std::string Bestiary::getDescription(const Player* player, const MonsterType* mT
 	else
 		ss << "\nElemental properties and loot: ???\n";
 
-	if(level < maxLevel)
+	if(god)
+		ss << "\nGod: every value is shown, regardless of your kills.";
+	else if(level < maxLevel)
 		ss << "\nNext level in " << (levels[level] - kills) << " kill(s).";
 	else
 		ss << "\nYou know everything about this creature.";

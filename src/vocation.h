@@ -75,6 +75,11 @@ class Vocation
 		bool canTwoHandShield() const {return twoHandShield;}
 		void setTwoHandShield(bool v) {twoHandShield = v;}
 
+		//id of the achievement (data/XML/achievements.xml) that unlocks this vocation for creating characters; empty = open to everybody
+		const std::string& getSecretAchievement() const {return secretAchievement;}
+		void setSecretAchievement(const std::string& v) {secretAchievement = v;}
+		bool isSecret() const {return !secretAchievement.empty();}
+
 		bool isPremiumNeeded() const {return needPremium;}
 		void setNeedPremium(bool v) {needPremium = v;}
 
@@ -124,7 +129,7 @@ class Vocation
 		bool attackable, needPremium, dualWield, twoHandShield;
 		int32_t lessLoss, capGain;
 		uint32_t id, fromVocation, baseSpeed, attackSpeed;
-		std::string name, description;
+		std::string name, description, secretAchievement;
 
 		int16_t absorb[COMBAT_LAST + 1], reflect[REFLECT_LAST + 1][COMBAT_LAST + 1];
 		uint32_t gain[GAIN_LAST + 1], gainTicks[GAIN_LAST + 1], gainAmount[GAIN_LAST + 1], skillBase[SKILL_LAST + 1];

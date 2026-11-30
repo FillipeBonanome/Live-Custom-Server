@@ -1,9 +1,9 @@
--- Arrow Fan: fan of arrows in a cone 3 wide and 5 long in front of you (stops at walls), power x 0.6 to 1.0.
+-- Arrow Fan: fan of arrows in a cone 3 wide and 5 long in front of you (stops at walls), power x 0.95 to 1.55 (about 15% above the Fire Wave of a sorcerer of the same level).
 -- fire: burning | poison: 2 stacks on each one | ice: +1 stack of frost on each one | energy: every hit has a guaranteed jump to another enemy
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.wide    = {length, halfWidth}     a bigger cone (6 long and 5 wide: halfWidth 2)
 --   glyph.scatter = {chance}                every creature hit is pushed 1 sqm away from you (data/lib/404-push.lua)
-local config = {damage = {0.6, 1.0}, length = 5, halfWidth = 1}
+local config = {damage = {0.95, 1.55}, length = 5, halfWidth = 1}
 
 function onCastSpell(cid, var)
 	local glyph = Archer.glyph(cid, "arrow fan")

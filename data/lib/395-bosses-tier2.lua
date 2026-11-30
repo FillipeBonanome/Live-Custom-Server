@@ -62,7 +62,7 @@ end
 -- ===========================================================================================================================
 def("Brokk Hammer Slam", function(cid, mem, target)
 	if(not target) then return false end
-	return BS.cone(cid, at(target), {length = 5, turns = mem.rage and {0, 2} or {0}, delay = 1300, combat = COMBAT_PHYSICALDAMAGE, min = 90, max = 150, effect = CONST_ME_HITAREA, ani = CONST_ANI_SMALLSTONE})
+	return BS.cone(cid, at(target), {length = 5, turns = mem.rage and {0, 2} or {0}, delay = 1300, combat = COMBAT_PHYSICALDAMAGE, min = 55, max = 95, effect = CONST_ME_HITAREA, ani = CONST_ANI_SMALLSTONE})
 end)
 
 def("Brokk Powder Keg", function(cid, mem)
@@ -71,12 +71,12 @@ def("Brokk Powder Keg", function(cid, mem)
 end)
 
 def("Brokk Anvil Waves", function(cid, mem)
-	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}}, interval = 650, delay = 1200, reverse = mem.final, combat = COMBAT_PHYSICALDAMAGE, min = 80, max = 140, effect = CONST_ME_GROUNDSHAKER})
+	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}}, interval = 650, delay = 1200, reverse = mem.final, combat = COMBAT_PHYSICALDAMAGE, min = 50, max = 90, effect = CONST_ME_GROUNDSHAKER})
 end)
 
 def("Brokk Molten Rain", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 8 or 6, radius = 1, spread = 1, delay = 1700, interval = 350, combat = COMBAT_FIREDAMAGE, min = 70, max = 120,
-		effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE, dot = {combat = COMBAT_FIREDAMAGE, damage = 15, ticks = 3, interval = 1000, effect = CONST_ME_FIREAREA}})
+	return BS.rain(cid, {count = mem.rage and 8 or 6, radius = 1, spread = 1, delay = 1700, interval = 350, combat = COMBAT_FIREDAMAGE, min = 45, max = 75,
+		effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE, dot = {combat = COMBAT_FIREDAMAGE, damage = 10, ticks = 3, interval = 1000, effect = CONST_ME_FIREAREA}})
 end)
 
 def("Brokk Forge Guards", function(cid)
@@ -84,7 +84,7 @@ def("Brokk Forge Guards", function(cid)
 end)
 
 def("Brokk Cataclysm", function(cid)
-	return BS.safeSpots(cid, {radius = 7, spots = 3, delay = 2600, combat = COMBAT_FIREDAMAGE, min = 160, max = 260, effect = CONST_ME_FIREAREA})
+	return BS.safeSpots(cid, {radius = 7, spots = 3, delay = 2600, combat = COMBAT_FIREDAMAGE, min = 100, max = 165, effect = CONST_ME_FIREAREA})
 end)
 
 MonsterAI.register("Forgemaster Brokk", {
@@ -138,7 +138,7 @@ def("Mokthar Arcane Lines", function(cid, mem)
 		table.insert(stages, BS.DIAGONAL)
 	end
 
-	return BS.arms(cid, {stages = stages, length = 7, interval = 700, delay = 1400, combat = COMBAT_ENERGYDAMAGE, min = 80, max = 140, effect = CONST_ME_ENERGYAREA})
+	return BS.arms(cid, {stages = stages, length = 7, interval = 700, delay = 1400, combat = COMBAT_ENERGYDAMAGE, min = 65, max = 115, effect = CONST_ME_ENERGYAREA})
 end)
 
 def("Mokthar Hex Bolt", function(cid, mem)
@@ -147,11 +147,11 @@ def("Mokthar Hex Bolt", function(cid, mem)
 end)
 
 def("Mokthar Chain Lightning", function(cid, mem)
-	return BS.chain(cid, {hops = mem.rage and 6 or 4, radius = 1, delay = 800, hop = 5, combat = COMBAT_ENERGYDAMAGE, min = 90, max = 150, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY})
+	return BS.chain(cid, {hops = mem.rage and 6 or 4, radius = 1, delay = 800, hop = 5, combat = COMBAT_ENERGYDAMAGE, min = 75, max = 125, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY})
 end)
 
 def("Mokthar Overload", function(cid)
-	return BS.nova(cid, {radius = 7, safe = 2, delay = 2000, combat = COMBAT_ENERGYDAMAGE, min = 120, max = 190, effect = CONST_ME_ENERGYAREA})
+	return BS.nova(cid, {radius = 7, safe = 2, delay = 2000, combat = COMBAT_ENERGYDAMAGE, min = 100, max = 160, effect = CONST_ME_ENERGYAREA})
 end)
 
 def("Mokthar Call Herd", function(cid)
@@ -208,11 +208,11 @@ MonsterAI.register("Hexlord Mokthar", {
 -- ===========================================================================================================================
 def("Aethra Spear Barrage", function(cid, mem, target)
 	if(not target) then return false end
-	return BS.lanes(cid, at(target), {offsets = mem.rage and {-4, -2, 0, 2, 4} or {-3, 0, 3}, length = 9, delay = 1400, combat = COMBAT_PHYSICALDAMAGE, min = 90, max = 150, effect = CONST_ME_HITAREA, ani = CONST_ANI_SPEAR})
+	return BS.lanes(cid, at(target), {offsets = mem.rage and {-4, -2, 0, 2, 4} or {-3, 0, 3}, length = 9, delay = 1400, combat = COMBAT_PHYSICALDAMAGE, min = 75, max = 125, effect = CONST_ME_HITAREA, ani = CONST_ANI_SPEAR})
 end)
 
 def("Aethra Javelin Rain", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 7 or 5, radius = 1, spread = 1, delay = 1600, interval = 400, combat = COMBAT_PHYSICALDAMAGE, min = 70, max = 120,
+	return BS.rain(cid, {count = mem.rage and 7 or 5, radius = 1, spread = 1, delay = 1600, interval = 400, combat = COMBAT_PHYSICALDAMAGE, min = 60, max = 100,
 		effect = CONST_ME_HITAREA, ani = CONST_ANI_SPEAR, slow = {0.4, 3000}})
 end)
 
@@ -222,11 +222,11 @@ end)
 
 def("Aethra Phalanx Charge", function(cid, mem, target)
 	if(not target) then return false end
-	return BS.leap(cid, at(target), {radius = 1, delay = 1400, combat = COMBAT_PHYSICALDAMAGE, min = 90, max = 150, effect = CONST_ME_HITAREA, ani = CONST_ANI_SPEAR,
+	return BS.leap(cid, at(target), {radius = 1, delay = 1400, combat = COMBAT_PHYSICALDAMAGE, min = 75, max = 125, effect = CONST_ME_HITAREA, ani = CONST_ANI_SPEAR,
 		after = function(boss, center)
 			addEvent(function()
 				if(isCreature(boss)) then
-					BS.cone(boss, center, {length = 4, delay = 1000, combat = COMBAT_PHYSICALDAMAGE, min = 90, max = 140, effect = CONST_ME_HITAREA})
+					BS.cone(boss, center, {length = 4, delay = 1000, combat = COMBAT_PHYSICALDAMAGE, min = 75, max = 115, effect = CONST_ME_HITAREA})
 				end
 			end, 200)
 		end})
@@ -292,11 +292,11 @@ MonsterAI.register("Empress Aethra", {
 -- Captain Blackreef (Pirate Raid)
 -- ===========================================================================================================================
 def("Blackreef Cannon Barrage", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 8 or 6, radius = 1, spread = 1, delay = 1800, interval = 350, combat = COMBAT_FIREDAMAGE, min = 80, max = 140, effect = CONST_ME_EXPLOSIONAREA, ani = CONST_ANI_FIRE})
+	return BS.rain(cid, {count = mem.rage and 8 or 6, radius = 1, spread = 1, delay = 1800, interval = 350, combat = COMBAT_FIREDAMAGE, min = 50, max = 85, effect = CONST_ME_EXPLOSIONAREA, ani = CONST_ANI_FIRE})
 end)
 
 def("Blackreef Broadside", function(cid)
-	return BS.stripes(cid, {width = 2, gap = 1, n = 2, span = 8, delay = 1900, combat = COMBAT_FIREDAMAGE, min = 90, max = 150, effect = CONST_ME_EXPLOSIONAREA})
+	return BS.stripes(cid, {width = 2, gap = 1, n = 2, span = 8, delay = 1900, combat = COMBAT_FIREDAMAGE, min = 55, max = 95, effect = CONST_ME_EXPLOSIONAREA})
 end)
 
 -- a random player is marked (red), hooked and dragged next to the captain, who slashes the spot 1.1 s later
@@ -323,14 +323,14 @@ def("Blackreef Grapple Hook", function(cid)
 			end
 		end
 
-		BS.cone(cid, getCreaturePosition(pid), {length = 3, delay = 1100, combat = COMBAT_PHYSICALDAMAGE, min = 120, max = 190, effect = CONST_ME_HITAREA})
+		BS.cone(cid, getCreaturePosition(pid), {length = 3, delay = 1100, combat = COMBAT_PHYSICALDAMAGE, min = 75, max = 120, effect = CONST_ME_HITAREA})
 	end, 1500)
 
 	return true
 end)
 
 def("Blackreef Sea Mines", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 9 or 7, radius = 1, spread = 3, delay = 3800, interval = 200, combat = COMBAT_FIREDAMAGE, min = 100, max = 160, effect = CONST_ME_EXPLOSIONAREA})
+	return BS.rain(cid, {count = mem.rage and 9 or 7, radius = 1, spread = 3, delay = 3800, interval = 200, combat = COMBAT_FIREDAMAGE, min = 60, max = 100, effect = CONST_ME_EXPLOSIONAREA})
 end)
 
 def("Blackreef Boarding Party", function(cid)
@@ -338,7 +338,7 @@ def("Blackreef Boarding Party", function(cid)
 end)
 
 def("Blackreef Scuttle", function(cid)
-	return BS.safeSpots(cid, {radius = 8, spots = 2, delay = 2600, combat = COMBAT_FIREDAMAGE, min = 170, max = 270, effect = CONST_ME_EXPLOSIONAREA})
+	return BS.safeSpots(cid, {radius = 8, spots = 2, delay = 2600, combat = COMBAT_FIREDAMAGE, min = 105, max = 170, effect = CONST_ME_EXPLOSIONAREA})
 end)
 
 MonsterAI.register("Captain Blackreef", {
@@ -391,20 +391,20 @@ def("Korg Ground Slam", function(cid, mem)
 		table.insert(bands, {6, 8})
 	end
 
-	return BS.waves(cid, {bands = bands, interval = 600, delay = 1200, combat = COMBAT_PHYSICALDAMAGE, min = 90, max = 150, effect = CONST_ME_GROUNDSHAKER})
+	return BS.waves(cid, {bands = bands, interval = 600, delay = 1200, combat = COMBAT_PHYSICALDAMAGE, min = 50, max = 85, effect = CONST_ME_GROUNDSHAKER})
 end)
 
 def("Korg Boulder Barrage", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 7 or 5, radius = 2, spread = 2, delay = 2000, interval = 400, combat = COMBAT_PHYSICALDAMAGE, min = 100, max = 170, effect = CONST_ME_HITAREA, ani = CONST_ANI_LARGEROCK})
+	return BS.rain(cid, {count = mem.rage and 7 or 5, radius = 2, spread = 2, delay = 2000, interval = 400, combat = COMBAT_PHYSICALDAMAGE, min = 55, max = 95, effect = CONST_ME_HITAREA, ani = CONST_ANI_LARGEROCK})
 end)
 
 def("Korg Rock Chain", function(cid, mem)
-	return BS.chain(cid, {hops = mem.rage and 5 or 4, radius = 1, delay = 800, hop = 5, combat = COMBAT_PHYSICALDAMAGE, min = 100, max = 160, effect = CONST_ME_GROUNDSHAKER, ani = CONST_ANI_LARGEROCK})
+	return BS.chain(cid, {hops = mem.rage and 5 or 4, radius = 1, delay = 800, hop = 5, combat = COMBAT_PHYSICALDAMAGE, min = 55, max = 90, effect = CONST_ME_GROUNDSHAKER, ani = CONST_ANI_LARGEROCK})
 end)
 
 def("Korg Stomp", function(cid, mem, target)
 	if(not target) then return false end
-	return BS.leap(cid, at(target), {radius = 2, delay = 1500, combat = COMBAT_PHYSICALDAMAGE, min = 110, max = 180, effect = CONST_ME_GROUNDSHAKER, ani = CONST_ANI_LARGEROCK})
+	return BS.leap(cid, at(target), {radius = 2, delay = 1500, combat = COMBAT_PHYSICALDAMAGE, min = 60, max = 100, effect = CONST_ME_GROUNDSHAKER, ani = CONST_ANI_LARGEROCK})
 end)
 
 def("Korg Stone Skin", function(cid)
@@ -412,7 +412,7 @@ def("Korg Stone Skin", function(cid)
 end)
 
 def("Korg Titanfall", function(cid)
-	return BS.safeSpots(cid, {radius = 8, spots = 3, delay = 2600, combat = COMBAT_PHYSICALDAMAGE, min = 170, max = 270, effect = CONST_ME_GROUNDSHAKER})
+	return BS.safeSpots(cid, {radius = 8, spots = 3, delay = 2600, combat = COMBAT_PHYSICALDAMAGE, min = 95, max = 150, effect = CONST_ME_GROUNDSHAKER})
 end)
 
 MonsterAI.register("Titan Korg", {
@@ -461,16 +461,16 @@ MonsterAI.register("Titan Korg", {
 -- ===========================================================================================================================
 def("Ssurrak Spear Volley", function(cid, mem, target)
 	if(not target) then return false end
-	return BS.lanes(cid, at(target), {offsets = mem.rage and {-4, -2, 0, 2, 4} or {-2, 0, 2}, length = 8, delay = 1300, combat = COMBAT_EARTHDAMAGE, min = 90, max = 150, effect = CONST_ME_POISONAREA, ani = CONST_ANI_SPEAR})
+	return BS.lanes(cid, at(target), {offsets = mem.rage and {-4, -2, 0, 2, 4} or {-2, 0, 2}, length = 8, delay = 1300, combat = COMBAT_EARTHDAMAGE, min = 60, max = 95, effect = CONST_ME_POISONAREA, ani = CONST_ANI_SPEAR})
 end)
 
 def("Ssurrak Venom Cloud", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 6 or 4, radius = 2, disc = true, spread = 1, delay = 1900, interval = 450, combat = COMBAT_EARTHDAMAGE, min = 60, max = 100,
-		effect = CONST_ME_POISONAREA, ani = CONST_ANI_POISON, dot = {combat = COMBAT_EARTHDAMAGE, damage = 25, ticks = 5, interval = 1000, effect = CONST_ME_POISONAREA}})
+	return BS.rain(cid, {count = mem.rage and 6 or 4, radius = 2, disc = true, spread = 1, delay = 1900, interval = 450, combat = COMBAT_EARTHDAMAGE, min = 40, max = 65,
+		effect = CONST_ME_POISONAREA, ani = CONST_ANI_POISON, dot = {combat = COMBAT_EARTHDAMAGE, damage = 15, ticks = 5, interval = 1000, effect = CONST_ME_POISONAREA}})
 end)
 
 def("Ssurrak Tail Sweep", function(cid)
-	return BS.cone(cid, getCreaturePosition(cid), {length = 3, turns = {0, 1, 2, 3}, delay = 1100, combat = COMBAT_PHYSICALDAMAGE, min = 100, max = 160, effect = CONST_ME_HITAREA})
+	return BS.cone(cid, getCreaturePosition(cid), {length = 3, turns = {0, 1, 2, 3}, delay = 1100, combat = COMBAT_PHYSICALDAMAGE, min = 65, max = 105, effect = CONST_ME_HITAREA})
 end)
 
 def("Ssurrak Marked Prey", function(cid, mem)
@@ -487,7 +487,7 @@ def("Ssurrak Shed Skin", function(cid)
 end)
 
 def("Ssurrak Sunfire", function(cid)
-	return BS.safeSpots(cid, {radius = 7, spots = 3, delay = 2400, combat = COMBAT_FIREDAMAGE, min = 160, max = 260, effect = CONST_ME_FIREAREA})
+	return BS.safeSpots(cid, {radius = 7, spots = 3, delay = 2400, combat = COMBAT_FIREDAMAGE, min = 105, max = 170, effect = CONST_ME_FIREAREA})
 end)
 
 MonsterAI.register("Hierarch Ssurrak", {
@@ -538,15 +538,15 @@ MonsterAI.register("Hierarch Ssurrak", {
 -- Vizier Khalzar (Djinn War)
 -- ===========================================================================================================================
 def("Khalzar Lightning Chain", function(cid, mem)
-	return BS.chain(cid, {hops = mem.rage and 7 or 5, radius = 1, delay = 750, hop = 5, combat = COMBAT_ENERGYDAMAGE, min = 90, max = 150, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY})
+	return BS.chain(cid, {hops = mem.rage and 7 or 5, radius = 1, delay = 750, hop = 5, combat = COMBAT_ENERGYDAMAGE, min = 60, max = 100, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY})
 end)
 
 def("Khalzar Flame Waves", function(cid, mem)
-	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}}, interval = 600, delay = 1200, reverse = mem.final, combat = COMBAT_FIREDAMAGE, min = 80, max = 140, effect = CONST_ME_FIREAREA})
+	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}}, interval = 600, delay = 1200, reverse = mem.final, combat = COMBAT_FIREDAMAGE, min = 55, max = 90, effect = CONST_ME_FIREAREA})
 end)
 
 def("Khalzar Genie Lines", function(cid)
-	return BS.arms(cid, {stages = {BS.DIAGONAL, BS.STRAIGHT, BS.DIAGONAL}, length = 8, interval = 700, delay = 1400, combat = COMBAT_ENERGYDAMAGE, min = 90, max = 150, effect = CONST_ME_ENERGYAREA})
+	return BS.arms(cid, {stages = {BS.DIAGONAL, BS.STRAIGHT, BS.DIAGONAL}, length = 8, interval = 700, delay = 1400, combat = COMBAT_ENERGYDAMAGE, min = 60, max = 100, effect = CONST_ME_ENERGYAREA})
 end)
 
 def("Khalzar Sand Prison", function(cid, mem)
@@ -558,7 +558,7 @@ def("Khalzar Lamp Guards", function(cid)
 end)
 
 def("Khalzar Wish Storm", function(cid)
-	return BS.safeSpots(cid, {radius = 8, spots = 3, delay = 2400, combat = COMBAT_ENERGYDAMAGE, min = 170, max = 270, effect = CONST_ME_ENERGYAREA})
+	return BS.safeSpots(cid, {radius = 8, spots = 3, delay = 2400, combat = COMBAT_ENERGYDAMAGE, min = 110, max = 180, effect = CONST_ME_ENERGYAREA})
 end)
 
 MonsterAI.register("Vizier Khalzar", {

@@ -66,5 +66,22 @@ Tabela `account_achievements (account_id, achievement, progress, unlocked_at, pl
 ## Pontos de achievement
 Cada conquista soma seus `points` ao total da **conta** (`getPlayerAchievementPoints`). Esse total aparece no `!achievements` e define o `!rank achievements`.
 
+## Vocações e raças secretas
+Uma conquista pode liberar uma vocação ou uma raça que ninguém mais vê. Não há nenhuma dica no jogo: para quem não tem a conquista, o conteúdo secreto simplesmente não existe.
+
+**Vocação secreta** (`data/XML/vocations.xml`): acrescente `secret="id_da_conquista"` na vocação base (a que tem `id == fromvoc`).
+- O **Account Manager** só lista a vocação e só reconhece o nome dela quando a **conta** tem a conquista. Quem digitar o nome sem tê-la recebe a mesma resposta de "não entendi" de qualquer palavra inválida.
+- `IOLoginData::createCharacter` também recusa a criação sem a conquista (trava no servidor, não só na conversa).
+- Promoções da vocação secreta não precisam do atributo (só se chega a elas pela promoção).
+- O id da conquista é comparado em minúsculas. Use uma conquista `custom` (ou `hidden="1"`) para que o nome nem apareça no `!achievements` antes de desbloquear.
+- Com isso a vocação aparece na lista **apenas para contas que a desbloquearam**: o personagem é criado novo, já com ela (não há troca de vocação de personagem existente).
+
+**Raça secreta** (`data/lib/200-races.lua`): na entrada de `RACES`, acrescente `achievement = "id_da_conquista"` (mais lore em `RACE_LORE`, parábola em `data/npc/scripts/tutorial.lua` e bônus/outfits como as demais).
+- O **Guardian of Origins** e o **Magister Cassian Vael** só listam e só reconhecem a raça para quem tem a conquista na conta. Para os outros, falar o nome dela cai no "não entendo essas palavras" (Guardian) ou é ignorado (Cassian).
+- Funções: `isRaceAvailable(cid, race)`, `getAvailableRaces(cid)` e `getRaceByName(nome, cid)` (sem `cid` devolve todas, como no `!race` de god).
+- A raça não é entregue sozinha: quem a desbloqueia precisa descobri-la falando o nome com um dos dois NPCs.
+
+Nenhuma vocação/raça secreta existe ainda: o sistema está pronto e é preciso definir o conteúdo (nome, bônus, conquista).
+
 ## Pendências / próximos passos
 - Títulos por personagem (a fazer, separado deste sistema).

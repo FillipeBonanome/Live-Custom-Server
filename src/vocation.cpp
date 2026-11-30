@@ -93,6 +93,9 @@ bool Vocations::parseVocationNode(xmlNodePtr p)
 	if(readXMLString(p, "canTwoHandShield", strValue) || readXMLString(p, "cantwohandshield", strValue))
 		voc->setTwoHandShield(booleanString(strValue));
 
+	if(readXMLString(p, "secret", strValue))
+		voc->setSecretAchievement(asLowerCaseString(strValue));
+
 	if(readXMLInteger(p, "attackspeed", intValue))
 		voc->setAttackSpeed(intValue);
 

@@ -18,9 +18,9 @@
     <flag runonhealth="0"/>
   </flags>
   <attacks>
-    <attack name="melee" interval="2000" skill="100" attack="140"/>
+    <attack name="melee" interval="2000" skill="100" attack="106"/>
     <attack name="AI Think" interval="1000" chance="100"/>
-    <attack name="death" interval="2500" chance="25" range="7" min="-200" max="-300"><attribute key="shootEffect" value="death"/><attribute key="areaEffect" value="mortarea"/></attack>
+    <attack name="death" interval="2500" chance="25" range="7" min="-150" max="-225"><attribute key="shootEffect" value="death"/><attribute key="areaEffect" value="mortarea"/></attack>
   </attacks>
   <defenses armor="48" defense="48"/>
   <elements>

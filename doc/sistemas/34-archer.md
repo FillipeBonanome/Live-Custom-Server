@@ -68,15 +68,16 @@ Todas com `needlearn="0"`, sem premium. As de ataque têm `needweapon="1"`; as d
 |---|---|---|---|---|---|
 | Enchant Fire / Poison / Ice / Energy | `utito ignis` / `toxi` / `glacies` / `fulmen` | 8 | 0 | 1s | Liga o encantamento (de novo = desliga, volta ao físico) |
 | Elemental Shot | `exori sagitta` | 8 | 10 | 1s | 1 alvo (alcance 7), P × 0.7 a 1.1 |
-| Piercing Arrow | `exori penetra` | 14 | 35 | 4s | Linha do jogador **através do alvo** (alcance 6) até completar 6 SQM, mesmo que o alvo esteja colado: **atravessa todos** na linha, P × 0.5 a 0.9. O efeito vai no último tile; para em paredes e ignora quem está em PZ |
+| Piercing Arrow | `exori penetra` | 14 | 35 | 4s | Linha do jogador **através do alvo** (alcance 6) até completar 6 SQM, mesmo que o alvo esteja colado: **atravessa todos** na linha, P × 0.8 a 1.3. O efeito vai no último tile; para em paredes e ignora quem está em PZ |
 | Twin Shot | `exori gemina` | 18 | 40 | 2s | 2 flechas em 0,3s, P × 0.5 a 0.8 cada |
 | Elemental Trap | `exevo laqueus` | 22 | 55 | 10s | Armadilha 3x3 no alvo (alcance 6) por 6s, P × 0.2 a 0.3 por segundo |
 | Disengage | `exani retro` | 26 | 50 | 12s | Salta até 3 SQM para trás e deixa um efeito onde estava, P × 0.4 a 0.6 em 3x3 |
-| Verdant Mend | `exura herba` | 20 | 60 | 8s | Cura em você level/5 + P × 1.0 a 1.5 (não precisa de arco). Com o encantamento: fogo = cura 25% maior, veneno = remove condições nocivas, gelo = 10% menos dano de todos os elementos por 4s (buff Frost Mantle, subId 8720), energia = +30% de velocidade por 3s |
-| Arrow Fan | `exori mas sagitta` | 30 | 70 | 6s | Cone de 3 de largura e 5 de alcance, P × 0.6 a 1.0 |
+| Verdant Mend | `exura herba` | 20 | 60 | 1s | Cura em você level/5 + P × 2.0 a 2.8 (não precisa de arco). Com o encantamento: fogo = cura 25% maior, veneno = remove condições nocivas, gelo = 10% menos dano de todos os elementos por 4s (buff Frost Mantle, subId 8720), energia = +30% de velocidade por 3s |
+| Greater Verdant Mend | `exura gran herba` | 35 | 140 | 2s | Versão mais forte da Verdant Mend: cura em você level/5 + P × 3.6 a 4.6 (não precisa de arco). Mesmos efeitos do encantamento (fogo, veneno, gelo, energia) |
+| Arrow Fan | `exori mas sagitta` | 30 | 70 | 6s | Cone de 3 de largura e 5 de alcance, P × 0.95 a 1.55 |
 | **Rain of Arrows** | `exevo mas sagitta` | 36 | 110 | 9s | **Chuva em área** (5x5) no alvo (alcance 6): 6 acertos em 1,5s, P × 0.3 a 0.45 por acerto. As flechas (40) sempre caem de cima; só o lado de onde vêm muda: esquerda, centro ou direita, conforme a posição do jogador em relação ao alvo (centro se estiver na mesma coluna, com 1 SQM de folga) |
 | Elemental Surge | `utito mas elementum` | 40 | 150 | 40s | Buff de 10s: +40% elemental nos ataques básicos, +15 fist (velocidade de ataque), +1 stack em todo status |
-| Overcharge Shot | `exori concentra` | 46 | 130 | 10s | Carrega 1,2s e dispara 1 flecha, P × 2.2 a 3.2; se o alvo sumir/morrer/sair da vista, o tiro se perde |
+| Overcharge Shot | `exori concentra` | 46 | 130 | 10s | Carrega 1,2s e dispara 1 flecha, P × 3.0 a 4.2; se o alvo sumir/morrer/sair da vista, o tiro se perde |
 | Convergence | `exori prisma` | 52 | 200 | 20s | Dispara poison, fire, ice e energy em sequência (0,3s), P × 0.7 a 1.1 cada; a ordem dispara as reações em cadeia |
 
 ### O que cada elemento muda

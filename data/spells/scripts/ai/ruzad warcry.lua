@@ -27,7 +27,7 @@ function onCastSpell(cid, var)
 
 	Telegraph.strike{
 		caster = cid, tiles = disc, delay = delay, refresh = 1600,
-		combat = COMBAT_PHYSICALDAMAGE, min = berserk and 60 or 50, max = berserk and 120 or 100, effect = CONST_ME_HITAREA
+		combat = COMBAT_PHYSICALDAMAGE, min = berserk and 35 or 30, max = berserk and 65 or 55, effect = CONST_ME_HITAREA
 	}
 
 	return true

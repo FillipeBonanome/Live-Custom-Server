@@ -18,9 +18,9 @@
     <flag runonhealth="0"/>
   </flags>
   <attacks>
-    <attack name="melee" interval="2000" skill="90" attack="100"/>
+    <attack name="melee" interval="2000" skill="90" attack="83"/>
     <attack name="AI Think" interval="1000" chance="100"/>
-    <attack name="physical" interval="2500" chance="25" range="7" min="-80" max="-130"><attribute key="shootEffect" value="spear"/></attack>
+    <attack name="physical" interval="2500" chance="25" range="7" min="-65" max="-110"><attribute key="shootEffect" value="spear"/></attack>
   </attacks>
   <defenses armor="38" defense="38"/>
   <elements>

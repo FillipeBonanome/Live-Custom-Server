@@ -71,7 +71,7 @@ Todas premium. Spell ids 174 a 177. Níveis de 58 a 70, no máximo 6 níveis ent
 | Magia | Palavras | Lvl | Mana | Cd | Efeito |
 |---|---|---|---|---|---|
 | Bone Armor | `utamo necro` | 16 | 60 | 20s | +25% de resistência a físico nos summons por 20s |
-| Unholy Frenzy | `utito necro` | 23 | 80 | 25s | +30% de dano em todos os summons por 20s |
+| Unholy Frenzy | `utito necro` | 23 | 80 | 25s | +20% de dano e +50% de velocidade (haste) em todos os summons por 10s (a haste vale só para os summons que existem na hora) |
 | Soul Sacrifice | `utito mort necro` | 31 | 60 | 20s | Consome o summon de menor vida: +40% de dano death/poison por 15s e **devolve 3 soul** |
 | Bone Shell | `utamo gran necro` | 31 | 60 | 20s | Consome o summon de menor vida: +14 armor e +10 defense por 15s e **devolve 3 soul** |
 | Bone Mend | `exura necro` | 14 | 60 | 4s | Cura os summons em 7 SQM (P × 2.0 a 3.5), exceto o Dragon Skeleton |
@@ -87,7 +87,8 @@ Quando um monstro morre por ação do necromante **ou de um summon dele**, há c
 ## Buffs (`Necro.buffs` em `data/lib/373-necromancer.lua`)
 | Categoria | Duração | Sub id |
 |---|---|---|
-| Bone Armor / Unholy Frenzy | 20s | (sem condition) |
+| Bone Armor | 20s | (sem condition) |
+| Unholy Frenzy | 10s | (sem condition; haste +50% nos summons) |
 | Soul Sacrifice | 15s | 8332 |
 | Bone Shell | 15s | 8333 |
 | Venom Corrosion | 10s | 8334 |

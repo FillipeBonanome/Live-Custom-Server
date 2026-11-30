@@ -15,7 +15,7 @@ function onCastSpell(cid, var)
 
 	Telegraph.strike{
 		caster = cid, tiles = tiles, delay = 1300, refresh = 1300,
-		combat = COMBAT_PHYSICALDAMAGE, min = 70, max = 120, effect = CONST_ME_HITAREA,
+		combat = COMBAT_PHYSICALDAMAGE, min = 45, max = 75, effect = CONST_ME_HITAREA,
 		onLand = function()
 			if(isCreature(cid)) then
 				doSendMagicEffect(getCreaturePosition(cid), CONST_ME_BLOCKHIT)

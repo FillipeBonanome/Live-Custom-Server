@@ -10,7 +10,7 @@ function onCastSpell(cid, var)
 	doSendDistanceShoot(getCreaturePosition(cid), center, CONST_ANI_POISON)
 	Telegraph.strike{
 		caster = cid, tiles = Telegraph.disc(center, 2), delay = 1400, refresh = 1400,
-		combat = COMBAT_EARTHDAMAGE, min = 20, max = 40, effect = CONST_ME_POISONAREA,
+		combat = COMBAT_EARTHDAMAGE, min = 10, max = 25, effect = CONST_ME_POISONAREA,
 		onHit = function(pid, pos)
 			doRemoveCondition(pid, CONDITION_PARALYZE)
 			local condition = createConditionObject(CONDITION_PARALYZE)

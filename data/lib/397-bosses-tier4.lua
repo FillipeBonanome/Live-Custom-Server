@@ -86,7 +86,7 @@ local pair = C.playersAround(2, 12)
 -- ===========================================================================================================================
 def("Azhrakar Doom Breath", function(cid, mem, target)
 	if(not target) then return false end
-	local options = {length = 10, turns = mem.rage and {0, 2} or {0}, delay = 1500, combat = COMBAT_FIREDAMAGE, min = 280, max = 420, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
+	local options = {length = 10, turns = mem.rage and {0, 2} or {0}, delay = 1500, combat = COMBAT_FIREDAMAGE, min = 145, max = 220, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
 		stack = {extra = 70, max = 5, ms = 20000, name = "Scorched"}}
 	if(not BS.cone(cid, at(target), options)) then return false end
 	if(mem.rage) then
@@ -101,12 +101,12 @@ def("Azhrakar Doom Breath", function(cid, mem, target)
 end)
 
 def("Azhrakar Wing Gale", function(cid, mem)
-	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}, {8, 10}}, interval = 550, delay = 1200, reverse = mem.final, combat = COMBAT_DEATHDAMAGE, min = 230, max = 350, effect = CONST_ME_MORTAREA})
+	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}, {8, 10}}, interval = 550, delay = 1200, reverse = mem.final, combat = COMBAT_DEATHDAMAGE, min = 120, max = 180, effect = CONST_ME_MORTAREA})
 end)
 
 def("Azhrakar Ember Rain", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 9 or 7, radius = 1, spread = 2, delay = 1700, interval = 300, combat = COMBAT_FIREDAMAGE, min = 200, max = 300, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
-		linger = {ticks = 6, interval = 1000, min = 70, max = 110, effect = CONST_ME_FIREAREA}})
+	return BS.rain(cid, {count = mem.rage and 9 or 7, radius = 1, spread = 2, delay = 1700, interval = 300, combat = COMBAT_FIREDAMAGE, min = 105, max = 155, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
+		linger = {ticks = 6, interval = 1000, min = 35, max = 55, effect = CONST_ME_FIREAREA}})
 end)
 
 def("Azhrakar Soul Rend", function(cid, mem)
@@ -115,11 +115,11 @@ def("Azhrakar Soul Rend", function(cid, mem)
 end)
 
 def("Azhrakar Doom Orbs", function(cid, mem)
-	return BS.bombs(cid, {monster = "Doomfire Orb", count = mem.rage and 3 or 2, time = 9000, radius = 4, combat = COMBAT_FIREDAMAGE, min = 450, max = 600, effect = CONST_ME_FIREAREA, heal = 4})
+	return BS.bombs(cid, {monster = "Doomfire Orb", count = mem.rage and 3 or 2, time = 9000, radius = 4, combat = COMBAT_FIREDAMAGE, min = 235, max = 310, effect = CONST_ME_FIREAREA, heal = 4})
 end)
 
 def("Azhrakar Tail Lash", function(cid)
-	return BS.nova(cid, {radius = 3, delay = 1100, combat = COMBAT_PHYSICALDAMAGE, min = 260, max = 380, effect = CONST_ME_GROUNDSHAKER})
+	return BS.nova(cid, {radius = 3, delay = 1100, combat = COMBAT_PHYSICALDAMAGE, min = 135, max = 195, effect = CONST_ME_GROUNDSHAKER})
 end)
 
 def("Azhrakar Dread Brood", function(cid)
@@ -136,11 +136,11 @@ end)
 
 -- safe squares, then a breath at the target and, with luck, a second pass of puddles
 def("Azhrakar Calamity", function(cid)
-	BS.safeSpots(cid, {radius = 10, spots = 3, delay = 2800, combat = COMBAT_DEATHDAMAGE, min = 480, max = 680, effect = CONST_ME_MORTAREA})
+	BS.safeSpots(cid, {radius = 10, spots = 3, delay = 2800, combat = COMBAT_DEATHDAMAGE, min = 250, max = 355, effect = CONST_ME_MORTAREA})
 	BS.later(cid, 3100, function()
 		local target = getCreatureTarget(cid)
 		if(target and target ~= 0 and isCreature(target)) then
-			BS.cone(cid, at(target), {length = 10, delay = 1500, combat = COMBAT_FIREDAMAGE, min = 320, max = 460, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
+			BS.cone(cid, at(target), {length = 10, delay = 1500, combat = COMBAT_FIREDAMAGE, min = 165, max = 240, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
 				stack = {extra = 70, max = 5, ms = 20000, name = "Scorched"}})
 		end
 	end)
@@ -190,7 +190,7 @@ MonsterAI.register("Wyrmlord Azhrakar", withEnrageTimer({
 -- Countess Sanguessa (Blood Moon) - death / blood
 -- ===========================================================================================================================
 def("Sanguessa Crimson Bats", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 10 or 8, radius = 1, spread = 2, delay = 1600, interval = 300, combat = COMBAT_DEATHDAMAGE, min = 180, max = 280, effect = CONST_ME_MORTAREA, ani = CONST_ANI_DEATH,
+	return BS.rain(cid, {count = mem.rage and 10 or 8, radius = 1, spread = 2, delay = 1600, interval = 300, combat = COMBAT_DEATHDAMAGE, min = 105, max = 165, effect = CONST_ME_MORTAREA, ani = CONST_ANI_DEATH,
 		stack = {extra = 50, max = 5, ms = 20000, name = "Bleeding"}})
 end)
 
@@ -204,12 +204,12 @@ def("Sanguessa Hemorrhage", function(cid, mem)
 end)
 
 def("Sanguessa Blood Pool", function(cid, mem)
-	return BS.nova(cid, {radius = 5, safe = 1, delay = 1800, combat = COMBAT_DEATHDAMAGE, min = 250, max = 380, effect = CONST_ME_MORTAREA,
-		linger = {ticks = 8, interval = 1000, min = 60, max = 100, effect = CONST_ME_MORTAREA}})
+	return BS.nova(cid, {radius = 5, safe = 1, delay = 1800, combat = COMBAT_DEATHDAMAGE, min = 145, max = 220, effect = CONST_ME_MORTAREA,
+		linger = {ticks = 8, interval = 1000, min = 35, max = 60, effect = CONST_ME_MORTAREA}})
 end)
 
 def("Sanguessa Moonlit Sweep", function(cid, mem)
-	return BS.beam(cid, {arms = 4, steps = mem.rage and 10 or 8, width = 3, length = 10, interval = 450, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_DEATHDAMAGE, min = 220, max = 320, effect = CONST_ME_MORTAREA})
+	return BS.beam(cid, {arms = 4, steps = mem.rage and 10 or 8, width = 3, length = 10, interval = 450, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_DEATHDAMAGE, min = 130, max = 185, effect = CONST_ME_MORTAREA})
 end)
 
 def("Sanguessa Crimson Pact", function(cid)
@@ -218,7 +218,7 @@ def("Sanguessa Crimson Pact", function(cid)
 end)
 
 def("Sanguessa Blood Orbs", function(cid, mem)
-	return BS.bombs(cid, {monster = "Bloodmoon Orb", count = mem.rage and 3 or 2, time = 9000, radius = 4, combat = COMBAT_DEATHDAMAGE, min = 450, max = 600, effect = CONST_ME_MORTAREA, heal = 4})
+	return BS.bombs(cid, {monster = "Bloodmoon Orb", count = mem.rage and 3 or 2, time = 9000, radius = 4, combat = COMBAT_DEATHDAMAGE, min = 260, max = 350, effect = CONST_ME_MORTAREA, heal = 4})
 end)
 
 def("Sanguessa Vampire Brood", function(cid)
@@ -289,7 +289,7 @@ MonsterAI.register("Countess Sanguessa", withEnrageTimer({
 def("Zhardak Fire Volley", function(cid, mem, target)
 	if(not target) then return false end
 	local to = at(target)
-	local options = {offsets = {-4, -2, 0, 2, 4}, length = 11, delay = 1500, combat = COMBAT_FIREDAMAGE, min = 260, max = 380, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
+	local options = {offsets = {-4, -2, 0, 2, 4}, length = 11, delay = 1500, combat = COMBAT_FIREDAMAGE, min = 125, max = 185, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
 		stack = {extra = 60, max = 5, ms = 20000, name = "Burning"}}
 	if(not BS.lanes(cid, to, options)) then return false end
 	BS.later(cid, 1700, function()
@@ -301,25 +301,25 @@ end)
 
 def("Zhardak Leaping Slam", function(cid, mem, target)
 	if(not target) then return false end
-	return BS.leap(cid, at(target), {radius = 2, delay = 1500, combat = COMBAT_PHYSICALDAMAGE, min = 280, max = 400, effect = CONST_ME_GROUNDSHAKER,
+	return BS.leap(cid, at(target), {radius = 2, delay = 1500, combat = COMBAT_PHYSICALDAMAGE, min = 135, max = 195, effect = CONST_ME_GROUNDSHAKER,
 		after = function(boss)
 			BS.later(boss, 200, function()
-				BS.nova(boss, {radius = 4, delay = 1200, combat = COMBAT_FIREDAMAGE, min = 260, max = 380, effect = CONST_ME_FIREAREA})
+				BS.nova(boss, {radius = 4, delay = 1200, combat = COMBAT_FIREDAMAGE, min = 125, max = 185, effect = CONST_ME_FIREAREA})
 			end)
 		end})
 end)
 
 def("Zhardak War Drums", function(cid, mem)
-	return BS.field(cid, {inner = 6, outer = 10, ticks = mem.rage and 10 or 8, interval = 1000, delay = 800, combat = COMBAT_PHYSICALDAMAGE, min = 110, max = 170, effect = CONST_ME_HITAREA})
+	return BS.field(cid, {inner = 6, outer = 10, ticks = mem.rage and 10 or 8, interval = 1000, delay = 800, combat = COMBAT_PHYSICALDAMAGE, min = 55, max = 85, effect = CONST_ME_HITAREA})
 end)
 
 def("Zhardak Dragonfire Rain", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 9 or 7, radius = 2, disc = true, spread = 2, delay = 1800, interval = 350, combat = COMBAT_FIREDAMAGE, min = 200, max = 300, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
-		linger = {ticks = 6, interval = 1000, min = 70, max = 110, effect = CONST_ME_FIREAREA}})
+	return BS.rain(cid, {count = mem.rage and 9 or 7, radius = 2, disc = true, spread = 2, delay = 1800, interval = 350, combat = COMBAT_FIREDAMAGE, min = 100, max = 145, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
+		linger = {ticks = 6, interval = 1000, min = 35, max = 55, effect = CONST_ME_FIREAREA}})
 end)
 
 def("Zhardak Banner Bearers", function(cid, mem)
-	return BS.bombs(cid, {monster = "Drakenfire Totem", count = mem.rage and 3 or 2, time = 9000, radius = 5, combat = COMBAT_FIREDAMAGE, min = 450, max = 600, effect = CONST_ME_FIREAREA, heal = 4})
+	return BS.bombs(cid, {monster = "Drakenfire Totem", count = mem.rage and 3 or 2, time = 9000, radius = 5, combat = COMBAT_FIREDAMAGE, min = 220, max = 295, effect = CONST_ME_FIREAREA, heal = 4})
 end)
 
 def("Zhardak Blood Oath", function(cid, mem)
@@ -327,7 +327,7 @@ def("Zhardak Blood Oath", function(cid, mem)
 end)
 
 def("Zhardak Frenzy Chain", function(cid, mem)
-	return BS.chain(cid, {hops = mem.rage and 8 or 6, radius = 1, delay = 650, hop = 5, combat = COMBAT_FIREDAMAGE, min = 250, max = 350, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE})
+	return BS.chain(cid, {hops = mem.rage and 8 or 6, radius = 1, delay = 650, hop = 5, combat = COMBAT_FIREDAMAGE, min = 120, max = 170, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE})
 end)
 
 def("Zhardak Legion Call", function(cid)
@@ -344,11 +344,11 @@ end)
 
 -- safe squares, then everybody is pulled in and the area explodes
 def("Zhardak Dragonfall", function(cid)
-	BS.safeSpots(cid, {radius = 10, spots = 3, delay = 2800, combat = COMBAT_FIREDAMAGE, min = 500, max = 700, effect = CONST_ME_FIREAREA})
+	BS.safeSpots(cid, {radius = 10, spots = 3, delay = 2800, combat = COMBAT_FIREDAMAGE, min = 245, max = 345, effect = CONST_ME_FIREAREA})
 	BS.later(cid, 3200, function()
 		if(BS.pull(cid, {to = 2, ani = CONST_ANI_FIRE})) then
 			BS.later(cid, 400, function()
-				BS.nova(cid, {radius = 5, delay = 2000, combat = COMBAT_FIREDAMAGE, min = 380, max = 540, effect = CONST_ME_FIREAREA})
+				BS.nova(cid, {radius = 5, delay = 2000, combat = COMBAT_FIREDAMAGE, min = 185, max = 265, effect = CONST_ME_FIREAREA})
 			end)
 		end
 	end)
@@ -399,7 +399,7 @@ MonsterAI.register("Warlord Zhardakkan", withEnrageTimer({
 -- Matriarch Ignaria (Asura Onslaught) - fire
 -- ===========================================================================================================================
 def("Ignaria Dawn Beam", function(cid, mem)
-	return BS.beam(cid, {arms = 2, steps = 10, width = 3, length = 10, interval = 450, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_FIREDAMAGE, min = 230, max = 340, effect = CONST_ME_FIREAREA,
+	return BS.beam(cid, {arms = 2, steps = 10, width = 3, length = 10, interval = 450, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_FIREDAMAGE, min = 135, max = 200, effect = CONST_ME_FIREAREA,
 		stack = {extra = 55, max = 5, ms = 20000, name = "Dawnfire"}})
 end)
 
@@ -413,8 +413,8 @@ def("Ignaria Ember Mark", function(cid, mem)
 end)
 
 def("Ignaria Sunburst", function(cid, mem)
-	return BS.nova(cid, {radius = 6, safe = 2, delay = 1900, combat = COMBAT_FIREDAMAGE, min = 300, max = 440, effect = CONST_ME_FIREAREA,
-		linger = {ticks = 6, interval = 1000, min = 70, max = 110, effect = CONST_ME_FIREAREA}})
+	return BS.nova(cid, {radius = 6, safe = 2, delay = 1900, combat = COMBAT_FIREDAMAGE, min = 175, max = 255, effect = CONST_ME_FIREAREA,
+		linger = {ticks = 6, interval = 1000, min = 40, max = 65, effect = CONST_ME_FIREAREA}})
 end)
 
 def("Ignaria Rite of Dawn", function(cid)
@@ -423,7 +423,7 @@ def("Ignaria Rite of Dawn", function(cid)
 end)
 
 def("Ignaria Phoenix Pyre", function(cid, mem)
-	return BS.bombs(cid, {monster = "Dawnfire Ember", count = mem.rage and 3 or 2, time = 9000, radius = 4, combat = COMBAT_FIREDAMAGE, min = 450, max = 600, effect = CONST_ME_FIREAREA, heal = 4})
+	return BS.bombs(cid, {monster = "Dawnfire Ember", count = mem.rage and 3 or 2, time = 9000, radius = 4, combat = COMBAT_FIREDAMAGE, min = 260, max = 350, effect = CONST_ME_FIREAREA, heal = 4})
 end)
 
 def("Ignaria Asura Call", function(cid)
@@ -499,17 +499,17 @@ MonsterAI.register("Matriarch Ignaria", withEnrageTimer({
 -- ===========================================================================================================================
 def("Vexmar Toxic Hammer", function(cid, mem, target)
 	if(not target) then return false end
-	return BS.cone(cid, at(target), {length = 6, turns = {0, 2}, delay = 1400, combat = COMBAT_EARTHDAMAGE, min = 280, max = 400, effect = CONST_ME_POISONAREA, ani = CONST_ANI_POISON,
+	return BS.cone(cid, at(target), {length = 6, turns = {0, 2}, delay = 1400, combat = COMBAT_EARTHDAMAGE, min = 145, max = 210, effect = CONST_ME_POISONAREA, ani = CONST_ANI_POISON,
 		stack = {extra = 80, max = 5, ms = 20000, name = "Plague"}})
 end)
 
 def("Vexmar Spore Burst", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 9 or 7, radius = 2, disc = true, spread = 2, delay = 1800, interval = 350, combat = COMBAT_EARTHDAMAGE, min = 190, max = 290, effect = CONST_ME_POISONAREA, ani = CONST_ANI_POISON,
-		linger = {ticks = 7, interval = 1000, min = 60, max = 100, effect = CONST_ME_POISONAREA}, stack = {extra = 80, max = 5, ms = 20000, name = "Plague"}})
+	return BS.rain(cid, {count = mem.rage and 9 or 7, radius = 2, disc = true, spread = 2, delay = 1800, interval = 350, combat = COMBAT_EARTHDAMAGE, min = 100, max = 150, effect = CONST_ME_POISONAREA, ani = CONST_ANI_POISON,
+		linger = {ticks = 7, interval = 1000, min = 30, max = 50, effect = CONST_ME_POISONAREA}, stack = {extra = 80, max = 5, ms = 20000, name = "Plague"}})
 end)
 
 def("Vexmar Plague Pods", function(cid, mem)
-	return BS.bombs(cid, {monster = "Plague Pod", count = mem.rage and 3 or 2, time = 9000, radius = 4, combat = COMBAT_EARTHDAMAGE, min = 450, max = 600, effect = CONST_ME_POISONAREA, heal = 5})
+	return BS.bombs(cid, {monster = "Plague Pod", count = mem.rage and 3 or 2, time = 9000, radius = 4, combat = COMBAT_EARTHDAMAGE, min = 235, max = 310, effect = CONST_ME_POISONAREA, heal = 5})
 end)
 
 def("Vexmar Rot Link", function(cid, mem)
@@ -522,12 +522,12 @@ def("Vexmar Purge", function(cid, mem)
 end)
 
 def("Vexmar Corrosion Waves", function(cid, mem)
-	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}, {8, 10}}, interval = 550, delay = 1200, reverse = mem.final, combat = COMBAT_EARTHDAMAGE, min = 230, max = 350, effect = CONST_ME_POISONAREA,
+	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}, {8, 10}}, interval = 550, delay = 1200, reverse = mem.final, combat = COMBAT_EARTHDAMAGE, min = 120, max = 180, effect = CONST_ME_POISONAREA,
 		stack = {extra = 80, max = 5, ms = 20000, name = "Plague"}})
 end)
 
 def("Vexmar Blight Beam", function(cid, mem)
-	return BS.beam(cid, {arms = 4, steps = mem.rage and 10 or 8, width = 1, length = 10, interval = 450, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_EARTHDAMAGE, min = 220, max = 320, effect = CONST_ME_POISONAREA})
+	return BS.beam(cid, {arms = 4, steps = mem.rage and 10 or 8, width = 1, length = 10, interval = 450, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_EARTHDAMAGE, min = 115, max = 165, effect = CONST_ME_POISONAREA})
 end)
 
 def("Vexmar Antidote", function(cid)
@@ -549,14 +549,14 @@ end)
 
 -- safe squares and, right after, a second round with other squares and a pull + nova: the plague spreads
 def("Vexmar Pandemic", function(cid)
-	BS.safeSpots(cid, {radius = 10, spots = 3, delay = 2800, combat = COMBAT_EARTHDAMAGE, min = 480, max = 680, effect = CONST_ME_POISONAREA})
+	BS.safeSpots(cid, {radius = 10, spots = 3, delay = 2800, combat = COMBAT_EARTHDAMAGE, min = 250, max = 355, effect = CONST_ME_POISONAREA})
 	BS.later(cid, 3100, function()
-		BS.safeSpots(cid, {radius = 10, spots = 3, delay = 2200, combat = COMBAT_EARTHDAMAGE, min = 350, max = 500, effect = CONST_ME_POISONAREA})
+		BS.safeSpots(cid, {radius = 10, spots = 3, delay = 2200, combat = COMBAT_EARTHDAMAGE, min = 180, max = 260, effect = CONST_ME_POISONAREA})
 	end)
 	BS.later(cid, 5600, function()
 		if(BS.pull(cid, {to = 2, ani = CONST_ANI_POISON})) then
 			BS.later(cid, 400, function()
-				BS.nova(cid, {radius = 5, delay = 2000, combat = COMBAT_EARTHDAMAGE, min = 380, max = 540, effect = CONST_ME_POISONAREA})
+				BS.nova(cid, {radius = 5, delay = 2000, combat = COMBAT_EARTHDAMAGE, min = 195, max = 280, effect = CONST_ME_POISONAREA})
 			end)
 		end
 	end)

@@ -5360,8 +5360,7 @@ bool Game::playerSharePartyExperience(uint32_t playerId, bool activate, uint8_t)
 	if(!player || player->isRemoved())
 		return false;
 
-	if(!player->getParty() || (!player->hasFlag(PlayerFlag_NotGainInFight)
-		&& player->hasCondition(CONDITION_INFIGHT)))
+	if(!player->getParty())
 		return false;
 
 	return player->getParty()->setSharedExperience(player, activate);

@@ -18,9 +18,9 @@
     <flag runonhealth="0"/>
   </flags>
   <attacks>
-    <attack name="melee" interval="2000" skill="100" attack="150"/>
+    <attack name="melee" interval="2000" skill="100" attack="82"/>
     <attack name="AI Think" interval="1000" chance="100"/>
-    <attack name="ice" interval="2500" chance="25" range="7" min="-200" max="-300"><attribute key="shootEffect" value="smallice"/><attribute key="areaEffect" value="iceattack"/></attack>
+    <attack name="ice" interval="2500" chance="25" range="7" min="-110" max="-165"><attribute key="shootEffect" value="smallice"/><attribute key="areaEffect" value="iceattack"/></attack>
   </attacks>
   <defenses armor="48" defense="48"/>
   <elements>

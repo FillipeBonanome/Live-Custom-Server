@@ -18,9 +18,9 @@
     <flag runonhealth="0"/>
   </flags>
   <attacks>
-    <attack name="melee" interval="2000" skill="60" attack="70" poison="25"/>
+    <attack name="melee" interval="2000" skill="60" attack="43" poison="25"/>
     <attack name="AI Think" interval="1000" chance="100"/>
-    <attack name="earth" interval="3000" chance="20" range="7" min="-60" max="-100">
+    <attack name="earth" interval="3000" chance="20" range="7" min="-35" max="-60">
       <attribute key="shootEffect" value="poison"/>
       <attribute key="areaEffect" value="poison"/>
     </attack>

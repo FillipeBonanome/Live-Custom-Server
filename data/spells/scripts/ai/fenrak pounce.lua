@@ -7,7 +7,7 @@ function onCastSpell(cid, var)
 
 	local center = getCreaturePosition(target)
 	Telegraph.strike{
-		caster = cid, tiles = Telegraph.square(center, 1), delay = 1400, refresh = 1400, combat = COMBAT_PHYSICALDAMAGE, min = 60, max = 110, effect = CONST_ME_HITAREA,
+		caster = cid, tiles = Telegraph.square(center, 1), delay = 1400, refresh = 1400, combat = COMBAT_PHYSICALDAMAGE, min = 40, max = 70, effect = CONST_ME_HITAREA,
 		onLand = function()
 			local from = getCreaturePosition(cid)
 			local offsets = {{-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1}}

@@ -21,10 +21,11 @@
   </flags>
   <attacks>
     <attack script="necromancer/summon/ghoul claw.lua" interval="2000" chance="100" range="1" target="1"/>
-    <attack script="necromancer/summon/ghoul taunt.lua" interval="8000" chance="100" range="1" target="0"/>
-    <attack script="necromancer/summon/ghoul mend.lua" interval="6000" chance="100" range="0" target="0"/>
+    <attack script="necromancer/summon/ghoul taunt.lua" interval="3000" chance="100" range="1" target="0"/>
   </attacks>
-  <defenses armor="20" defense="15"/>
+  <defenses armor="20" defense="15">
+    <defense script="necromancer/summon/ghoul mend.lua" interval="3000" chance="100"/>
+  </defenses>
   <elements>
     <element physicalPercent="30"/>
     <element firePercent="-10"/>

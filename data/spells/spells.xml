@@ -833,7 +833,11 @@
 	<instant name="Perfect Shot" spellid="227" group="special" cooldown="20000" groupcooldown="2000" words="exori perfecta" lvl="70" mana="250" prem="1" range="10" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/perfect shot.lua">
 		<vocation id="18"/>
 	</instant>
-	<instant name="Verdant Mend" spellid="253" group="healing" cooldown="8000" groupcooldown="1000" words="exura herba" lvl="20" mana="60" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="archer/verdant mend.lua">
+	<instant name="Verdant Mend" spellid="253" group="healing" cooldown="1000" groupcooldown="1000" words="exura herba" lvl="20" mana="60" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="archer/verdant mend.lua">
+		<vocation id="17"/>
+		<vocation id="18"/>
+	</instant>
+	<instant name="Greater Verdant Mend" spellid="272" group="healing" cooldown="2000" groupcooldown="1000" words="exura gran herba" lvl="35" mana="140" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="archer/greater verdant mend.lua">
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>

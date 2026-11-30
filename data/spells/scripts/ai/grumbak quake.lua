@@ -26,7 +26,7 @@ function onCastSpell(cid, var)
 
 	Telegraph.strike{
 		caster = cid, tiles = disc, delay = delay, refresh = 1600,
-		combat = COMBAT_PHYSICALDAMAGE, min = rage and 60 or 50, max = rage and 120 or 100, effect = CONST_ME_GROUNDSHAKER
+		combat = COMBAT_PHYSICALDAMAGE, min = rage and 30 or 25, max = rage and 60 or 50, effect = CONST_ME_GROUNDSHAKER
 	}
 
 	return true

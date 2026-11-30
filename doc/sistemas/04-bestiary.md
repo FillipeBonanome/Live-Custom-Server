@@ -6,6 +6,7 @@ Conta as kills de cada monstro por jogador e libera níveis de conhecimento. Cad
 ## Comandos
 - `!bestiary` explica o sistema.
 - `!bestiary rotworm` mostra o progresso e o que o jogador já sabe do monstro.
+- **God** (access 5 ou mais): `!bestiary <monstro>` mostra todos os valores (vida, xp, armor, defense, speed, resistências, loot e chances), mesmo sem kills. O progresso e o bônus de xp continuam os reais. Precisa recompilar.
 - `!trackbestiary on/off` mostra o progresso a cada kill, ex.: `Rotworm [766/1000]`. A escolha fica salva em storage (`bestiaryTrackStorage`).
 
 ## Configuração (`config.lua`)

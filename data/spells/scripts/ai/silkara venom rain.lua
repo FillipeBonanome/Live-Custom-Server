@@ -8,7 +8,7 @@ function onCastSpell(cid, var)
 
 	local delay, interval = 1600, 450
 	local count = MonsterAI.getMemory(cid).frenzy and 6 or 4
-	Telegraph.strikes({caster = cid, delay = delay, refresh = 1600, combat = COMBAT_EARTHDAMAGE, min = 35, max = 70, effect = CONST_ME_POISONAREA}, count, function(index)
+	Telegraph.strikes({caster = cid, delay = delay, refresh = 1600, combat = COMBAT_EARTHDAMAGE, min = 20, max = 45, effect = CONST_ME_POISONAREA}, count, function(index)
 		local pos = getCreaturePosition(players[math.random(#players)])
 		local center = {x = pos.x + math.random(-1, 1), y = pos.y + math.random(-1, 1), z = pos.z}
 

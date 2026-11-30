@@ -18,7 +18,7 @@ end
 function onCastSpell(cid, var)
 	local from = getCreaturePosition(cid)
 	MonsterAI.say(cid, "Rrrrraaagh!")
-	Telegraph.strikes({caster = cid, delay = 1500, refresh = 1500, combat = COMBAT_PHYSICALDAMAGE, min = 60, max = 110, effect = CONST_ME_HITAREA}, 2, function(index)
+	Telegraph.strikes({caster = cid, delay = 1500, refresh = 1500, combat = COMBAT_PHYSICALDAMAGE, min = 40, max = 70, effect = CONST_ME_HITAREA}, 2, function(index)
 		return arms(from, index == 1 and diagonal or straight)
 	end, 800)
 

@@ -4825,6 +4825,16 @@ bool Player::hasLearnedInstantSpell(const std::string& name) const
 	return false;
 }
 
+//vocations the Account Manager offers: the base ones, with the secret ones only for accounts that unlocked their achievement
+//(a locked secret vocation is neither listed nor understood, as if it did not exist)
+static bool isManagerVocation(const Vocation* voc, uint32_t vocationId, uint32_t accountId)
+{
+	if(vocationId == 0 || vocationId != voc->getFromVocation())
+		return false;
+
+	return !voc->isSecret() || g_achievements->has(accountId, voc->getSecretAchievement());
+}
+
 void Player::manageAccount(const std::string &text)
 {
 	std::stringstream msg;
@@ -5085,22 +5095,23 @@ void Player::manageAccount(const std::string &text)
 					talkState[9] = false;
 					talkState[11] = true;
 
-					bool firstPart = true;
+					std::vector<std::string> options;
 					for(VocationsMap::iterator it = Vocations::getInstance()->getFirstVocation(); it != Vocations::getInstance()->getLastVocation(); ++it)
 					{
-						if(it->first == it->second->getFromVocation() && it->first != 0)
-						{
-							if(firstPart)
-							{
-								msg << "What do you want to be... " << it->second->getDescription();
-								firstPart = false;
-							}
-							else if(it->first - 1 != 0)
-								msg << ", " << it->second->getDescription();
-							else
-								msg << " or " << it->second->getDescription() << ".";
-						}
+						if(isManagerVocation(it->second, it->first, managerNumber))
+							options.push_back(it->second->getDescription());
 					}
+
+					msg << "What do you want to be... ";
+					for(size_t i = 0; i < options.size(); ++i)
+					{
+						if(i > 0)
+							msg << (i + 1 == options.size() ? " or " : ", ");
+
+						msg << options[i];
+					}
+
+					msg << ".";
 				}
 				else if(g_config.getBool(ConfigManager::START_CHOOSETOWN))
 				{
@@ -5147,7 +5158,7 @@ void Player::manageAccount(const std::string &text)
 				for(VocationsMap::iterator it = Vocations::getInstance()->getFirstVocation(); it != Vocations::getInstance()->getLastVocation(); ++it)
 				{
 					std::string tmp = asLowerCaseString(it->second->getName());
-					if(checkText(text, tmp) && it != Vocations::getInstance()->getLastVocation() && it->first == it->second->getFromVocation() && it->first != 0)
+					if(checkText(text, tmp) && it != Vocations::getInstance()->getLastVocation() && isManagerVocation(it->second, it->first, managerNumber))
 					{
 						msg << "So you would like to be " << it->second->getDescription() << "... are you sure?";
 						managerNumber2 = it->first;

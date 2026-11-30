@@ -9,7 +9,7 @@ function onCastSpell(cid, var)
 	local tiles = Telegraph.cone(from, Telegraph.directionTo(from, getCreaturePosition(target)), 6)
 	Telegraph.strike{
 		caster = cid, tiles = tiles, delay = 1300, refresh = 1300,
-		combat = COMBAT_EARTHDAMAGE, min = 50, max = 95, effect = CONST_ME_POISONAREA,
+		combat = COMBAT_EARTHDAMAGE, min = 30, max = 60, effect = CONST_ME_POISONAREA,
 		onLand = function()
 			if(isCreature(cid)) then
 				local pos = getCreaturePosition(cid)

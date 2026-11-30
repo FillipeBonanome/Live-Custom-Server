@@ -10,7 +10,7 @@ function onCastSpell(cid, var)
 
 	local delay, interval = 1600, 450
 	local steps, stepTime = 10, 90
-	Telegraph.strikes({caster = cid, delay = delay, refresh = 1600, combat = COMBAT_PHYSICALDAMAGE, min = 40, max = 80, effect = CONST_ME_HITAREA}, 4, function(index)
+	Telegraph.strikes({caster = cid, delay = delay, refresh = 1600, combat = COMBAT_PHYSICALDAMAGE, min = 25, max = 45, effect = CONST_ME_HITAREA}, 4, function(index)
 		local pos = getCreaturePosition(players[math.random(#players)])
 		local center = {x = pos.x + math.random(-2, 2), y = pos.y + math.random(-2, 2), z = pos.z}
 

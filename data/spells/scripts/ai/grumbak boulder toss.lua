@@ -15,7 +15,7 @@ function onCastSpell(cid, var)
 	end
 
 	local delay, interval = 1600, 500
-	Telegraph.strikes({caster = cid, delay = delay, refresh = 1600, combat = COMBAT_PHYSICALDAMAGE, min = 55, max = 105, effect = CONST_ME_GROUNDSHAKER}, #centers, function(index)
+	Telegraph.strikes({caster = cid, delay = delay, refresh = 1600, combat = COMBAT_PHYSICALDAMAGE, min = 30, max = 55, effect = CONST_ME_GROUNDSHAKER}, #centers, function(index)
 		local center = centers[index]
 		addEvent(function()
 			if(isCreature(cid)) then

@@ -1,12 +1,12 @@
 -- Piercing Arrow: draws a line from you through the target (range 6) and goes on until it is 6 tiles long, even if the target is closer (the
--- arrow goes through it). Hits every creature on the line, power x 0.5 to 0.9 each. The line stops at walls and nobody in a protection zone
+-- arrow goes through it). Hits every creature on the line, power x 0.8 to 1.3 each. The line stops at walls and nobody in a protection zone
 -- is hurt. The effect is sent to the last tile of the line.
 -- fire: leaves a trail of fire on the line for 3s | poison: +1 stack on each one | ice: +1 stack of frost on each one
 -- energy: +10% damage for each creature already pierced
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.long  = {length, damage}              the line is `length` tiles long (spells.xml has range 9 for it) and the damage is multiplied
 --   glyph.tempo = {amp, critical, duration}     after the shot: +`amp`% damage and +`critical`% critical chance (buff "Hunter's Tempo", subId 8710)
-local config = {damage = {0.5, 0.9}, length = 6, trail = {0.15, 0.25}, trailTicks = 3}
+local config = {damage = {0.8, 1.3}, length = 6, trail = {0.15, 0.25}, trailTicks = 3}
 
 function onCastSpell(cid, var)
 	local glyph = Archer.glyph(cid, "piercing arrow")

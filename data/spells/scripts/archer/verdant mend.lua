@@ -1,7 +1,7 @@
--- Verdant Mend: the archer binds the wounds with herbs and feathers. Heals level/5 + P x 1.0 to 1.5 (P = distance skill + attack of the bow + arrow, no bow needed).
+-- Verdant Mend: the archer binds the wounds with herbs and feathers. Heals level/5 + P x 2.0 to 2.8 (P = distance skill + attack of the bow + arrow, no bow needed).
 -- The enchantment adds a rider: fire = the heal is 25% bigger | poison = removes every harmful condition | ice = 10% less damage from every element for 4s
 -- (buff "Frost Mantle", subId 8720) | energy = +30% speed for 3s | no enchantment = only the heal.
-local config = {heal = {1.0, 1.5}, fireBonus = 1.25, iceGuard = {percent = 10, duration = 4000}, haste = 3000}
+local config = {heal = {2.0, 2.8}, fireBonus = 1.25, iceGuard = {percent = 10, duration = 4000}, haste = 3000}
 
 function onCastSpell(cid, var)
 	local element = Archer.element(cid)

@@ -1,11 +1,11 @@
--- Overcharge Shot: charges for 1.2s and shoots a single huge arrow in the target (range 7), power x 2.2 to 3.2.
+-- Overcharge Shot: charges for 1.2s and shoots a single huge arrow in the target (range 7), power x 3.0 to 4.2.
 -- fire: explodes (5x5), 60% of the damage on the others | poison: 5 stacks of venom at once | ice: freezes for 2s
 -- energy: goes through the target and hits the one behind it for 70%
 -- If the target dies, goes away or leaves your sight during the charge the shot is lost (the mana is spent).
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.steady = {percent}     while charging you take `percent`% less damage from every element and cannot be paralyzed (buff "Steady Charge", subId 8713)
 --   glyph.quick  = {charge}      the charge takes `charge` ms
-local config = {damage = {2.2, 3.2}, range = 7, charge = 1200, explosion = 2, others = 0.6, behind = 0.7}
+local config = {damage = {3.0, 4.2}, range = 7, charge = 1200, explosion = 2, others = 0.6, behind = 0.7}
 
 local function sign(n)
 	return n > 0 and 1 or (n < 0 and -1 or 0)

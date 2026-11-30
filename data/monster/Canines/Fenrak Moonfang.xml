@@ -18,7 +18,7 @@
     <flag runonhealth="0"/>
   </flags>
   <attacks>
-    <attack name="melee" interval="1600" skill="75" attack="80"/>
+    <attack name="melee" interval="1600" skill="75" attack="51"/>
     <attack name="AI Think" interval="1000" chance="100"/>
   </attacks>
   <defenses armor="28" defense="30"/>

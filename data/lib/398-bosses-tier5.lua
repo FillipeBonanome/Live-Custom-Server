@@ -96,7 +96,7 @@ end
 -- ===========================================================================================================================
 def("Zulkarath Hellfire Breath", function(cid, mem, target)
 	if(not target) then return false end
-	local options = {length = 11, turns = mem.rage and {0, 2} or {0}, delay = 1500, combat = COMBAT_FIREDAMAGE, min = 450, max = 650, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
+	local options = {length = 11, turns = mem.rage and {0, 2} or {0}, delay = 1500, combat = COMBAT_FIREDAMAGE, min = 205, max = 295, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
 		stack = {extra = 100, max = 5, ms = 20000, name = "Hellburn"}}
 	if(not BS.cone(cid, at(target), options)) then return false end
 	if(mem.rage) then
@@ -111,12 +111,12 @@ def("Zulkarath Hellfire Breath", function(cid, mem, target)
 end)
 
 def("Zulkarath Rift Beams", function(cid, mem)
-	return BS.beam(cid, {arms = 4, steps = 12, width = 3, length = 11, interval = 420, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_FIREDAMAGE, min = 400, max = 580, effect = CONST_ME_FIREAREA})
+	return BS.beam(cid, {arms = 4, steps = 12, width = 3, length = 11, interval = 420, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_FIREDAMAGE, min = 180, max = 260, effect = CONST_ME_FIREAREA})
 end)
 
 def("Zulkarath Brimstone Rain", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 11 or 9, radius = 2, disc = true, spread = 2, delay = 1800, interval = 300, combat = COMBAT_FIREDAMAGE, min = 380, max = 560, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
-		linger = {ticks = 8, interval = 1000, min = 120, max = 180, effect = CONST_ME_FIREAREA}})
+	return BS.rain(cid, {count = mem.rage and 11 or 9, radius = 2, disc = true, spread = 2, delay = 1800, interval = 300, combat = COMBAT_FIREDAMAGE, min = 170, max = 255, effect = CONST_ME_FIREAREA, ani = CONST_ANI_FIRE,
+		linger = {ticks = 8, interval = 1000, min = 55, max = 80, effect = CONST_ME_FIREAREA}})
 end)
 
 def("Zulkarath Chains of Torment", function(cid)
@@ -134,20 +134,20 @@ def("Zulkarath Demonic Pact", function(cid)
 end)
 
 def("Zulkarath Hellfire Idols", function(cid, mem)
-	return BS.bombs(cid, {monster = "Hellfire Idol", count = mem.rage and 4 or 3, time = 10000, radius = 5, combat = COMBAT_FIREDAMAGE, min = 700, max = 950, effect = CONST_ME_FIREAREA, heal = 5})
+	return BS.bombs(cid, {monster = "Hellfire Idol", count = mem.rage and 4 or 3, time = 10000, radius = 5, combat = COMBAT_FIREDAMAGE, min = 315, max = 430, effect = CONST_ME_FIREAREA, heal = 5})
 end)
 
 def("Zulkarath Rift Sectors", function(cid)
-	return BS.sectors(cid, {slices = 8, count = 4, radius = 10, delay = 1800, combat = COMBAT_FIREDAMAGE, min = 500, max = 700, effect = CONST_ME_FIREAREA, complement = true, gap = 1600, delay2 = 1300})
+	return BS.sectors(cid, {slices = 8, count = 4, radius = 10, delay = 1800, combat = COMBAT_FIREDAMAGE, min = 225, max = 315, effect = CONST_ME_FIREAREA, complement = true, gap = 1600, delay2 = 1300})
 end)
 
 def("Zulkarath Flame Seekers", function(cid, mem)
-	return BS.seeker(cid, {count = mem.rage and 4 or 3, steps = 8, interval = 450, radius = 1, delay = 800, combat = COMBAT_FIREDAMAGE, min = 450, max = 650, effect = CONST_ME_FIREAREA,
+	return BS.seeker(cid, {count = mem.rage and 4 or 3, steps = 8, interval = 450, radius = 1, delay = 800, combat = COMBAT_FIREDAMAGE, min = 205, max = 295, effect = CONST_ME_FIREAREA,
 		stack = {extra = 100, max = 5, ms = 20000, name = "Hellburn"}})
 end)
 
 def("Zulkarath Abyssal Gravity", function(cid)
-	return gravity(cid, 5, COMBAT_FIREDAMAGE, 600, 850, CONST_ME_FIREAREA, CONST_ANI_FIRE)
+	return gravity(cid, 5, COMBAT_FIREDAMAGE, 270, 385, CONST_ME_FIREAREA, CONST_ANI_FIRE)
 end)
 
 def("Zulkarath Annihilation", function(cid)
@@ -162,12 +162,12 @@ end)
 
 -- safe squares, then pie slices (twice) and, to finish, flame seekers
 def("Zulkarath Armageddon", function(cid)
-	BS.safeSpots(cid, {radius = 11, spots = 3, delay = 2800, combat = COMBAT_FIREDAMAGE, min = 800, max = 1100, effect = CONST_ME_FIREAREA})
+	BS.safeSpots(cid, {radius = 11, spots = 3, delay = 2800, combat = COMBAT_FIREDAMAGE, min = 360, max = 495, effect = CONST_ME_FIREAREA})
 	BS.later(cid, 3100, function()
-		BS.sectors(cid, {slices = 8, count = 4, radius = 11, delay = 1600, combat = COMBAT_FIREDAMAGE, min = 600, max = 850, effect = CONST_ME_FIREAREA, complement = true, gap = 1400, delay2 = 1200})
+		BS.sectors(cid, {slices = 8, count = 4, radius = 11, delay = 1600, combat = COMBAT_FIREDAMAGE, min = 270, max = 385, effect = CONST_ME_FIREAREA, complement = true, gap = 1400, delay2 = 1200})
 	end)
 	BS.later(cid, 7200, function()
-		BS.seeker(cid, {count = 4, steps = 8, interval = 450, radius = 1, delay = 800, combat = COMBAT_FIREDAMAGE, min = 450, max = 650, effect = CONST_ME_FIREAREA})
+		BS.seeker(cid, {count = 4, steps = 8, interval = 450, radius = 1, delay = 800, combat = COMBAT_FIREDAMAGE, min = 205, max = 295, effect = CONST_ME_FIREAREA})
 	end)
 end)
 
@@ -225,7 +225,7 @@ MonsterAI.register("Archfiend Zulkarath", withEnrageTimer({
 -- ===========================================================================================================================
 def("Nekhrazul Grave Breath", function(cid, mem, target)
 	if(not target) then return false end
-	local options = {length = 12, turns = mem.rage and {0, 2} or {0}, delay = 1500, combat = COMBAT_DEATHDAMAGE, min = 450, max = 650, effect = CONST_ME_MORTAREA, ani = CONST_ANI_DEATH,
+	local options = {length = 12, turns = mem.rage and {0, 2} or {0}, delay = 1500, combat = COMBAT_DEATHDAMAGE, min = 220, max = 320, effect = CONST_ME_MORTAREA, ani = CONST_ANI_DEATH,
 		stack = {extra = 100, max = 5, ms = 20000, name = "Withering"}}
 	if(not BS.cone(cid, at(target), options)) then return false end
 	if(mem.rage) then
@@ -240,12 +240,12 @@ def("Nekhrazul Grave Breath", function(cid, mem, target)
 end)
 
 def("Nekhrazul Wing Storm", function(cid, mem)
-	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}, {8, 10}, {10, 12}}, interval = 500, delay = 1200, reverse = mem.final, combat = COMBAT_DEATHDAMAGE, min = 400, max = 580, effect = CONST_ME_MORTAREA})
+	return BS.waves(cid, {bands = {{0, 2}, {2, 4}, {4, 6}, {6, 8}, {8, 10}, {10, 12}}, interval = 500, delay = 1200, reverse = mem.final, combat = COMBAT_DEATHDAMAGE, min = 195, max = 285, effect = CONST_ME_MORTAREA})
 end)
 
 def("Nekhrazul Bone Rain", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 12 or 10, radius = 1, spread = 2, delay = 1700, interval = 280, combat = COMBAT_DEATHDAMAGE, min = 380, max = 560, effect = CONST_ME_MORTAREA, ani = CONST_ANI_DEATH,
-		linger = {ticks = 8, interval = 1000, min = 100, max = 150, effect = CONST_ME_MORTAREA}})
+	return BS.rain(cid, {count = mem.rage and 12 or 10, radius = 1, spread = 2, delay = 1700, interval = 280, combat = COMBAT_DEATHDAMAGE, min = 185, max = 275, effect = CONST_ME_MORTAREA, ani = CONST_ANI_DEATH,
+		linger = {ticks = 8, interval = 1000, min = 50, max = 75, effect = CONST_ME_MORTAREA}})
 end)
 
 def("Nekhrazul Soul Chains", function(cid)
@@ -263,20 +263,20 @@ def("Nekhrazul Twin Souls", function(cid)
 end)
 
 def("Nekhrazul Soul Phylacteries", function(cid, mem)
-	return BS.bombs(cid, {monster = "Soulbound Skull", count = mem.rage and 4 or 3, time = 10000, radius = 5, combat = COMBAT_DEATHDAMAGE, min = 700, max = 950, effect = CONST_ME_MORTAREA, heal = 5})
+	return BS.bombs(cid, {monster = "Soulbound Skull", count = mem.rage and 4 or 3, time = 10000, radius = 5, combat = COMBAT_DEATHDAMAGE, min = 345, max = 465, effect = CONST_ME_MORTAREA, heal = 5})
 end)
 
 def("Nekhrazul Tomb Sectors", function(cid)
-	return BS.sectors(cid, {slices = 6, count = 3, radius = 11, delay = 1800, combat = COMBAT_DEATHDAMAGE, min = 520, max = 720, effect = CONST_ME_MORTAREA, complement = true, gap = 1600, delay2 = 1300})
+	return BS.sectors(cid, {slices = 6, count = 3, radius = 11, delay = 1800, combat = COMBAT_DEATHDAMAGE, min = 255, max = 355, effect = CONST_ME_MORTAREA, complement = true, gap = 1600, delay2 = 1300})
 end)
 
 def("Nekhrazul Wraith Seekers", function(cid, mem)
-	return BS.seeker(cid, {count = mem.rage and 4 or 3, steps = 8, interval = 450, radius = 1, delay = 800, combat = COMBAT_DEATHDAMAGE, min = 450, max = 650, effect = CONST_ME_MORTAREA,
+	return BS.seeker(cid, {count = mem.rage and 4 or 3, steps = 8, interval = 450, radius = 1, delay = 800, combat = COMBAT_DEATHDAMAGE, min = 220, max = 320, effect = CONST_ME_MORTAREA,
 		stack = {extra = 100, max = 5, ms = 20000, name = "Withering"}})
 end)
 
 def("Nekhrazul Tomb Gravity", function(cid)
-	return gravity(cid, 5, COMBAT_DEATHDAMAGE, 600, 850, CONST_ME_MORTAREA, CONST_ANI_DEATH)
+	return gravity(cid, 5, COMBAT_DEATHDAMAGE, 295, 415, CONST_ME_MORTAREA, CONST_ANI_DEATH)
 end)
 
 def("Nekhrazul Death Knell", function(cid)
@@ -356,7 +356,7 @@ MonsterAI.register("Deathwyrm Nekhrazul", withEnrageTimer({
 def("Malgorath Hellstorm Volley", function(cid, mem, target)
 	if(not target) then return false end
 	local to = at(target)
-	local options = {offsets = {-4, -2, 0, 2, 4}, length = 12, delay = 1500, combat = COMBAT_ENERGYDAMAGE, min = 450, max = 650, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY,
+	local options = {offsets = {-4, -2, 0, 2, 4}, length = 12, delay = 1500, combat = COMBAT_ENERGYDAMAGE, min = 195, max = 285, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY,
 		stack = {extra = 100, max = 5, ms = 20000, name = "Overcharged"}}
 	if(not BS.lanes(cid, to, options)) then return false end
 	BS.later(cid, 1700, function()
@@ -367,16 +367,16 @@ def("Malgorath Hellstorm Volley", function(cid, mem, target)
 end)
 
 def("Malgorath Arc Chain", function(cid, mem)
-	return BS.chain(cid, {hops = mem.rage and 10 or 8, radius = 1, delay = 600, hop = 5, combat = COMBAT_ENERGYDAMAGE, min = 400, max = 580, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY})
+	return BS.chain(cid, {hops = mem.rage and 10 or 8, radius = 1, delay = 600, hop = 5, combat = COMBAT_ENERGYDAMAGE, min = 175, max = 255, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY})
 end)
 
 def("Malgorath Legion Beams", function(cid, mem)
-	return BS.beam(cid, {arms = 2, steps = 12, width = 3, length = 12, interval = 420, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_ENERGYDAMAGE, min = 400, max = 580, effect = CONST_ME_ENERGYAREA})
+	return BS.beam(cid, {arms = 2, steps = 12, width = 3, length = 12, interval = 420, delay = 1000, reverse = math.random(2) == 1, combat = COMBAT_ENERGYDAMAGE, min = 175, max = 255, effect = CONST_ME_ENERGYAREA})
 end)
 
 def("Malgorath Doom Rain", function(cid, mem)
-	return BS.rain(cid, {count = mem.rage and 11 or 9, radius = 2, disc = true, spread = 2, delay = 1800, interval = 300, combat = COMBAT_ENERGYDAMAGE, min = 380, max = 560, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY,
-		linger = {ticks = 8, interval = 1000, min = 120, max = 180, effect = CONST_ME_ENERGYAREA}})
+	return BS.rain(cid, {count = mem.rage and 11 or 9, radius = 2, disc = true, spread = 2, delay = 1800, interval = 300, combat = COMBAT_ENERGYDAMAGE, min = 165, max = 245, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY,
+		linger = {ticks = 8, interval = 1000, min = 50, max = 80, effect = CONST_ME_ENERGYAREA}})
 end)
 
 def("Malgorath Binding Sigils", function(cid)
@@ -394,20 +394,20 @@ def("Malgorath Dual Allegiance", function(cid)
 end)
 
 def("Malgorath Hellforged Cores", function(cid, mem)
-	return BS.bombs(cid, {monster = "Hellforged Core", count = mem.rage and 4 or 3, time = 10000, radius = 5, combat = COMBAT_ENERGYDAMAGE, min = 700, max = 950, effect = CONST_ME_ENERGYAREA, heal = 5})
+	return BS.bombs(cid, {monster = "Hellforged Core", count = mem.rage and 4 or 3, time = 10000, radius = 5, combat = COMBAT_ENERGYDAMAGE, min = 305, max = 415, effect = CONST_ME_ENERGYAREA, heal = 5})
 end)
 
 def("Malgorath Phalanx Sectors", function(cid)
-	return BS.sectors(cid, {slices = 12, count = 6, radius = 12, delay = 1800, combat = COMBAT_ENERGYDAMAGE, min = 500, max = 700, effect = CONST_ME_ENERGYAREA, complement = true, gap = 1600, delay2 = 1300})
+	return BS.sectors(cid, {slices = 12, count = 6, radius = 12, delay = 1800, combat = COMBAT_ENERGYDAMAGE, min = 220, max = 305, effect = CONST_ME_ENERGYAREA, complement = true, gap = 1600, delay2 = 1300})
 end)
 
 def("Malgorath Hunter Drones", function(cid, mem)
-	return BS.seeker(cid, {count = mem.rage and 4 or 3, steps = 8, interval = 450, radius = 1, delay = 800, combat = COMBAT_ENERGYDAMAGE, min = 450, max = 650, effect = CONST_ME_ENERGYAREA,
+	return BS.seeker(cid, {count = mem.rage and 4 or 3, steps = 8, interval = 450, radius = 1, delay = 800, combat = COMBAT_ENERGYDAMAGE, min = 195, max = 285, effect = CONST_ME_ENERGYAREA,
 		stack = {extra = 100, max = 5, ms = 20000, name = "Overcharged"}})
 end)
 
 def("Malgorath Siege Gravity", function(cid)
-	return gravity(cid, 5, COMBAT_ENERGYDAMAGE, 600, 850, CONST_ME_ENERGYAREA, CONST_ANI_ENERGY)
+	return gravity(cid, 5, COMBAT_ENERGYDAMAGE, 260, 370, CONST_ME_ENERGYAREA, CONST_ANI_ENERGY)
 end)
 
 def("Malgorath Judgement", function(cid)
@@ -422,12 +422,12 @@ end)
 
 -- safe squares, then a chain of lightning, pie slices and the hunters
 def("Malgorath Final Verdict", function(cid)
-	BS.safeSpots(cid, {radius = 11, spots = 3, delay = 2800, combat = COMBAT_ENERGYDAMAGE, min = 800, max = 1100, effect = CONST_ME_ENERGYAREA})
+	BS.safeSpots(cid, {radius = 11, spots = 3, delay = 2800, combat = COMBAT_ENERGYDAMAGE, min = 350, max = 480, effect = CONST_ME_ENERGYAREA})
 	BS.later(cid, 3100, function()
-		BS.chain(cid, {hops = 8, radius = 1, delay = 600, hop = 5, combat = COMBAT_ENERGYDAMAGE, min = 450, max = 650, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY})
+		BS.chain(cid, {hops = 8, radius = 1, delay = 600, hop = 5, combat = COMBAT_ENERGYDAMAGE, min = 195, max = 285, effect = CONST_ME_ENERGYAREA, ani = CONST_ANI_ENERGY})
 	end)
 	BS.later(cid, 8200, function()
-		BS.sectors(cid, {slices = 12, count = 6, radius = 12, delay = 1600, combat = COMBAT_ENERGYDAMAGE, min = 600, max = 850, effect = CONST_ME_ENERGYAREA, complement = true, gap = 1400, delay2 = 1200})
+		BS.sectors(cid, {slices = 12, count = 6, radius = 12, delay = 1600, combat = COMBAT_ENERGYDAMAGE, min = 260, max = 370, effect = CONST_ME_ENERGYAREA, complement = true, gap = 1400, delay2 = 1200})
 	end)
 end)
 

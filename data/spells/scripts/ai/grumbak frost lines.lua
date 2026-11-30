@@ -37,7 +37,7 @@ function onCastSpell(cid, var)
 
 	Telegraph.strike{
 		caster = cid, tiles = Telegraph.merge(tiles), delay = delay, refresh = 1500,
-		combat = COMBAT_ICEDAMAGE, min = 60, max = 110, effect = CONST_ME_ICEAREA
+		combat = COMBAT_ICEDAMAGE, min = 30, max = 55, effect = CONST_ME_ICEAREA
 	}
 
 	return true

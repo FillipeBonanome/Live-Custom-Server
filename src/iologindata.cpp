@@ -1656,6 +1656,10 @@ bool IOLoginData::createCharacter(uint32_t accountId, std::string characterName,
 		return false;
 
 	Vocation* vocation = Vocations::getInstance()->getVocation(vocationId);
+	//secret vocations only exist for the accounts that unlocked their achievement
+	if(vocation && vocation->isSecret() && !g_achievements->has(accountId, vocation->getSecretAchievement()))
+		return false;
+
 	Vocation* rookVoc = Vocations::getInstance()->getVocation(0);
 
 	Town* town = Towns::getInstance()->getTown(townId);

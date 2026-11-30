@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <vocations>
+	<!-- SECRET VOCATIONS: add secret="achievement_id" (id of data/XML/achievements.xml) to a BASE vocation (id == fromvoc). The Account Manager
+	     only lists it and only accepts its name for accounts that unlocked that achievement (no hint for the others), and createCharacter refuses
+	     it too. Promotions of a secret vocation need no attribute (they come from the promotion, never from the Account Manager). See doc/sistemas/47-achievements.md. -->
 	<vocation id="0" name="None" description="none" needpremium="0" gaincap="5" gainhp="5" gainmana="5" gainhpticks="2" gainhpamount="1" gainmanaticks="2" gainmanaamount="1" manamultiplier="4.0" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="0" attackable="no">
 		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
 		<skill fist="1.5" club="2.0" sword="2.0" axe="2.0" distance="2.0" shielding="1.5" fishing="1.1" experience="1.0"/>
@@ -110,13 +113,13 @@
 	     its element (see data/lib/378-geomancer.lua). Club and shielding train fast. -->
 	<vocation id="19" name="Geomancer" description="a geomancer" needpremium="0" gaincap="22" gainhp="13" gainmana="12" gainhpticks="2" gainhpamount="5" gainmanaticks="2" gainmanaamount="4" manamultiplier="2.0" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="19">
 		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.2"/>
-		<skill fist="1.5" club="1.1" sword="4.0" axe="4.0" distance="4.0" shielding="1.5" fishing="1.1" experience="1.0"/>
+		<skill fist="1.5" club="1.1" sword="4.0" axe="4.0" distance="4.0" shielding="1.2" fishing="1.1" experience="1.0"/>
 	</vocation>
 
 	<!-- Colossus: promotion of the Geomancer (premium), also uses all the Geomancer spells -->
 	<vocation id="20" name="Colossus" description="a colossus" needpremium="1" gaincap="22" gainhp="13" gainmana="12" gainhpticks="2" gainhpamount="8" gainmanaticks="2" gainmanaamount="7" manamultiplier="2.0" attackspeed="2000" soulmax="200" gainsoulticks="15" fromvoc="19" lessloss="30">
 		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.2"/>
-		<skill fist="1.5" club="1.1" sword="4.0" axe="4.0" distance="4.0" shielding="1.5" fishing="1.1" experience="1.0"/>
+		<skill fist="1.5" club="1.1" sword="4.0" axe="4.0" distance="4.0" shielding="1.2" fishing="1.1" experience="1.0"/>
 	</vocation>
 
 	<!-- Blood Mage (secret): physical caster at range, the spells cost health. Magic level scales the damage. See doc/sistemas/50-blood-mage.md -->
