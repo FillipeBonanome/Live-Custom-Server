@@ -139,7 +139,11 @@ local PARABLES = {
 		["Elf"] = "There was a forest people, light as a leaf, whose arrow finds what the eye has not yet seen. They called them {Elf}.",
 		["Minotaur"] = "There was a people born of the labyrinths, wide of stride and hard of brow, who never retreated before a wall. They called them {Minotaur}.",
 		["Goblin"] = "There was a small people who find treasure where others see ashes, and whom fortune follows uncalled. They called them {Goblin}.",
-		["Lizard"] = "There was a people of the southern swamps, heirs of a forgotten kingdom, who drink the power of the very earth. They called them {Lizard}."
+		["Lizard"] = "There was a people of the southern swamps, heirs of a forgotten kingdom, who drink the power of the very earth. They called them {Lizard}.",
+		["Djinn"] = "There was a people of smokeless fire and frozen wind, who grant wishes and keep the price. They called them {Djinn}.",
+		["Quara"] = "There was a people of the lightless deep, who turn the drowning tide into blade and shield. They called them {Quara}.",
+		["Elemental"] = "There was a people not born but gathered, of flame, frost, lightning and stone given a will. They called them {Elemental}.",
+		["Ape"] = "There was a people of the jungle isles, strong of arm and quick of foot, who strike where the weakness hides. They called them {Ape}."
 	},
 	pt = {
 		["Human"] = "Houve um povo sem garra, sem escama e sem chifre, que nada tinha de seu e tudo aprendeu. Chamaram-no {Human}.",
@@ -149,7 +153,11 @@ local PARABLES = {
 		["Elf"] = "Houve um povo da floresta, leve como a folha, cuja flecha encontra o que o olho ainda nao viu. Chamaram-no {Elf}.",
 		["Minotaur"] = "Houve um povo nascido dos labirintos, de passo largo e fronte dura, que nunca recuou diante do muro. Chamaram-no {Minotaur}.",
 		["Goblin"] = "Houve um povo pequeno que acha tesouro onde outros veem cinzas, e que a sorte segue sem ser chamada. Chamaram-no {Goblin}.",
-		["Lizard"] = "Houve um povo dos pantanos do sul, herdeiro de um reino esquecido, que bebe o poder da propria terra. Chamaram-no {Lizard}."
+		["Lizard"] = "Houve um povo dos pantanos do sul, herdeiro de um reino esquecido, que bebe o poder da propria terra. Chamaram-no {Lizard}.",
+		["Djinn"] = "Houve um povo de fogo sem fumaca e vento gelado, que concede desejos e cobra o preco. Chamaram-no {Djinn}.",
+		["Quara"] = "Houve um povo do abismo sem luz, que faz da mare que afoga lamina e escudo. Chamaram-no {Quara}.",
+		["Elemental"] = "Houve um povo nao nascido mas reunido, de chama, gelo, raio e pedra a quem foi dada vontade. Chamaram-no {Elemental}.",
+		["Ape"] = "Houve um povo das ilhas da selva, de braco forte e pe ligeiro, que fere onde a fraqueza se esconde. Chamaram-no {Ape}."
 	}
 }
 
@@ -172,8 +180,8 @@ end
 
 local function sayRaces(cid)
 	local names = {}
-	for _, race in ipairs(RACES) do
-		table.insert(names, "{" .. race.name .. "}")
+	for _, entry in ipairs(getAvailableRaces(cid)) do -- secret races only for who unlocked them
+		table.insert(names, "{" .. entry.race.name .. "}")
 	end
 
 	npcHandler:say((text(cid, TEXTS.lineagesList):gsub("LIST", function() return table.concat(names, ", ") end)), cid)
@@ -266,7 +274,7 @@ local function creatureSayCallback(cid, type, msg)
 		return true
 	end
 
-	local index, race = getRaceByName(msg)
+	local index, race = getRaceByName(msg, cid)
 	if(index) then
 		local parables = PARABLES[Language.list[Language.get(cid)].key] or PARABLES.en
 		choices[cid] = index

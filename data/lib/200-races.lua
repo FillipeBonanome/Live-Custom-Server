@@ -8,6 +8,11 @@ RACE_CONDITION_SUBID = 8200
 RACE_DEFAULT_OUTFIT = 294 -- Wisp
 RACE_COOLDOWN_STORAGE = 52201 -- os.time() of the last race change made at Magister Cassian Vael (race NPC)
 
+-- SECRET RACES: a race with the field achievement = "achievement_id" (data/XML/achievements.xml) is secret. It only exists for
+-- the accounts that unlocked that achievement: the Guardian of Origins and Magister Cassian Vael neither list it nor
+-- recognize its name for anybody else (they answer as for any unknown word), and no hint is given. The field is optional.
+-- Example (put it in the RACES table below, with a lore in RACE_LORE and a parable in data/npc/scripts/tutorial.lua):
+--   {name = "Drake", achievement = "drake_blood", outfits = {...}, bonus = {...}},
 RACES = {
 	{name = "Human", outfits = {128, 129, 130, 131, 132, 133, 134, 143, 144, 145, 146, 151, 152, 153, 154, 251, 268, 273, 278, 289, 325, 335, 367},
 		bonus = {[CONDITION_PARAM_EXPERIENCE] = 5, [CONDITION_PARAM_LOOT] = 3, [CONDITION_PARAM_COOLDOWNREDUCTION] = 3}},
@@ -24,7 +29,16 @@ RACES = {
 	{name = "Goblin", outfits = {61, 296, 297},
 		bonus = {[CONDITION_PARAM_LOOT] = 10, [CONDITION_PARAM_DODGE] = 3, [CONDITION_PARAM_EXPERIENCE] = 2}},
 	{name = "Lizard", outfits = {113, 114, 115, 334, 337, 338, 339, 340, 343, 344, 345, 357, 362},
-		bonus = {[CONDITION_PARAM_ELEMENTAL_AMP_EARTH] = 10, [CONDITION_PARAM_PENETRATION_EARTH] = 5, [CONDITION_PARAM_STAT_MAXMANA] = 100}}
+		bonus = {[CONDITION_PARAM_ELEMENTAL_AMP_EARTH] = 10, [CONDITION_PARAM_PENETRATION_EARTH] = 5, [CONDITION_PARAM_STAT_MAXMANA] = 100}},
+	-- secret races (unlocked by achievement)
+	{name = "Djinn", achievement = "djinn_pact", outfits = {51, 80, 103, 104},
+		bonus = {[CONDITION_PARAM_STAT_MAXMANA] = 200, [CONDITION_PARAM_ELEMENTAL_AMP_FIRE] = 8, [CONDITION_PARAM_ELEMENTAL_AMP_ICE] = 8, [CONDITION_PARAM_COOLDOWNREDUCTION] = 5}},
+	{name = "Quara", achievement = "quara_depths", outfits = {20, 46, 47, 72, 77},
+		bonus = {[CONDITION_PARAM_ELEMENTAL_AMP_DROWN] = 10, [CONDITION_PARAM_PENETRATION_DROWN] = 5, [CONDITION_PARAM_ABSORB_DROWN] = 15, [CONDITION_PARAM_STAT_MAXHEALTH] = 100}},
+	{name = "Elemental", achievement = "elemental_core", outfits = {11, 49, 242, 243, 261, 285, 286, 290, 293, 301},
+		bonus = {[CONDITION_PARAM_ABSORB_FIRE] = 5, [CONDITION_PARAM_ABSORB_ICE] = 5, [CONDITION_PARAM_ABSORB_ENERGY] = 5, [CONDITION_PARAM_ABSORB_EARTH] = 5, [CONDITION_PARAM_STAT_MAXMANA] = 100}},
+	{name = "Ape", achievement = "ape_wild", outfits = {116, 117, 118},
+		bonus = {[CONDITION_PARAM_SKILL_MELEE] = 4, [CONDITION_PARAM_DODGE] = 4, [CONDITION_PARAM_STAT_MAXHEALTH] = 100, [CONDITION_PARAM_CRITICALCHANCE] = 3}}
 }
 
 -- Lore of each race, shown by Magister Cassian Vael before the player confirms the choice (the bonuses are listed below it)
@@ -36,7 +50,11 @@ RACE_LORE = {
 	["Elf"] = "Graceful keepers of the ancient forests, the elves are swift, keen of eye and nearly impossible to strike. Their arrows rarely miss and their feet barely touch the ground.",
 	["Minotaur"] = "Tall, broad and tireless, the minotaurs descend from the labyrinths of the old kingdoms. Their hides turn blades and their horns have broken more than a few shields. Power, plainly spoken.",
 	["Goblin"] = "Small, quick and endlessly resourceful, goblins find treasure where others see rubbish. They are slippery in battle and fortune seems to follow them, or perhaps they simply never leave anything behind.",
-	["Lizard"] = "Hardened by the swamps and ancient temples of the south, the lizard folk are heirs of a forgotten empire. They command the energies of the earth and have a deep well of magical reserves."
+	["Lizard"] = "Hardened by the swamps and ancient temples of the south, the lizard folk are heirs of a forgotten empire. They command the energies of the earth and have a deep well of magical reserves.",
+	["Djinn"] = "Born of smokeless fire and frozen wind, the djinn are bound by pacts older than kingdoms. Efreet and Marid, flame and frost, they bend both to their will and answer wishes at a price. Their magic runs deep and their spells return to them swiftly.",
+	["Quara"] = "Dwellers of the lightless trenches, the quara hunt where the sea is blackest. They turn the drowning tide into a weapon and a shield alike, and the deep itself seems to carry their blows.",
+	["Elemental"] = "Not born but gathered: fire, ice, lightning and stone given a will of their own. The elementals shrug off the raw forces of the world, for they are made of them, and carry a core of pure magical energy.",
+	["Ape"] = "Strong-armed and quick of foot, the apes of the jungle isles live by instinct. They swing, dodge and strike with a ferocity no armor teaches, and a sharp-eyed ape finds the weak spot every time."
 }
 
 -- how each bonus is described to the player
@@ -58,7 +76,16 @@ RACE_BONUS_TEXT = {
 	[CONDITION_PARAM_ELEMENTAL_AMP_DEATH] = "+%d%% death damage",
 	[CONDITION_PARAM_PENETRATION_DEATH] = "+%d%% death penetration",
 	[CONDITION_PARAM_ELEMENTAL_AMP_EARTH] = "+%d%% earth damage",
-	[CONDITION_PARAM_PENETRATION_EARTH] = "+%d%% earth penetration"
+	[CONDITION_PARAM_PENETRATION_EARTH] = "+%d%% earth penetration",
+	[CONDITION_PARAM_ELEMENTAL_AMP_FIRE] = "+%d%% fire damage",
+	[CONDITION_PARAM_ELEMENTAL_AMP_ICE] = "+%d%% ice damage",
+	[CONDITION_PARAM_ELEMENTAL_AMP_DROWN] = "+%d%% drown damage",
+	[CONDITION_PARAM_PENETRATION_DROWN] = "+%d%% drown penetration",
+	[CONDITION_PARAM_ABSORB_DROWN] = "+%d%% drown absorption",
+	[CONDITION_PARAM_ABSORB_FIRE] = "+%d%% fire absorption",
+	[CONDITION_PARAM_ABSORB_ICE] = "+%d%% ice absorption",
+	[CONDITION_PARAM_ABSORB_ENERGY] = "+%d%% energy absorption",
+	[CONDITION_PARAM_ABSORB_EARTH] = "+%d%% earth absorption"
 }
 
 -- text of the dialog with the lore, the bonuses and the outfits of the race
@@ -80,10 +107,28 @@ function getRaceDescription(raceIndex)
 		nl .. nl .. "Choosing this race removes all your current outfits and gives you the " .. #race.outfits .. " outfits of the " .. race.name .. "s."
 end
 
-function getRaceByName(name)
+-- true when the player may choose the race (every race that is not secret, or whose achievement the account has)
+function isRaceAvailable(cid, race)
+	return not race.achievement or hasPlayerAchievement(cid, race.achievement)
+end
+
+-- the races the player may choose, in order: {index, race} (cid nil = every race, for gods)
+function getAvailableRaces(cid)
+	local list = {}
+	for index, race in ipairs(RACES) do
+		if(not cid or isRaceAvailable(cid, race)) then
+			table.insert(list, {index = index, race = race})
+		end
+	end
+
+	return list
+end
+
+-- race by name. With cid, a secret race the player has not unlocked is not found (as if it did not exist)
+function getRaceByName(name, cid)
 	name = tostring(name):trim():lower()
 	for index, race in ipairs(RACES) do
-		if(race.name:lower() == name) then
+		if(race.name:lower() == name and (not cid or isRaceAvailable(cid, race))) then
 			return index, race
 		end
 	end

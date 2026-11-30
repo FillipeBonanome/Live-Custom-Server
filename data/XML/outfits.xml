@@ -266,4 +266,78 @@
 		<list gender="1" lookType="367" name="Wayfarer"/>
 	</outfit>
 
+	<!-- Djinn (secret) -->
+	<outfit id="51" default="no">
+		<list gender="0-3" lookType="51" name="Djinn 51"/>
+	</outfit>
+	<outfit id="80" default="no">
+		<list gender="0-3" lookType="80" name="Djinn 80"/>
+	</outfit>
+	<outfit id="103" default="no">
+		<list gender="0-3" lookType="103" name="Djinn 103"/>
+	</outfit>
+	<outfit id="104" default="no">
+		<list gender="0-3" lookType="104" name="Djinn 104"/>
+	</outfit>
+
+	<!-- Quara (secret) -->
+	<outfit id="20" default="no">
+		<list gender="0-3" lookType="20" name="Quara 20"/>
+	</outfit>
+	<outfit id="46" default="no">
+		<list gender="0-3" lookType="46" name="Quara 46"/>
+	</outfit>
+	<outfit id="47" default="no">
+		<list gender="0-3" lookType="47" name="Quara 47"/>
+	</outfit>
+	<outfit id="72" default="no">
+		<list gender="0-3" lookType="72" name="Quara 72"/>
+	</outfit>
+	<outfit id="77" default="no">
+		<list gender="0-3" lookType="77" name="Quara 77"/>
+	</outfit>
+
+	<!-- Elemental (secret) -->
+	<outfit id="11" default="no">
+		<list gender="0-3" lookType="11" name="Elemental 11"/>
+	</outfit>
+	<outfit id="49" default="no">
+		<list gender="0-3" lookType="49" name="Elemental 49"/>
+	</outfit>
+	<outfit id="242" default="no">
+		<list gender="0-3" lookType="242" name="Elemental 242"/>
+	</outfit>
+	<outfit id="243" default="no">
+		<list gender="0-3" lookType="243" name="Elemental 243"/>
+	</outfit>
+	<outfit id="261" default="no">
+		<list gender="0-3" lookType="261" name="Elemental 261"/>
+	</outfit>
+	<outfit id="285" default="no">
+		<list gender="0-3" lookType="285" name="Elemental 285"/>
+	</outfit>
+	<outfit id="286" default="no">
+		<list gender="0-3" lookType="286" name="Elemental 286"/>
+	</outfit>
+	<outfit id="290" default="no">
+		<list gender="0-3" lookType="290" name="Elemental 290"/>
+	</outfit>
+	<outfit id="293" default="no">
+		<list gender="0-3" lookType="293" name="Elemental 293"/>
+	</outfit>
+	<outfit id="301" default="no">
+		<list gender="0-3" lookType="301" name="Elemental 301"/>
+	</outfit>
+
+	<!-- Ape (secret) -->
+	<outfit id="116" default="no">
+		<list gender="0-3" lookType="116" name="Ape 116"/>
+	</outfit>
+	<outfit id="117" default="no">
+		<list gender="0-3" lookType="117" name="Ape 117"/>
+	</outfit>
+	<outfit id="118" default="no">
+		<list gender="0-3" lookType="118" name="Ape 118"/>
+	</outfit>
+
 </outfits>
