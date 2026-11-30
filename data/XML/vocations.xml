@@ -145,4 +145,16 @@
 		<formula meleeDamage="1.1" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
 		<skill fist="1.5" club="4.0" sword="1.1" axe="4.0" distance="4.0" shielding="1.1" fishing="1.1" experience="1.0"/>
 	</vocation>
+
+	<!-- Hydromancer (secret): water control support. Only class with drown damage; pushes/pulls/moves enemies, exhausts spell groups, stacks Drowning and heals allies lightly. See doc/sistemas/52-hydromancer.md -->
+	<vocation id="25" name="Hydromancer" secret="sea_serpent_pact" description="a hydromancer" needpremium="0" gaincap="10" gainhp="5" gainmana="30" gainhpticks="2" gainhpamount="3" gainmanaticks="2" gainmanaamount="6" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="25">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
+		<skill fist="1.5" club="1.8" sword="1.8" axe="1.8" distance="1.8" shielding="1.5" fishing="1.1" experience="1.0"/>
+	</vocation>
+
+	<!-- Tidecaller: promotion of the Hydromancer (premium), also uses all the Hydromancer spells -->
+	<vocation id="26" name="Tidecaller" needpremium="1" description="a tidecaller" gaincap="10" gainhp="5" gainmana="30" gainhpticks="2" gainhpamount="5" gainmanaticks="2" gainmanaamount="10" manamultiplier="1.1" attackspeed="2000" soulmax="200" gainsoulticks="15" fromvoc="25" lessloss="30">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
+		<skill fist="1.5" club="1.8" sword="1.8" axe="1.8" distance="1.8" shielding="1.5" fishing="1.1" experience="1.0"/>
+	</vocation>
 </vocations>

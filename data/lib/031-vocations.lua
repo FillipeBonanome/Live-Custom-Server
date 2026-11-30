@@ -46,6 +46,10 @@ function isDragonKnight(cid)
 	return isInArray({23, 24}, getPlayerVocation(cid))
 end
 
+function isHydromancer(cid)
+	return isInArray({25, 26}, getPlayerVocation(cid))
+end
+
 function isRookie(cid)
 	return isInArray({0}, getPlayerVocation(cid))
 end

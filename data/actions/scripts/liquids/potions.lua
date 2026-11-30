@@ -20,8 +20,8 @@ local POTIONS = {
 	[8473] = {empty = 7635, splash = 2, health = {650, 900}, level = 130, vocations = {4, 8, 15, 16}, vocStr = "knights and berserkers"}, -- ultimate health potion
 
 	[7620] = {empty = 7636, splash = 7, mana = {70, 130}}, -- mana potion
-	[7589] = {empty = 7634, splash = 7, mana = {110, 190}, level = 50, vocations = {1, 2, 3, 5, 6, 7}, vocStr = "sorcerers, druids and paladins"}, -- strong mana potion
-	[7590] = {empty = 7635, splash = 7, mana = {300, 450}, level = 80, vocations = {1, 2, 5, 6}, vocStr = "sorcerers and druids"}, -- great mana potion
+	[7589] = {empty = 7634, splash = 7, mana = {110, 190}, level = 50, vocations = {1, 2, 3, 5, 6, 7, 25, 26}, vocStr = "sorcerers, druids, paladins and hydromancers"}, -- strong mana potion
+	[7590] = {empty = 7635, splash = 7, mana = {300, 450}, level = 80, vocations = {1, 2, 5, 6, 25, 26}, vocStr = "sorcerers, druids and hydromancers"}, -- great mana potion
 
 	[8472] = {empty = 7635, splash = 3, health = {350, 450}, mana = {240, 320}, level = 80, vocations = {3, 7, 13, 14, 17, 18}, vocStr = "paladins, assassins and archers"} -- great spirit potion
 }

@@ -132,6 +132,18 @@ firstItems[23] =
 2643
 }
 
+-- Hydromancer: wand of vortex
+firstItems[25] =
+{
+2173,
+2511,
+2190,
+2124,
+2460,
+2478,
+2643
+}
+
 -- promoted vocations use the list of their base vocation (and unknown ones fall back to none)
 local function getFirstItems(cid)
 local voc = getPlayerVocation(cid)

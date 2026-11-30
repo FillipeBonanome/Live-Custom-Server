@@ -1305,4 +1305,65 @@
 		<vocation id="23"/>
 		<vocation id="24"/>
 	</instant>
+	<!-- Hydromancer (vocation 25) and Tidecaller (26): spell ids 304 to 318. Scripts in data/spells/scripts/hydromancer (lib data/lib/383-hydromancer.lua). Design: doc/sistemas/52-hydromancer.md -->
+	<instant name="Tidal Lash" spellid="304" group="attack" cooldown="2000" groupcooldown="2000" words="exori aqua" lvl="8" mana="10" prem="0" range="5" needtarget="1" blockwalls="1" needlearn="0" event="script" value="hydromancer/tidal lash.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Soothing Tide" spellid="305" group="healing" cooldown="2000" groupcooldown="1000" words="exura aqua" lvl="8" mana="25" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hydromancer/soothing tide.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Tidal Shove" spellid="306" group="support" cooldown="6000" groupcooldown="1000" words="exani aqua" lvl="10" mana="30" prem="0" range="5" needtarget="1" blockwalls="1" needlearn="0" event="script" value="hydromancer/tidal shove.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Drag Down" spellid="307" group="support" cooldown="8000" groupcooldown="1000" words="exani gran aqua" lvl="15" mana="40" prem="0" range="8" needtarget="1" blockwalls="1" needlearn="0" event="script" value="hydromancer/drag down.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Undertow Wave" spellid="308" group="attack" cooldown="6000" groupcooldown="2000" words="exevo aqua" lvl="20" mana="50" prem="0" direction="1" needlearn="0" event="script" value="hydromancer/undertow wave.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Ebb and Flow" spellid="309" group="support" cooldown="12000" groupcooldown="1000" words="exani tio aqua" lvl="25" mana="60" prem="0" range="5" needtarget="1" aggressive="0" blockwalls="1" needlearn="0" event="script" value="hydromancer/ebb and flow.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Crashing Surge" spellid="310" group="attack" cooldown="10000" groupcooldown="2000" words="exori gran aqua" lvl="28" mana="70" prem="0" direction="1" needlearn="0" event="script" value="hydromancer/crashing surge.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Silencing Brine" spellid="311" group="support" cooldown="15000" groupcooldown="1000" words="exana aqua" lvl="30" mana="80" prem="0" range="5" needtarget="1" blockwalls="1" needlearn="0" event="script" value="hydromancer/silencing brine.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Riptide Burst" spellid="312" group="attack" cooldown="8000" groupcooldown="2000" words="exori mas aqua" lvl="35" mana="90" prem="0" range="5" needtarget="1" blockwalls="1" needlearn="0" event="script" value="hydromancer/riptide burst.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Healing Rain" spellid="313" group="healing" cooldown="10000" groupcooldown="1000" words="exura mas aqua" lvl="38" mana="120" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hydromancer/healing rain.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Current Rush" spellid="314" group="support" cooldown="15000" groupcooldown="1000" words="utani gran aqua" lvl="40" mana="100" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hydromancer/current rush.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Maelstrom" spellid="315" group="attack" cooldown="20000" groupcooldown="2000" words="exevo mas aqua" lvl="45" mana="200" prem="0" range="6" needtarget="1" blockwalls="1" needlearn="0" event="script" value="hydromancer/maelstrom.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Tide Veil" spellid="316" group="support" cooldown="25000" groupcooldown="1000" words="utamo aqua" lvl="55" mana="150" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hydromancer/tide veil.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Waterlogged" spellid="317" group="support" cooldown="25000" groupcooldown="1000" words="exana mas aqua" lvl="50" mana="200" prem="0" selftarget="1" needlearn="0" event="script" value="hydromancer/waterlogged.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
+	<instant name="Abyssal Torrent" spellid="318" group="special" cooldown="20000" groupcooldown="2000" words="exevo gran mas aqua" lvl="60" mana="300" prem="0" range="5" needtarget="1" blockwalls="1" needlearn="0" event="script" value="hydromancer/abyssal torrent.lua">
+		<vocation id="25"/>
+		<vocation id="26"/>
+	</instant>
 </spells>

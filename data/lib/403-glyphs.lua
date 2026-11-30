@@ -23,7 +23,7 @@
 -- The ORDER of Glyphs.spells defines the storage of each spell (glyphStorageBase + position): never reorder, add at the end.
 
 Glyphs = {
-	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight (promotions follow)
+	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23, 25} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight, 25 = hydromancer (promotions follow)
 }
 
 -- name, key (script in data/spells/scripts, no extension), level (lvl in spells.xml), the glyphs and vocation (base vocation that
@@ -1725,6 +1725,157 @@ Glyphs.spells = {
 		B = {name = "Dragon's Wrath", description = "The pulses deal 45% more damage.",
 			descriptionPt = "Os pulsos causam 45% a mais de dano.",
 			wrath = {damage = 1.45}}
+	}},
+	-- --- Hydromancer (vocation 25; the Tidecaller uses them too). Each spell has two glyphs with DIFFERENT purposes. Spell scripts: data/spells/scripts/hydromancer/* ---
+	{name = "Tidal Lash", key = "hydromancer/tidal lash", level = 8, vocation = 25, glyphs = {
+		-- damage and stacks
+		A = {name = "Riptide Lash", description = "+25% damage; against a target that already has 2 or more stacks of Drowning, +1 extra stack.",
+			descriptionPt = "+25% de dano; contra um alvo que ja tem 2 ou mais cargas de afogamento, +1 carga extra.",
+			lash = {damage = 1.25, from = 2, extra = 1}},
+		-- resource
+		B = {name = "Mana Tide", description = "Half of the mana of the spell comes back.",
+			descriptionPt = "Metade da mana da magia volta.",
+			tide = {percent = 50}}
+	}},
+	{name = "Soothing Tide", key = "hydromancer/soothing tide", level = 8, vocation = 25, glyphs = {
+		-- emergency
+		A = {name = "Lifeline", description = "+30% heal on a target below 50% health.",
+			descriptionPt = "+30% de cura em um alvo abaixo de 50% de vida.",
+			lifeline = {percent = 50, heal = 1.3}},
+		-- support
+		B = {name = "Shared Tide", description = "When you heal an ally, you also heal yourself for 50% of it.",
+			descriptionPt = "Quando voce cura um aliado, tambem cura a si mesmo em 50% do valor.",
+			shared = {self = 0.5}}
+	}},
+	{name = "Tidal Shove", key = "hydromancer/tidal shove", level = 10, vocation = 25, glyphs = {
+		-- distance
+		A = {name = "Strong Tide", description = "The wave pushes 4 sqm instead of 3.",
+			descriptionPt = "A onda empurra 4 sqm em vez de 3.",
+			strong = {sqm = 4}},
+		-- area
+		B = {name = "Splash Wave", description = "The enemies next to the target are pushed 1 sqm away from you too.",
+			descriptionPt = "Os inimigos ao lado do alvo tambem sao empurrados 1 sqm para longe de voce.",
+			splash = {sqm = 1}}
+	}},
+	{name = "Drag Down", key = "hydromancer/drag down", level = 15, vocation = 25, glyphs = {
+		-- control
+		A = {name = "Heavy Drag", description = "The target dragged is slowed by 30% for 3s.",
+			descriptionPt = "O alvo puxado fica 30% mais lento por 3s.",
+			heavy = {slow = 0.3, ms = 3000}},
+		-- reach
+		B = {name = "Long Current", description = "The range goes from 6 to 8 sqm.",
+			descriptionPt = "O alcance vai de 6 para 8 sqm.",
+			long = {range = 8, sqm = 7}}
+	}},
+	{name = "Undertow Wave", key = "hydromancer/undertow wave", level = 20, vocation = 25, glyphs = {
+		-- area
+		A = {name = "Deep Current", description = "The cone reaches 6 sqm instead of 4.",
+			descriptionPt = "O cone alcanca 6 sqm em vez de 4.",
+			deep = {length = 6}},
+		-- stacks
+		B = {name = "Double Drown", description = "Each enemy gets 2 stacks of Drowning instead of 1.",
+			descriptionPt = "Cada inimigo recebe 2 cargas de afogamento em vez de 1.",
+			double = {stacks = 2}}
+	}},
+	{name = "Ebb and Flow", key = "hydromancer/ebb and flow", level = 25, vocation = 25, glyphs = {
+		-- support
+		A = {name = "Rising Tide", description = "The ally you swap with is hasted for 3s.",
+			descriptionPt = "O aliado com quem voce troca de lugar ganha haste por 3s.",
+			rising = {ms = 3000}},
+		-- control
+		B = {name = "Undertow Snare", description = "The enemy you swap with is slowed by 30% for 3s.",
+			descriptionPt = "O inimigo com quem voce troca de lugar fica 30% mais lento por 3s.",
+			snare = {slow = 0.3, ms = 3000}}
+	}},
+	{name = "Crashing Surge", key = "hydromancer/crashing surge", level = 28, vocation = 25, glyphs = {
+		-- control
+		A = {name = "Mighty Surge", description = "The enemies are pushed 3 sqm instead of 2.",
+			descriptionPt = "Os inimigos sao empurrados 3 sqm em vez de 2.",
+			mighty = {push = 3}},
+		-- reach
+		B = {name = "Long Surge", description = "The wave runs 8 sqm instead of 6.",
+			descriptionPt = "A onda corre 8 sqm em vez de 6.",
+			long = {length = 8}}
+	}},
+	{name = "Silencing Brine", key = "hydromancer/silencing brine", level = 30, vocation = 25, glyphs = {
+		-- duration
+		A = {name = "Lingering Brine", description = "The exhaust or the slow lasts 2s longer.",
+			descriptionPt = "O exhaust ou a lentidao dura 2s a mais.",
+			linger = {ms = 2000}},
+		-- reach of the exhaust
+		B = {name = "Deep Brine", description = "Exhausts all the spell groups of a player; a monster is slowed by 70% instead of 50%.",
+			descriptionPt = "Exausta todos os grupos de magia de um jogador; um monstro fica 70% mais lento em vez de 50%.",
+			deep = {slow = 0.7}}
+	}},
+	{name = "Riptide Burst", key = "hydromancer/riptide burst", level = 35, vocation = 25, glyphs = {
+		-- area
+		A = {name = "Wide Burst", description = "The burst covers 5x5 around the target instead of 3x3.",
+			descriptionPt = "A explosao cobre 5x5 ao redor do alvo em vez de 3x3.",
+			wide = {radius = 2}},
+		-- damage with stacks
+		B = {name = "Heavy Burst", description = "+40% damage for each stack of Drowning instead of +25%.",
+			descriptionPt = "+40% de dano por carga de afogamento em vez de +25%.",
+			heavy = {perStack = 0.4}}
+	}},
+	{name = "Healing Rain", key = "hydromancer/healing rain", level = 38, vocation = 25, glyphs = {
+		-- area
+		A = {name = "Great Rain", description = "The rain reaches 6 sqm instead of 4.",
+			descriptionPt = "A chuva alcanca 6 sqm em vez de 4.",
+			great = {radius = 6}},
+		-- sustain
+		B = {name = "Gentle Rain", description = "The heal comes in 3 ticks (the same total) and the healed take 10% less drown damage for 4s.",
+			descriptionPt = "A cura vem em 3 ticks (o mesmo total) e os curados recebem 10% menos dano drown por 4s.",
+			gentle = {ticks = 3, absorb = 10, duration = 4000}}
+	}},
+	{name = "Current Rush", key = "hydromancer/current rush", level = 40, vocation = 25, glyphs = {
+		-- speed
+		A = {name = "Long Haste", description = "The haste lasts 5s instead of 3s.",
+			descriptionPt = "A haste dura 5s em vez de 3s.",
+			haste = {ms = 5000}},
+		-- support
+		B = {name = "Healing Wake", description = "You leave a wake where you were: for 4s it heals the allies within 1 sqm of it.",
+			descriptionPt = "Voce deixa uma esteira onde estava: por 4s ela cura os aliados a ate 1 sqm.",
+			wake = {ticks = 4, radius = 1, heal = {0.3, 0.5}}}
+	}},
+	{name = "Maelstrom", key = "hydromancer/maelstrom", level = 45, vocation = 25, glyphs = {
+		-- duration
+		A = {name = "Long Vortex", description = "The whirlpool lasts 6s instead of 4s.",
+			descriptionPt = "O redemoinho dura 6s em vez de 4s.",
+			long = {ticks = 6}},
+		-- control
+		B = {name = "Crushing Vortex", description = "It pulls the enemies 2 sqm per second instead of 1.",
+			descriptionPt = "Puxa os inimigos 2 sqm por segundo em vez de 1.",
+			crush = {sqm = 2}}
+	}},
+	{name = "Waterlogged", key = "hydromancer/waterlogged", level = 50, vocation = 25, glyphs = {
+		-- area
+		A = {name = "Vast Flood", description = "The wave reaches 5 sqm instead of 3.",
+			descriptionPt = "A onda alcanca 5 sqm em vez de 3.",
+			vast = {radius = 5}},
+		-- support
+		B = {name = "Cleansing Flood", description = "It also cleanses you and the allies within 3 sqm of every harmful condition.",
+			descriptionPt = "Tambem limpa voce e os aliados a ate 3 sqm de toda condicao ruim.",
+			cleanse = {radius = 3}}
+	}},
+	{name = "Tide Veil", key = "hydromancer/tide veil", level = 55, vocation = 25, glyphs = {
+		-- protection
+		A = {name = "Deep Veil", description = "The veil blocks 25% instead of 15%.",
+			descriptionPt = "O veu bloqueia 25% em vez de 15%.",
+			deep = {percent = 25}},
+		-- cleanse
+		B = {name = "Purifying Veil", description = "Casting it also cleanses you and the allies of every harmful condition.",
+			descriptionPt = "Lancar a magia tambem limpa voce e os aliados de toda condicao ruim.",
+			purify = {}}
+	}},
+	{name = "Abyssal Torrent", key = "hydromancer/abyssal torrent", level = 60, vocation = 25, glyphs = {
+		-- damage
+		A = {name = "Crushing Depths", description = "+35% damage.",
+			descriptionPt = "+35% de dano.",
+			crush = {damage = 1.35}},
+		-- stacks
+		B = {name = "Lingering Depths", description = "Half of the stacks of Drowning stay on the enemy.",
+			descriptionPt = "Metade das cargas de afogamento permanece no inimigo.",
+			linger = {keep = 0.5}}
 	}}
 }
 
@@ -1771,7 +1922,7 @@ function Glyphs.spentPoints(cid)
 	return math.max(0, getPlayerStorageValue(cid, base()))
 end
 
--- points given by the staff command /glyph (tests): storage glyphStorageBase + 200 (the spells use +1 to +170; it was +99 before the berserker)
+-- points given by the staff command /glyph (tests): storage glyphStorageBase + 200 (the spells use +1 to +185; it was +99 before the berserker)
 function Glyphs.bonusPoints(cid)
 	return math.max(0, getPlayerStorageValue(cid, base() + 200))
 end

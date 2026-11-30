@@ -3,21 +3,25 @@
 	<!-- Rods -->
 	<wand id="2182" level="7" mana="2" type="earth" event="function" value="default"> <!-- Snakebite Rod -->
 		<vocation id="2"/>
+		<vocation id="25"/>
 	</wand>
 	<wand id="2186" level="13" mana="3" type="ice" event="function" value="default"> <!-- Moonlight Rod -->
 		<vocation id="2"/>
+		<vocation id="25"/>
 	</wand>
 	<wand id="2185" level="19" mana="5" type="death" event="function" value="default"> <!-- Necrotic Rod -->
 		<vocation id="2"/>
 	</wand>
 	<wand id="8911" level="22" mana="5" type="ice" event="function" value="default"> <!-- Northwind Rod -->
 		<vocation id="2"/>
+		<vocation id="25"/>
 	</wand>
 	<wand id="2181" level="26" mana="8" type="earth" event="function" value="default"> <!-- Terra Rod -->
 		<vocation id="2"/>
 	</wand>
 	<wand id="2183" level="33" mana="13" type="ice" event="function" value="default"> <!-- Hailstorm Rod -->
 		<vocation id="2"/>
+		<vocation id="25"/>
 	</wand>
 	<wand id="8912" level="37" mana="13" type="earth" event="function" value="default"> <!-- Springsprout Rod -->
 		<vocation id="2"/>
