@@ -36,7 +36,6 @@
     <element energyPercent="20"/>
     <element earthPercent="20"/>
     <element firePercent="10"/>
-    <element drownPercent="100"/>
     <element icePercent="20"/>
     <element holyPercent="20"/>
   </elements>

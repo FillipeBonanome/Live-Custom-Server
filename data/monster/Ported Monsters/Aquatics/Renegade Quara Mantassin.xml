@@ -30,7 +30,6 @@
     <element energyPercent="-25"/>
     <element earthPercent="-10"/>
     <element firePercent="100"/>
-    <element drownPercent="100"/>
     <element icePercent="100"/>
   </elements>
   <immunities>

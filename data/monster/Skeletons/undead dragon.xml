@@ -63,7 +63,6 @@
     <immunity death="1"/>
     <immunity earth="1"/>
     <immunity fire="1"/>
-    <immunity drown="1"/>
     <immunity lifedrain="1"/>
     <immunity paralyze="1"/>
     <immunity invisible="1"/>

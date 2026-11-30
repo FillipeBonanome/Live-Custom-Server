@@ -15034,6 +15034,7 @@
 		<monster name="Sea Serpent" x="5" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="627" centery="539" centerz="10" radius="12">
+		<npc name="Aquorith the Tidebinder" x="-4" y="8" z="10" spawntime="61" direction="2" />
 		<monster name="Sea Serpent" x="6" y="9" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="640" centery="539" centerz="10" radius="12" />

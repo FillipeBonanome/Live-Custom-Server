@@ -36,7 +36,7 @@ Suporte de **controle** de água. É a **única** vocação com dano **drown** (
 | 315 | Maelstrom | `exevo mas aqua` | 45 | 200 | Redemoinho 4 s (raio 2): puxa 1 sqm por segundo, dano baixo, +1 carga por tick |
 | 317 | Waterlogged | `exana mas aqua` | 50 | 200 | Raio 3: exhaust de todos os grupos 3 s (monstro: lentidão 60%) |
 | 316 | Tide Veil | `utamo aqua` | 55 | 150 | -15% de dano drown e gelo em você e na party por 8 s |
-| 318 | Abyssal Torrent | `exevo gran mas aqua` | 60 | 300 | 3x3 no alvo: dano alto, +60% por carga, gasta as cargas |
+| 318 | Abyssal Torrent | `exevo gran mas aqua` | 60 | 300 | Círculo (raio 4, 69 sqm) no alvo por 4,8 s: 1º golpe com +60% por carga (gasta as cargas), depois 8 ticks de dano a cada 0,6 s puxando 1 sqm para o centro; espiral de SMALLICE de fora para dentro |
 
 (Tabela por nível; ids em `spells.xml`.)
 
