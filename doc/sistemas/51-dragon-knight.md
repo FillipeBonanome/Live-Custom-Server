@@ -46,7 +46,7 @@ Toda cura do Dragon Knight é **HoT**: ticks de 1s, total maior que a cura insta
 Barra mostrada num buff (`!buffs`). Sobe: +2 por ataque básico, +5 por acerto de magia (+1 por alvo extra), +1 ao sofrer dano. Cai 5/s fora de combate. Serve para: (a) a **Transformação**, (b) magias de **Fúria** que gastam parte da barra para ficarem mais fortes.
 
 ## Mecânica 4 — Transformação em Dragão
-Magia `utamo vita draco` (precisa de 100 de Fúria e de um vínculo ativo). Dura enquanto a Fúria drena (~20s, de 100 a 0; pode encerrar antes). Muda o outfit para o dragão do vínculo e:
+Magia `utamo scama draco` (precisa de 100 de Fúria e de um vínculo ativo). Dura enquanto a Fúria drena (~20s, de 100 a 0; pode encerrar antes). Muda o outfit para o dragão do vínculo e:
 - ataques básicos viram **arco de 3 SQM** (cleave) com o elemento;
 - **+25% de dano elemental**, **+60% de resistência** ao elemento do vínculo, **-20% ao elemento oposto** (fogo↔gelo; veneno fraco a fogo; trevas fraco a holy);
 - todas as magias ganham a **versão empoderada** (área maior, status +1 stack);
@@ -87,7 +87,7 @@ Níveis partem de 50 por causa do desbloqueio (se a conversão mantiver o level,
 ### Transformação e exclusivas da forma
 | Magia | Palavras | Lvl | Mana | Cd | Efeito |
 |---|---|---|---|---|---|
-| **Dragon Form** | `utamo vita draco` | 100 | 300 | 90s | Transformação (Mecânica 4). Precisa de 100 de Fúria |
+| **Dragon Form** | `utamo scama draco` | 100 | 300 | 90s | Transformação (Mecânica 4). Precisa de 100 de Fúria |
 | **Draconic Cataclysm** (só na forma) | `exevo gran mas draco` | 100 | 400 | 20s | Fogo: chuva de meteoros 7x7 por 4s. Gelo: nevasca 7x7 que congela quem fica 2s. Veneno: praga 7x7 com stacks e cura para você. Trevas: pulsos que drenam 7x7 e curam 3% da vida por alvo |
 | **Wing Gust** (só na forma) | `exani mas draco` | 100 | 150 | 12s | Rajada 5x5 que empurra 2 SQM e dá o status do vínculo |
 

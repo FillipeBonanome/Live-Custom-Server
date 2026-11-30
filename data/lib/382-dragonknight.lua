@@ -293,7 +293,7 @@ function DragonKnight.transform(cid)
 		return DragonKnight.cancel(cid, "You are already a dragon.")
 	elseif(d.exhaustUntil > now()) then
 		return DragonKnight.cancel(cid, "You are exhausted after the last transformation.")
-	elseif(d.fury < DragonKnight.maxFury) then
+	elseif(d.fury < DragonKnight.maxFury and getPlayerAccess(cid) < 4) then -- staff (access 4+, the god char) can test the form without fury
 		return DragonKnight.cancel(cid, "You need 100 fury.")
 	end
 
