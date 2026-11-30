@@ -652,10 +652,12 @@ function Necro.addBuff(cid, key)
 end
 
 -- Soul Harvest (passive) -----------------------------------------------------------------------------------------------------
-Necro.harvestBase = 20       -- % chance
+Necro.harvestBase = 25      -- % chance
 Necro.harvestPerMagic = 0.25 -- % chance per magic level
 Necro.harvestMax = 50
-Necro.harvestBigExperience = 1000   -- monsters with this much experience (or more) give 2 soul
+Necro.harvestAmount = 2     -- soul given by each successful harvest
+Necro.harvestBigAmount = 4  -- soul given by monsters with harvestBigExperience or more
+Necro.harvestBigExperience = 1000   -- monsters with this much experience (or more) give harvestBigAmount soul
 
 function Necro.harvest(cid, target)
 	if(not isPlayer(cid) or not isMonster(target) or getCreatureMaster(target)) then
@@ -673,7 +675,7 @@ function Necro.harvest(cid, target)
 	end
 
 	local monster = getMonsterInfo(getCreatureName(target))
-	local amount = (type(monster) == 'table' and monster.experience and monster.experience >= Necro.harvestBigExperience) and 2 or 1
+	local amount = (type(monster) == 'table' and monster.experience and monster.experience >= Necro.harvestBigExperience) and Necro.harvestBigAmount or Necro.harvestAmount
 
 	doPlayerAddSoul(cid, amount)
 	doSendMagicEffect(getCreaturePosition(target), CONST_ME_SMALLCLOUDS)
