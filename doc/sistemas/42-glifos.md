@@ -1,9 +1,9 @@
 # Glifos de magia
 
 ## O que faz
-**Todas as vocações têm glifos.** Hoje já têm: as 13 magias de ataque do **sorcerer**, as 5 do **paladin**, 10 do **druid**, 12 do **knight**, 19 do **cleric** (ataque, cura e suporte, nas três últimas), as 23 do **necromancer** (invocações, ataques, buffs e as 4 do Lich), as 16 do **assassin** (as 12 do Assassin e as 4 premium do Nightblade), as 14 do **berserker** (as 10 do Berserker e as 4 premium do Warlord) e as 14 do **archer** (as 10 do Archer e as 4 premium do Ranger; os 4 Enchants não têm glifos). Cada vocação tem o seu NPC mestre. Cada magia tem dois glifos (**A** e **B**) e o jogador escolhe **um** para alterar a magia. O primeiro glifo de cada magia é comprado com **pontos de bestiário**; trocar para o outro custa **só ouro** (caro).
+**Todas as vocações têm glifos.** Hoje já têm: as 13 magias de ataque do **sorcerer**, as 5 do **paladin**, 10 do **druid**, 12 do **knight**, 19 do **cleric** (ataque, cura e suporte, nas três últimas), as 23 do **necromancer** (invocações, ataques, buffs e as 4 do Lich), as 16 do **assassin** (as 12 do Assassin e as 4 premium do Nightblade), as 14 do **berserker** (as 10 do Berserker e as 4 premium do Warlord) as 14 do **archer** (as 10 do Archer e as 4 premium do Ranger; os 4 Enchants não têm glifos), as 15 do **geomancer**, as 11 do **blood mage**, as 15 do **dragon knight** (os 4 vínculos e a Dragon Form não têm glifos) e as 15 do **hydromancer**. Cada vocação tem o seu NPC mestre. Cada magia tem dois glifos (**A** e **B**) e o jogador escolhe **um** para alterar a magia. O primeiro glifo de cada magia é comprado com **pontos de bestiário**; trocar para o outro custa **só ouro** (caro).
 
-Cada magia pertence a uma vocação (`vocation` em `Glyphs.spells`: 1 sorcerer, que é o padrão; 3 paladin; 2 druid; 4 knight; 9 cleric, 11 necromancer, 13 assassin, 15 berserker, 17 archer, 19 geomancer). O orçamento `glyphBudgetPercent` é calculado por vocação (as 13 magias do sorcerer, as 5 do paladin, as 10 do druid, as 12 do knight, as 19 do cleric, as 23 do necromancer, as 16 do assassin, as 14 do berserker, as 14 do archer, as 14 do geomancer). As promoções (Hierophant, Lich, Nightblade, Warlord, Ranger etc.) usam os glifos da vocação base.
+Cada magia pertence a uma vocação (`vocation` em `Glyphs.spells`: 1 sorcerer, que é o padrão; 3 paladin; 2 druid; 4 knight; 9 cleric, 11 necromancer, 13 assassin, 15 berserker, 17 archer, 19 geomancer, 21 blood mage, 23 dragon knight, 25 hydromancer). O orçamento `glyphBudgetPercent` é calculado por vocação (as 13 magias do sorcerer, as 5 do paladin, as 10 do druid, as 12 do knight, as 19 do cleric, as 23 do necromancer, as 16 do assassin, as 14 do berserker, as 14 do archer, as 15 do geomancer, as 11 do blood mage, as 15 do dragon knight, as 15 do hydromancer). As promoções (Hierophant, Lich, Nightblade, Warlord, Ranger, Sanguinarch, Dragon Sovereign, Tidecaller etc.) usam os glifos da vocação base.
 
 ## Pontos de bestiário
 Cada **nível de conhecimento** concluído num monstro (ver [04-bestiary.md](04-bestiary.md)) dá pontos. Eles são **calculados a partir das kills**, não ficam salvos: jogadores antigos já têm os pontos e não há risco de perdê-los. Só os pontos **gastos** ficam em storage.
@@ -41,7 +41,7 @@ glyphs = {
 ```
 - `damage` / `healing`: multiplicador aplicado automaticamente pelo `SpellBalance` (`data/lib/402-spell-balance.lua`), sem editar o script da magia.
 - Qualquer outro campo (queimadura, área, elemento convertido...) é lido pelo script da magia: `local glyph = Glyphs.get(cid, "attack/flame strike")` e depois `glyph.burn`.
-- **Nunca reordene** `Glyphs.spells` (a posição define o storage); acrescente no fim. As posições de 1 a 140 estão em uso (59 das outras vocações, 60 a 82 do necromancer, 83 a 98 do assassin, 99 a 112 do berserker, 113 a 126 do archer e 127 a 140 do geomancer) e o storage `glyphStorageBase + 200` é o dos pontos de teste (antes era `+ 99`, que o berserker passou a usar, e antes `+ 60`, do necromancer): uma vocação futura pode usar as posições de 141 a 199. Um GM que tinha pontos de teste no `+ 99` os perde (basta dar `/glyph points <n>` de novo).
+- **Nunca reordene** `Glyphs.spells` (a posição define o storage); acrescente no fim. As posições de 1 a 182 estão em uso (59 das outras vocações, 60 a 82 do necromancer, 83 a 98 do assassin, 99 a 112 do berserker, 113 a 126 do archer, 127 a 141 do geomancer, 142 a 152 do blood mage, 153 a 167 do dragon knight e 168 a 182 do hydromancer) e o storage `glyphStorageBase + 200` é o dos pontos de teste (antes era `+ 99`, que o berserker passou a usar, e antes `+ 60`, do necromancer): uma vocação futura pode usar as posições de 183 a 199. Um GM que tinha pontos de teste no `+ 99` os perde (basta dar `/glyph points <n>` de novo).
 
 ## Arquivos
 - `src/bestiary.cpp/.h`, `src/monsters.cpp/.h`, `src/configmanager.cpp/.h`, `src/luascript.cpp/.h`: pontos do bestiário. **Precisa recompilar** (`compilar.bat`).
@@ -266,6 +266,50 @@ Vocação 21 (a Sanguinarch usa os mesmos). Lib `data/lib/379-bloodmage.lua`, sc
 | Blood Rain | `exevo gran mas sang` | **Heavy Rain** (mobilidade): só 10% mais lento (antes 30%) | **Rain of Pools** (recurso): 40% das gotas deixam poça (antes 20%) |
 | Last Rite | `exevo gran mas kor` | **Merciless Rite** (dano): +25% de dano | **Rite of Renewal** (recuperação): cura 30% da vida máxima em vez de 15% |
 
+### Dragon Knight (15 magias)
+
+Vocação 23 (o Dragon Sovereign usa os mesmos). Lib `data/lib/382-dragonknight.lua` (`DragonKnight.glyph(cid, "nome do script")`), scripts em `data/spells/scripts/dragonknight/`, doc em [51-dragon-knight.md](51-dragon-knight.md). Os 4 vínculos (Bond) e a Dragon Form **não têm glifos**. Cada magia tem dois glifos de **propósitos diferentes** e eles funcionam com qualquer vínculo ou sem ele. Mestre: **Vorgath Wyrmbinder**.
+
+| Magia | Words | Glifo A | Glifo B |
+|---|---|---|---|
+| Draconic Strike | `exori draco` | **Wyrm's Fang** (dano): +20% de dano; contra alvo abaixo de 30% de vida, +40% | **Hungry Maw** (sustain): cura 6% do dano em 3s e ganha +3 de fúria |
+| Dragon Mend | `exura draco` | **Swift Scales** (velocidade): a cura vem em 4 ticks em vez de 6 | **Thick Scales** (defesa): 10% menos dano físico enquanto a cura dura |
+| Wyrm Cleave | `exori mas draco` | **Wide Swing** (área): o golpe alcança 2 sqm à frente | **Rending Edge** (status): 1 stack extra do status do vínculo no alvo |
+| Scale Bash | `exori scutum` | **Tower Bash** (dano): a defesa do escudo conta o dobro no dano | **Shield Wall** (defesa): 25% menos dano de todo elemento por 4s |
+| Tail Sweep | `exori cauda` | **Whiplash** (área): o giro acerta até 2 sqm (5x5) | **Coiling Tail** (controle): inimigos atingidos 40% mais lentos por 3s |
+| Draconic Charge | `exani draco` | **Long Leap** (alcance): salta 6 sqm (antes 5) e o pouso causa +15% | **Landing Guard** (defesa e recurso): 20% menos dano de todo elemento por 3s e +5 de fúria |
+| Dragon Breath | `exevo draco` | **Deep Breath** (alcance e dano): +1 sqm de alcance e +15% de dano | **Lingering Breath** (status): 1 stack extra do vínculo em todos os atingidos |
+| Roar | `exana mas draco` | **Tyrant's Roar** (área): raio 3 (7x7) | **Battle Cry** (buff): +10% de dano por 8s |
+| Greater Dragon Mend | `exura gran draco` | **Dragon's Blood** (potência): +20% de cura | **Purifying Flame** (utilidade): o primeiro tick limpa condições ruins e imunidade a paralisia por 4s |
+| Dragon Scales | `utamo draco` | **Spiked Scales** (dano refletido): reflete 35% (antes 20%) | **Enduring Scales** (duração): 15s em vez de 10s |
+| Dragonrage | `utito gran draco` | **Furious Rage** (dano): +30% de dano (antes +20%) | **Burning Rage** (recurso): a fúria ganha é dobrada (antes +50%) |
+| Dragon Hide | `exura scama draco` | **Thick Hide** (mitigação): guarda 50% do dano recebido (antes 35%) | **Quick Recovery** (velocidade): o dano guardado volta em 4 ticks (antes 8) |
+| Wing Gust | `exani mas draco` | **Hurricane Wings** (área e controle): raio 3 (7x7) e empurra 3 sqm | **Draconic Gale** (dano e recurso): +30% de dano e +8 de fúria |
+| Wyrmfang Finisher | `exori gran draco` | **Heart Piercer** (dano): +35% de dano | **Soulfang** (custo): custa 35 de fúria em vez de 50 |
+| Draconic Cataclysm | `exevo gran mas draco` | **Endless Storm** (duração): 6 pulsos em vez de 4 | **Dragon's Wrath** (dano): pulsos com +45% de dano |
+
+### Hydromancer (15 magias)
+
+Vocação 25 (o Tidecaller usa os mesmos; **não há glifos exclusivos do Tidecaller**). Lib `data/lib/383-hydromancer.lua` (`Hydromancer.glyph(cid, "nome")`), scripts em `data/spells/scripts/hydromancer/`, doc em [52-hydromancer.md](52-hydromancer.md). Cada magia tem dois glifos de propósitos diferentes. Mestre: **Aquorith the Tidebinder**.
+
+| Magia | Words | Glifo A | Glifo B |
+|---|---|---|---|
+| Tidal Lash | `exori aqua` | **Riptide Lash**: +25% de dano; alvo com 2 ou mais cargas de afogamento recebe +1 carga | **Mana Tide**: metade da mana da magia volta |
+| Soothing Tide | `exura aqua` | **Lifeline**: +30% de cura em alvo abaixo de 50% de vida | **Shared Tide**: ao curar um aliado, você recupera 50% da cura |
+| Tidal Shove | `exani aqua` | **Strong Tide**: empurra 4 sqm | **Splash Wave**: os vizinhos do alvo são empurrados 1 sqm |
+| Drag Down | `exani gran aqua` | **Heavy Drag**: o alvo puxado fica 30% mais lento por 3s | **Long Current**: alcance 8 (o script limita a 6 sem o glifo) |
+| Undertow Wave | `exevo aqua` | **Deep Current**: cone de 6 sqm | **Double Drown**: aplica 2 cargas |
+| Ebb and Flow | `exani tio aqua` | **Rising Tide**: o aliado trocado ganha haste por 3s | **Undertow Snare**: o inimigo trocado fica 30% mais lento por 3s |
+| Crashing Surge | `exori gran aqua` | **Mighty Surge**: empurra 3 sqm | **Long Surge**: linha de 8 sqm |
+| Silencing Brine | `exana aqua` | **Lingering Brine**: +2s de exaustão | **Deep Brine**: exausta todos os grupos; monstro fica 70% mais lento |
+| Riptide Burst | `exori mas aqua` | **Wide Burst**: 5x5 | **Heavy Burst**: +40% por carga (antes +25%) |
+| Healing Rain | `exura mas aqua` | **Great Rain**: raio 6 | **Gentle Rain**: cura em 3 ticks e 10% menos dano drown por 4s |
+| Current Rush | `utani gran aqua` | **Long Haste**: haste por 5s | **Healing Wake**: deixa uma esteira que cura aliados por 4s |
+| Maelstrom | `exevo mas aqua` | **Long Vortex**: dura 6s | **Crushing Vortex**: puxa 2 sqm por tick |
+| Waterlogged | `exana mas aqua` | **Vast Flood**: raio 5 | **Cleansing Flood**: limpa você e os aliados a até 3 sqm |
+| Tide Veil | `utamo aqua` | **Deep Veil**: 25% de redução (antes 15%) | **Purifying Veil**: limpa condições ruins |
+| Abyssal Torrent | `exevo gran mas aqua` | **Crushing Depths**: +35% de dano | **Lingering Depths**: metade das cargas permanece depois do golpe |
+
 
 **Magias novas do paladin** (`data/spells/spells.xml`, spellid 237 e 238): **Divine Grenade** (`exevo tempo mas san`, nível 82, 160 mana, 20s, alcance 7: a granada explode 2s depois no local do alvo, área 3x3 sagrada) e **Strong Ethereal Spear** (`exori gran con`, nível 90, 55 mana, 8s, alcance 7, cerca do dobro do dano da Ethereal Spear). As fórmulas de dano são nossas; ajuste no script de cada uma.
 
@@ -344,6 +388,10 @@ Outras coisas do mesmo tipo (resistência, e futuramente outros bônus) entram n
 - **Korgan Bloodbinder** (`data/npc/Korgan Bloodbinder.xml`, `data/npc/scripts/glyphmaster_berserker.lua`): o mestre do berserker (e do Warlord), cópia do Vesper com `MASTER_VOCATION = 15` e textos próprios. **Também ainda não tem posição no mapa**: coloque-o no Remere's e em `data/world/Styller-spawn.xml`.
 
 - **Lyra Windbinder** (`data/npc/Lyra Windbinder.xml`, `data/npc/scripts/glyphmaster_archer.lua`): a mestra do archer (e do Ranger), cópia do Korgan com `MASTER_VOCATION = 17` e textos próprios. **Também ainda não tem posição no mapa**: coloque-a no Remere's e em `data/world/Styller-spawn.xml`.
+
+- **Vorgath Wyrmbinder** (`data/npc/Vorgath Wyrmbinder.xml`, `data/npc/scripts/glyphmaster_dragonknight.lua`): o mestre do dragon knight (e do Dragon Sovereign), com `MASTER_VOCATION = 23`. **Ainda sem posição no mapa** (cadastrado no RME 854 e 860).
+
+- **Aquorith the Tidebinder** (`data/npc/Aquorith the Tidebinder.xml`, `data/npc/scripts/aquorith.lua`): o mestre do hydromancer (e do Tidecaller), com `MASTER_VOCATION = 25`. É também o NPC que conta a lore da classe, por isso o glifo e a conversa ficam no mesmo script. **Ainda sem posição no mapa.**
 
 ## NPC: Thalion Glyphweaver
 Mago que escreve os glifos de quem fala com ele (`data/npc/Thalion Glyphweaver.xml`, `data/npc/scripts/glyphweaver.lua`), na posição **84, 55, 6** (`data/world/Styller-spawn.xml`). Cadastrado também no Remere's (`E:\rme-build\data\860\creatures.xml` e `854\creatures.xml`, com backup `creatures.xml.bak_pre_glyphweaver`).
