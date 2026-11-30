@@ -1,6 +1,6 @@
 # Vocação Blood Mage (e promoção Sanguinarch)
 
-> Vocação **secreta**. As magias, os glifos, a lib e a vocação estão implementados; **falta definir o desbloqueio** (conquista escondida, como as raças secretas) e um NPC de glifos. Veja "Pendências". Não foi testada num servidor rodando: a sintaxe de todos os arquivos e a execução de cada magia (com e sem glifo) foram checadas com um servidor simulado.
+> Vocação **secreta**. As magias, os glifos, a lib e a vocação estão implementados; **falta um NPC de glifos.** O desbloqueio é a conquista escondida `blood_moon_pact` (ver abaixo). Não foi testada num servidor rodando: a sintaxe de todos os arquivos e a execução de cada magia (com e sem glifo) foram checadas com um servidor simulado.
 
 ## O que é
 Caster **físico à distância** que paga as magias com **vida** (não mana). Pouco controle, sustain média, dano moderado, debuffs leves. O dano escala com **magic level** (`level / 5 + magic level × 1.4`). Diferente do Berserker (corpo a corpo, axe, passivos de leech e Rage), o Blood Mage ataca de longe, não tem leech passivo (só nas magias) e vive de um ciclo próprio: **Sangramento → poças de sangue → Saciedade**.
@@ -73,7 +73,7 @@ Observação sobre armor: o dano é físico e os monstros o reduzem pela armor/r
 `data/lib/403-glyphs.lua`, chave `bloodmage/<script>`, vocação 21. Detalhe na tabela do Blood Mage em [42-glifos.md](42-glifos.md). Cada par mistura propósitos distintos (sustain × dano contínuo, alcance × sustain, área × recurso, controle × vulnerabilidade...), nunca dois do mesmo tipo.
 
 ## Pendências
-1. **Desbloqueio:** conquista escondida (como as raças) ou outro critério; a vocação ainda não é escolhível por nenhum NPC. Para testar: `!testvoc Blood Mage 100` (o set e as armas são os do Necromancer).
+1. ~~Desbloqueio~~ **Feito:** conquista escondida `blood_moon_pact` ("Pact of the Blood Moon", 15 pontos, `data/XML/achievements.xml`): matar a **Countess Sanguessa** (boss do tier 4, a lua de sangue) uma vez. A vocação tem `secret="blood_moon_pact"` em `vocations.xml`: o Account Manager só a lista e só aceita o nome dela para contas com a conquista (a promoção Sanguinarch vem pela promoção). Para testar sem a conquista: `!testvoc Blood Mage 100`.
 2. **NPC de glifos** do Blood Mage (os outros têm um mestre por vocação; staff com access 4 usa os glifos sem NPC).
 3. **Promoção:** hoje a Sanguinarch muda 5 stacks de Sangramento, regen maior, soul 200 e perda de morte -30%. O que mais ela deve ganhar (as magias cortadas Blood Bolt Gran, Hemorrhage Gran e Vampiric Mist podem voltar aqui).
 4. **Testar no servidor** e ajustar o dano: Blood Bolt dá ~72 a 124 de dano no nível 100 com magic level 60 (sem bônus).

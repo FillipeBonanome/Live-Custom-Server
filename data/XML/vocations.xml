@@ -123,7 +123,7 @@
 	</vocation>
 
 	<!-- Blood Mage (secret): physical caster at range, the spells cost health. Magic level scales the damage. See doc/sistemas/50-blood-mage.md -->
-	<vocation id="21" name="Blood Mage" description="a blood mage" needpremium="0" gaincap="20" gainhp="14" gainmana="6" gainhpticks="2" gainhpamount="6" gainmanaticks="3" gainmanaamount="2" manamultiplier="1.4" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="21">
+	<vocation id="21" name="Blood Mage" secret="blood_moon_pact" description="a blood mage" needpremium="0" gaincap="20" gainhp="14" gainmana="6" gainhpticks="2" gainhpamount="6" gainmanaticks="3" gainmanaamount="2" manamultiplier="1.4" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="21">
 		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
 		<skill fist="1.5" club="4.0" sword="4.0" axe="4.0" distance="4.0" shielding="2.0" fishing="1.1" experience="1.0"/>
 	</vocation>
