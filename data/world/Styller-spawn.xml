@@ -13183,10 +13183,10 @@
 		<monster name="Hero" x="1" y="10" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="673" centery="361" centerz="10" radius="8">
-		<monster name="Hero" x="-5" y="-6" z="10" spawntime="61" direction="2" />
-		<monster name="Hero" x="2" y="-4" z="10" spawntime="61" direction="2" />
-		<monster name="Hero" x="2" y="-3" z="10" spawntime="61" direction="2" />
-		<monster name="Hero" x="-1" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Hero" x="0" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Hero" x="-2" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Hero" x="3" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Hero" x="-2" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Hero" x="1" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1126" centery="361" centerz="10" radius="6">
@@ -13243,8 +13243,8 @@
 		<monster name="Pirate Buccaneer" x="-6" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="655" centery="366" centerz="10" radius="8">
-		<monster name="Hero" x="-1" y="-4" z="10" spawntime="61" direction="2" />
-		<monster name="Hero" x="5" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Hero" x="4" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Hero" x="-4" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Hero" x="7" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Hero" x="1" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>

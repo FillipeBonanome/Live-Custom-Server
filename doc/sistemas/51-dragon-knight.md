@@ -94,9 +94,9 @@ Níveis partem de 50 por causa do desbloqueio (se a conversão mantiver o level,
 ## Promoção (premium) — proposta
 **Dragon Sovereign** (id a definir; `fromvoc` = Dragon Knight; mesmas magias):
 - +vida/regen, `lessloss` 30 e soul 200 como as outras promoções;
-- **Vínculo Duplo:** liga um **segundo vínculo**; os ataques básicos alternam os elementos e as magias de ataque aplicam o status dos **dois**;
+- ~~Vínculo Duplo~~ **removido por enquanto** (decisão do usuário): a Sovereign usa um vínculo só, como o Dragon Knight;
 - Fúria sobe 25% mais rápido e a forma dura +5s;
-- magias exclusivas (ideias, não detalhadas): *Ancient Roar* (fear em área), *Dragon Soul* (revive uma vez a cada 30 min), *Elemental Convergence* (usa os dois vínculos num golpe).
+- magias exclusivas (ideias, não detalhadas): *Ancient Roar* (fear em área), *Dragon Soul* (revive uma vez a cada 30 min), *Elemental Convergence* (ideia que dependia do Vínculo Duplo, descartada junto).
 
 ## Glifos
 Cada magia ataque/buff/cura tem 2 glifos de tipos diferentes (regra do usuário: nunca 2 do mesmo tipo na mesma magia), funcionando com qualquer vínculo. Os 4 vínculos e a Transformação não têm glifos. NPC mestre de glifos próprio.
@@ -119,7 +119,7 @@ Cada magia ataque/buff/cura tem 2 glifos de tipos diferentes (regra do usuário:
 
 ## Implementação (feita)
 
-**Vocações:** Dragon Knight (id 23, `secret="dragon_bond_pact"`) e Dragon Sovereign (24, premium, só a promoção base: sem o Vínculo Duplo ainda). `isDragonKnight(cid)` em `031-vocations.lua`. Nasce no Account Manager (nível 8) para quem tem a conquista.
+**Vocações:** Dragon Knight (id 23, `secret="dragon_bond_pact"`) e Dragon Sovereign (24, premium, só a promoção base, sem magias exclusivas por enquanto). `isDragonKnight(cid)` em `031-vocations.lua`. Nasce no Account Manager (nível 8) para quem tem a conquista.
 
 **Desbloqueio:** `dragon_bond_pact`, concedida por `data/lib/381-dragonpact.lua` quando a conta tem `dragon_req_knight` (Knight/Elite Knight nível 50) e `dragon_req_slayer` (100 monstros **Dragon** mortos como Knight; conquistas escondidas em `achievements.xml`). Checada no login, no `onAdvance` (`advancesave.lua`) e ao matar um Dragon (`DragonPactKill`). Testar sem a conquista: `!testvoc Dragon Knight 100`.
 
@@ -167,7 +167,7 @@ Sem vínculo, todas as magias causam dano **físico**, sem status e sem bônus (
 - **Ice Dragon Mend:** o "escudo pequeno por tick" virou 8% de redução de dano durante o HoT (Greater: 10%).
 - **Poções:** strong health e mana liberadas; great e ultimate bloqueadas.
 
-**Pendente:** Vínculo Duplo e magias da Sovereign; outfits são os de monstro (Dragon Lord 39, Frost Dragon 248, Ghastly Dragon 351, Undead Dragon 231); balanceamento; teste no servidor (a sintaxe dos Lua e dos XML foi checada, a execução não).
+**Pendente:** magias exclusivas da Sovereign (o Vínculo Duplo foi removido do design); outfits são os de monstro (Dragon Lord 39, Frost Dragon 248, Ghastly Dragon 351, Undead Dragon 231); balanceamento; teste no servidor (a sintaxe dos Lua e dos XML foi checada, a execução não).
 
 
 ## Glifos e NPC
