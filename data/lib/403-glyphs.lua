@@ -1560,10 +1560,10 @@ Glyphs.spells = {
 		A = {name = "Heavy Rain", description = "You are only 10% slower while it rains (instead of 30%).",
 			descriptionPt = "Voce fica apenas 10% mais lento durante a chuva (em vez de 30%).",
 			light = {percent = 0.1}},
-		-- pools: chance (%) of a puddle on each tile (resource)
-		B = {name = "Rain of Pools", description = "55% of the tiles get a blood puddle (instead of 30%).",
-			descriptionPt = "55% dos tiles recebem uma poca de sangue (em vez de 30%).",
-			pools = {chance = 55}}
+		-- pools: chance (%) that each drop leaves a puddle where it lands (resource)
+		B = {name = "Rain of Pools", description = "40% of the drops leave a blood puddle where they land (instead of 20%).",
+			descriptionPt = "40% das gotas deixam uma poca de sangue onde caem (em vez de 20%).",
+			pools = {chance = 40}}
 	}},
 	{name = "Last Rite", key = "bloodmage/last rite", level = 100, vocation = 21, glyphs = {
 		-- damage: multiplier of the damage (damage)

@@ -14,7 +14,7 @@ function onCastSpell(cid, var)
 	local glyph = BloodMage.glyph(cid, "bloodletting")
 	local slow = (glyph and glyph.slow) and glyph.slow.percent or config.slow
 	local weak = (glyph and glyph.weak) and glyph.weak.percent or config.weak
-	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_REDSTAR)
+	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_EXPLOSION)
 	Glyphs.paralyze(cid, target, slow, config.duration)
 	Glyphs.reduceResistance(target, COMBAT_PHYSICALDAMAGE, weak, config.duration)
 	doSendMagicEffect(getCreaturePosition(target), CONST_ME_DRAWBLOOD)

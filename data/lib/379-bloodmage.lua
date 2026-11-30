@@ -14,9 +14,9 @@
 -- BloodMage.satiety(cid) / addSatiety(cid, amount) / tier(cid) / showSatiety(cid)
 -- BloodMage.frenzy(cid)                      true below 40% health
 -- BloodMage.bleedStacks(target) / addBleed(cid, target, stacks) / consumeBleed(target)
--- BloodMage.makePuddle(pos, kind) / puddlesAround(pos, radius) / drink(cid, radius)    kind = "rain" (worth more satiety) or "pool"
+-- BloodMage.makePuddle(pos, kind) / puddlesAround(pos, radius) / drink(cid, radius)    kind = "rain" (worth more satiety) or "pool". drink also takes the blood of BloodMage.drinkable (2019, 2020, 2021)
 -- BloodMage.enemiesAround(cid, pos, radius [, except])   enemies (Glyphs.isEnemy) within `radius` sqm of pos
--- BloodMage.disc(radius)                     combat area id of a filled disc around the caster/target position
+-- BloodMage.disc(radius)                     combat area id of a filled disc. createCombatArea only works WHILE THE SCRIPT LOADS: call it in the top level of the spell script, never inside onCastSpell or a timer
 -- BloodMage.glyph(cid, name)                 active glyph of a Blood Mage spell
 -- SubIds of the buffs: 8950 Crimson Pact, 8951 Sanguine Shield, 8952 Blood Feast.
 -- Storages: 52230 satiety, 52231 time of the last change of the satiety.
@@ -29,8 +29,9 @@ BloodMage = {
 	satietySeconds = 3, -- seconds to lose 1 point
 	satietyStorage = 52230,
 	satietyTimeStorage = 52231,
-	puddleItem = 2016, -- ITEM_FULLSPLASH, with the blood fluid (2)
+	puddleItems = {2016, 2019, 2025, 2028}, -- sprites of pools: each puddle gets a random one (all with the blood fluid, 2)
 	puddleFluid = 2,
+	drinkable = {2019, 2020, 2021}, -- blood already on the ground (monsters, other spells) that Blood Feast also drinks (only with the blood fluid)
 	puddleLife = 20000, -- ms
 	puddleLimit = 120, -- puddles alive at once (server wide)
 	bleedTicks = 5,
@@ -297,7 +298,7 @@ function BloodMage.removePuddle(puddleKey)
 	end
 
 	BloodMage.puddles[puddleKey] = nil
-	local item = getTileItemById(entry.pos, BloodMage.puddleItem)
+	local item = getTileItemById(entry.pos, entry.itemId)
 	if(item and item.uid and item.uid > 0) then
 		doRemoveItem(item.uid)
 	end
@@ -338,8 +339,9 @@ function BloodMage.makePuddle(pos, kind)
 			return false
 		end
 
-		doCreateItem(BloodMage.puddleItem, BloodMage.puddleFluid, tile)
-		BloodMage.puddles[puddleKey] = {pos = tile, kind = kind or "pool", token = tokens}
+		local itemId = BloodMage.puddleItems[math.random(#BloodMage.puddleItems)]
+		doCreateItem(itemId, BloodMage.puddleFluid, tile)
+		BloodMage.puddles[puddleKey] = {pos = tile, kind = kind or "pool", token = tokens, itemId = itemId}
 	end
 
 	addEvent(expire, BloodMage.puddleLife, puddleKey, tokens)
@@ -377,23 +379,45 @@ function BloodMage.puddlesAround(pos, radius)
 	return list
 end
 
--- drinks every puddle within `radius`: returns the number of puddles and the satiety they are worth (rain puddles 3, others 1)
+-- drinks every puddle within `radius` (a square around the caster): the puddles of the Blood Mage spells (rain ones are worth 3 points of satiety, the others 1)
+-- and any blood on the ground with one of the ids of BloodMage.drinkable (1 point each). Returns the number of puddles and the satiety they are worth
 function BloodMage.drink(cid, radius)
 	local from = getCreaturePosition(cid)
-	local found = BloodMage.puddlesAround(from, radius)
-	local worth, shots = 0, 0
-	for _, item in ipairs(found) do
-		worth = worth + (item.entry.kind == "rain" and 3 or 1)
-		if(shots < 12) then
+	local count, worth, shots = 0, 0, 0
+	local function absorbed(pos)
+		if(shots < 14) then
 			shots = shots + 1
-			doSendDistanceShoot(item.entry.pos, from, CONST_ANI_REDSTAR)
+			doSendDistanceShoot(pos, from, CONST_ANI_EXPLOSION)
 		end
 
-		doSendMagicEffect(item.entry.pos, CONST_ME_DRAWBLOOD)
+		doSendMagicEffect(pos, CONST_ME_DRAWBLOOD)
+	end
+
+	for _, item in ipairs(BloodMage.puddlesAround(from, radius)) do
+		count = count + 1
+		worth = worth + (item.entry.kind == "rain" and 3 or 1)
+		absorbed(item.entry.pos)
 		BloodMage.removePuddle(item.key)
 	end
 
-	return #found, worth
+	for dx = -radius, radius do
+		for dy = -radius, radius do
+			local pos = {x = from.x + dx, y = from.y + dy, z = from.z}
+			if(type(getTileInfo(pos)) == "table") then
+				for _, id in ipairs(BloodMage.drinkable) do
+					local item = getTileItemById(pos, id)
+					if(item and item.uid and item.uid > 0 and item.type == BloodMage.puddleFluid) then
+						doRemoveItem(item.uid)
+						count = count + 1
+						worth = worth + 1
+						absorbed(pos)
+					end
+				end
+			end
+		end
+	end
+
+	return count, worth
 end
 
 -- Buffs -----------------------------------------------------------------------------------------------------------------------
@@ -431,17 +455,12 @@ end
 
 -- explosion of blood: drops going out and a ring on the ground
 VFX.register("bloodmage_burst", function(target, o)
-	VFX.Explosion(target, CONST_ANI_REDSTAR, {radius = o.wide and 2 or 1, points = 8})
+	VFX.Explosion(target, CONST_ANI_EXPLOSION, {radius = o.wide and 2 or 1, points = 8})
 	return VFX.Ring(target, CONST_ME_DRAWBLOOD, {radius = o.wide and 2 or 1, times = 1, delay = 150})
-end)
-
--- the rain: red drops falling (CONST_ANI_EXPLOSION) and blood on the ground where they land
-VFX.register("bloodmage_rain", function(target, o)
-	return VFX.Rain(target, CONST_ANI_EXPLOSION, {radius = o.radius or 5, duration = o.duration or 6000, drops = o.drops or 45, effect = CONST_ME_DRAWBLOOD, effectDelay = 250})
 end)
 
 -- the mist/feast: a spiral of blood going into the caster
 VFX.register("bloodmage_feast", function(target, o)
-	VFX.Implosion(target, CONST_ANI_REDSTAR, {radius = o.radius or 3, points = 10, flightTime = 300, effect = CONST_ME_DRAWBLOOD})
+	VFX.Implosion(target, CONST_ANI_EXPLOSION, {radius = o.radius or 3, points = 10, flightTime = 300, effect = CONST_ME_DRAWBLOOD})
 	return VFX.Ring(target, CONST_ME_MAGIC_RED, {radius = 1, times = 1, delay = 300})
 end)

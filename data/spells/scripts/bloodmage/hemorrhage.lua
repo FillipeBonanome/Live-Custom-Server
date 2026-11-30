@@ -12,7 +12,7 @@ function onCastSpell(cid, var)
 	end
 
 	local glyph = BloodMage.glyph(cid, "hemorrhage")
-	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_REDSTAR)
+	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_EXPLOSION)
 	if(glyph and glyph.mark) then
 		Glyphs.reduceResistance(target, COMBAT_PHYSICALDAMAGE, glyph.mark.percent, glyph.mark.duration)
 	end

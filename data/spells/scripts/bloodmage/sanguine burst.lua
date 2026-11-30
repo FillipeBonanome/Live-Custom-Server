@@ -18,7 +18,7 @@ function onCastSpell(cid, var)
 	local missing = (1 - getCreatureHealth(cid) / math.max(1, getCreatureMaxHealth(cid))) * 100
 	local multiplier = 1 + math.min(config.maxMissingBonus, missing * config.missingBonus) / 100
 
-	doSendDistanceShoot(getCreaturePosition(cid), center, CONST_ANI_REDSTAR)
+	doSendDistanceShoot(getCreaturePosition(cid), center, CONST_ANI_EXPLOSION)
 	BloodMage.fx("bloodmage_burst", center, {wide = radius == 2})
 	for _, tid in ipairs(BloodMage.enemiesAround(cid, center, radius)) do
 		BloodMage.hit(cid, tid, config.damage[1], config.damage[2], CONST_ME_NONE, multiplier)

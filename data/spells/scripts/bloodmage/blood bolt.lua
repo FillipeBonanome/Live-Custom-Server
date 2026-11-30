@@ -12,7 +12,7 @@ function onCastSpell(cid, var)
 	end
 
 	local glyph = BloodMage.glyph(cid, "blood bolt")
-	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_REDSTAR)
+	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_EXPLOSION)
 	local damage = BloodMage.hit(cid, target, config.damage[1], config.damage[2], CONST_ME_DRAWBLOOD)
 	if(not damage) then
 		return false

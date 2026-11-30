@@ -34,7 +34,7 @@ Skills: shielding 2.0, fist 1.5, club/sword/axe/distance 4.0, fishing 1.1. A man
 
 ## Mecânicas (lib `data/lib/379-bloodmage.lua`)
 - **Sangramento** (`kor`): dano físico contínuo de `poder × 0.12` por stack, 1 vez por segundo, por 5 s (condition `CONDITION_PHYSICAL`, `data/lib/290-bleed.lua`). Até **3 stacks** (Sanguinarch: **5**). Cada novo stack renova a duração. As magias marcam o alvo e outras o aproveitam (Blood Lance, Sanguine Burst, Last Rite).
-- **Poças de sangue:** item `2016` com o fluido de sangue, criado pelo Blood Rain, Sanguine Burst e Blood Wave. Duram **20 s** (a lib remove a poça; o item 2016 sozinho duraria bem mais) e há um limite de 120 vivas no servidor. Poças de **qualquer** Blood Mage podem ser bebidas.
+- **Poças de sangue:** item de poça com o fluido de sangue (sorteia entre os sprites `2016`, `2019`, `2025` e `2028`), criado pelo Blood Rain, Sanguine Burst e Blood Wave. Duram **20 s** (a lib remove a poça; o item 2016 sozinho duraria bem mais) e há um limite de 120 vivas no servidor. Poças de **qualquer** Blood Mage podem ser bebidas.
 - **Saciedade** (0 a 100): sobe ao beber poças (+1 por poça, +3 as do Blood Rain) e cai 1 ponto a cada 3 s (calculado pelo tempo decorrido, nos storages `52230` e `52231`). A faixa dá bônus de **dano e de leech das magias** (o leech é só das magias, não é passivo):
 
 | Faixa | Saciedade | Dano das magias | Leech das magias | Extra |
@@ -63,8 +63,8 @@ Todas `prem="0"` (a Sanguinarch usa as mesmas). Níveis e custo em % da vida má
 | Sanguine Shield | `utamo sang` | 34 | 12% | 15s | 8 s com 20% menos dano de todo elemento (buff `8951`) |
 | Bloodletting | `exana kor` | 42 | 5% | 12s | Maldição leve em 1 alvo por 6 s: -10% de velocidade e +8% de dano físico recebido (só monstros). Não causa dano |
 | Blood Wave | `exevo kor hur` | 46 | 10% | 6s | Cone de wave (× 1.0 a 1.7) que dá 1 stack de Sangramento e deixa até 2 poças |
-| Blood Feast | `exura mas sang` | 55 | 6% | 30s | **Instantâneo.** Bebe as poças em 4 sqm. Buff de 10 s (buff `8952`): +1 magic level por poça (até +8), +4% de velocidade por poça (até +40%) e 2 de vida por segundo por poça (até 15). Sem poças, falha sem custo |
-| Blood Rain | `exevo gran mas sang` | 60 | 15% | 25s | **Chuva de sangue** raio 5 (11x11) por 6 s no ponto onde foi lançada: 1 pulso por segundo (× 0.35 a 0.6), 25% de chance de Sangramento por pulso, ~30% dos tiles ficam com poça. O caster fica 30% mais lento. Animação `CONST_ANI_EXPLOSION` caindo e `CONST_ME_DRAWBLOOD` no chão |
+| Blood Feast | `exura mas sang` | 55 | 6% | 30s | **Instantâneo.** Bebe as poças em 4 sqm, inclusive o sangue que já está no chão (itens `2019`, `2020` e `2021` com fluido de sangue, 1 ponto cada). Buff de 10 s (buff `8952`): +1 magic level por poça (até +8), +4% de velocidade por poça (até +40%) e 2 de vida por segundo por poça (até 15). Sem poças, falha sem custo |
+| Blood Rain | `exevo gran mas sang` | 60 | 15% | 25s | **Chuva de sangue densa** raio 5 (11x11) por 6 s no ponto onde foi lançada: **120 gotas** caem em momentos e tiles aleatórios (`CONST_ANI_EXPLOSION` vindo do céu e `CONST_ME_DRAWBLOOD` onde toca o chão). Só quando a gota **toca o chão** ela pode deixar uma poça (20% das gotas), num sprite de poça aleatório. 1 pulso por segundo de dano (× 0.35 a 0.6) e 25% de chance de Sangramento por pulso. O caster fica 30% mais lento |
 | Last Rite | `exevo gran mas kor` | 100 | 30% | 60s | Ultimate: explosão raio 3 em volta (× 2.5 a 3.8) que consome o Sangramento (cada stack × 0.5), cura 15% da vida máxima e enche a Saciedade (10 + 8 por stack, até +40) |
 
 Observação sobre armor: o dano é físico e os monstros o reduzem pela armor/resistência. Para não depender de "ignorar armor" (não é possível por Lua), o kit usa a **vulnerabilidade a físico** (`Glyphs.reduceResistance`, só em monstros): Bloodletting (+8%) e os glifos Crimson Mark e Open Veins.

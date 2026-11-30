@@ -263,7 +263,7 @@ Vocação 21 (a Sanguinarch usa os mesmos). Lib `data/lib/379-bloodmage.lua`, sc
 | Bloodletting | `exana kor` | **Crippling Letting** (controle): 25% mais lento em vez de 10% | **Open Veins** (vulnerabilidade): +18% de dano físico recebido em vez de 8% |
 | Blood Wave | `exevo kor hur` | **Great Blood Wave** (área): onda maior | **Pooling Wave** (recurso): até 6 poças em vez de 2 |
 | Blood Feast | `exura mas sang` | **Far Feast** (alcance): +2 sqm | **Sating Feast** (recurso): cada poça vale 50% a mais de Saciedade |
-| Blood Rain | `exevo gran mas sang` | **Heavy Rain** (mobilidade): só 10% mais lento (antes 30%) | **Rain of Pools** (recurso): 55% dos tiles com poça (antes 30%) |
+| Blood Rain | `exevo gran mas sang` | **Heavy Rain** (mobilidade): só 10% mais lento (antes 30%) | **Rain of Pools** (recurso): 40% das gotas deixam poça (antes 20%) |
 | Last Rite | `exevo gran mas kor` | **Merciless Rite** (dano): +25% de dano | **Rite of Renewal** (recuperação): cura 30% da vida máxima em vez de 15% |
 
 

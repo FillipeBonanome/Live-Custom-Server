@@ -1,4 +1,5 @@
--- Blood Feast (exura mas sang): INSTANTLY drinks every blood puddle within 4 sqm of you (puddles of anybody; +2 sqm at the Ecstasy tier of the Satiety).
+-- Blood Feast (exura mas sang): INSTANTLY drinks every blood puddle within 4 sqm of you (puddles of anybody; +2 sqm at the Ecstasy tier of the Satiety), and also any blood
+-- already on the ground (items 2019, 2020 and 2021 with the blood fluid, such as the blood of the monsters). Distance animation: CONST_ANI_EXPLOSION.
 -- Each puddle is worth 1 point of Satiety (3 for the puddles of Blood Rain) and the more puddles, the stronger the buff of 10s (buff "Blood Feast", subId 8952):
 --   +1 magic level per puddle (up to +8), +4% speed per puddle (up to +40%) and 2 health per second per puddle (up to 15).
 -- Without puddles nearby the spell fails and costs nothing. Costs 6% of the max health (healthpercent in spells.xml).
