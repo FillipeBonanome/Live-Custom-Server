@@ -13022,7 +13022,9 @@
 		<monster name="Wyrm" x="6" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1104" centery="353" centerz="10" radius="6" />
-	<spawn centerx="1158" centery="353" centerz="10" radius="6" />
+	<spawn centerx="1158" centery="353" centerz="10" radius="6">
+		<monster name="Quara Hydromancer" x="3" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="552" centery="354" centerz="10" radius="8">
 		<monster name="Hero" x="2" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Vicious Squire" x="4" y="-3" z="10" spawntime="61" direction="2" />
@@ -13153,11 +13155,11 @@
 		<monster name="Quara Hydromancer" x="0" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1153" centery="360" centerz="10" radius="6">
+		<npc name="Thalassa" x="6" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Quara Pincher" x="-3" y="5" z="10" spawntime="61" direction="2" />
 		<monster name="Quara Hydromancer" x="2" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1160" centery="360" centerz="10" radius="6">
-		<monster name="Quara Hydromancer" x="0" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Quara Hydromancer" x="3" y="1" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="607" centery="361" centerz="10" radius="9">
@@ -15583,10 +15585,10 @@
 	<spawn centerx="756" centery="585" centerz="10" radius="6" />
 	<spawn centerx="930" centery="585" centerz="10" radius="9">
 		<monster name="Werewolf" x="-2" y="-5" z="10" spawntime="61" direction="2" />
-		<monster name="Werewolf" x="-3" y="3" z="10" spawntime="61" direction="2" />
-		<monster name="Werewolf" x="-2" y="3" z="10" spawntime="61" direction="2" />
-		<monster name="Werewolf" x="1" y="3" z="10" spawntime="61" direction="2" />
-		<monster name="Werewolf" x="1" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Werewolf" x="2" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Werewolf" x="3" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Werewolf" x="-2" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Werewolf" x="1" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="966" centery="585" centerz="10" radius="9">
 		<monster name="Werewolf" x="-7" y="-8" z="10" spawntime="61" direction="2" />
@@ -15608,10 +15610,10 @@
 		<monster name="Werewolf" x="3" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="917" centery="586" centerz="10" radius="5">
-		<monster name="Werewolf" x="-1" y="-5" z="10" spawntime="61" direction="2" />
-		<monster name="Werewolf" x="0" y="-4" z="10" spawntime="61" direction="2" />
-		<monster name="Werewolf" x="-4" y="2" z="10" spawntime="61" direction="2" />
-		<monster name="Werewolf" x="0" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Werewolf" x="-1" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Werewolf" x="3" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Werewolf" x="-3" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Werewolf" x="1" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="542" centery="587" centerz="10" radius="6">
 		<monster name="Crocodile" x="2" y="1" z="10" spawntime="61" direction="2" />

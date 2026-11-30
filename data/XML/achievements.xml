@@ -149,7 +149,7 @@
 	<achievement id="fishing_30" name="Patient Angler" type="skill" skill="fishing" goal="30" points="2" category="Skills" description="Reach fishing 30."/>
 	<!-- Secret races (hidden): unlock a race for the whole account -->
 	<achievement id="djinn_pact" name="Pact of the Djinn" type="kill" monster="Vizier Khalzar" goal="1" points="10" hidden="1" category="Secret" description="Defeat Vizier Khalzar and learn the pact of the djinn."/>
-	<achievement id="quara_depths" name="Child of the Depths" type="kill" monster="Thul" goal="1" points="10" hidden="1" category="Secret" description="Defeat Thul and hear the call of the deep."/>
+	<achievement id="quara_depths" name="Child of the Depths" type="kill" monster="Quara Predator" goal="250" points="10" hidden="1" category="Secret" description="Slay 250 Quara Predators and hear the call of the deep."/>
 	<achievement id="elemental_core" name="Elemental Core" type="kill" monster="Lord Of The Elements" goal="1" points="10" hidden="1" category="Secret" description="Defeat the Lord of the Elements and claim a piece of its core."/>
 	<achievement id="ape_wild" name="Call of the Wild" type="kill" monster="Hairman The Huge" goal="1" points="10" hidden="1" category="Secret" description="Defeat Hairman the Huge and earn the respect of the apes."/>
 	<!-- Secret vocation (hidden): unlocks the Blood Mage for the whole account (vocations.xml, secret="blood_moon_pact") -->

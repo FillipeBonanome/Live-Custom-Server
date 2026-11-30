@@ -20,7 +20,7 @@ Têm o campo `achievement` em `RACES`: só aparecem (para o Guardian of Origins 
 | Raça | Desbloqueio (matar) | Bônus | Outfits |
 |---|---|---|---|
 | Djinn | Vizier Khalzar (`djinn_pact`) | +200 mana, +8% amp fogo, +8% amp gelo, -5% cooldown | 51, 80, 103, 104 |
-| Quara | Thul (`quara_depths`) | +10% amp drown, +5% penetração drown, +15% absorção drown, +100 vida | 20, 46, 47, 72, 77 |
+| Quara | 250 Quara Predator (`quara_depths`; a NPC **Thalassa** explica) | +10% amp drown, +5% penetração drown, +15% absorção drown, +100 vida | 20, 46, 47, 72, 77 |
 | Elemental | Lord Of The Elements (`elemental_core`) | +5% absorção fogo/gelo/energia/terra, +100 mana | 11, 49, 242, 243, 261, 285, 286, 290, 293, 301 |
 | Ape | Hairman The Huge (`ape_wild`) | +4 melee, +4% dodge, +100 vida, +3% crit chance | 116, 117, 118 |
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Thalassa" script="data/npc/scripts/thalassa.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look typeex="5811"/>
+	<parameters>
+		<parameter key="message_greet" value="The tide brought you, |PLAYERNAME|. I am Thalassa, last singer of the shallows. Ask me about the {quara}, their {story} or how to {unlock} their blood."/>
+		<parameter key="message_farewell" value="May the tide return you, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="The sea is patient. Come back when you wish to listen."/>
+	</parameters>
+</npc>
