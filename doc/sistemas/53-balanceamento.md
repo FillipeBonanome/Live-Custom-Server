@@ -1,6 +1,6 @@
 # Balanceamento de dano das classes (log de nerfs e buffs)
 
-> Rodadas 1, 1b e 2: 2026-11-30. Baseada na simulação de dano das magias (artifact "Dano das Classes"): rotação gulosa de 180 s com as fórmulas dos scripts, nível 100, 1 inimigo, 100% de treino, **só magias** (sem ataque básico, runas, glifos, buffs, críticos nem status elementais). Faixa alvo: classes dentro de cerca de ±25% da mediana do grupo, com exceções de desenho (suporte e tank ficam abaixo). **Não testado no servidor**: só a sintaxe dos scripts foi checada.
+> Rodadas 1, 1b, 2 e 3: 2026-11-30. Baseada na simulação de dano das magias (artifact "Dano das Classes"): rotação gulosa de 180 s com as fórmulas dos scripts, nível 100, 1 inimigo, 100% de treino, **só magias** (sem ataque básico, runas, glifos, buffs, críticos nem status elementais). Faixa alvo: classes dentro de cerca de ±25% da mediana do grupo, com exceções de desenho (suporte e tank ficam abaixo). **Não testado no servidor**: só a sintaxe dos scripts foi checada.
 
 ## Princípios usados
 - **Cleric é suporte:** o dano dele cai para a metade e as curas ficam intactas.
@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | 1 | **Archer** | Nerf | Dano base das magias × 0,80 (`SpellBalance.vocation[17]`; **rodada 2: 0,68**) | 382 → 256 (junto com o item 2) | +81% da mediana; variabilidade elemental fora do cálculo |
 | 2 | **Archer** | Nerf | Cooldown de grupo das magias de dano de 1000 ms para 1500 ms (`spells.xml`: Elemental Shot, Piercing Arrow, Twin Shot, Arrow Fan, Rain of Arrows, Overcharge Shot) | (incluído acima) | O grupo de 1 s era metade do dos mages (2 s) e dobrava o ritmo de lançamento |
-| 3 | **Geomancer** | Nerf | Dano das magias × 0,65 (`SpellBalance.vocation[19]`). Curas (Earthen Mend, Gem Resonance) intactas | 251 → 163 | Era +85% da mediana e ainda é o tank |
+| 3 | **Geomancer** | Nerf | Dano das magias × 0,65 (`SpellBalance.vocation[19]`; **rodada 3: 0,50**). Curas (Earthen Mend, Gem Resonance) intactas | 251 → 163 | Era +85% da mediana e ainda é o tank |
 | 4 | **Cleric** | Nerf | Dano × 0,50 em Holy Ray, Divine Lance, Holy Nova, Rain of Light, Celestial Hammer, Pillar of Light, Judgment, Sacred Wave e Divine Tempest (`SpellBalance.damageSpells`). Curas intactas | 217 → 109 | É suporte; Holy Nova e Rain of Light (cooldown de 2 s, área grande) dominavam em grupo |
 | 5 | **Berserker** | Nerf | Dano das magias × 0,90 (`SpellBalance.vocation[15]`; **rodada 2: 0,65**) | 289 → 262 | Perto do topo e sem custo de mana |
 | 6 | **Blood Mage** | Buff | Dano das magias × 1,20 (`SpellBalance.vocation[21]`) | 76 → 92 | −44% da mediana; buff limitado por ter sustain alta e custo só em vida |
@@ -72,6 +72,31 @@ Resultado simulado (DPS sustentado, Assassin / Archer / Berserker / Dragon Knigh
 O burst do Archer fica abaixo do Assassin em todos os cenários testados (níveis 50 a 200, 1 a 8 inimigos), no máximo 96% dele.
 
 **Onde a meta não fecha:** o Berserker fica abaixo do Assassin sempre, mas passa o Archer em grupos de 5 ou mais inimigos (801 contra 734 no nível 100) e em níveis baixos (nível 50, 1 inimigo: 129 contra 112). Isso vem do desenho: o Berserker tem várias magias de área de cooldown curto e o Archer perdeu ritmo com o cooldown de grupo de 1,5 s. Se quiser o Berserker abaixo do Archer também em grupo, o caminho é reduzir só as magias de área dele (Whirlwind, Ground Slam, Savage Leap, Earthshatter, Titan's Wrath), sem baixar o dano em alvo único.
+
+## Rodada 3: Geomancer entre Druid e Cleric (2026-11-30)
+
+Pedido do usuário: dano do Geomancer entre o do Druid e o do Cleric. Conferido: o DPS do Cleric no simulador usa **só as fórmulas de dano** das magias; nenhuma cura entra (por exemplo, Holy Nova conta 2,6 a 3,8 de dano, não os 1,2 a 1,8 de cura).
+
+| # | Classe | Tipo | Mudança | Antes → depois (DPS, nível 100, 1 inimigo) |
+|---|---|---|---|---|
+| 11 | **Geomancer** | Nerf | Multiplicador da classe de 0,65 para 0,50 (`SpellBalance.vocation[19]`) | 212 → 163 (Druid 170, Cleric 141) |
+
+Em **alvo único** o Geomancer fica entre os dois nos níveis 100 e 150 (nível 150: 226, entre 208 e 255). Fora disso:
+- Nível 50: 79, um pouco acima dos dois (67 e 72).
+- Nível 200: 250, abaixo do Cleric (274). O Geomancer para de crescer porque o skill de club chega ao teto, enquanto o magic level do Druid e do Cleric continua subindo.
+- **Em grupo** (3 ou mais inimigos) fica **abaixo do Cleric**: nível 100 contra 3 inimigos 331 (Cleric 415); contra 5, 504 (Cleric 691). Ele tem pouca magia de área.
+
+Um único multiplicador de classe não coloca o Geomancer entre os dois em todos os cenários, porque o perfil dele é diferente (forte em alvo único, fraco em área). Para corrigir o grupo sem subir o alvo único, o caminho é reforçar só as magias de área dele (Tremor Wave, Crystal Storm, Stone Roar, Stone Aura).
+
+## Rodada 4: Hydromancer +30% (2026-11-30)
+
+Pedido do usuário: aumentar o dano do Hydromancer em 30%.
+
+| # | Classe | Tipo | Mudança | Antes → depois (DPS, nível 100, 1 inimigo) |
+|---|---|---|---|---|
+| 12 | **Hydromancer** | Buff | Multiplicador da classe de 1,0 para 1,3 (`SpellBalance.vocation[25]`; o Tidecaller, id 26, usa a vocação base). A cura não muda (`Hydromancer.values` com `raw`) | 103 → cerca de 134 |
+
+Continua a menor da lista, por desenho (suporte de controle).
 
 ## Onde está cada ajuste
 | Arquivo | O que mudou |

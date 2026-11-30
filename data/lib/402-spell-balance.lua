@@ -46,9 +46,10 @@ SpellBalance = {
 		-- [4] = 1.0,  -- Knight
 		[15] = 0.65,  -- Berserker: -35%. Paga so com vida (sem mana), e deve ficar abaixo de Archer e Assassin, uns 30% acima do Dragon Knight (rodada 2)
 		[17] = 0.68,  -- Archer: -32% (rodada 1: 0,8; rodada 2: 0,68 para o burst ficar abaixo do Assassin). O cooldown de grupo e 1,5s em spells.xml
-		[19] = 0.65,  -- Geomancer: mage tank, 35% menos dano
+		[19] = 0.5,   -- Geomancer: mage tank. Rodada 3: 0,65 -> 0,5 para o dano em alvo unico ficar entre o Druid e o Cleric
 		[21] = 1.2,   -- Blood Mage: +20%. Nao gasta mana e tem sustain alta (leech), por isso o buff e menor que o das outras classes que estavam abaixo
 		[23] = 1.3,   -- Dragon Knight: +30%
+		[25] = 1.3,   -- Hydromancer (o Tidecaller 26 usa a base): +30%. Suporte de controle, o dano continua baixo
 	},
 
 	-- por magia, SO no dano (a cura da mesma magia nao muda). Ex.: damageSpells["attack/holy ray"] = 0.5
