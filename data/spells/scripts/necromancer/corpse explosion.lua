@@ -13,7 +13,7 @@ local function explode(cid, pos, share)
 		return
 	end
 
-	local min, max = Necro.values(cid, unpack(config.damage))
+	local min, max = Necro.damageValues(cid, KEY, unpack(config.damage))
 	min, max = math.max(1, math.floor(min * share)), math.max(1, math.floor(max * share))
 	doAreaCombatHealth(cid, COMBAT_DEATHDAMAGE, pos, area, -min, -max, CONST_ME_NONE)
 	doAreaCombatHealth(cid, COMBAT_EARTHDAMAGE, pos, area, -min, -max, CONST_ME_NONE)

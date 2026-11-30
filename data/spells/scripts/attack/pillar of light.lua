@@ -40,7 +40,7 @@ local function pulse(cid, target, pos, left, explodeMax, mercy)
 		return
 	end
 
-	local min, max = Cleric.values(cid, unpack(config.pulse))
+	local min, max = Cleric.damageValues(cid, KEY, unpack(config.pulse))
 	markEnemies(pos, config.interval + 600)
 	doAreaCombatHealth(cid, COMBAT_HOLYDAMAGE, pos, area, -min, -max, CONST_ME_HOLYAREA)
 	local hmin, hmax = Cleric.values(cid, unpack(config.heal))
@@ -74,7 +74,7 @@ function onCastSpell(cid, var)
 
 	local glyph = Glyphs.get(cid, KEY)
 	local pos = getCreaturePosition(target)
-	local min, max = Cleric.values(cid, unpack(config.first))
+	local min, max = Cleric.damageValues(cid, KEY, unpack(config.first))
 	markEnemies(pos, config.interval + 600)
 	doAreaCombatHealth(cid, COMBAT_HOLYDAMAGE, pos, area, -min, -max, CONST_ME_HOLYAREA)
 	doSendMagicEffect(pos, CONST_ME_FIREWORK_YELLOW)

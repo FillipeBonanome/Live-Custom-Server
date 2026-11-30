@@ -26,6 +26,8 @@ SpellBalance = {
 
 	global = 1.0,
 	damage = 1.0,
+	-- dano das magias dos JOGADORES (nao muda o dano dos monstros, que tambem passam por aqui): +30% em 2026-11-30, ver doc/sistemas/53-balanceamento.md
+	playerDamage = 1.3,
 	healing = 1.0,
 
 	-- por pasta de data/spells/scripts ("attack", "healing", "support", "berserker", "assassin", ...)
@@ -34,11 +36,33 @@ SpellBalance = {
 	},
 
 	-- por vocacao (id de data/XML/vocations.xml). Quem nao esta aqui usa a vocacao base, e se tambem nao tiver, 1.0
+	-- Os ajustes das vocacoes novas (15, 17, 19, 21, 23) valem para o DANO das magias delas: as libs (Berserker.values, Archer.values,
+	-- Geomancer.values, BloodMage.values, DragonKnight.values) chamam SpellBalance.classDamage. As curas dessas vocacoes nao sao afetadas.
+	-- Historico e motivo de cada valor: doc/sistemas/53-balanceamento.md
 	vocation = {
 		-- [1] = 1.0,  -- Sorcerer
 		-- [2] = 1.0,  -- Druid
 		-- [3] = 1.0,  -- Paladin
 		-- [4] = 1.0,  -- Knight
+		[15] = 0.9,   -- Berserker: -10%. Paga so com vida (sem mana, sem pocao de mana), entao rende mais por recurso gasto que as classes de mana
+		[17] = 0.8,   -- Archer: o dano base fica 20% menor (o cooldown de grupo foi de 1s para 1,5s em spells.xml)
+		[19] = 0.65,  -- Geomancer: mage tank, 35% menos dano
+		[21] = 1.2,   -- Blood Mage: +20%. Nao gasta mana e tem sustain alta (leech), por isso o buff e menor que o das outras classes que estavam abaixo
+		[23] = 1.3,   -- Dragon Knight: +30%
+	},
+
+	-- por magia, SO no dano (a cura da mesma magia nao muda). Ex.: damageSpells["attack/holy ray"] = 0.5
+	damageSpells = {
+		-- Cleric: e um suporte, o dano dele fica na metade (as curas ficam como estao)
+		["attack/holy ray"] = 0.5,
+		["attack/divine lance"] = 0.5,
+		["attack/holy nova"] = 0.5,
+		["attack/rain of light"] = 0.5,
+		["attack/celestial hammer"] = 0.5,
+		["attack/pillar of light"] = 0.5,
+		["attack/judgment"] = 0.5,
+		["attack/sacred wave"] = 0.5,
+		["attack/divine tempest"] = 0.5,
 	},
 
 	-- por magia
@@ -120,11 +144,17 @@ function SpellBalance.multiplier(cid, key, kind)
 	local mult = (SB.global or 1) * ((kind == "healing" and SB.healing or SB.damage) or 1)
 	if(key) then
 		mult = mult * ((SB.group[SB.groupOf(key)]) or 1) * (SB.spells[key] or 1)
+		if(kind == "damage") then
+			mult = mult * (SB.damageSpells[key] or 1)
+		end
 	end
 
 	if(cid and isPlayer(cid)) then
 		local voc = getPlayerVocation(cid)
 		mult = mult * (vocValue(SB.vocation, voc) or 1)
+		if(kind == "damage") then
+			mult = mult * (SB.playerDamage or 1)
+		end
 		if(key) then
 			mult = mult * (vocValue(SB.spellVocation[key], voc) or 1)
 			-- glifo escolhido pelo jogador (data/lib/403-glyphs.lua)
@@ -135,6 +165,12 @@ function SpellBalance.multiplier(cid, key, kind)
 	end
 
 	return mult
+end
+
+-- multiplicador de dano da vocacao do jogador (sem magia). As libs das vocacoes novas (Archer, Geomancer, Blood Mage, Dragon Knight)
+-- chamam isto nas funcoes que calculam o dano, porque os hits delas nao passam pelos callbacks acima.
+function SpellBalance.classDamage(cid)
+	return SpellBalance.multiplier(cid, nil, "damage")
 end
 
 -- aplica o multiplicador a um valor (positivo = cura, negativo = dano; kind e opcional)

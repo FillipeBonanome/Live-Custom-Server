@@ -17,6 +17,14 @@ function Cleric.values(cid, minl, maxl, minm, maxm, minc, maxc)
 	return math.floor(level / minl + magic * minm + (minc or 0)), math.floor(level / maxl + magic * maxm + (maxc or 0))
 end
 
+-- damage of the spells that read their own values (Rain of Light, Judgment, Pillar of Light, Divine Tempest): the same as Cleric.values with the
+-- damage multiplier of the spell (SpellBalance.damageSpells, data/lib/402-spell-balance.lua). The heals keep using Cleric.values.
+function Cleric.damageValues(cid, key, ...)
+	local min, max = Cleric.values(cid, ...)
+	local mult = SpellBalance and SpellBalance.multiplier(cid, key, "damage") or 1
+	return math.floor(min * mult), math.floor(max * mult)
+end
+
 function Cleric.isAlly(cid, tid)
 	if(cid == tid) then
 		return true

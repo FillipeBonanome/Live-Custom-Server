@@ -6,7 +6,7 @@ local config = {heal = {3.6, 4.6}, fireBonus = 1.25, iceGuard = {percent = 10, d
 function onCastSpell(cid, var)
 	local element = Archer.element(cid)
 	local def = element and Archer.elements[element]
-	local min, max = Archer.values(cid, config.heal[1], config.heal[2])
+	local min, max = Archer.values(cid, config.heal[1], config.heal[2], true)
 	local amount = math.max(1, math.random(math.min(min, max), math.max(min, max)))
 	if(element == "fire") then
 		amount = math.floor(amount * config.fireBonus)

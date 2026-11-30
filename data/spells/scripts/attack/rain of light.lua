@@ -25,7 +25,7 @@ function onCastSpell(cid, var)
 		ticks, share = glyph.longer.ticks, glyph.longer.share
 	end
 
-	local dmin, dmax = Cleric.values(cid, unpack(config.damage))
+	local dmin, dmax = Cleric.damageValues(cid, KEY, unpack(config.damage))
 	local hmin, hmax = Cleric.values(cid, unpack(config.heal))
 	local extra
 	if(glyph and glyph.mana) then

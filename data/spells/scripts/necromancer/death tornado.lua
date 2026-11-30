@@ -14,7 +14,7 @@ local function sweep(cid, share, slow)
 		return
 	end
 
-	local min, max = Necro.values(cid, 1.2, 2.0)
+	local min, max = Necro.damageValues(cid, KEY, 1.2, 2.0)
 	RingAttack.execute(cid, {
 		holeRadius = 0, ringThickness = 5, sweepDuration = SWEEP,
 		elements = {{combatType = COMBAT_DEATHDAMAGE, effect = CONST_ME_NONE}},

@@ -18,7 +18,7 @@ function onCastSpell(cid, var)
 	local from, to = getCreaturePosition(cid), getCreaturePosition(target)
 	local isMonsterTarget = isMonster(target) and not getCreatureMaster(target)
 	local before = getCreatureHealth(target)
-	local min, max = Necro.values(cid, unpack(config.damage))
+	local min, max = Necro.damageValues(cid, KEY, unpack(config.damage))
 	if(glyph.execute and before * 100 <= getCreatureMaxHealth(target) * glyph.execute.below) then
 		min, max = math.floor(min * glyph.execute.damage), math.floor(max * glyph.execute.damage)
 	end

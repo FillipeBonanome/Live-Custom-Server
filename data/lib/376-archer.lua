@@ -240,9 +240,11 @@ function Archer.power(cid)
 	return getPlayerSkillLevel(cid, SKILL_DISTANCE) + attack
 end
 
-function Archer.values(cid, fmin, fmax)
+-- raw = true for the heals (Verdant Mend): the balance multiplier of the class (data/lib/402-spell-balance.lua) only applies to the damage
+function Archer.values(cid, fmin, fmax, raw)
 	local power, base = Archer.power(cid), getPlayerLevel(cid) / 5
-	return math.floor(base + power * fmin), math.floor(base + power * fmax)
+	local mult = (not raw and SpellBalance and SpellBalance.classDamage(cid)) or 1
+	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
 end
 
 -- Targets ---------------------------------------------------------------------------------------------------------------------

@@ -143,6 +143,14 @@ function Necro.values(cid, fmin, fmax)
 	return math.floor(power * fmin), math.floor(power * fmax)
 end
 
+-- damage of the spells that read their own values (Corpse Explosion, Death Tornado, Rain of Poison, Soul Siphon): Necro.values with the balance
+-- multiplier of the spell (data/lib/402-spell-balance.lua). The formula spells already go through the SpellBalance by themselves.
+function Necro.damageValues(cid, key, fmin, fmax)
+	local min, max = Necro.values(cid, fmin, fmax)
+	local mult = SpellBalance and SpellBalance.multiplier(cid, key, "damage") or 1
+	return math.floor(min * mult), math.floor(max * mult)
+end
+
 function Necro.formula(fmin, fmax)
 	return 5 / fmin, 5 / fmax, 1.4 * fmin, 1.4 * fmax
 end
@@ -154,7 +162,8 @@ Necro.poisonPercent = 30
 function Necro.poisonTick(cid, fmin, fmax)
 	if(fmin and fmax) then
 		local min, max = Necro.values(cid, fmin, fmax)
-		return math.max(1, math.floor((min + max) / 2 * Necro.poisonPercent / 100))
+		local mult = SpellBalance and SpellBalance.classDamage(cid) or 1 -- the poison follows the balance of the damage
+		return math.max(1, math.floor((min + max) / 2 * Necro.poisonPercent / 100 * mult))
 	end
 
 	return math.max(1, math.floor(getPlayerLevel(cid) / 15 + getPlayerMagLevel(cid) / 3))

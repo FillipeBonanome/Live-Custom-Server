@@ -781,15 +781,15 @@
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>
-	<instant name="Elemental Shot" spellid="214" group="attack" cooldown="1000" groupcooldown="1000" words="exori sagitta" lvl="8" mana="10" prem="0" range="7" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/elemental shot.lua">
+	<instant name="Elemental Shot" spellid="214" group="attack" cooldown="1000" groupcooldown="1500" words="exori sagitta" lvl="8" mana="10" prem="0" range="7" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/elemental shot.lua">
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>
-	<instant name="Piercing Arrow" spellid="215" group="attack" cooldown="4000" groupcooldown="1000" words="exori penetra" lvl="14" mana="35" prem="0" range="9" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/piercing arrow.lua">
+	<instant name="Piercing Arrow" spellid="215" group="attack" cooldown="4000" groupcooldown="1500" words="exori penetra" lvl="14" mana="35" prem="0" range="9" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/piercing arrow.lua">
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>
-	<instant name="Twin Shot" spellid="216" group="attack" cooldown="2000" groupcooldown="1000" words="exori gemina" lvl="18" mana="40" prem="0" range="7" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/twin shot.lua">
+	<instant name="Twin Shot" spellid="216" group="attack" cooldown="2000" groupcooldown="1500" words="exori gemina" lvl="18" mana="40" prem="0" range="7" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/twin shot.lua">
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>
@@ -801,11 +801,11 @@
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>
-	<instant name="Arrow Fan" spellid="219" group="attack" cooldown="6000" groupcooldown="1000" words="exori mas sagitta" lvl="30" mana="70" prem="0" selftarget="1" needweapon="0" needlearn="0" event="script" value="archer/arrow fan.lua">
+	<instant name="Arrow Fan" spellid="219" group="attack" cooldown="6000" groupcooldown="1500" words="exori mas sagitta" lvl="30" mana="70" prem="0" selftarget="1" needweapon="0" needlearn="0" event="script" value="archer/arrow fan.lua">
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>
-	<instant name="Rain of Arrows" spellid="220" group="attack" cooldown="9000" groupcooldown="1000" words="exevo mas sagitta" lvl="36" mana="110" prem="0" range="6" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/rain of arrows.lua">
+	<instant name="Rain of Arrows" spellid="220" group="attack" cooldown="9000" groupcooldown="1500" words="exevo mas sagitta" lvl="36" mana="110" prem="0" range="6" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/rain of arrows.lua">
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>
@@ -813,7 +813,7 @@
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>
-	<instant name="Overcharge Shot" spellid="222" group="attack" cooldown="10000" groupcooldown="1000" words="exori concentra" lvl="46" mana="130" prem="0" range="7" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/overcharge shot.lua">
+	<instant name="Overcharge Shot" spellid="222" group="attack" cooldown="10000" groupcooldown="1500" words="exori concentra" lvl="46" mana="130" prem="0" range="7" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="archer/overcharge shot.lua">
 		<vocation id="17"/>
 		<vocation id="18"/>
 	</instant>

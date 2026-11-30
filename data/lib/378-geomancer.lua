@@ -86,9 +86,11 @@ function Geomancer.power(cid)
 	return getPlayerSkillLevel(cid, SKILL_CLUB) + attack
 end
 
-function Geomancer.values(cid, fmin, fmax)
+-- raw = true for the heals (Geomancer.heal): the balance multiplier of the class (data/lib/402-spell-balance.lua) only applies to the damage
+function Geomancer.values(cid, fmin, fmax, raw)
 	local power, base = Geomancer.power(cid), getPlayerLevel(cid) / 5
-	return math.floor(base + power * fmin), math.floor(base + power * fmax)
+	local mult = (not raw and SpellBalance and SpellBalance.classDamage(cid)) or 1
+	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
 end
 
 -- Targets --------------------------------------------------------------------------------------------------------------------------
@@ -251,7 +253,7 @@ function Geomancer.absorbAll(percent)
 end
 
 function Geomancer.heal(cid, fmin, fmax)
-	local min, max = Geomancer.values(cid, fmin, fmax)
+	local min, max = Geomancer.values(cid, fmin, fmax, true)
 	local amount = math.max(1, math.random(math.min(min, max), math.max(min, max)))
 	doCreatureAddHealth(cid, amount)
 	return amount

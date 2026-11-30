@@ -16,7 +16,7 @@ local function sentence(cid, target, mass)
 	end
 
 	local pos = getCreaturePosition(target)
-	local min, max = Cleric.values(cid, unpack(config.damage))
+	local min, max = Cleric.damageValues(cid, KEY, unpack(config.damage))
 	doTargetCombatHealth(cid, target, COMBAT_HOLYDAMAGE, -min, -max, CONST_ME_HOLYDAMAGE)
 	doSendMagicEffect(pos, CONST_ME_HOLYAREA)
 

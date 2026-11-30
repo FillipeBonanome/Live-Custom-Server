@@ -54,10 +54,12 @@ function Hydromancer.power(cid)
 	return getPlayerMagLevel(cid)
 end
 
-function Hydromancer.values(cid, fmin, fmax)
+-- raw = true for the heals (healRoll): the balance multiplier (data/lib/402-spell-balance.lua) only applies to the damage
+function Hydromancer.values(cid, fmin, fmax, raw)
 	local base = getPlayerLevel(cid) / 5
 	local power = Hydromancer.power(cid)
-	return math.floor(base + power * fmin), math.floor(base + power * fmax)
+	local mult = (not raw and SpellBalance and SpellBalance.classDamage(cid)) or 1
+	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
 end
 
 function Hydromancer.limit(cid)
@@ -383,7 +385,7 @@ end
 
 -- rolls a heal (level/5 + magic level x factor) without applying it
 function Hydromancer.healRoll(cid, fmin, fmax, mult)
-	local min, max = Hydromancer.values(cid, fmin, fmax)
+	local min, max = Hydromancer.values(cid, fmin, fmax, true)
 	return math.max(1, math.floor(math.random(math.min(min, max), math.max(min, max)) * (mult or 1)))
 end
 

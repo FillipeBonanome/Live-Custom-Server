@@ -17,7 +17,7 @@ local function pulse(cid, pos, left)
 		return
 	end
 
-	local min, max = Necro.values(cid, unpack(config.damage))
+	local min, max = Necro.damageValues(cid, KEY, unpack(config.damage))
 	doAreaCombatHealth(cid, COMBAT_EARTHDAMAGE, pos, area, -min, -max, CONST_ME_NONE)
 	if(left > 1) then
 		addEvent(pulse, config.interval, cid, pos, left - 1)

@@ -32,7 +32,7 @@ local function land(cid, pos)
 		return
 	end
 
-	local min, max = Cleric.values(cid, unpack(config.damage))
+	local min, max = Cleric.damageValues(cid, KEY, unpack(config.damage))
 	doAreaCombatHealth(cid, COMBAT_HOLYDAMAGE, pos, single, -min, -max, CONST_ME_HOLYDAMAGE)
 end
 
@@ -78,7 +78,7 @@ function onCastSpell(cid, var)
 	end
 
 	if(glyph and glyph.grace) then
-		local min, max = Cleric.values(cid, unpack(config.damage))
+		local min, max = Cleric.damageValues(cid, KEY, unpack(config.damage))
 		local amount = math.max(1, math.floor((min + max) / 2 * config.drops * glyph.grace.percent / 100))
 		addEvent(graceTick, glyph.grace.interval, cid, amount, glyph.grace.ticks, glyph.grace.interval, glyph.grace.radius)
 	end

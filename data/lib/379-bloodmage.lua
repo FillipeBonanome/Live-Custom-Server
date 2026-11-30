@@ -100,6 +100,7 @@ end
 
 function BloodMage.values(cid, fmin, fmax, multiplier)
 	local power = BloodMage.power(cid) * (1 + BloodMage.bonusDamage(cid) / 100) * (multiplier or 1)
+	power = power * ((SpellBalance and SpellBalance.classDamage(cid)) or 1) -- balance of the class (data/lib/402-spell-balance.lua)
 	return math.floor(power * fmin), math.floor(power * fmax)
 end
 

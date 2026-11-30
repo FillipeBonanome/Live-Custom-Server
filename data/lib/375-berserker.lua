@@ -164,7 +164,8 @@ end
 
 function Berserker.values(cid, fmin, fmax)
 	local power, base = Berserker.power(cid), getPlayerLevel(cid) / 5
-	return math.floor(base + power * fmin), math.floor(base + power * fmax)
+	local mult = (SpellBalance and SpellBalance.classDamage(cid)) or 1 -- balance of the class (data/lib/402-spell-balance.lua)
+	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
 end
 
 function Berserker.target(cid, maxDistance)
