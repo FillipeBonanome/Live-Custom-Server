@@ -116,19 +116,25 @@
 **Equilíbrio:** só 1 clone por vez, as magias de cura não duplicam, e a cópia tem custo zero de mana, mas o clone morre fácil.
 
 ## 7. Blood Mage
-**Ideia:** mago que **usa vida no lugar de mana**.
+**Implementada** (magias, glifos, lib e vocação): veja [50-blood-mage.md](50-blood-mage.md). Falta o desbloqueio, o NPC de glifos e testar no servidor.
 
-**Mecânica central: Sangue.** As magias custam **HP** e não mana. O dano e o poder crescem **quanto menos vida** o jogador tem, com um limiar de **Frenesi** (abaixo de 40% de HP): mais dano e roubo de vida, mas as magias de sacrifício ficam mais caras.
+---|---|---|---|---|---|---|
+| 1 | Light Healing | `exura` | 9 | mana | 1s | Cura clássica (mesma do Necromancer e das vocações antigas) |
+| 2 | Intense Healing | `exura gran` | 11 | mana | 1s | Cura clássica mais forte |
+| 3 | Blood Bolt | `exori sang` | 8 | 4% HP | 2s | Projétil físico em 1 alvo, leech de 25% |
+| 4 | Hemorrhage | `exori kor` | 14 | 5% HP | 4s | 1 stack de Sangramento, ignora 20% da armor |
+| 5 | Blood Lance | `exori kor sang` | 22 | 7% HP | 3s | Linha de 5 sqm que atravessa, +15% de dano em quem sangra |
+| 6 | Crimson Pact | `utito kor sang` | 26 | 6% HP | 20s | Buff de 12 s: +15% de dano, +5% de leech, ignora 10% da armor |
+| 7 | Sanguine Burst | `exevo mas sang` | 30 | 9% HP | 5s | Explosão 3x3 que consome o Sangramento (cada stack soma dano) e deixa 1 a 3 poças |
+| 8 | Sanguine Shield | `utamo sang` | 34 | 12% HP | 15s | Escudo de 150% do HP gasto por 8 s, -10% de dano físico recebido |
+| 9 | Bloodletting | `exana kor` | 42 | 5% HP | 12s | Debuff leve, 6 s: -10% de velocidade, -10% de armor, +8% de dano físico recebido |
+| 10 | Blood Wave | `exevo kor hur` | 46 | 10% HP | 6s | Cone físico que aplica Sangramento e deixa poças |
+| 11 | Blood Feast | `exura mas sang` | 55 | 6% HP | 30s | **Instantâneo.** Absorve as poças em 4 sqm (de **qualquer** jogador), +1 de Saciedade por poça (+3 as da Chuva) e buff de 10 s: até +8 ML, até +40 de velocidade, até 15 HP/s de regen. Sem poças, falha sem custo |
+| 12 | Blood Rain | `exevo gran mas sang` | 60 | 15% HP | 25s | Chuva de raio 5 (11x11) por 6 s ao redor do caster, que fica -30% de velocidade. Animação `CONST_ANI_EXPLOSION` caindo e `CONST_ME_DRAWBLOOD` no chão, dano físico leve por tick e poças |
+| 13 | Last Rite | `exevo gran mas kor` | 100 | até 30% HP | 60s | Ultimate: dano em área proporcional ao HP gasto, consome todo o Sangramento, cura parte e enche a Saciedade |
 
-**Magias (esboço):**
-- **Blood Bolt:** projétil barato, rouba parte do dano como vida.
-- **Crimson Pact:** converte HP em escudo temporário.
-- **Hemorrhage:** dano contínuo e roubo de vida no alvo.
-- **Sanguine Burst:** explosão em área proporcional à vida perdida.
-- **Last Rite:** perto da morte, um golpe devastador que se paga com o que resta de vida (nunca mata o próprio jogador).
-
-**Complexidade:** o custo em HP (as magias não podem matar o caster, exceto de forma controlada), bônus que escalam com a vida perdida, e interação com cura (cura aliada vira combustível).
-**Equilíbrio:** a vocação é um glass cannon: a vida é o recurso e o ponto fraco. Precisa de cura ou lifesteal constante, e as magias param antes de matar.
+Cortados na revisão (podem voltar na promoção): Blood Bolt Gran, Hemorrhage Gran e Vampiric Mist.
+**Promoção sugerida:** Sanguinarch (premium), com 2 stacks extras de Sangramento e Frenesi abaixo de 50% de HP.
 
 ---
 

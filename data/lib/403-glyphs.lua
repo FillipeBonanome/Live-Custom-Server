@@ -23,7 +23,7 @@
 -- The ORDER of Glyphs.spells defines the storage of each spell (glyphStorageBase + position): never reorder, add at the end.
 
 Glyphs = {
-	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer (promotions follow)
+	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer (promotions follow)
 }
 
 -- name, key (script in data/spells/scripts, no extension), level (lvl in spells.xml), the glyphs and vocation (base vocation that
@@ -1463,6 +1463,117 @@ Glyphs.spells = {
 		B = {name = "Crushing Stone", description = "The area no longer grows with each stack. Instead, every stack beyond the first makes the aura deal 35% more damage.",
 			descriptionPt = "A area nao cresce mais a cada stack. Em vez disso, cada stack alem do primeiro faz a aura causar 35% a mais de dano.",
 			crushing = {damage = 0.35}}
+	}},
+	-- Blood Mage (vocation 21; the Sanguinarch uses them too). Each spell has two glyphs with DIFFERENT purposes. Spell scripts: data/spells/scripts/bloodmage/*
+	{name = "Blood Bolt", key = "bloodmage/blood bolt", level = 8, vocation = 21, glyphs = {
+		-- leech: the bolt heals `percent`% of the damage instead of 25% (sustain)
+		A = {name = "Hungry Bolt", description = "The bolt heals you for 45% of the damage it deals (instead of 25%).",
+			descriptionPt = "O raio cura voce em 45% do dano que causa (em vez de 25%).",
+			leech = {percent = 45}},
+		-- bleed: stacks of Bleeding given by the bolt (damage over time)
+		B = {name = "Rending Bolt", description = "The bolt also opens a wound: 1 stack of Bleeding on the target.",
+			descriptionPt = "O raio tambem abre uma ferida: 1 stack de Sangramento no alvo.",
+			bleed = {stacks = 1}}
+	}},
+	{name = "Hemorrhage", key = "bloodmage/hemorrhage", level = 14, vocation = 21, glyphs = {
+		-- stacks: stacks of Bleeding given instead of 1 (damage over time)
+		A = {name = "Deep Wound", description = "The wound gives 2 stacks of Bleeding instead of 1.",
+			descriptionPt = "A ferida da 2 stacks de Sangramento em vez de 1.",
+			stacks = 2},
+		-- mark: the monster takes `percent`% more physical damage for `duration` ms (vulnerability)
+		B = {name = "Crimson Mark", description = "The monster takes 12% more physical damage for 8 seconds.",
+			descriptionPt = "O monstro recebe 12% a mais de dano fisico por 8 segundos.",
+			mark = {percent = 12, duration = 8000}}
+	}},
+	{name = "Blood Lance", key = "bloodmage/blood lance", level = 22, vocation = 21, glyphs = {
+		-- long: 7 sqm instead of 5 (reach)
+		A = {name = "Long Lance", description = "The lance is 7 sqm long instead of 5.",
+			descriptionPt = "A lanca tem 7 sqm em vez de 5.",
+			long = true},
+		-- siphon: you heal `percent`% of your max health for each enemy hit, up to `targets` enemies (sustain)
+		B = {name = "Siphon Lance", description = "You heal 4% of your maximum health for each enemy hit (up to 3 enemies).",
+			descriptionPt = "Voce cura 4% da sua vida maxima por inimigo atingido (ate 3 inimigos).",
+			siphon = {percent = 4, targets = 3}}
+	}},
+	{name = "Crimson Pact", key = "bloodmage/crimson pact", level = 26, vocation = 21, glyphs = {
+		-- haste: +20% speed for the duration of the pact (mobility)
+		A = {name = "Pact of Swiftness", description = "You also get +20% speed while the pact lasts.",
+			descriptionPt = "Voce tambem ganha +20% de velocidade enquanto o pacto durar.",
+			haste = {factor = 0.2}},
+		-- ward: percent less damage from every element for the duration (defense), buff "Pact Ward" (subId 8953)
+		B = {name = "Pact of Warding", description = "You also take 10% less damage from every element while the pact lasts.",
+			descriptionPt = "Voce tambem recebe 10% menos dano de todo elemento enquanto o pacto durar.",
+			ward = {percent = 10}}
+	}},
+	{name = "Sanguine Burst", key = "bloodmage/sanguine burst", level = 30, vocation = 21, glyphs = {
+		-- wide: 5x5 instead of 3x3 (area)
+		A = {name = "Wide Burst", description = "The explosion is 5x5 instead of 3x3.",
+			descriptionPt = "A explosao e 5x5 em vez de 3x3.",
+			wide = true},
+		-- pools: puddles left (instead of 1 to 3) and Satiety gained at once (resource)
+		B = {name = "Pooling Burst", description = "Leaves 4 blood puddles (instead of 1 to 3) and gives 3 points of Satiety.",
+			descriptionPt = "Deixa 4 pocas de sangue (em vez de 1 a 3) e da 3 pontos de Saciedade.",
+			pools = {count = 4, satiety = 3}}
+	}},
+	{name = "Sanguine Shield", key = "bloodmage/sanguine shield", level = 34, vocation = 21, glyphs = {
+		-- guard: damage reduction of the shield (mitigation)
+		A = {name = "Scarlet Aegis", description = "The shield reduces damage by 30% instead of 20%.",
+			descriptionPt = "O escudo reduz o dano em 30% em vez de 20%.",
+			guard = {percent = 30}},
+		-- mend: you heal this % of your max health over the duration (recovery)
+		B = {name = "Mending Aegis", description = "You also heal 12% of your maximum health over the 8 seconds of the shield.",
+			descriptionPt = "Voce tambem cura 12% da sua vida maxima ao longo dos 8 segundos do escudo.",
+			mend = {percent = 12}}
+	}},
+	{name = "Bloodletting", key = "bloodmage/bloodletting", level = 42, vocation = 21, glyphs = {
+		-- slow: speed taken from the target (control)
+		A = {name = "Crippling Letting", description = "The target is 25% slower (instead of 10%).",
+			descriptionPt = "O alvo fica 25% mais lento (em vez de 10%).",
+			slow = {percent = 0.25}},
+		-- weak: extra physical damage taken by the monster (vulnerability)
+		B = {name = "Open Veins", description = "The monster takes 18% more physical damage (instead of 8%).",
+			descriptionPt = "O monstro recebe 18% a mais de dano fisico (em vez de 8%).",
+			weak = {percent = 18}}
+	}},
+	{name = "Blood Wave", key = "bloodmage/blood wave", level = 46, vocation = 21, glyphs = {
+		-- wide: bigger wave (area)
+		A = {name = "Great Blood Wave", description = "A bigger wave: 1 more sqm of range and 2 more sqm of width at the far end.",
+			descriptionPt = "Uma onda maior: 1 sqm a mais de alcance e 2 sqm a mais de largura na ponta.",
+			wide = true},
+		-- pools: puddles left under the enemies hit (resource)
+		B = {name = "Pooling Wave", description = "Leaves up to 6 blood puddles under the enemies hit (instead of 2).",
+			descriptionPt = "Deixa ate 6 pocas de sangue sob os inimigos atingidos (em vez de 2).",
+			pools = {count = 6}}
+	}},
+	{name = "Blood Feast", key = "bloodmage/blood feast", level = 55, vocation = 21, glyphs = {
+		-- reach: extra sqm of range (reach)
+		A = {name = "Far Feast", description = "The feast reaches 2 more sqm.",
+			descriptionPt = "O banquete alcanca 2 sqm a mais.",
+			reach = {radius = 2}},
+		-- sated: the puddles are worth more Satiety (resource)
+		B = {name = "Sating Feast", description = "Every puddle is worth 50% more Satiety.",
+			descriptionPt = "Cada poca vale 50% a mais de Saciedade.",
+			sated = {multiplier = 1.5}}
+	}},
+	{name = "Blood Rain", key = "bloodmage/blood rain", level = 60, vocation = 21, glyphs = {
+		-- light: how much slower you are while it rains (mobility)
+		A = {name = "Heavy Rain", description = "You are only 10% slower while it rains (instead of 30%).",
+			descriptionPt = "Voce fica apenas 10% mais lento durante a chuva (em vez de 30%).",
+			light = {percent = 0.1}},
+		-- pools: chance (%) of a puddle on each tile (resource)
+		B = {name = "Rain of Pools", description = "55% of the tiles get a blood puddle (instead of 30%).",
+			descriptionPt = "55% dos tiles recebem uma poca de sangue (em vez de 30%).",
+			pools = {chance = 55}}
+	}},
+	{name = "Last Rite", key = "bloodmage/last rite", level = 100, vocation = 21, glyphs = {
+		-- damage: multiplier of the damage (damage)
+		A = {name = "Merciless Rite", description = "+25% damage.",
+			descriptionPt = "+25% de dano.",
+			damage = 1.25},
+		-- heal: % of the max health recovered (recovery)
+		B = {name = "Rite of Renewal", description = "You heal 30% of your maximum health instead of 15%.",
+			descriptionPt = "Voce cura 30% da sua vida maxima em vez de 15%.",
+			heal = {percent = 30}}
 	}}
 }
 
@@ -1509,7 +1620,7 @@ function Glyphs.spentPoints(cid)
 	return math.max(0, getPlayerStorageValue(cid, base()))
 end
 
--- points given by the staff command /glyph (tests): storage glyphStorageBase + 200 (the spells use +1 to +112; it was +99 before the berserker)
+-- points given by the staff command /glyph (tests): storage glyphStorageBase + 200 (the spells use +1 to +152; it was +99 before the berserker)
 function Glyphs.bonusPoints(cid)
 	return math.max(0, getPlayerStorageValue(cid, base() + 200))
 end

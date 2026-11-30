@@ -167,6 +167,10 @@
 		<vocation id="6"/>
 		<vocation id="7"/>
 		<vocation id="8"/>
+		<vocation id="11"/>
+		<vocation id="12"/>
+		<vocation id="21"/>
+		<vocation id="22"/>
 	</instant>
 	<instant name="Antidote" spellid="57" group="healing" cooldown="1000" groupcooldown="1000" words="exana pox" lvl="10" mana="30" aggressive="0" selftarget="1" needlearn="0" event="script" value="healing/antidote.lua">
 		<vocation id="1"/>
@@ -199,6 +203,10 @@
 		<vocation id="5"/>
 		<vocation id="6"/>
 		<vocation id="7"/>
+		<vocation id="11"/>
+		<vocation id="12"/>
+		<vocation id="21"/>
+		<vocation id="22"/>
 	</instant>
 	<instant name="Heal Friend" spellid="60" group="healing" cooldown="2000" groupcooldown="1000" words="exura sio" lvl="18" mana="140" prem="1" aggressive="0" needtarget="1" params="1" needlearn="0" event="script" value="healing/heal friend.lua">
 		<vocation id="2"/>
@@ -1167,5 +1175,49 @@
 	<instant name="Front Sweep" spellid="256" group="attack" cooldown="6000" groupcooldown="2000" words="exori min" lvl="70" mana="200" prem="1" direction="1" needweapon="1" needlearn="0" event="script" value="attack/front sweep.lua">
 		<vocation id="4"/>
 		<vocation id="8"/>
+	</instant>
+	<instant name="Blood Bolt" spellid="273" group="attack" cooldown="2000" groupcooldown="2000" words="exori sang" lvl="8" healthpercent="4" prem="0" range="4" needtarget="1" blockwalls="1" needlearn="0" event="script" value="bloodmage/blood bolt.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Hemorrhage" spellid="274" group="attack" cooldown="4000" groupcooldown="2000" words="exori kor" lvl="14" healthpercent="5" prem="0" range="4" needtarget="1" blockwalls="1" needlearn="0" event="script" value="bloodmage/hemorrhage.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Blood Lance" spellid="275" group="attack" cooldown="3000" groupcooldown="2000" words="exori kor sang" lvl="22" healthpercent="7" prem="0" direction="1" needlearn="0" event="script" value="bloodmage/blood lance.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Crimson Pact" spellid="276" group="support" cooldown="20000" groupcooldown="1000" words="utito kor sang" lvl="26" healthpercent="6" prem="0" selftarget="1" aggressive="0" needlearn="0" event="script" value="bloodmage/crimson pact.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Sanguine Burst" spellid="277" group="attack" cooldown="5000" groupcooldown="2000" words="exevo mas sang" lvl="30" healthpercent="9" prem="0" range="4" needtarget="1" blockwalls="1" needlearn="0" event="script" value="bloodmage/sanguine burst.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Sanguine Shield" spellid="278" group="support" cooldown="15000" groupcooldown="1000" words="utamo sang" lvl="34" healthpercent="12" prem="0" selftarget="1" aggressive="0" needlearn="0" event="script" value="bloodmage/sanguine shield.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Bloodletting" spellid="279" group="attack" cooldown="12000" groupcooldown="1000" words="exana kor" lvl="42" healthpercent="5" prem="0" range="4" needtarget="1" blockwalls="1" needlearn="0" event="script" value="bloodmage/bloodletting.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Blood Wave" spellid="280" group="attack" cooldown="6000" groupcooldown="2000" words="exevo kor hur" lvl="46" healthpercent="10" prem="0" direction="1" needlearn="0" event="script" value="bloodmage/blood wave.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Blood Feast" spellid="281" group="support" cooldown="30000" groupcooldown="1000" words="exura mas sang" lvl="55" healthpercent="6" prem="0" selftarget="1" aggressive="0" needlearn="0" event="script" value="bloodmage/blood feast.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Blood Rain" spellid="282" group="special" cooldown="25000" groupcooldown="2000" words="exevo gran mas sang" lvl="60" healthpercent="15" prem="0" selftarget="1" needlearn="0" event="script" value="bloodmage/blood rain.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
+	</instant>
+	<instant name="Last Rite" spellid="283" group="special" cooldown="60000" groupcooldown="2000" words="exevo gran mas kor" lvl="100" healthpercent="30" prem="0" selftarget="1" needlearn="0" event="script" value="bloodmage/last rite.lua">
+		<vocation id="21"/>
+		<vocation id="22"/>
 	</instant>
 </spells>

@@ -248,6 +248,24 @@ Uma tabela por vocação. As promoções (Hierophant, Lich, Nightblade, Warlord,
 | Tectonic Fury | `exevo gran terra` | **Cataclysm**: +30% de dano e 2 random walks por anel (antes 1) | **Gravity Fury**: toda criatura atingida fica 40% mais lenta por 4s |
 | Stone Aura | `utevo petra` | **Lean Stone**: a aura custa 35% menos mana por segundo | **Crushing Stone**: a área não cresce mais a cada stack; cada stack além do primeiro faz a aura causar 35% a mais de dano |
 
+### Blood Mage (11 magias)
+
+Vocação 21 (a Sanguinarch usa os mesmos). Lib `data/lib/379-bloodmage.lua`, scripts em `data/spells/scripts/bloodmage/`, doc em [50-blood-mage.md](50-blood-mage.md). Cada magia tem dois glifos de **propósitos diferentes**.
+
+| Magia | Words | Glifo A | Glifo B |
+|---|---|---|---|
+| Blood Bolt | `exori sang` | **Hungry Bolt** (sustain): cura 45% do dano (antes 25%) | **Rending Bolt** (dano contínuo): o raio dá 1 stack de Sangramento |
+| Hemorrhage | `exori kor` | **Deep Wound** (dano contínuo): a ferida dá 2 stacks | **Crimson Mark** (vulnerabilidade): o monstro recebe 12% a mais de dano físico por 8s |
+| Blood Lance | `exori kor sang` | **Long Lance** (alcance): 7 sqm em vez de 5 | **Siphon Lance** (sustain): cura 4% da vida máxima por inimigo atingido (até 3) |
+| Crimson Pact | `utito kor sang` | **Pact of Swiftness** (mobilidade): +20% de velocidade enquanto dura | **Pact of Warding** (defesa): 10% menos dano de todo elemento (buff `8953`) |
+| Sanguine Burst | `exevo mas sang` | **Wide Burst** (área): 5x5 em vez de 3x3 | **Pooling Burst** (recurso): 4 poças e +3 de Saciedade |
+| Sanguine Shield | `utamo sang` | **Scarlet Aegis** (mitigação): 30% de redução em vez de 20% | **Mending Aegis** (recuperação): cura 12% da vida máxima em 8s |
+| Bloodletting | `exana kor` | **Crippling Letting** (controle): 25% mais lento em vez de 10% | **Open Veins** (vulnerabilidade): +18% de dano físico recebido em vez de 8% |
+| Blood Wave | `exevo kor hur` | **Great Blood Wave** (área): onda maior | **Pooling Wave** (recurso): até 6 poças em vez de 2 |
+| Blood Feast | `exura mas sang` | **Far Feast** (alcance): +2 sqm | **Sating Feast** (recurso): cada poça vale 50% a mais de Saciedade |
+| Blood Rain | `exevo gran mas sang` | **Heavy Rain** (mobilidade): só 10% mais lento (antes 30%) | **Rain of Pools** (recurso): 55% dos tiles com poça (antes 30%) |
+| Last Rite | `exevo gran mas kor` | **Merciless Rite** (dano): +25% de dano | **Rite of Renewal** (recuperação): cura 30% da vida máxima em vez de 15% |
+
 
 **Magias novas do paladin** (`data/spells/spells.xml`, spellid 237 e 238): **Divine Grenade** (`exevo tempo mas san`, nível 82, 160 mana, 20s, alcance 7: a granada explode 2s depois no local do alvo, área 3x3 sagrada) e **Strong Ethereal Spear** (`exori gran con`, nível 90, 55 mana, 8s, alcance 7, cerca do dobro do dano da Ethereal Spear). As fórmulas de dano são nossas; ajuste no script de cada uma.
 

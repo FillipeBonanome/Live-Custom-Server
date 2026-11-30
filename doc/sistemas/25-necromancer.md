@@ -75,6 +75,8 @@ Todas premium. Spell ids 174 a 177. Níveis de 58 a 70, no máximo 6 níveis ent
 | Soul Sacrifice | `utito mort necro` | 31 | 60 | 20s | Consome o summon de menor vida: +40% de dano death/poison por 15s e **devolve 3 soul** |
 | Bone Shell | `utamo gran necro` | 31 | 60 | 20s | Consome o summon de menor vida: +14 armor e +10 defense por 15s e **devolve 3 soul** |
 | Bone Mend | `exura necro` | 14 | 60 | 4s | Cura os summons em 7 SQM (P × 2.0 a 3.5), exceto o Dragon Skeleton |
+| Light Healing | `exura` | 9 | 20 | 1s | Cura clássica em si mesmo (a mesma de Sorcerer, Druid, Paladin), `healing/light healing.lua`. Também do Lich |
+| Intense Healing | `exura gran` | 11 | 70 | 1s | Cura clássica mais forte em si mesmo, `healing/intense healing.lua`. Também do Lich. Antes o Necromancer não tinha nenhuma cura própria (só Bone Mend, que cura os summons) |
 | Recall | `utevo necro` | 11 | 40 | 6s | Teleporta todos os summons para perto do necromante |
 
 Bone Armor aplica a resistência só nos summons que existem na hora (um summon invocado depois não recebe). Unholy Frenzy vale para todos, porque os ataques consultam o buff no dono a cada golpe.

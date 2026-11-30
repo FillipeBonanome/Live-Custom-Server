@@ -38,6 +38,10 @@ function isGeomancer(cid)
 	return isInArray({19, 20}, getPlayerVocation(cid))
 end
 
+function isBloodMage(cid)
+	return isInArray({21, 22}, getPlayerVocation(cid))
+end
+
 function isRookie(cid)
 	return isInArray({0}, getPlayerVocation(cid))
 end

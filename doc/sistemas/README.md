@@ -51,5 +51,6 @@
 | [47-achievements.md](47-achievements.md) | Achievements da conta (compartilhados entre os personagens): catalogo em XML, kill/level/custom, recompensas e `!achievements` |
 | [48-titles.md](48-titles.md) | Títulos por personagem: desbloqueio por level/skill/kills ou script, buffs, look e troca com o King Johnny |
 | [49-vocacoes-secretas.md](49-vocacoes-secretas.md) | Planejamento (não implementado) das vocações secretas: Chronomancer, Shaman, Monk, Dragon Knight, Bard, Illusionist e Blood Mage |
+| [50-blood-mage.md](50-blood-mage.md) | Vocação secreta Blood Mage (e promoção Sanguinarch): caster físico que paga com vida, Sangramento, poças de sangue, Saciedade, 11 magias com glifos |
 
 Configurações globais ficam em `config.lua` (modelo em `config.lua.dist`). Mudanças em `config.lua` e no C++ exigem reiniciar/recompilar o servidor; XMLs e scripts Lua podem ser recarregados com os comandos de reload quando disponíveis.
