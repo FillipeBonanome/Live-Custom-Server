@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Vorgath Wyrmbinder" script="data/npc/scripts/glyphmaster_dragonknight.lua" floorchange="0" walkinterval="0">
+	<health now="1000" max="1000"/>
+	<look type="131" head="78" body="94" legs="79" feet="115" addons="3"/>
+	<parameters>
+		<parameter key="message_greet" value="Greetings, |PLAYERNAME|. I am Vorgath Wyrmbinder. Every dragon carries a word of the First Word in its blood, and I can rewrite one of its syllables: a {glyph}. Ask about the {basics}, your {points}, the {lore} or how to {unlock} the path."/>
+		<parameter key="message_farewell" value="May the dragon's fire guide you, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="A dragon is patient. Come back when you wish to speak."/>
+	</parameters>
+</npc>

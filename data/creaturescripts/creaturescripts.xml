@@ -22,6 +22,9 @@
 	<event type="login" name="LoginCommands" event="script" value="logincommands.lua"/>
 	<event type="login" name="RaceLogin" event="script" value="racelogin.lua"/>
 	<event type="login" name="BloodPactLogin" event="script" value="bloodpactlogin.lua"/>
+	<event type="login" name="DragonPactLogin" event="script" value="dragonpactlogin.lua"/>
+	<event type="statschange" name="DragonStats" event="script" value="dragonstats.lua"/>
+	<event type="kill" name="DragonPactKill" event="script" value="dragonpactkill.lua"/>
 	<event type="login" name="DailyQuestLogin" event="script" value="dailyquest_login.lua"/>
 	<event type="login" name="DailyLoginLogin" event="script" value="dailylogin_login.lua"/>
 	<event type="login" name="PreyLogin" event="script" value="preylogin.lua"/>

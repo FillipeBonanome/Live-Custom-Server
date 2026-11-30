@@ -42,6 +42,10 @@ function isBloodMage(cid)
 	return isInArray({21, 22}, getPlayerVocation(cid))
 end
 
+function isDragonKnight(cid)
+	return isInArray({23, 24}, getPlayerVocation(cid))
+end
+
 function isRookie(cid)
 	return isInArray({0}, getPlayerVocation(cid))
 end

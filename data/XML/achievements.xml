@@ -157,4 +157,9 @@
 	<achievement id="blood_req_necromancer" name="Mark of the Necromancer" type="level" vocation="Necromancer" goal="50" points="1" hidden="1" category="Secret" description="Reach level 50 as a Necromancer."/>
 	<achievement id="blood_req_berserker" name="Mark of the Berserker" type="level" vocation="Berserker" goal="50" points="1" hidden="1" category="Secret" description="Reach level 50 as a Berserker."/>
 	<achievement id="blood_moon_pact" name="Pact of the Blood Moon" type="custom" goal="1" points="15" hidden="1" category="Secret" description="Master both death and fury (a Necromancer and a Berserker, level 50) and learn to pay for power with your own blood."/>
+	<!-- Secret vocation (hidden): unlocks the Dragon Knight for the whole account (vocations.xml, secret="dragon_bond_pact") -->
+	<!-- Requirement: a Knight level 50+ that killed 100 dragons (Dragon). dragonpact.lua grants the pact when both marks exist. -->
+	<achievement id="dragon_req_knight" name="Mark of the Knight" type="level" vocation="Knight" goal="50" points="1" hidden="1" category="Secret" description="Reach level 50 as a Knight."/>
+	<achievement id="dragon_req_slayer" name="Mark of the Dragon Slayer" type="kill" monster="Dragon" vocation="Knight" goal="100" points="1" hidden="1" category="Secret" description="Slay one hundred dragons as a Knight."/>
+	<achievement id="dragon_bond_pact" name="Draconic Bond" type="custom" goal="1" points="15" hidden="1" category="Secret" description="A knight who slew a hundred dragons earns their respect: bind yourself to a dragon and fight with its element."/>
 </achievements>

@@ -120,6 +120,18 @@ firstItems[19] =
 2643
 }
 
+-- Dragon Knight: sword and shield
+firstItems[23] =
+{
+2173,
+2511,
+2376,
+2124,
+2460,
+2478,
+2643
+}
+
 -- promoted vocations use the list of their base vocation (and unknown ones fall back to none)
 local function getFirstItems(cid)
 local voc = getPlayerVocation(cid)

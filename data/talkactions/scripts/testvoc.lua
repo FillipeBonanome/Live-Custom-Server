@@ -252,6 +252,9 @@ local WEAPONS = {
 
 SETS[21], SETS[22] = SETS[11], SETS[12]
 WEAPONS[21], WEAPONS[22] = WEAPONS[11], WEAPONS[12]
+-- Dragon Knight: knight armors, swords (the assassin list) and shields
+SETS[23], SETS[24] = SETS[4], SETS[8]
+WEAPONS[23], WEAPONS[24] = WEAPONS[13], WEAPONS[14]
 
 -- {minimum level, item id}
 local AMMO = {

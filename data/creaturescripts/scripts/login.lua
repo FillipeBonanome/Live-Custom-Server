@@ -53,6 +53,8 @@ registerCreatureEvent(cid, "BuffsLogout")
 registerCreatureEvent(cid, "BuffsDeath")
 registerCreatureEvent(cid, "GodsDeath")
 registerCreatureEvent(cid, "SoulHarvest")
+registerCreatureEvent(cid, "DragonPactKill")
+registerCreatureEvent(cid, "DragonStats")
 registerCreatureEvent(cid, "BossTitleKill")
 if (InitArenaScript ~= 0) then
 InitArenaScript = 1

@@ -23,7 +23,7 @@
 -- The ORDER of Glyphs.spells defines the storage of each spell (glyphStorageBase + position): never reorder, add at the end.
 
 Glyphs = {
-	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer (promotions follow)
+	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight (promotions follow)
 }
 
 -- name, key (script in data/spells/scripts, no extension), level (lvl in spells.xml), the glyphs and vocation (base vocation that
@@ -1574,6 +1574,157 @@ Glyphs.spells = {
 		B = {name = "Rite of Renewal", description = "You heal 30% of your maximum health instead of 15%.",
 			descriptionPt = "Voce cura 30% da sua vida maxima em vez de 15%.",
 			heal = {percent = 30}}
+	}},
+	-- --- Dragon Knight (vocation 23; the Dragon Sovereign uses them too). Each spell has two glyphs with DIFFERENT purposes. Spell scripts: data/spells/scripts/dragonknight/*. They work with any bond (and without one) ---
+	{name = "Draconic Strike", key = "dragonknight/draconic strike", level = 8, vocation = 23, glyphs = {
+		-- execute: more damage against wounded targets (damage)
+		A = {name = "Wyrm's Fang", description = "+20% damage; against a target below 30% health, +40% damage.",
+			descriptionPt = "+20% de dano; contra um alvo abaixo de 30% de vida, +40% de dano.",
+			fang = {damage = 1.2, execute = {percent = 30, damage = 1.4}}},
+		-- sustain and resource
+		B = {name = "Hungry Maw", description = "You heal 6% of the damage as a heal over 3s and gain +3 fury.",
+			descriptionPt = "Voce cura 6% do dano ao longo de 3s e ganha +3 de furia.",
+			maw = {leech = 6, fury = 3}}
+	}},
+	{name = "Dragon Mend", key = "dragonknight/dragon mend", level = 8, vocation = 23, glyphs = {
+		-- speed of the heal
+		A = {name = "Swift Scales", description = "The heal comes in 4 ticks instead of 6 (the same total, in 4s).",
+			descriptionPt = "A cura vem em 4 ticks em vez de 6 (o mesmo total, em 4s).",
+			swift = {ticks = 4}},
+		-- defense
+		B = {name = "Thick Scales", description = "While the heal lasts you take 10% less physical damage.",
+			descriptionPt = "Enquanto a cura dura voce recebe 10% menos dano fisico.",
+			guard = {physical = 10}}
+	}},
+	{name = "Wyrm Cleave", key = "dragonknight/wyrm cleave", level = 12, vocation = 23, glyphs = {
+		-- area
+		A = {name = "Wide Swing", description = "The sweep reaches 2 sqm in front of you (a wider arc).",
+			descriptionPt = "O golpe alcanca 2 sqm a frente (um arco maior).",
+			wide = {radius = 2}},
+		-- status
+		B = {name = "Rending Edge", description = "Your target gets one extra stack of the status of the bond.",
+			descriptionPt = "Seu alvo recebe 1 stack extra do status do vinculo.",
+			rend = {stacks = 1}}
+	}},
+	{name = "Scale Bash", key = "dragonknight/scale bash", level = 14, vocation = 23, glyphs = {
+		-- damage
+		A = {name = "Tower Bash", description = "The defense of the shield counts double in the damage.",
+			descriptionPt = "A defesa do escudo conta o dobro no dano.",
+			tower = {shield = 2}},
+		-- defense
+		B = {name = "Shield Wall", description = "After the blow you take 25% less damage from every element for 4s.",
+			descriptionPt = "Depois do golpe voce recebe 25% menos dano de todos os elementos por 4s.",
+			wall = {percent = 25, duration = 4000}}
+	}},
+	{name = "Tail Sweep", key = "dragonknight/tail sweep", level = 18, vocation = 23, glyphs = {
+		-- area
+		A = {name = "Whiplash", description = "The spin hits everyone within 2 sqm (5x5).",
+			descriptionPt = "O giro acerta todos em ate 2 sqm (5x5).",
+			whip = {radius = 2}},
+		-- control
+		B = {name = "Coiling Tail", description = "The enemies hit are 40% slower for 3s.",
+			descriptionPt = "Os inimigos atingidos ficam 40% mais lentos por 3s.",
+			coil = {slow = 0.4, duration = 3000}}
+	}},
+	{name = "Draconic Charge", key = "dragonknight/draconic charge", level = 22, vocation = 23, glyphs = {
+		-- range
+		A = {name = "Long Leap", description = "The leap reaches 6 sqm (instead of 5) and the landing deals 15% more damage.",
+			descriptionPt = "O salto alcanca 6 sqm (em vez de 5) e o pouso causa 15% a mais de dano.",
+			leap = {range = 6, damage = 1.15}},
+		-- defense and resource
+		B = {name = "Landing Guard", description = "On landing you take 20% less damage from every element for 3s and gain 5 fury.",
+			descriptionPt = "Ao pousar voce recebe 20% menos dano de todos os elementos por 3s e ganha 5 de furia.",
+			guard = {percent = 20, duration = 3000, fury = 5}}
+	}},
+	{name = "Dragon Breath", key = "dragonknight/dragon breath", level = 26, vocation = 23, glyphs = {
+		-- reach and damage
+		A = {name = "Deep Breath", description = "The breath reaches 1 sqm farther and deals 15% more damage.",
+			descriptionPt = "O sopro alcanca 1 sqm a mais e causa 15% a mais de dano.",
+			deep = {reach = 1, damage = 1.15}},
+		-- status
+		B = {name = "Lingering Breath", description = "Everyone hit gets one extra stack of the status of the bond.",
+			descriptionPt = "Todos os atingidos recebem 1 stack extra do status do vinculo.",
+			linger = {stacks = 1}}
+	}},
+	{name = "Roar", key = "dragonknight/roar", level = 30, vocation = 23, glyphs = {
+		-- area
+		A = {name = "Tyrant's Roar", description = "The roar reaches 3 sqm around you (7x7).",
+			descriptionPt = "O rugido alcanca 3 sqm ao seu redor (7x7).",
+			tyrant = {radius = 3}},
+		-- personal buff
+		B = {name = "Battle Cry", description = "The roar gives you +10% damage for 8s.",
+			descriptionPt = "O rugido da a voce +10% de dano por 8s.",
+			cry = {percent = 10, duration = 8000}}
+	}},
+	{name = "Greater Dragon Mend", key = "dragonknight/greater dragon mend", level = 34, vocation = 23, glyphs = {
+		-- potency
+		A = {name = "Dragon's Blood", description = "The heal is 20% bigger.",
+			descriptionPt = "A cura e 20% maior.",
+			blood = {heal = 1.2}},
+		-- utility
+		B = {name = "Purifying Flame", description = "The first tick cleans the harmful conditions and you are immune to paralysis for 4s.",
+			descriptionPt = "O primeiro tick limpa as condicoes nocivas e voce fica imune a paralisia por 4s.",
+			purify = {immune = 4000}}
+	}},
+	{name = "Dragon Scales", key = "dragonknight/dragon scales", level = 38, vocation = 23, glyphs = {
+		-- reflected damage
+		A = {name = "Spiked Scales", description = "The reflected damage is 35% (instead of 20%).",
+			descriptionPt = "O dano refletido e 35% (em vez de 20%).",
+			spiked = {reflect = 35}},
+		-- duration
+		B = {name = "Enduring Scales", description = "The scales last 15s instead of 10s.",
+			descriptionPt = "As escamas duram 15s em vez de 10s.",
+			enduring = {duration = 15000}}
+	}},
+	{name = "Dragonrage", key = "dragonknight/dragonrage", level = 44, vocation = 23, glyphs = {
+		-- damage
+		A = {name = "Furious Rage", description = "The bonus damage is +30% (instead of +20%).",
+			descriptionPt = "O bonus de dano e +30% (em vez de +20%).",
+			furious = {amplify = 30}},
+		-- resource
+		B = {name = "Burning Rage", description = "The fury gained is doubled while it lasts (instead of +50%).",
+			descriptionPt = "A furia ganha e dobrada enquanto durar (em vez de +50%).",
+			burning = {fury = 2}}
+	}},
+	{name = "Dragon Hide", key = "dragonknight/dragon hide", level = 50, vocation = 23, glyphs = {
+		-- mitigation
+		A = {name = "Thick Hide", description = "It stores 50% of the damage taken (instead of 35%).",
+			descriptionPt = "Guarda 50% do dano recebido (em vez de 35%).",
+			thick = {stored = 50}},
+		-- speed of the heal
+		B = {name = "Quick Recovery", description = "The stored damage comes back in 4 ticks instead of 8.",
+			descriptionPt = "O dano guardado volta em 4 ticks em vez de 8.",
+			quick = {ticks = 4}}
+	}},
+	{name = "Wing Gust", key = "dragonknight/wing gust", level = 50, vocation = 23, glyphs = {
+		-- area and control
+		A = {name = "Hurricane Wings", description = "The gust reaches 3 sqm (7x7) and pushes 3 sqm.",
+			descriptionPt = "A rajada alcanca 3 sqm (7x7) e empurra 3 sqm.",
+			hurricane = {radius = 3, push = 3}},
+		-- damage and resource
+		B = {name = "Draconic Gale", description = "The gust deals 30% more damage and gives you 8 fury.",
+			descriptionPt = "A rajada causa 30% a mais de dano e da 8 de furia.",
+			gale = {damage = 1.3, fury = 8}}
+	}},
+	{name = "Wyrmfang Finisher", key = "dragonknight/wyrmfang finisher", level = 55, vocation = 23, glyphs = {
+		-- damage
+		A = {name = "Heart Piercer", description = "+35% damage.",
+			descriptionPt = "+35% de dano.",
+			heart = {damage = 1.35}},
+		-- cost
+		B = {name = "Soulfang", description = "It costs 35 fury instead of 50.",
+			descriptionPt = "Custa 35 de furia em vez de 50.",
+			soulfang = {cost = 35}}
+	}},
+	{name = "Draconic Cataclysm", key = "dragonknight/draconic cataclysm", level = 60, vocation = 23, glyphs = {
+		-- duration
+		A = {name = "Endless Storm", description = "6 pulses instead of 4.",
+			descriptionPt = "6 pulsos em vez de 4.",
+			storm = {ticks = 6}},
+		-- damage
+		B = {name = "Dragon's Wrath", description = "The pulses deal 45% more damage.",
+			descriptionPt = "Os pulsos causam 45% a mais de dano.",
+			wrath = {damage = 1.45}}
 	}}
 }
 
@@ -1620,7 +1771,7 @@ function Glyphs.spentPoints(cid)
 	return math.max(0, getPlayerStorageValue(cid, base()))
 end
 
--- points given by the staff command /glyph (tests): storage glyphStorageBase + 200 (the spells use +1 to +152; it was +99 before the berserker)
+-- points given by the staff command /glyph (tests): storage glyphStorageBase + 200 (the spells use +1 to +170; it was +99 before the berserker)
 function Glyphs.bonusPoints(cid)
 	return math.max(0, getPlayerStorageValue(cid, base() + 200))
 end

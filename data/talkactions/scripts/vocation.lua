@@ -22,7 +22,9 @@ local descriptions = {
 	[17] = "Elemental bowman. Bow and arrows only. Chooses an enchantment (fire, poison, ice or energy) and every spell changes its element and its effect with it: burning, venom stacks, frost, shocks and elemental reactions. Rain of Arrows, Piercing Arrow and Convergence are his trademark. Cannot drink great or ultimate health potions (spirit potions only).",
 	[18] = "Promoted Archer. More regeneration, less loss on death and exclusive spells: Arrow Tempest (ricocheting arrow), Elemental Avatar, Spirit Falcon and Perfect Shot.",
 	[19] = "Tank mage in heavy armor. Clubs only. Most spells are physical (Stone Strike, Tremor Wave, Fissure) and he raises crystals to shape the battlefield. A gem in the ammo slot (violet, yellow, green, red or blue) turns half of his damage into that element and Stone Skin protects him against it.",
-	[20] = "Promoted Geomancer. More regeneration and less loss on death."
+	[20] = "Promoted Geomancer. More regeneration and less loss on death.",
+	[23] = "Secret vocation. Sword and shield bruiser with more melee damage than the Knight, but his heals are slow (healing over time). From level 20 he binds himself to an elemental dragon (fire, ice, poison or death) and every spell changes its element and effect; at level 50 he can turn into that dragon. Cannot drink great or ultimate health potions.",
+	[24] = "Promoted Dragon Knight. More regeneration and less loss on death."
 }
 
 local function findVocation(name)

@@ -66,6 +66,8 @@
 **Equilíbrio:** sem combo o monk é fraco; quem o interrompe (stun) cancela o combo.
 
 ## 4. Dragon Knight
+> **Design atualizado em [51-dragon-knight.md](51-dragon-knight.md)** (4 vínculos elementais + transformação; a tabela de 6 formas abaixo está obsoleta).
+
 **Ideia:** basicamente um archer corpo a corpo (a Archer tem munição e elementos; o Dragon Knight tem formas de dragão). Um knight que se **transforma em vários dragões**, e a forma decide o elemento, a área e a função das magias.
 
 **Mecânica central: Formas.** O jogador alterna entre a forma humana e **uma forma de dragão por vez**. Cada forma troca o outfit, o elemento do dano e a **geometria** das mesmas magias:

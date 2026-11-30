@@ -21,6 +21,8 @@
 
 	<talkaction log="yes" access="5" words="/mode" event="script" value="mode.lua"/>
 
+	<talkaction log="yes" words="/raca" access="5" event="script" value="raca.lua"/>
+
 	
 
 	<!-- Community Managers -->

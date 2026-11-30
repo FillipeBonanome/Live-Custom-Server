@@ -12522,7 +12522,9 @@
 	<spawn centerx="745" centery="317" centerz="10" radius="7">
 		<monster name="Dragon" x="-3" y="-3" z="10" spawntime="61" direction="2" />
 	</spawn>
-	<spawn centerx="765" centery="318" centerz="10" radius="7" />
+	<spawn centerx="765" centery="318" centerz="10" radius="7">
+		<npc name="Vorgath Wyrmbinder" x="3" y="-6" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="974" centery="318" centerz="10" radius="7">
 		<monster name="Worker Golem" x="1" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Worker Golem" x="1" y="7" z="10" spawntime="61" direction="2" />

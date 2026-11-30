@@ -1224,4 +1224,85 @@
 		<vocation id="21"/>
 		<vocation id="22"/>
 	</instant>
+	<!-- Dragon Knight (vocation 23) and Dragon Sovereign (24): spell ids 284 to 303. Scripts in data/spells/scripts/dragonknight (lib data/lib/382-dragonknight.lua). Design: doc/sistemas/51-dragon-knight.md -->
+	<instant name="Bond: Dragon Lord" spellid="284" group="support" cooldown="1000" groupcooldown="1000" words="utito draco ignis" lvl="20" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/bond dragon lord.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Bond: Frost Dragon" spellid="285" group="support" cooldown="1000" groupcooldown="1000" words="utito draco glacies" lvl="20" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/bond frost dragon.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Bond: Ghastly Dragon" spellid="286" group="support" cooldown="1000" groupcooldown="1000" words="utito draco toxi" lvl="20" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/bond ghastly dragon.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Bond: Undead Dragon" spellid="287" group="support" cooldown="1000" groupcooldown="1000" words="utito draco mortis" lvl="20" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/bond undead dragon.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Draconic Strike" spellid="288" group="attack" cooldown="2000" groupcooldown="2000" words="exori draco" lvl="8" mana="10" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="dragonknight/draconic strike.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Dragon Mend" spellid="289" group="healing" cooldown="2000" groupcooldown="1000" words="exura draco" lvl="8" mana="25" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/dragon mend.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Wyrm Cleave" spellid="290" group="attack" cooldown="5000" groupcooldown="2000" words="exori mas draco" lvl="12" mana="30" prem="0" selftarget="1" needlearn="0" event="script" value="dragonknight/wyrm cleave.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Scale Bash" spellid="291" group="attack" cooldown="8000" groupcooldown="2000" words="exori scutum" lvl="14" mana="35" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="dragonknight/scale bash.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Tail Sweep" spellid="292" group="attack" cooldown="8000" groupcooldown="2000" words="exori cauda" lvl="18" mana="45" prem="0" selftarget="1" needlearn="0" event="script" value="dragonknight/tail sweep.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Draconic Charge" spellid="293" group="attack" cooldown="12000" groupcooldown="2000" words="exani draco" lvl="22" mana="55" prem="0" range="6" needtarget="1" blockwalls="1" needlearn="0" event="script" value="dragonknight/draconic charge.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Dragon Breath" spellid="294" group="attack" cooldown="8000" groupcooldown="2000" words="exevo draco" lvl="26" mana="70" prem="0" direction="1" needlearn="0" event="script" value="dragonknight/dragon breath.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Roar" spellid="295" group="support" cooldown="20000" groupcooldown="1000" words="exana mas draco" lvl="30" mana="60" prem="0" selftarget="1" needlearn="0" event="script" value="dragonknight/roar.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Greater Dragon Mend" spellid="296" group="healing" cooldown="4000" groupcooldown="1000" words="exura gran draco" lvl="34" mana="100" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/greater dragon mend.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Dragon Scales" spellid="297" group="support" cooldown="25000" groupcooldown="1000" words="utamo draco" lvl="38" mana="90" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/dragon scales.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Dragonrage" spellid="298" group="support" cooldown="40000" groupcooldown="1000" words="utito gran draco" lvl="44" mana="120" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/dragonrage.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Dragon Hide" spellid="299" group="support" cooldown="30000" groupcooldown="1000" words="exura scama draco" lvl="50" mana="150" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/dragon hide.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Dragon Form" spellid="300" group="support" cooldown="90000" groupcooldown="1000" words="utamo scama draco" lvl="50" mana="300" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="dragonknight/dragon form.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Wing Gust" spellid="301" group="attack" cooldown="12000" groupcooldown="2000" words="exani mas draco" lvl="50" mana="150" prem="0" selftarget="1" needlearn="0" event="script" value="dragonknight/wing gust.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Wyrmfang Finisher" spellid="302" group="attack" cooldown="20000" groupcooldown="2000" words="exori gran draco" lvl="55" mana="200" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="dragonknight/wyrmfang finisher.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
+	<instant name="Draconic Cataclysm" spellid="303" group="special" cooldown="20000" groupcooldown="2000" words="exevo gran mas draco" lvl="60" mana="400" prem="0" selftarget="1" needlearn="0" event="script" value="dragonknight/draconic cataclysm.lua">
+		<vocation id="23"/>
+		<vocation id="24"/>
+	</instant>
 </spells>
