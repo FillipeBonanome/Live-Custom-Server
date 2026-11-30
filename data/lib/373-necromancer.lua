@@ -28,7 +28,7 @@ Necro.corpseRadius = 3
 Necro.dragonMinSummons = 4
 Necro.dragonBonusPerExtra = 0.20   -- +20% health for each summon consumed beyond the minimum
 Necro.dragonDrainPercent = 1.5     -- % of the max health lost per second (the Dragon Skeleton does not heal)
-Necro.frenzyMultiplier = 1.3
+Necro.frenzyMultiplier = 1.2
 Necro.armySoul = 12                -- Army of the Dead (Lich)
 Necro.armyCount = 3
 Necro.armyDuration = 20000         -- ms the temporary skeletons last
@@ -551,10 +551,15 @@ Necro.buffs = {
 		end
 	},
 	unholy_frenzy = {
-		name = "Unholy Frenzy", duration = 20000, description = "+30% damage on the summons.",
+		name = "Unholy Frenzy", duration = 10000, description = "+20% damage and +50% speed on the summons.",
 		onStart = function(cid)
 			for _, sid in ipairs(Necro.summons(cid, false, true)) do
 				doSendMagicEffect(getCreaturePosition(sid), CONST_ME_MAGIC_RED)
+				-- strong haste (+50%) on the summons while the frenzy lasts
+				local condition = createConditionObject(CONDITION_HASTE)
+				setConditionParam(condition, CONDITION_PARAM_TICKS, 10000)
+				setConditionFormula(condition, 0.5, -24, 0.5, -24)
+				doAddCondition(sid, condition)
 			end
 		end
 	},
