@@ -14,6 +14,16 @@ Cada jogador escolhe uma raça, que libera outfits próprias e dá um bônus de 
 | Goblin | +10% loot, +3% dodge, +2% xp |
 | Lizard | +10% amp terra, +5% penetração terra, +100 mana |
 
+### Raças secretas
+Têm o campo `achievement` em `RACES`: só aparecem (para o Guardian of Origins e o Magister Cassian Vael) para a conta que desbloqueou a conquista escondida; para as outras o NPC responde como a uma palavra desconhecida. Os outfits são os `looktype`s dos monstros da raça.
+
+| Raça | Desbloqueio (matar) | Bônus | Outfits |
+|---|---|---|---|
+| Djinn | Vizier Khalzar (`djinn_pact`) | +200 mana, +8% amp fogo, +8% amp gelo, -5% cooldown | 51, 80, 103, 104 |
+| Quara | Thul (`quara_depths`) | +10% amp drown, +5% penetração drown, +15% absorção drown, +100 vida | 20, 46, 47, 72, 77 |
+| Elemental | Lord Of The Elements (`elemental_core`) | +5% absorção fogo/gelo/energia/terra, +100 mana | 11, 49, 242, 243, 261, 285, 286, 290, 293, 301 |
+| Ape | Hairman The Huge (`ape_wild`) | +4 melee, +4% dodge, +100 vida, +3% crit chance | 116, 117, 118 |
+
 ## Como trocar
 - **NPC Magister Cassian Vael** (erudito, outfit yalahari; antigo Race Master) (adicionado em `data/world/Styller-spawn.xml`): fale `races` ou o nome da raça e confirme com `yes`. É grátis, mas tem **cooldown**: depois de cada troca o jogador espera `raceChangeCooldown` segundos (`config.lua`, padrão 86400 = 24h; 0 desativa) para trocar de novo. A primeira escolha de raça não tem cooldown. Ao escolher uma raça, o NPC abre um **text dialog** com a história da raça, os bônus e a quantidade de outfits (texto em `RACE_LORE` e `RACE_BONUS_TEXT`, `getRaceDescription(index)` em `data/lib/200-races.lua`); depois o jogador confirma com `yes` ou `no`. O NPC avisa o tempo restante (e o tempo de espera antes de confirmar a troca). O horário da última troca fica em `RACE_COOLDOWN_STORAGE = 52201`. O comando `!race` (GOD) ignora o cooldown.
 - **`!race Orc`** (apenas access 5).
