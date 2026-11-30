@@ -153,5 +153,8 @@
 	<achievement id="elemental_core" name="Elemental Core" type="kill" monster="Lord Of The Elements" goal="1" points="10" hidden="1" category="Secret" description="Defeat the Lord of the Elements and claim a piece of its core."/>
 	<achievement id="ape_wild" name="Call of the Wild" type="kill" monster="Hairman The Huge" goal="1" points="10" hidden="1" category="Secret" description="Defeat Hairman the Huge and earn the respect of the apes."/>
 	<!-- Secret vocation (hidden): unlocks the Blood Mage for the whole account (vocations.xml, secret="blood_moon_pact") -->
-	<achievement id="blood_moon_pact" name="Pact of the Blood Moon" type="kill" monster="Countess Sanguessa" goal="1" points="15" hidden="1" category="Secret" description="Defeat Countess Sanguessa under the blood moon and learn to pay for power with your own blood."/>
+	<!-- Requirement: a Necromancer AND a Berserker level 50+ on the account. The two marks unlock by level; bloodpact.lua (creaturescripts) grants the pact when both exist. -->
+	<achievement id="blood_req_necromancer" name="Mark of the Necromancer" type="level" vocation="Necromancer" goal="50" points="1" hidden="1" category="Secret" description="Reach level 50 as a Necromancer."/>
+	<achievement id="blood_req_berserker" name="Mark of the Berserker" type="level" vocation="Berserker" goal="50" points="1" hidden="1" category="Secret" description="Reach level 50 as a Berserker."/>
+	<achievement id="blood_moon_pact" name="Pact of the Blood Moon" type="custom" goal="1" points="15" hidden="1" category="Secret" description="Master both death and fury (a Necromancer and a Berserker, level 50) and learn to pay for power with your own blood."/>
 </achievements>

@@ -81,7 +81,7 @@ Uma conquista pode liberar uma vocação ou uma raça que ninguém mais vê. Nã
 - Funções: `isRaceAvailable(cid, race)`, `getAvailableRaces(cid)` e `getRaceByName(nome, cid)` (sem `cid` devolve todas, como no `!race` de god).
 - A raça não é entregue sozinha: quem a desbloqueia precisa descobri-la falando o nome com um dos dois NPCs.
 
-Já existem 4 raças secretas (Djinn, Quara, Elemental e Ape, [13-racas.md](13-racas.md)) e 1 vocação secreta: o Blood Mage (conquista `blood_moon_pact`, matar a Countess Sanguessa; [50-blood-mage.md](50-blood-mage.md)).
+Já existem 4 raças secretas (Djinn, Quara, Elemental e Ape, [13-racas.md](13-racas.md)) e 1 vocação secreta: o Blood Mage (conquista `blood_moon_pact`, ter um Necromancer e um Berserker nível 50+; [50-blood-mage.md](50-blood-mage.md)).
 
 ## Pendências / próximos passos
 - Títulos por personagem (a fazer, separado deste sistema).
