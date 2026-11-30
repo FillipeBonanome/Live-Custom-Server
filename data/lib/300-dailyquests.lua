@@ -16,18 +16,19 @@ DailyQuest = {
 	-- ["monster name"] = level (names in lower case)
 	monsterLevelOverrides = {},
 
-	-- Only these monsters (the ones with a respawn in the teleport room, floors 9 and 10) can be chosen for contracts,
+	-- Only these monsters (the ones with a respawn around the teleport room, floors 9 and 10) can be chosen for contracts,
 	-- rewarded creatures and prey. Names in lower case. Set to nil to use every hostile monster again.
 	allowedMonsters = {
-		"amazon", "ancient scarab", "behemoth", "blightwalker", "bog raider", "bonebeast", "carrion worm", "crypt warrior", "cyclops",
-		"cyclops drone", "cyclops smith", "damaged worker golem", "dark torturer", "dawnfire asura", "defiler", "demon", "destroyer",
-		"dragon", "dragon lord", "draken warmaster", "dwarf", "dwarf guard", "dwarf soldier", "elf", "elf arcanist", "elf scout",
-		"frost dragon", "ghastly dragon", "ghoul", "giant spider", "grim reaper", "hellhound", "hellspawn", "hero", "hydra",
-		"infernalist", "juggernaut", "lich", "lizard legionnaire", "massive earth elemental", "massive energy elemental",
-		"massive fire elemental", "medusa", "midnight asura", "minotaur", "minotaur archer", "minotaur guard", "mummy", "orc",
-		"orc spearman", "orc warrior", "renegade knight", "rotworm", "sea serpent", "skeleton", "skeleton elite warrior",
-		"undead dragon", "undead elite gladiator", "valkyrie", "vampire", "vile grandmaster", "war golem", "werewolf", "witch",
-		"worker golem", "wyrm", "wyvern"
+		"stone golem", "elf", "elf arcanist", "elf scout", "ancient scarab", "behemoth", "blightwalker", "bog raider", "bonebeast", "carrion worm", "crocodile",
+		"crypt warrior", "cyclops", "cyclops drone", "cyclops smith", "damaged worker golem", "dark torturer", "dawnfire asura",
+		"defiler", "demon", "destroyer", "dragon", "dragon lord", "draken warmaster", "dwarf", "dwarf guard", "dwarf soldier",
+		"frost dragon", "gargoyle", "ghastly dragon", "ghoul", "giant spider", "grim reaper", "hellhound", "hellspawn", "hero",
+		"hydra", "infernalist", "juggernaut", "lich", "lizard high guard", "lizard legionnaire", "massive earth elemental",
+		"massive energy elemental", "massive fire elemental", "medusa", "midnight asura", "minotaur", "minotaur archer",
+		"minotaur guard", "mummy", "mutated human", "orc", "orc spearman", "orc warrior", "pirate buccaneer", "pirate cutthroat",
+		"pirate marauder", "quara hydromancer", "quara pincher", "quara predator", "renegade knight", "rotworm", "sea serpent", "skeleton", "skeleton elite warrior", "tortoise",
+		"undead dragon", "undead elite gladiator", "vampire", "vile grandmaster", "war golem", "werewolf", "worker golem", "wyrm",
+		"wyvern"
 	},
 
 	-- ["monster name"] = true (names in lower case): never chosen for a contract

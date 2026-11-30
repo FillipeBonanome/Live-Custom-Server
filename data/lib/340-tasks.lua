@@ -30,7 +30,7 @@ Tasks = {
 		{rank = "Legendary Hunter", required = 600, points = 40}
 	},
 
-	order = {"rotworm", "cyclops", "dragon", "giant spider", "bog raider", "demon", "dwarf", "minotaur", "elf scout", "tortoise", "sibang", "lizard templar", "pirate cutthroat", "blue djinn", "quara mantassin", "mutated bat", "vampire bride", "hydra", "dragon lord", "frost dragon", "hellfire fighter", "behemoth", "warlock", "infernalist", "medusa", "carrion worm", "skeleton", "orc", "orc spearman", "orc warrior", "elf", "dwarf soldier", "dwarf guard", "minotaur archer", "minotaur guard", "amazon", "valkyrie", "witch", "ghoul", "cyclops drone", "cyclops smith", "elf arcanist", "crypt warrior", "bonebeast", "mummy", "ancient scarab", "damaged worker golem", "worker golem", "renegade knight", "lizard legionnaire", "skeleton elite warrior", "vampire", "werewolf", "lich", "war golem", "hero", "undead elite gladiator", "wyvern", "midnight asura", "blightwalker", "dark torturer", "hellspawn", "sea serpent", "wyrm", "massive earth elemental", "massive energy elemental", "massive fire elemental", "dawnfire asura", "vile grandmaster", "undead dragon", "ghastly dragon", "defiler", "destroyer", "draken warmaster", "grim reaper", "hellhound", "juggernaut", "trainer rotworm", "trainer minotaur", "trainer amazon", "trainer orc"},
+	order = {"rotworm", "cyclops", "dragon", "giant spider", "bog raider", "demon", "dwarf", "minotaur", "elf scout", "tortoise", "sibang", "lizard templar", "pirate cutthroat", "blue djinn", "quara mantassin", "mutated bat", "vampire bride", "hydra", "dragon lord", "frost dragon", "hellfire fighter", "behemoth", "warlock", "infernalist", "medusa", "carrion worm", "skeleton", "orc", "orc spearman", "orc warrior", "elf", "dwarf soldier", "dwarf guard", "minotaur archer", "minotaur guard", "amazon", "valkyrie", "witch", "ghoul", "cyclops drone", "cyclops smith", "elf arcanist", "crypt warrior", "bonebeast", "mummy", "ancient scarab", "damaged worker golem", "worker golem", "renegade knight", "lizard legionnaire", "skeleton elite warrior", "vampire", "werewolf", "lich", "war golem", "hero", "undead elite gladiator", "wyvern", "midnight asura", "blightwalker", "dark torturer", "hellspawn", "sea serpent", "wyrm", "massive earth elemental", "massive energy elemental", "massive fire elemental", "dawnfire asura", "vile grandmaster", "undead dragon", "ghastly dragon", "defiler", "destroyer", "draken warmaster", "grim reaper", "hellhound", "juggernaut", "trainer rotworm", "trainer minotaur", "trainer amazon", "trainer orc", "stone golem", "crocodile", "gargoyle", "lizard high guard", "mutated human", "pirate buccaneer", "pirate marauder", "quara hydromancer", "quara pincher", "quara predator"},
 
 	-- keys are the creature names in lower case
 	list = {
@@ -56,6 +56,9 @@ Tasks = {
 		-- tier 5
 		["dragon"] = {name = "Dragon", tier = 5, kills = 200, reward = {type = "experience", amount = 40000}},
 		["hydra"] = {name = "Hydra", tier = 5, kills = 100, reward = {type = "experience", amount = 50000}},
+		["quara hydromancer"] = {name = "Quara Hydromancer", tier = 4, kills = 150, reward = {type = "gold", amount = 20000}},
+		["quara pincher"] = {name = "Quara Pincher", tier = 5, kills = 100, reward = {type = "experience", amount = 50000}},
+		["quara predator"] = {name = "Quara Predator", tier = 5, kills = 100, reward = {type = "gold", amount = 55000}},
 		["dragon lord"] = {name = "Dragon Lord", tier = 5, kills = 100, reward = {type = "gold", amount = 60000}},
 		["frost dragon"] = {name = "Frost Dragon", tier = 5, kills = 100, reward = {type = "experience", amount = 60000}},
 		-- tier 6
@@ -66,7 +69,7 @@ Tasks = {
 		["medusa"] = {name = "Medusa", tier = 6, kills = 80, reward = {type = "gold", amount = 100000}},
 		-- tier 7
 		["demon"] = {name = "Demon", tier = 7, kills = 400, reward = {type = "experience", amount = 300000}},
-		-- Old Garrick's tasks (monsters of the Garrick hunting grounds, only offered by him)
+		-- Old Garrick's tasks (monsters around the teleport room, floors 9 and 10, only offered by him; "retired" = no longer offered)
 		["carrion worm"] = {name = "Carrion Worm", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 3000}},
 		["skeleton"] = {name = "Skeleton", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "experience", amount = 4000}},
 		["orc"] = {name = "Orc", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 3000}},
@@ -77,9 +80,9 @@ Tasks = {
 		["dwarf guard"] = {name = "Dwarf Guard", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "experience", amount = 4000}},
 		["minotaur archer"] = {name = "Minotaur Archer", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 3000}},
 		["minotaur guard"] = {name = "Minotaur Guard", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "experience", amount = 4000}},
-		["amazon"] = {name = "Amazon", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 3000}},
-		["valkyrie"] = {name = "Valkyrie", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "experience", amount = 4000}},
-		["witch"] = {name = "Witch", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 3000}},
+		["amazon"] = {name = "Amazon", tier = 1, kills = 150, exclusive = "retired", reward = {type = "gold", amount = 3000}},
+		["valkyrie"] = {name = "Valkyrie", tier = 1, kills = 150, exclusive = "retired", reward = {type = "experience", amount = 4000}},
+		["witch"] = {name = "Witch", tier = 1, kills = 150, exclusive = "retired", reward = {type = "gold", amount = 3000}},
 		["ghoul"] = {name = "Ghoul", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "experience", amount = 4000}},
 		["cyclops drone"] = {name = "Cyclops Drone", tier = 2, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 7000}},
 		["cyclops smith"] = {name = "Cyclops Smith", tier = 2, kills = 150, exclusive = "garrick", reward = {type = "experience", amount = 8000}},
@@ -119,6 +122,13 @@ Tasks = {
 		["grim reaper"] = {name = "Grim Reaper", tier = 5, kills = 100, exclusive = "garrick", reward = {type = "experience", amount = 60000}},
 		["hellhound"] = {name = "Hellhound", tier = 5, kills = 100, exclusive = "garrick", reward = {type = "gold", amount = 50000}},
 		["juggernaut"] = {name = "Juggernaut", tier = 6, kills = 80, exclusive = "garrick", reward = {type = "gold", amount = 90000}},
+		["crocodile"] = {name = "Crocodile", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 3000}},
+		["mutated human"] = {name = "Mutated Human", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "experience", amount = 4000}},
+		["stone golem"] = {name = "Stone Golem", tier = 1, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 3000}},
+		["pirate marauder"] = {name = "Pirate Marauder", tier = 2, kills = 150, exclusive = "garrick", reward = {type = "experience", amount = 8000}},
+		["gargoyle"] = {name = "Gargoyle", tier = 2, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 7000}},
+		["pirate buccaneer"] = {name = "Pirate Buccaneer", tier = 2, kills = 150, exclusive = "garrick", reward = {type = "experience", amount = 8000}},
+		["lizard high guard"] = {name = "Lizard High Guard", tier = 3, kills = 150, exclusive = "garrick", reward = {type = "gold", amount = 12000}},
 		-- Training tasks of the Drillmaster NPC (see lib/341-training.lua). "monster" = creature that counts for the task,
 		-- "once" = can be done only one time, reward "training" = minutes of training time
 		["trainer rotworm"] = {name = "Rotworm", monster = "rotworm", tier = 1, kills = 100, exclusive = "trainer", once = true, reward = {type = "training", minutes = 15}},
@@ -132,7 +142,8 @@ Tasks = {
 -- who lists them, see Tasks.npcShared)
 Tasks.npcShared = {
 	garrick = {"rotworm", "cyclops", "dragon", "giant spider", "bog raider", "demon", "dwarf", "minotaur", "elf scout", "hydra",
-		"dragon lord", "frost dragon", "behemoth", "infernalist", "medusa"}
+		"dragon lord", "frost dragon", "behemoth", "infernalist", "medusa", "tortoise", "pirate cutthroat",
+		"quara hydromancer", "quara pincher", "quara predator"}
 }
 
 function Tasks.offeredBy(npc, key)
