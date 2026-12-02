@@ -155,7 +155,7 @@
 	<talkaction log="yes" words="/addtitle" access="4" event="script" value="addtitle.lua"/>
 	<talkaction words="!glyphs" event="script" value="glyphs.lua"/>
 	<talkaction words="!rewarded;!premiadas" event="script" value="rewarded.lua"/>
-	<talkaction words="!daily" event="script" value="daily.lua"/>
+	<talkaction words="!daily;!resetdaily" event="script" value="daily.lua"/>
 	<talkaction log="yes" words="/boss" access="4" event="script" value="boss.lua"/>
 	<talkaction log="yes" words="/godstatue" access="4" event="script" value="godstatue.lua"/>
 	<talkaction log="yes" words="/glyph" access="4" event="script" value="glyphadmin.lua"/>

@@ -14208,9 +14208,11 @@
 		<monster name="Lizard Legionnaire" x="5" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="813" centery="458" centerz="10" radius="10">
+		<monster name="Cyclops" x="10" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops Smith" x="5" y="10" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="824" centery="458" centerz="10" radius="10">
+		<monster name="Cyclops" x="9" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops Smith" x="8" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="837" centery="458" centerz="10" radius="10">
@@ -14219,7 +14221,6 @@
 	</spawn>
 	<spawn centerx="874" centery="458" centerz="10" radius="10">
 		<monster name="Cyclops" x="4" y="8" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Smith" x="5" y="10" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="513" centery="459" centerz="10" radius="5">
 		<monster name="Rotworm" x="5" y="-4" z="10" spawntime="61" direction="2" />
@@ -14315,6 +14316,7 @@
 		<monster name="Cyclops Drone" x="-1" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops" x="0" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops" x="10" y="8" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="-1" y="9" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops" x="2" y="9" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="923" centery="466" centerz="10" radius="6">
@@ -14448,7 +14450,6 @@
 	<spawn centerx="840" centery="475" centerz="10" radius="10">
 		<monster name="Cyclops" x="1" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops Drone" x="6" y="9" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Smith" x="6" y="10" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="851" centery="475" centerz="10" radius="10">
 		<monster name="Cyclops" x="3" y="7" z="10" spawntime="61" direction="2" />
@@ -14513,18 +14514,17 @@
 	</spawn>
 	<spawn centerx="807" centery="480" centerz="10" radius="10">
 		<monster name="Cyclops" x="4" y="3" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Smith" x="7" y="8" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="1" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="821" centery="480" centerz="10" radius="10">
 		<monster name="Cyclops" x="3" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="876" centery="480" centerz="10" radius="10">
-		<monster name="Cyclops Smith" x="4" y="5" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Smith" x="-9" y="8" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="1" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="-4" y="9" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="862" centery="481" centerz="10" radius="10">
-		<monster name="Cyclops Smith" x="-1" y="7" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Drone" x="-3" y="10" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="-7" y="9" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="906" centery="481" centerz="10" radius="6">
 		<monster name="Hydra" x="5" y="5" z="10" spawntime="61" direction="2" />
@@ -14593,7 +14593,7 @@
 	</spawn>
 	<spawn centerx="839" centery="486" centerz="10" radius="10" />
 	<spawn centerx="850" centery="486" centerz="10" radius="10">
-		<monster name="Cyclops Drone" x="7" y="10" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="10" y="9" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="647" centery="487" centerz="10" radius="12" />
 	<spawn centerx="747" centery="487" centerz="10" radius="7" />
@@ -14631,7 +14631,7 @@
 	</spawn>
 	<spawn centerx="734" centery="491" centerz="10" radius="7" />
 	<spawn centerx="796" centery="491" centerz="10" radius="10">
-		<monster name="Cyclops Smith" x="8" y="10" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="5" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="807" centery="491" centerz="10" radius="10" />
 	<spawn centerx="818" centery="491" centerz="10" radius="10">
@@ -14639,8 +14639,8 @@
 	</spawn>
 	<spawn centerx="873" centery="491" centerz="10" radius="10">
 		<monster name="Cyclops Drone" x="5" y="1" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Smith" x="-6" y="3" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Drone" x="-6" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="-8" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="-3" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1004" centery="491" centerz="10" radius="8">
 		<monster name="Lizard Legionnaire" x="-7" y="4" z="10" spawntime="61" direction="2" />
@@ -14707,12 +14707,10 @@
 	<spawn centerx="829" centery="497" centerz="10" radius="10">
 		<monster name="Cyclops" x="7" y="6" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops Drone" x="-7" y="9" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Smith" x="5" y="9" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops Drone" x="6" y="9" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="840" centery="497" centerz="10" radius="10">
-		<monster name="Cyclops Smith" x="6" y="0" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Smith" x="7" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="10" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="917" centery="497" centerz="10" radius="6">
 		<monster name="Hydra" x="5" y="2" z="10" spawntime="61" direction="2" />
@@ -14766,18 +14764,21 @@
 	</spawn>
 	<spawn centerx="1068" centery="501" centerz="10" radius="8" />
 	<spawn centerx="798" centery="502" centerz="10" radius="10">
+		<monster name="Cyclops" x="6" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops Smith" x="2" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops Drone" x="5" y="6" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops Drone" x="10" y="9" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="814" centery="502" centerz="10" radius="10">
-		<monster name="Cyclops Smith" x="-1" y="8" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="10" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
-	<spawn centerx="872" centery="502" centerz="10" radius="10" />
+	<spawn centerx="872" centery="502" centerz="10" radius="10">
+		<monster name="Cyclops" x="-6" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="967" centery="502" centerz="10" radius="6" />
 	<spawn centerx="851" centery="503" centerz="10" radius="10">
 		<monster name="Cyclops" x="7" y="3" z="10" spawntime="61" direction="2" />
-		<monster name="Cyclops Smith" x="-9" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Cyclops" x="-5" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="933" centery="503" centerz="10" radius="6">
 		<monster name="Hydra" x="-5" y="2" z="10" spawntime="61" direction="2" />
@@ -14812,7 +14813,9 @@
 	<spawn centerx="728" centery="507" centerz="10" radius="7" />
 	<spawn centerx="736" centery="507" centerz="10" radius="7" />
 	<spawn centerx="744" centery="507" centerz="10" radius="7" />
-	<spawn centerx="825" centery="508" centerz="10" radius="10" />
+	<spawn centerx="825" centery="508" centerz="10" radius="10">
+		<monster name="Cyclops" x="10" y="1" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="836" centery="508" centerz="10" radius="10" />
 	<spawn centerx="1031" centery="508" centerz="10" radius="8">
 		<monster name="Lizard High Guard" x="-4" y="8" z="10" spawntime="61" direction="2" />

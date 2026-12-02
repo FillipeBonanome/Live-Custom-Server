@@ -1,4 +1,5 @@
 -- !daily: shows the daily contracts of the player.
+-- !resetdaily <experience|gold|training>: changes the monster of the contract of that type (limited per day, DailyQuest.getMaxRerolls)
 -- /dailymonsters [min level],[max level] | [name]: lists the monsters that can be used in the contracts with their level (staff)
 -- /dailyreset <player name>: deletes the contracts of a player so new ones are generated (staff)
 function onSay(cid, words, param, channel)
@@ -9,6 +10,26 @@ function onSay(cid, words, param, channel)
 		end
 
 		doPlayerPopupFYI(cid, DailyQuest.getDescription(cid))
+		return true
+	end
+
+	if(words == "!resetdaily") then
+		if(not DailyQuest.isEnabled()) then
+			doPlayerSendCancel(cid, "The daily contracts are disabled.")
+			return true
+		end
+
+		local category = DailyQuest.parseCategory(param)
+		if(not category) then
+			doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "[Daily Quest] Usage: !resetdaily <experience, gold or training>. Rerolls left today: " .. (DailyQuest.getMaxRerolls() - DailyQuest.getRerollsUsed(cid)) .. "/" .. DailyQuest.getMaxRerolls() .. ".")
+			return true
+		end
+
+		local ok, message = DailyQuest.reroll(cid, category)
+		if(not ok) then
+			doPlayerSendCancel(cid, message)
+		end
+
 		return true
 	end
 

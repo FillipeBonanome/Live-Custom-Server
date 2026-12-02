@@ -26,12 +26,12 @@ local TOPICS = {
 	},
 	daily = {
 		en = {
-			"DAILY CONTRACTS: every day you get a contract of experience and one of gold: kill a number of a monster chosen for your level. When it is done a harder one appears, up to 5 per kind each day.",
-			"!daily shows them. They renew every morning. Daily login: the pillar gives a reward for each day you come back, and the streak makes it better."
+			"DAILY CONTRACTS: every day you get a contract of experience, one of gold and one of training: kill a number of a monster chosen for your level. When it is done a harder one appears, up to 5 per kind each day.",
+			"!daily shows them. Use !resetdaily <experience, gold or training> to change the monster of a contract (6 times a day). They renew every morning. Daily login: the pillar gives a reward for each day you come back, and the streak makes it better."
 		},
 		pt = {
-			"CONTRATOS DIARIOS: todo dia voce recebe um contrato de experiencia e um de ouro: mate um numero de um monstro escolhido para o seu level. Ao terminar nasce um mais dificil, ate 5 de cada tipo por dia.",
-			"!daily os mostra. Eles renovam toda manha. Login diario: o pilar da uma recompensa por cada dia que voce volta, e a sequencia melhora o premio."
+			"CONTRATOS DIARIOS: todo dia voce recebe um contrato de experiencia, um de ouro e um de treino: mate um numero de um monstro escolhido para o seu level. Ao terminar nasce um mais dificil, ate 5 de cada tipo por dia.",
+			"!daily os mostra. Use !resetdaily <experience, gold ou training> para trocar o monstro de um contrato (6 vezes por dia). Eles renovam toda manha. Login diario: o pilar da uma recompensa por cada dia que voce volta, e a sequencia melhora o premio."
 		}
 	},
 	bestiary = {

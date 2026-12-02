@@ -1,5 +1,5 @@
 -- Daily quests (contracts): every day each player gets one "kill N monsters" contract per category
--- (experience and gold). Finishing one generates a harder one, up to dailyQuestMaxPerCategory per day.
+-- (experience, gold and training). Finishing one generates a harder one, up to dailyQuestMaxPerCategory per day.
 -- Everything is saved in the `player_daily_quests` table, so relogging or restarting the server keeps the progress.
 --
 -- The numbers (kills, rewards, reset hour...) are in config.lua (dailyQuest* options).
@@ -10,8 +10,8 @@
 
 DailyQuest = {
 	-- tags used in the database and in the messages
-	categories = {"experience", "gold"},
-	labels = {experience = "Experience", gold = "Gold"},
+	categories = {"experience", "gold", "training"},
+	labels = {experience = "Experience", gold = "Gold", training = "Training"},
 
 	-- ["monster name"] = level (names in lower case)
 	monsterLevelOverrides = {},
@@ -182,14 +182,27 @@ end
 
 -- Generation ------------------------------------------------------------------------------------------------------
 
-local function otherCategory(category)
-	return category == "experience" and "gold" or "experience"
+-- text of the reward of a contract: "1500 experience", "3000 gold coins" or "11 minutes and 15 seconds of training time" (reward in seconds)
+function DailyQuest.rewardText(category, reward)
+	if(category == "experience") then
+		return reward .. " experience"
+	elseif(category == "gold") then
+		return reward .. " gold coins"
+	end
+
+	return Training.timeText(reward) .. " of training time"
+end
+
+-- training time (minutes) paid per kill: grows with the level of the monster up to a cap (~10 min/day at level 10, ~2h/day at level 300+ with 5 contracts)
+function DailyQuest.getTrainingMinutesPerKill(level)
+	return math.min(cfg('dailyQuestTrainingPerKillMax', 0.215), cfg('dailyQuestTrainingPerKillBase', 0.01) + level * cfg('dailyQuestTrainingPerKillLevel', 0.00103))
 end
 
 -- Creates the contract number (row.completed + 1) of the category; row.monster is "" when there is no monster to use.
 -- The monster is never the one of the contract in progress in the other category, and it must be stronger than the
 -- one of the previous contract.
-local function generate(cid, guid, category, row)
+-- reroll = true: makes another contract of the same tier (the monster is different but not necessarily harder)
+local function generate(cid, guid, category, row, reroll)
 	local previousLevel = row.monsterLevel
 	local previousName = row.monster
 
@@ -198,9 +211,13 @@ local function generate(cid, guid, category, row)
 		exclude[previousName:lower()] = true
 	end
 
-	local other = loadRow(guid, otherCategory(category))
-	if(other and other.day == DailyQuest.getDayKey() and other.monster ~= "") then
-		exclude[other.monster:lower()] = true
+	for _, otherCategory in ipairs(DailyQuest.categories) do
+		if(otherCategory ~= category) then
+			local other = loadRow(guid, otherCategory)
+			if(other and other.day == DailyQuest.getDayKey() and other.monster ~= "") then
+				exclude[other.monster:lower()] = true
+			end
+		end
 	end
 
 	local target = getPlayerLevel(cid) * (cfg('dailyQuestBaseLevelFactor', 0.5) + row.completed * cfg('dailyQuestLevelStep', 0.1))
@@ -215,7 +232,7 @@ local function generate(cid, guid, category, row)
 	-- it has to be harder than the last one (when row.completed is 0 there is no previous level)
 	local harder = {}
 	for _, monster in ipairs(pool) do
-		if(row.completed == 0 or monster.level > previousLevel) then
+		if(reroll or row.completed == 0 or monster.level > previousLevel) then
 			table.insert(harder, monster)
 		end
 	end
@@ -248,12 +265,19 @@ local function generate(cid, guid, category, row)
 	local monster = candidates[math.random(#candidates)]
 	local minKills = math.max(1, math.floor(cfg('dailyQuestMinKills', 50)))
 	local maxKills = math.max(minKills, math.floor(cfg('dailyQuestMaxKills', 100)))
-	local perLevel = category == "experience" and cfg('dailyQuestExpPerKillLevel', 5) or cfg('dailyQuestGoldPerKillLevel', 10)
 
 	row.monster = monster.name
 	row.monsterLevel = monster.level
 	row.required = math.random(minKills, maxKills)
-	row.reward = math.floor(row.required * monster.level * perLevel * (1 + row.completed * cfg('dailyQuestTierBonus', 0.25)))
+
+	local tier = 1 + row.completed * cfg('dailyQuestTierBonus', 0.25)
+	if(category == "training") then
+		-- the reward of the training is stored in seconds
+		row.reward = math.floor(row.required * DailyQuest.getTrainingMinutesPerKill(monster.level) * 60 * tier)
+	else
+		local perLevel = category == "experience" and cfg('dailyQuestExpPerKillLevel', 5) or cfg('dailyQuestGoldPerKillLevel', 10)
+		row.reward = math.floor(row.required * monster.level * perLevel * tier)
+	end
 end
 
 -- Returns the contract of the player in the category, resetting/generating it when needed:
@@ -284,6 +308,61 @@ function DailyQuest.getContract(cid, category)
 	return row
 end
 
+-- Rerolls ------------------------------------------------------------------------------------------------------------
+
+DailyQuest.storageRerollDay = 54390 -- day key of the last reroll
+DailyQuest.storageRerollCount = 54391 -- rerolls used in that day
+
+function DailyQuest.getMaxRerolls()
+	return math.max(0, math.floor(cfg('dailyQuestMaxRerolls', 6)))
+end
+
+-- rerolls the player already used today (they renew with the contracts)
+function DailyQuest.getRerollsUsed(cid)
+	if(getPlayerStorageValue(cid, DailyQuest.storageRerollDay) ~= DailyQuest.getDayKey()) then
+		return 0
+	end
+
+	return math.max(0, getPlayerStorageValue(cid, DailyQuest.storageRerollCount))
+end
+
+-- aliases (english and portuguese) -> category
+function DailyQuest.parseCategory(value)
+	value = value:lower():trim()
+	local aliases = {exp = "experience", xp = "experience", experiencia = "experience", ouro = "gold", treino = "training", train = "training"}
+	value = aliases[value] or value
+	for _, category in ipairs(DailyQuest.categories) do
+		if(category == value) then
+			return category
+		end
+	end
+end
+
+-- Changes the monster of the current contract of the category (progress is lost, same tier). Returns true or false, error message
+function DailyQuest.reroll(cid, category)
+	local used = DailyQuest.getRerollsUsed(cid)
+	if(used >= DailyQuest.getMaxRerolls()) then
+		return false, "You already used your " .. DailyQuest.getMaxRerolls() .. " rerolls of today. They renew in " .. DailyQuest.formatTime(DailyQuest.getSecondsToReset()) .. "."
+	end
+
+	local row = DailyQuest.getContract(cid, category)
+	if(row.monster == "") then
+		return false, "You have no " .. DailyQuest.labels[category]:lower() .. " contract left today."
+	end
+
+	local old = row.monster
+	generate(cid, getPlayerGUID(cid), category, row, true)
+	if(row.monster == "") then
+		return false, "There is no other monster available for this contract."
+	end
+
+	saveRow(getPlayerGUID(cid), category, row)
+	doPlayerSetStorageValue(cid, DailyQuest.storageRerollDay, DailyQuest.getDayKey())
+	doPlayerSetStorageValue(cid, DailyQuest.storageRerollCount, used + 1)
+	doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "[Daily Quest] " .. DailyQuest.labels[category] .. " contract changed (" .. old .. " -> " .. row.monster .. "): kill " .. row.required .. " " .. row.monster .. " (level " .. row.monsterLevel .. ", reward " .. DailyQuest.rewardText(category, row.reward) .. "). Rerolls left today: " .. (DailyQuest.getMaxRerolls() - used - 1) .. ".")
+	return true
+end
+
 -- Adds a kill of `monsterName` to the contracts of the player. Returns true when any contract was updated.
 function DailyQuest.onMonsterKilled(cid, monsterName)
 	if(not DailyQuest.isEnabled()) then
@@ -310,13 +389,13 @@ end
 
 function DailyQuest.complete(cid, guid, category, row)
 	local reward, monster = row.reward, row.monster
-	local text
+	local text = DailyQuest.rewardText(category, reward)
 	if(category == "experience") then
 		doPlayerAddExperience(cid, reward)
-		text = reward .. " experience"
-	else
+	elseif(category == "gold") then
 		doPlayerAddMoney(cid, reward)
-		text = reward .. " gold coins"
+	else
+		Training.addTime(cid, reward)
 	end
 
 	row.completed = row.completed + 1
@@ -332,7 +411,7 @@ function DailyQuest.complete(cid, guid, category, row)
 	local max = DailyQuest.getMaxPerCategory()
 	doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "[Daily Quest] " .. DailyQuest.labels[category] .. " contract completed (" .. monster .. ")! Reward: " .. text .. ". Contracts done today: " .. row.completed .. "/" .. max .. ".")
 	if(row.monster ~= "") then
-		doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "[Daily Quest] New " .. DailyQuest.labels[category]:lower() .. " contract: kill " .. row.required .. " " .. row.monster .. " (level " .. row.monsterLevel .. ", reward " .. row.reward .. (category == "experience" and " experience" or " gold coins") .. ").")
+		doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "[Daily Quest] New " .. DailyQuest.labels[category]:lower() .. " contract: kill " .. row.required .. " " .. row.monster .. " (level " .. row.monsterLevel .. ", reward " .. DailyQuest.rewardText(category, row.reward) .. ").")
 	else
 		doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "[Daily Quest] You finished all " .. DailyQuest.labels[category]:lower() .. " contracts of today. New ones in " .. DailyQuest.formatTime(DailyQuest.getSecondsToReset()) .. ".")
 	end
@@ -349,7 +428,7 @@ function DailyQuest.getSummaryLines(cid)
 		local row = DailyQuest.getContract(cid, category)
 		local line = DailyQuest.labels[category] .. " (" .. row.completed .. "/" .. max .. " done): "
 		if(row.monster ~= "") then
-			line = line .. row.monster .. " (level " .. row.monsterLevel .. ") " .. row.kills .. "/" .. row.required .. " - reward " .. row.reward .. (category == "experience" and " experience" or " gold coins")
+			line = line .. row.monster .. " (level " .. row.monsterLevel .. ") " .. row.kills .. "/" .. row.required .. " - reward " .. DailyQuest.rewardText(category, row.reward)
 		else
 			line = line .. "all contracts finished today"
 		end
@@ -363,18 +442,19 @@ end
 -- the complete text of the !daily command
 function DailyQuest.getDescription(cid)
 	local max = DailyQuest.getMaxPerCategory()
-	local text = "Daily contracts\n\nKill the monster of the contract the amount of times shown to receive the reward. Finishing a contract generates a harder one (up to " .. max .. " per category each day). A monster is never used by both categories at the same time.\n"
+	local text = "Daily contracts\n\nKill the monster of the contract the amount of times shown to receive the reward. Finishing a contract generates a harder one (up to " .. max .. " per category each day). A monster is never used by two categories at the same time. Training time is spent with Brannoc, the Drillmaster.\n"
 	for _, category in ipairs(DailyQuest.categories) do
 		local row = DailyQuest.getContract(cid, category)
 		text = text .. "\n[" .. DailyQuest.labels[category] .. "] done today: " .. row.completed .. "/" .. max .. "\n"
 		if(row.monster ~= "") then
 			text = text .. "  Monster: " .. row.monster .. " (level " .. row.monsterLevel .. ")\n"
 			text = text .. "  Progress: " .. row.kills .. "/" .. row.required .. " (" .. (row.required - row.kills) .. " remaining)\n"
-			text = text .. "  Reward: " .. row.reward .. (category == "experience" and " experience" or " gold coins") .. "\n"
+			text = text .. "  Reward: " .. DailyQuest.rewardText(category, row.reward) .. "\n"
 		else
 			text = text .. "  All contracts of today are finished.\n"
 		end
 	end
 
+	text = text .. "\nChange the monster of a contract with !resetdaily <experience, gold or training> (progress of that contract is lost). Rerolls left today: " .. (DailyQuest.getMaxRerolls() - DailyQuest.getRerollsUsed(cid)) .. "/" .. DailyQuest.getMaxRerolls() .. ", renewed with the contracts."
 	return text .. "\nNew contracts in " .. DailyQuest.formatTime(DailyQuest.getSecondsToReset()) .. " (reset at " .. string.format("%02d", cfg('dailyQuestResetHour', 5)) .. ":00)."
 end

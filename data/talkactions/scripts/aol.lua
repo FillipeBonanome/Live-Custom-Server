@@ -1,6 +1,6 @@
 function onSay(cid, words, param)
 
-if doPlayerRemoveMoney(cid, 30000) == TRUE then
+if doPlayerRemoveMoney(cid, 10000) == TRUE then
 local bp = doPlayerAddItem(cid, 2173, 1)
 doSendMagicEffect(getCreaturePosition(cid),13)
 doCreatureSay(cid, "Voce comprou um AOL!", TALKTYPE_ORANGE_1)

@@ -12,8 +12,15 @@ Training = {
 	storageTime = 54400, -- seconds of training time stored
 	storageDone = 54410, -- + id of the task in Tasks.order: 1 when the "once" task was already completed
 
+	-- maximum training time stored (10 hours); rewards that would pass it are cut
+	maxSeconds = 10 * 3600,
+
 	secondsPerTry = 2,
 	manaPerTry = 30,
+
+	-- training weapon and shield together: each skill receives this fraction of the tries it would get alone
+	-- (0.6 = 60% each, 120% in total; the old split in half was 0.5)
+	bothFactor = 0.6,
 
 	-- weapon type of the server (itemType.weaponType) -> skill id (SKILL_*), SKILL__MAGLEVEL for wands and rods
 	weapons = {
@@ -31,8 +38,16 @@ function Training.getTime(cid)
 	return math.max(0, getPlayerStorageValue(cid, Training.storageTime))
 end
 
+-- adds training time up to Training.maxSeconds (the excess is lost). Returns the seconds really added
 function Training.addTime(cid, seconds)
-	doPlayerSetStorageValue(cid, Training.storageTime, Training.getTime(cid) + seconds)
+	local current = Training.getTime(cid)
+	local total = math.min(Training.maxSeconds, current + seconds)
+	doPlayerSetStorageValue(cid, Training.storageTime, math.max(current, total))
+	if(current + seconds > Training.maxSeconds) then
+		doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "[Training] Your stored training time is at the limit of " .. Training.timeText(Training.maxSeconds) .. ". The excess was lost, spend it with Brannoc.")
+	end
+
+	return math.max(0, total - current)
 end
 
 function Training.isDone(cid, key)
@@ -72,7 +87,7 @@ function Training.getType(cid)
 end
 
 -- converts all the stored time. mode = "weapon" (default: the weapon in the hands), "shield" (only the shield skill) or "both"
--- (the time is split in half between the weapon and the shield).
+-- (the weapon and the shield each receive Training.bothFactor of the tries, so training both is slower for each skill).
 -- Returns tries (before the rate), skill name, tries after the server rate, mana spent (only when a wand or rod is trained)
 -- (nil when there is no time stored)
 function Training.use(cid, mode)
@@ -100,10 +115,13 @@ function Training.use(cid, mode)
 		total = train(Training.shield, tries)
 	elseif(mode == "both") then
 		local weapon = Training.getType(cid)
-		local half = math.floor(tries / 2)
-		local rest = tries - half -- the odd try goes to the weapon
-		local weaponTotal, weaponMana = train(weapon, rest)
-		local shieldTotal = half > 0 and train(Training.shield, half) or 0
+		local each = math.floor(tries * Training.bothFactor)
+		local weaponTotal, weaponMana = 0, nil
+		local shieldTotal = 0
+		if(each > 0) then
+			weaponTotal, weaponMana = train(weapon, each)
+			shieldTotal = train(Training.shield, each)
+		end
 		name = weapon.name .. " and " .. Training.shield.name
 		total, mana = weaponTotal + shieldTotal, weaponMana
 	else

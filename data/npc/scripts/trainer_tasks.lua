@@ -126,8 +126,8 @@ local TEXTS = {
 		pt = "Voce nao tem tempo de treino. Peca-me uma {tarefa} para ganhar um pouco."
 	},
 	chooseTrain = {
-		en = "What will you drill? The {weapon} in your hands, your {shield} only, or {both} (the time is split in half)? You have TIME stored.",
-		pt = "O que voce vai treinar? A {arma} em suas maos, apenas o {escudo}, ou {ambos} (o tempo e dividido ao meio)? Voce tem TIME guardado."
+		en = "What will you drill? The {weapon} in your hands, your {shield} only, or {both} (each skill gets 60% of the time)? You have TIME stored.",
+		pt = "O que voce vai treinar? A {arma} em suas maos, apenas o {escudo}, ou {ambos} (cada habilidade recebe 60% do tempo)? Voce tem TIME guardado."
 	},
 	trained = {
 		en = "Hup, hup! Your training with SKILL is done: you gained TOTAL skill tries MANA. You have LEFT left.",
