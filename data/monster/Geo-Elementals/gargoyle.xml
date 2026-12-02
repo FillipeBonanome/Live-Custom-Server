@@ -47,17 +47,22 @@
     <voice sentence="There is a stone in your shoe!"/>
   </voices>
   <loot>
-    <item id="2148" countmax="20" chance1="100000" chancemax="0"/>
+    <item id="2148" countmax="60" chance1="100000" chancemax="0"/>
     <item id="2671" countmax="2" chance1="33333" chancemax="0"/>
     <item id="2666" countmax="3" chance1="33333" chancemax="0"/>
     <item id="2457" chance="20000"/>
     <item id="2513" chance="25000"/>
-    <item id="2209" chance="3333"/>
+    <item id="2209" chance="5000"/>
     <item id="2394" chance="5000"/>
+    <item id="5880" countmax="2" chance1="20000" chancemax="0"/> -- iron ore
     <item id="1987" chance="100000">
       <inside>
-        <item id="2489" chance="2500"/>
-        <item id="2148" countmax="5" chance1="100000" chancemax="0"/>
+        <item id="2148" countmax="20" chance1="100000" chancemax="0"/>
+        <item id="2489" chance="4000"/>
+        <item id="2417" chance="8000"/>
+        <item id="2378" chance="5000"/>
+        <item id="2459" chance="8000"/>
+        <item id="2169" chance="2500"/>
       </inside>
     </item>
   </loot>
