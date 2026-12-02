@@ -193,9 +193,9 @@ function DailyQuest.rewardText(category, reward)
 	return Training.timeText(reward) .. " of training time"
 end
 
--- training time (minutes) paid per kill: grows with the level of the monster up to a cap (~10 min/day at level 10, ~2h/day at level 300+ with 5 contracts)
+-- training time (minutes) paid per kill: grows with the level of the monster up to a cap (a contract of 75 kills: ~10 min with a level 7 monster, 40 min from level 150 on, before the tier bonus)
 function DailyQuest.getTrainingMinutesPerKill(level)
-	return math.min(cfg('dailyQuestTrainingPerKillMax', 0.215), cfg('dailyQuestTrainingPerKillBase', 0.01) + level * cfg('dailyQuestTrainingPerKillLevel', 0.00103))
+	return math.min(cfg('dailyQuestTrainingPerKillMax', 0.534), cfg('dailyQuestTrainingPerKillBase', 0.1134) + level * cfg('dailyQuestTrainingPerKillLevel', 0.0028))
 end
 
 -- Creates the contract number (row.completed + 1) of the category; row.monster is "" when there is no monster to use.

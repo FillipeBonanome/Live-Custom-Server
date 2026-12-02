@@ -24,7 +24,7 @@ Só entram monstros hostis, atacáveis e com experiência > 0. Para ajustar, edi
 ## Recompensa
 `kills * level do monstro * dailyQuestExpPerKillLevel` (experience) ou `* dailyQuestGoldPerKillLevel` (gold), multiplicada por `1 + contratos feitos no dia * dailyQuestTierBonus`.
 
-Contrato de **training**: a recompensa é tempo de treino (guardado em segundos, gasto com o Brannoc, o Mestre de Treino: `train`, depois `weapon`, `shield` ou `both`). Minutos por kill = `min(dailyQuestTrainingPerKillMax, dailyQuestTrainingPerKillBase + level do monstro * dailyQuestTrainingPerKillLevel)`, multiplicado pelo bônus de tier. Calibrado para os 5 contratos do dia somarem ~10 min no nível 10, ~18 min no 30, ~48 min no 100 e ~2h no 300+ (o teto de 0,215 min/kill é atingido no level 200 do monstro). Exemplos por 75 kills sem bônus de tier: Rotworm ~1,3 min, Dragon ~4,1 min, Demon ~11 min. O tempo guardado tem teto de 10 horas (`Training.maxSeconds`): o que passar disso é perdido, com aviso no chat. Treinar arma e escudo juntos dá `Training.bothFactor` (60%) das tentativas a cada habilidade (`data/lib/341-training.lua`).
+Contrato de **training**: a recompensa é tempo de treino (guardado em segundos, gasto com o Brannoc, o Mestre de Treino: `train`, depois `weapon`, `shield` ou `both`). Minutos por kill = `min(dailyQuestTrainingPerKillMax, dailyQuestTrainingPerKillBase + level do monstro * dailyQuestTrainingPerKillLevel)`, multiplicado pelo bônus de tier. Calibrado por contrato (75 kills, antes do bônus de tier): ~10 min com um monstro de level 7, subindo de forma linear até 40 min a partir do level 150 do monstro (teto de 0,534 min/kill). Com o bônus de tier os 5 contratos do dia somam ~75 min no nível 10, ~100 min no 30, ~3 h no 100, ~4,5 h no 200 e ~5 h no 300+. O tempo guardado tem teto de 10 horas (`Training.maxSeconds`): o que passar disso é perdido, com aviso no chat. Treinar arma e escudo juntos dá `Training.bothFactor` (60%) das tentativas a cada habilidade (`data/lib/341-training.lua`).
 
 ## Configuração (`config.lua`)
 | Opção | Padrão | O que faz |
@@ -37,7 +37,7 @@ Contrato de **training**: a recompensa é tempo de treino (guardado em segundos,
 | `dailyQuestExpPerKillLevel`, `dailyQuestGoldPerKillLevel` | 5, 10 | Recompensa por kill por level do monstro |
 | `dailyQuestTierBonus` | 0.25 | Bônus (+25%) por contrato já feito no dia |
 | `dailyQuestBaseLevelFactor`, `dailyQuestLevelStep` | 0.5, 0.1 | Level do monstro do 1º contrato e quanto sobe a cada contrato |
-| `dailyQuestTrainingPerKillBase`, `dailyQuestTrainingPerKillLevel`, `dailyQuestTrainingPerKillMax` | 0.01, 0.00103, 0.215 | Minutos de treino por kill: base + level do monstro * valor, com teto |
+| `dailyQuestTrainingPerKillBase`, `dailyQuestTrainingPerKillLevel`, `dailyQuestTrainingPerKillMax` | 0.1134, 0.0028, 0.534 | Minutos de treino por kill: base + level do monstro * valor, com teto |
 | `dailyQuestMonsterLevelExponent`, `dailyQuestMonsterLevelMultiplier` | 0.6, 1.0 | Fórmula antiga (pela experiência), usada só por monstros sem dados de dano |
 | `monsterLevelHorizon`, `monsterLevelBurstWeight`, `monsterLevelExponent`, `monsterLevelMultiplier` | 10, 0.4, 0.655, 0.61 | Fórmula do level calculado pela vida e pelo dano (ver `31-nivel-dos-monstros.md`) |
 
