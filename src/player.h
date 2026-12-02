@@ -317,6 +317,8 @@ class Player : public Creature, public Cylinder
 		virtual const std::string& getName() const {return name;}
 		virtual const std::string& getNameDescription() const {return nameDescription;}
 		virtual std::string getDescription(int32_t lookDistance) const;
+		//same, but the text is in the language of who is looking (the player's own language is used by the virtual one)
+		std::string getDescription(int32_t lookDistance, bool lookerPortuguese) const;
 
 		const std::string& getSpecialDescription() const {return specialDescription;}
 		void setSpecialDescription(const std::string& desc) {specialDescription = desc;}

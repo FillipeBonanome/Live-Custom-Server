@@ -3606,7 +3606,23 @@ bool Game::playerLookAt(uint32_t playerId, const Position& pos, uint16_t spriteI
 		return false;
 
 	std::stringstream ss;
-	ss << (player->isPortuguese() ? "Voce ve " : "You see ") << thing->getDescription(lookDistance);
+	ss << (player->isPortuguese() ? "Voce ve " : "You see ");
+	const Creature* lookedCreature = thing->getCreature();
+	const Player* lookedPlayer = lookedCreature ? lookedCreature->getPlayer() : NULL;
+	if(lookedPlayer)
+	{
+		//vocation and title in the language of who is looking
+		ss << lookedPlayer->getDescription(lookDistance, player->isPortuguese());
+		if(!lookedPlayer->getEquippedTitle().empty())
+		{
+			std::string title = g_titles->getName(lookedPlayer->getEquippedTitle(), player->isPortuguese());
+			if(!title.empty())
+				ss << (player->isPortuguese() ? " Titulo: " : " Title: ") << title << ".";
+		}
+	}
+	else
+		ss << thing->getDescription(lookDistance);
+
 	if(player->hasCustomFlag(PlayerCustomFlag_CanSeeItemDetails))
 	{
 		if(Item* item = thing->getItem())

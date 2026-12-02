@@ -213,6 +213,21 @@ bool Player::isPushable() const
 
 std::string Player::getDescription(int32_t lookDistance) const
 {
+	return getDescription(lookDistance, isPortuguese());
+}
+
+std::string Player::getDescription(int32_t lookDistance, bool lookerPortuguese) const
+{
+	//vocation text ("a knight", "an archer"); portuguese uses "um(a)" instead of the english article
+	std::string vocationText = vocation->getDescription();
+	if(lookerPortuguese)
+	{
+		if(vocationText.compare(0, 3, "an ") == 0)
+			vocationText = "um(a) " + vocationText.substr(3);
+		else if(vocationText.compare(0, 2, "a ") == 0)
+			vocationText = "um(a) " + vocationText.substr(2);
+	}
+
 	std::stringstream s;
 	if(lookDistance == -1)
 	{
@@ -220,7 +235,7 @@ std::string Player::getDescription(int32_t lookDistance) const
 		if(hasFlag(PlayerFlag_ShowGroupNameInsteadOfVocation))
 			s << (isPortuguese() ? " Voce e " : " You are ") << group->getName();
 		else if(vocationId != 0)
-			s << (isPortuguese() ? " Voce e " : " You are ") << vocation->getDescription();
+			s << (isPortuguese() ? " Voce e " : " You are ") << vocationText;
 		else
 			s << (isPortuguese() ? " Voce nao tem vocacao" : " You have no vocation");
 	}
@@ -230,11 +245,16 @@ std::string Player::getDescription(int32_t lookDistance) const
 		if(!hasCustomFlag(PlayerCustomFlag_HideLevel))
 			s << " (Level " << level << ")";
 
-		s << ". " << (sex % 2 ? "He" : "She");
+		s << ". ";
+		if(lookerPortuguese)
+			s << (sex % 2 ? "Ele" : "Ela");
+		else
+			s << (sex % 2 ? "He" : "She");
+
 		if(hasFlag(PlayerFlag_ShowGroupNameInsteadOfVocation))
-			s << " is " << group->getName();
+			s << (lookerPortuguese ? " e " : " is ") << group->getName();
 		else if(vocationId != 0)
-			s << " is " << vocation->getDescription();
+			s << (lookerPortuguese ? " e " : " is ") << vocationText;
 		else
 			s << " has no vocation";
 
@@ -273,13 +293,7 @@ std::string Player::getDescription(int32_t lookDistance) const
 		s << ".";
 	}
 
-	if(!equippedTitle.empty())
-	{
-		std::string title = g_titles->getName(equippedTitle);
-		if(!title.empty())
-			s << " Title: " << title << ".";
-	}
-
+	//the worn title is added by Game::playerLookAt, in the language of who is looking
 	return s.str();
 }
 

@@ -5,7 +5,8 @@
 	The worn title gives its buffs and shows when somebody looks at the player.
 
 	id          unique, never change it after players have it (lower case, up to 60 characters)
-	name        shown to the players
+	name        shown to the players (english)
+	namePt      name shown to players that speak portuguese (optional, uses name when missing)
 	type        level | skill | kill | custom (default custom)
 	goal        level/skill: the level to reach | kill: number of kills
 	skill       skill type only: fist, club, sword, axe, distance, shield, fishing or magic (magic level). Real values, buffs do not count
@@ -21,103 +22,103 @@
 -->
 <titles>
 	<!-- Level -->
-	<title id="level_20" name="Apprentice" type="level" goal="20" buff="dodge:1"/>
-	<title id="level_50" name="Seasoned" type="level" goal="50" buff="maxhealth:50"/>
-	<title id="level_75" name="Wanderer" type="level" goal="75" buff="maxhealth:50;maxmana:50"/>
-	<title id="level_100" name="Veteran" type="level" goal="100" buff="maxhealth:100;maxmana:100"/>
-	<title id="level_150" name="Elite" type="level" goal="150" buff="experience:1;maxhealth:150"/>
-	<title id="level_200" name="Champion" type="level" goal="200" buff="experience:2;criticalchance:1"/>
-	<title id="level_300" name="Legend" type="level" goal="300" buff="experience:3;criticalchance:2;maxhealth:300"/>
-	<title id="level_400" name="Hero of the Realm" type="level" goal="400" buff="experience:4;criticalchance:3;criticaldamage:5"/>
-	<title id="level_500" name="Mythic" type="level" goal="500" buff="experience:5;criticalchance:4;criticaldamage:10;maxhealth:500"/>
+	<title id="level_20" name="Apprentice" namePt="Aprendiz" type="level" goal="20" buff="dodge:1"/>
+	<title id="level_50" name="Seasoned" namePt="Experiente" type="level" goal="50" buff="maxhealth:50"/>
+	<title id="level_75" name="Wanderer" namePt="Andarilho" type="level" goal="75" buff="maxhealth:50;maxmana:50"/>
+	<title id="level_100" name="Veteran" namePt="Veterano" type="level" goal="100" buff="maxhealth:100;maxmana:100"/>
+	<title id="level_150" name="Elite" namePt="Elite" type="level" goal="150" buff="experience:1;maxhealth:150"/>
+	<title id="level_200" name="Champion" namePt="Campeão" type="level" goal="200" buff="experience:2;criticalchance:1"/>
+	<title id="level_300" name="Legend" namePt="Lenda" type="level" goal="300" buff="experience:3;criticalchance:2;maxhealth:300"/>
+	<title id="level_400" name="Hero of the Realm" namePt="Herói do Reino" type="level" goal="400" buff="experience:4;criticalchance:3;criticaldamage:5"/>
+	<title id="level_500" name="Mythic" namePt="Mítico" type="level" goal="500" buff="experience:5;criticalchance:4;criticaldamage:10;maxhealth:500"/>
 
 	<!-- Skills and magic level -->
-	<title id="fist_60" name="Iron Fist" type="skill" skill="fist" goal="60" buff="fist:2"/>
-	<title id="club_60" name="Crusher" type="skill" skill="club" goal="60" buff="club:2"/>
-	<title id="sword_60" name="Swordmaster" type="skill" skill="sword" goal="60" buff="sword:2"/>
-	<title id="axe_60" name="Axe Master" type="skill" skill="axe" goal="60" buff="axe:2"/>
-	<title id="distance_60" name="Sharpshooter" type="skill" skill="distance" goal="60" buff="distance:2"/>
-	<title id="shield_60" name="Unbreakable" type="skill" skill="shield" goal="60" buff="shield:3"/>
-	<title id="fishing_30" name="Angler" type="skill" skill="fishing" goal="30" buff="fishing:3"/>
-	<title id="magic_20" name="Apprentice of the Arcane" type="skill" skill="magic" goal="20" buff="magic:1"/>
-	<title id="magic_60" name="Archmage" type="skill" skill="magic" goal="60" buff="magic:2;maxmana:100"/>
+	<title id="fist_60" name="Iron Fist" namePt="Punho de Ferro" type="skill" skill="fist" goal="60" buff="fist:2"/>
+	<title id="club_60" name="Crusher" namePt="Esmagador" type="skill" skill="club" goal="60" buff="club:2"/>
+	<title id="sword_60" name="Swordmaster" namePt="Mestre da Espada" type="skill" skill="sword" goal="60" buff="sword:2"/>
+	<title id="axe_60" name="Axe Master" namePt="Mestre do Machado" type="skill" skill="axe" goal="60" buff="axe:2"/>
+	<title id="distance_60" name="Sharpshooter" namePt="Atirador de Elite" type="skill" skill="distance" goal="60" buff="distance:2"/>
+	<title id="shield_60" name="Unbreakable" namePt="Inquebrável" type="skill" skill="shield" goal="60" buff="shield:3"/>
+	<title id="fishing_30" name="Angler" namePt="Pescador" type="skill" skill="fishing" goal="30" buff="fishing:3"/>
+	<title id="magic_20" name="Apprentice of the Arcane" namePt="Aprendiz do Arcano" type="skill" skill="magic" goal="20" buff="magic:1"/>
+	<title id="magic_60" name="Archmage" namePt="Arquimago" type="skill" skill="magic" goal="60" buff="magic:2;maxmana:100"/>
 
 	<!-- Kills (bestiary of the character) -->
-	<title id="rotworm_bane" name="Rotworm Bane" type="kill" monster="Rotworm" goal="1000" buff="maxhealth:40"/>
-	<title id="troll_hunter" name="Troll Hunter" type="kill" monster="Troll" goal="1000" buff="loot:2"/>
-	<title id="cyclops_breaker" name="Cyclops Breaker" type="kill" monster="Cyclops" goal="500" buff="shield:2"/>
-	<title id="minotaur_bane" name="Minotaur Bane" type="kill" monster="Minotaur" goal="500" buff="armor:1"/>
-	<title id="ghoul_reaper" name="Ghoul Reaper" type="kill" monster="Ghoul" goal="500" buff="lifeleech:1"/>
-	<title id="spider_crusher" name="Spider Crusher" type="kill" monster="Giant Spider" goal="300" buff="defense:1"/>
-	<title id="wyvern_hunter" name="Wyvern Hunter" type="kill" monster="Wyvern" goal="300" buff="distance:2"/>
-	<title id="hydra_slayer" name="Hydra Slayer" type="kill" monster="Hydra" goal="300" buff="dodge:2"/>
-	<title id="behemoth_slayer" name="Behemoth Slayer" type="kill" monster="Behemoth" goal="300" buff="maxhealth:200"/>
-	<title id="dragon_slayer" name="Dragon Slayer" type="kill" monster="Dragon" goal="500" buff="melee:2;criticalchance:1"/>
-	<title id="dragon_lord_slayer" name="Dragon Lord Slayer" type="kill" monster="Dragon Lord" goal="500" buff="melee:3;maxhealth:150"/>
-	<title id="demon_hunter" name="Demon Hunter" type="kill" monster="Demon" goal="500" buff="magic:1;criticalchance:2"/>
+	<title id="rotworm_bane" name="Rotworm Bane" namePt="Flagelo dos Rotworms" type="kill" monster="Rotworm" goal="1000" buff="maxhealth:40"/>
+	<title id="troll_hunter" name="Troll Hunter" namePt="Caçador de Trolls" type="kill" monster="Troll" goal="1000" buff="loot:2"/>
+	<title id="cyclops_breaker" name="Cyclops Breaker" namePt="Quebrador de Ciclopes" type="kill" monster="Cyclops" goal="500" buff="shield:2"/>
+	<title id="minotaur_bane" name="Minotaur Bane" namePt="Flagelo dos Minotauros" type="kill" monster="Minotaur" goal="500" buff="armor:1"/>
+	<title id="ghoul_reaper" name="Ghoul Reaper" namePt="Ceifador de Ghouls" type="kill" monster="Ghoul" goal="500" buff="lifeleech:1"/>
+	<title id="spider_crusher" name="Spider Crusher" namePt="Esmagador de Aranhas" type="kill" monster="Giant Spider" goal="300" buff="defense:1"/>
+	<title id="wyvern_hunter" name="Wyvern Hunter" namePt="Caçador de Wyverns" type="kill" monster="Wyvern" goal="300" buff="distance:2"/>
+	<title id="hydra_slayer" name="Hydra Slayer" namePt="Matador de Hydras" type="kill" monster="Hydra" goal="300" buff="dodge:2"/>
+	<title id="behemoth_slayer" name="Behemoth Slayer" namePt="Matador de Behemoths" type="kill" monster="Behemoth" goal="300" buff="maxhealth:200"/>
+	<title id="dragon_slayer" name="Dragon Slayer" namePt="Matador de Dragões" type="kill" monster="Dragon" goal="500" buff="melee:2;criticalchance:1"/>
+	<title id="dragon_lord_slayer" name="Dragon Lord Slayer" namePt="Matador de Dragon Lords" type="kill" monster="Dragon Lord" goal="500" buff="melee:3;maxhealth:150"/>
+	<title id="demon_hunter" name="Demon Hunter" namePt="Caçador de Demônios" type="kill" monster="Demon" goal="500" buff="magic:1;criticalchance:2"/>
 	<!-- Kills (bestiary of the character): more creatures -->
-	<title id="orc_berserker" name="Orc Breaker" type="kill" monster="Orc Berserker" goal="1000" buff="club:1"/>
-	<title id="gargoyle" name="Gargoyle Smasher" type="kill" monster="Gargoyle" goal="500" buff="armor:1"/>
-	<title id="frost_giant" name="Frost Giant Slayer" type="kill" monster="Frost Giant" goal="500" buff="ampice:2"/>
-	<title id="elf_arcanist" name="Arcanist Hunter" type="kill" monster="Elf Arcanist" goal="500" buff="maxmana:60"/>
-	<title id="vampire" name="Vampire Hunter" type="kill" monster="Vampire" goal="500" buff="maxhealth:80;dodge:1"/>
-	<title id="bonebeast" name="Bonebreaker" type="kill" monster="Bonebeast" goal="500" buff="club:1;maxhealth:50"/>
-	<title id="lich" name="Lich Bane" type="kill" monster="Lich" goal="500" buff="magic:1"/>
-	<title id="banshee" name="Banshee Silencer" type="kill" monster="Banshee" goal="500" buff="maxmana:100"/>
-	<title id="elder_bonelord" name="Eye Gouger" type="kill" monster="Elder Bonelord" goal="500" buff="distance:2"/>
-	<title id="stone_golem" name="Golem Breaker" type="kill" monster="Stone Golem" goal="500" buff="armor:1;maxhealth:60"/>
-	<title id="fire_elemental" name="Flame Quencher" type="kill" monster="Fire Elemental" goal="500" buff="ampice:2"/>
-	<title id="werewolf" name="Werewolf Hunter" type="kill" monster="Werewolf" goal="500" buff="dodge:2"/>
-	<title id="wyrm" name="Wyrm Slayer" type="kill" monster="Wyrm" goal="300" buff="melee:1;maxhealth:100"/>
-	<title id="war_golem" name="Golem Wrecker" type="kill" monster="War Golem" goal="300" buff="armor:2"/>
-	<title id="hellhound" name="Hellhound Tamer" type="kill" monster="Hellhound" goal="300" buff="defense:1;maxhealth:100"/>
-	<title id="frost_dragon" name="Frost Dragon Slayer" type="kill" monster="Frost Dragon" goal="300" buff="ampice:3;maxhealth:100"/>
-	<title id="serpent_spawn" name="Serpent Slayer" type="kill" monster="Serpent Spawn" goal="300" buff="ampearth:3"/>
-	<title id="nightmare" name="Nightmare Slayer" type="kill" monster="Nightmare" goal="300" buff="ampdeath:3"/>
-	<title id="crypt_warrior" name="Crypt Cleanser" type="kill" monster="Crypt Warrior" goal="300" buff="armor:2;maxhealth:100"/>
-	<title id="sea_serpent" name="Sea Serpent Hunter" type="kill" monster="Sea Serpent" goal="200" buff="ampdrown:3"/>
-	<title id="hellspawn" name="Hellspawn Purger" type="kill" monster="Hellspawn" goal="200" buff="ampholy:3"/>
-	<title id="destroyer" name="Destroyer Slayer" type="kill" monster="Destroyer" goal="200" buff="melee:2"/>
-	<title id="defiler" name="Defiler Purger" type="kill" monster="Defiler" goal="200" buff="ampearth:3;maxhealth:100"/>
-	<title id="fury" name="Fury Tamer" type="kill" monster="Fury" goal="200" buff="ampfire:3"/>
-	<title id="grim_reaper" name="Reaper&apos;s Bane" type="kill" monster="Grim Reaper" goal="200" buff="ampdeath:3;dodge:1"/>
-	<title id="ghastly_dragon" name="Ghastly Slayer" type="kill" monster="Ghastly Dragon" goal="200" buff="ampdeath:3;maxhealth:150"/>
-	<title id="undead_dragon" name="Undead Dragon Slayer" type="kill" monster="Undead Dragon" goal="200" buff="ampholy:4;maxhealth:200"/>
-	<title id="medusa" name="Gorgon&apos;s Bane" type="kill" monster="Medusa" goal="100" buff="magic:1;dodge:2"/>
-	<title id="hand_of_cursed_fate" name="Fate Breaker" type="kill" monster="Hand Of Cursed Fate" goal="100" buff="criticalchance:2"/>
-	<title id="juggernaut" name="Juggernaut Breaker" type="kill" monster="Juggernaut" goal="100" buff="melee:3;maxhealth:200;criticalchance:1"/>
+	<title id="orc_berserker" name="Orc Breaker" namePt="Quebrador de Orcs" type="kill" monster="Orc Berserker" goal="1000" buff="club:1"/>
+	<title id="gargoyle" name="Gargoyle Smasher" namePt="Esmagador de Gárgulas" type="kill" monster="Gargoyle" goal="500" buff="armor:1"/>
+	<title id="frost_giant" name="Frost Giant Slayer" namePt="Matador de Gigantes de Gelo" type="kill" monster="Frost Giant" goal="500" buff="ampice:2"/>
+	<title id="elf_arcanist" name="Arcanist Hunter" namePt="Caçador de Arcanistas" type="kill" monster="Elf Arcanist" goal="500" buff="maxmana:60"/>
+	<title id="vampire" name="Vampire Hunter" namePt="Caçador de Vampiros" type="kill" monster="Vampire" goal="500" buff="maxhealth:80;dodge:1"/>
+	<title id="bonebeast" name="Bonebreaker" namePt="Quebra-Ossos" type="kill" monster="Bonebeast" goal="500" buff="club:1;maxhealth:50"/>
+	<title id="lich" name="Lich Bane" namePt="Flagelo dos Liches" type="kill" monster="Lich" goal="500" buff="magic:1"/>
+	<title id="banshee" name="Banshee Silencer" namePt="Silenciador de Banshees" type="kill" monster="Banshee" goal="500" buff="maxmana:100"/>
+	<title id="elder_bonelord" name="Eye Gouger" namePt="Arrancador de Olhos" type="kill" monster="Elder Bonelord" goal="500" buff="distance:2"/>
+	<title id="stone_golem" name="Golem Breaker" namePt="Quebrador de Golems" type="kill" monster="Stone Golem" goal="500" buff="armor:1;maxhealth:60"/>
+	<title id="fire_elemental" name="Flame Quencher" namePt="Apagador de Chamas" type="kill" monster="Fire Elemental" goal="500" buff="ampice:2"/>
+	<title id="werewolf" name="Werewolf Hunter" namePt="Caçador de Lobisomens" type="kill" monster="Werewolf" goal="500" buff="dodge:2"/>
+	<title id="wyrm" name="Wyrm Slayer" namePt="Matador de Wyrms" type="kill" monster="Wyrm" goal="300" buff="melee:1;maxhealth:100"/>
+	<title id="war_golem" name="Golem Wrecker" namePt="Destruidor de Golems" type="kill" monster="War Golem" goal="300" buff="armor:2"/>
+	<title id="hellhound" name="Hellhound Tamer" namePt="Domador de Hellhounds" type="kill" monster="Hellhound" goal="300" buff="defense:1;maxhealth:100"/>
+	<title id="frost_dragon" name="Frost Dragon Slayer" namePt="Matador de Dragões de Gelo" type="kill" monster="Frost Dragon" goal="300" buff="ampice:3;maxhealth:100"/>
+	<title id="serpent_spawn" name="Serpent Slayer" namePt="Matador de Serpentes" type="kill" monster="Serpent Spawn" goal="300" buff="ampearth:3"/>
+	<title id="nightmare" name="Nightmare Slayer" namePt="Matador de Pesadelos" type="kill" monster="Nightmare" goal="300" buff="ampdeath:3"/>
+	<title id="crypt_warrior" name="Crypt Cleanser" namePt="Purificador de Criptas" type="kill" monster="Crypt Warrior" goal="300" buff="armor:2;maxhealth:100"/>
+	<title id="sea_serpent" name="Sea Serpent Hunter" namePt="Caçador de Serpentes Marinhas" type="kill" monster="Sea Serpent" goal="200" buff="ampdrown:3"/>
+	<title id="hellspawn" name="Hellspawn Purger" namePt="Purificador de Hellspawns" type="kill" monster="Hellspawn" goal="200" buff="ampholy:3"/>
+	<title id="destroyer" name="Destroyer Slayer" namePt="Matador de Destroyers" type="kill" monster="Destroyer" goal="200" buff="melee:2"/>
+	<title id="defiler" name="Defiler Purger" namePt="Purificador de Defilers" type="kill" monster="Defiler" goal="200" buff="ampearth:3;maxhealth:100"/>
+	<title id="fury" name="Fury Tamer" namePt="Domador de Furies" type="kill" monster="Fury" goal="200" buff="ampfire:3"/>
+	<title id="grim_reaper" name="Reaper&apos;s Bane" namePt="Flagelo do Ceifador" type="kill" monster="Grim Reaper" goal="200" buff="ampdeath:3;dodge:1"/>
+	<title id="ghastly_dragon" name="Ghastly Slayer" namePt="Matador de Ghastly" type="kill" monster="Ghastly Dragon" goal="200" buff="ampdeath:3;maxhealth:150"/>
+	<title id="undead_dragon" name="Undead Dragon Slayer" namePt="Matador de Dragões Mortos-Vivos" type="kill" monster="Undead Dragon" goal="200" buff="ampholy:4;maxhealth:200"/>
+	<title id="medusa" name="Gorgon&apos;s Bane" namePt="Flagelo da Górgona" type="kill" monster="Medusa" goal="100" buff="magic:1;dodge:2"/>
+	<title id="hand_of_cursed_fate" name="Fate Breaker" namePt="Quebrador de Destinos" type="kill" monster="Hand Of Cursed Fate" goal="100" buff="criticalchance:2"/>
+	<title id="juggernaut" name="Juggernaut Breaker" namePt="Quebrador de Juggernauts" type="kill" monster="Juggernaut" goal="100" buff="melee:3;maxhealth:200;criticalchance:1"/>
 
 	<!-- Invasion bosses (custom): given by data/lib/407-boss-titles.lua to who deals at least 2% of the life of the boss -->
-	<title id="boss_chief_grumbak" name="Bane of Chief Grumbak" type="custom" buff="ampice:3;maxhealth:100" description="Take down Chief Grumbak (tier 1 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_fenrak_moonfang" name="Bane of Fenrak Moonfang" type="custom" buff="ampphysical:3;maxhealth:100" description="Take down Fenrak Moonfang (tier 1 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_queen_silkara" name="Bane of Queen Silkara" type="custom" buff="ampearth:3;maxhealth:100" description="Take down Queen Silkara (tier 1 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_warlord_ruzad" name="Bane of Warlord Ruzad" type="custom" buff="ampphysical:3;maxhealth:100" description="Take down Warlord Ruzad (tier 1 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_captain_blackreef" name="Bane of Captain Blackreef" type="custom" buff="ampfire:4;maxhealth:150;dodge:1" description="Take down Captain Blackreef (tier 2 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_empress_aethra" name="Bane of Empress Aethra" type="custom" buff="ampphysical:4;maxhealth:150;dodge:1" description="Take down Empress Aethra (tier 2 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_forgemaster_brokk" name="Bane of Forgemaster Brokk" type="custom" buff="ampphysical:4;maxhealth:150;dodge:1" description="Take down Forgemaster Brokk (tier 2 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_hexlord_mokthar" name="Bane of Hexlord Mokthar" type="custom" buff="ampenergy:4;maxhealth:150;dodge:1" description="Take down Hexlord Mokthar (tier 2 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_hierarch_ssurrak" name="Bane of Hierarch Ssurrak" type="custom" buff="ampearth:4;maxhealth:150;dodge:1" description="Take down Hierarch Ssurrak (tier 2 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_titan_korg" name="Bane of Titan Korg" type="custom" buff="ampphysical:4;maxhealth:150;dodge:1" description="Take down Titan Korg (tier 2 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_vizier_khalzar" name="Bane of Vizier Khalzar" type="custom" buff="ampenergy:4;maxhealth:150;dodge:1" description="Take down Vizier Khalzar (tier 2 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_glaciarch_vorthrax" name="Bane of Glaciarch Vorthrax" type="custom" buff="ampice:5;maxhealth:250;criticalchance:1" description="Take down Glaciarch Vorthrax (tier 3 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_iron_overseer_kragmor" name="Bane of Iron Overseer Kragmor" type="custom" buff="ampenergy:5;maxhealth:250;criticalchance:1" description="Take down Iron Overseer Kragmor (tier 3 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_necrarch_mortheus" name="Bane of Necrarch Mortheus" type="custom" buff="ampdeath:5;maxhealth:250;criticalchance:1" description="Take down Necrarch Mortheus (tier 3 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_nightmare_weaver_syrelith" name="Bane of Nightmare Weaver Syrelith" type="custom" buff="ampdeath:5;maxhealth:250;criticalchance:1" description="Take down Nightmare Weaver Syrelith (tier 3 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_pyrothane_the_cinderlord" name="Bane of Pyrothane the Cinderlord" type="custom" buff="ampfire:5;maxhealth:250;criticalchance:1" description="Take down Pyrothane the Cinderlord (tier 3 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_countess_sanguessa" name="Bane of Countess Sanguessa" type="custom" buff="ampdeath:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Countess Sanguessa (tier 4 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_forgelord_vexmar" name="Bane of Forgelord Vexmar" type="custom" buff="ampearth:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Forgelord Vexmar (tier 4 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_matriarch_ignaria" name="Bane of Matriarch Ignaria" type="custom" buff="ampfire:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Matriarch Ignaria (tier 4 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_warlord_zhardakkan" name="Bane of Warlord Zhardakkan" type="custom" buff="ampfire:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Warlord Zhardakkan (tier 4 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_wyrmlord_azhrakar" name="Bane of Wyrmlord Azhrakar" type="custom" buff="ampdeath:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Wyrmlord Azhrakar (tier 4 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_archfiend_zulkarath" name="Bane of Archfiend Zulkarath" type="custom" buff="ampfire:10;maxhealth:700;criticalchance:3;criticaldamage:5;experience:2" description="Take down Archfiend Zulkarath (tier 5 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_deathwyrm_nekhrazul" name="Bane of Deathwyrm Nekhrazul" type="custom" buff="ampdeath:10;maxhealth:700;criticalchance:3;criticaldamage:5;experience:2" description="Take down Deathwyrm Nekhrazul (tier 5 invasion boss) dealing at least 2% of its life."/>
-	<title id="boss_hellforged_overlord_malgorath" name="Bane of Hellforged Overlord Malgorath" type="custom" buff="ampenergy:10;maxhealth:700;criticalchance:3;criticaldamage:5;experience:2" description="Take down Hellforged Overlord Malgorath (tier 5 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_chief_grumbak" name="Bane of Chief Grumbak" namePt="Flagelo de Chief Grumbak" type="custom" buff="ampice:3;maxhealth:100" description="Take down Chief Grumbak (tier 1 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_fenrak_moonfang" name="Bane of Fenrak Moonfang" namePt="Flagelo de Fenrak Moonfang" type="custom" buff="ampphysical:3;maxhealth:100" description="Take down Fenrak Moonfang (tier 1 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_queen_silkara" name="Bane of Queen Silkara" namePt="Flagelo de Queen Silkara" type="custom" buff="ampearth:3;maxhealth:100" description="Take down Queen Silkara (tier 1 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_warlord_ruzad" name="Bane of Warlord Ruzad" namePt="Flagelo de Warlord Ruzad" type="custom" buff="ampphysical:3;maxhealth:100" description="Take down Warlord Ruzad (tier 1 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_captain_blackreef" name="Bane of Captain Blackreef" namePt="Flagelo de Captain Blackreef" type="custom" buff="ampfire:4;maxhealth:150;dodge:1" description="Take down Captain Blackreef (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_empress_aethra" name="Bane of Empress Aethra" namePt="Flagelo de Empress Aethra" type="custom" buff="ampphysical:4;maxhealth:150;dodge:1" description="Take down Empress Aethra (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_forgemaster_brokk" name="Bane of Forgemaster Brokk" namePt="Flagelo de Forgemaster Brokk" type="custom" buff="ampphysical:4;maxhealth:150;dodge:1" description="Take down Forgemaster Brokk (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_hexlord_mokthar" name="Bane of Hexlord Mokthar" namePt="Flagelo de Hexlord Mokthar" type="custom" buff="ampenergy:4;maxhealth:150;dodge:1" description="Take down Hexlord Mokthar (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_hierarch_ssurrak" name="Bane of Hierarch Ssurrak" namePt="Flagelo de Hierarch Ssurrak" type="custom" buff="ampearth:4;maxhealth:150;dodge:1" description="Take down Hierarch Ssurrak (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_titan_korg" name="Bane of Titan Korg" namePt="Flagelo de Titan Korg" type="custom" buff="ampphysical:4;maxhealth:150;dodge:1" description="Take down Titan Korg (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_vizier_khalzar" name="Bane of Vizier Khalzar" namePt="Flagelo de Vizier Khalzar" type="custom" buff="ampenergy:4;maxhealth:150;dodge:1" description="Take down Vizier Khalzar (tier 2 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_glaciarch_vorthrax" name="Bane of Glaciarch Vorthrax" namePt="Flagelo de Glaciarch Vorthrax" type="custom" buff="ampice:5;maxhealth:250;criticalchance:1" description="Take down Glaciarch Vorthrax (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_iron_overseer_kragmor" name="Bane of Iron Overseer Kragmor" namePt="Flagelo de Iron Overseer Kragmor" type="custom" buff="ampenergy:5;maxhealth:250;criticalchance:1" description="Take down Iron Overseer Kragmor (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_necrarch_mortheus" name="Bane of Necrarch Mortheus" namePt="Flagelo de Necrarch Mortheus" type="custom" buff="ampdeath:5;maxhealth:250;criticalchance:1" description="Take down Necrarch Mortheus (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_nightmare_weaver_syrelith" name="Bane of Nightmare Weaver Syrelith" namePt="Flagelo de Nightmare Weaver Syrelith" type="custom" buff="ampdeath:5;maxhealth:250;criticalchance:1" description="Take down Nightmare Weaver Syrelith (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_pyrothane_the_cinderlord" name="Bane of Pyrothane the Cinderlord" namePt="Flagelo de Pyrothane the Cinderlord" type="custom" buff="ampfire:5;maxhealth:250;criticalchance:1" description="Take down Pyrothane the Cinderlord (tier 3 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_countess_sanguessa" name="Bane of Countess Sanguessa" namePt="Flagelo de Countess Sanguessa" type="custom" buff="ampdeath:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Countess Sanguessa (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_forgelord_vexmar" name="Bane of Forgelord Vexmar" namePt="Flagelo de Forgelord Vexmar" type="custom" buff="ampearth:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Forgelord Vexmar (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_matriarch_ignaria" name="Bane of Matriarch Ignaria" namePt="Flagelo de Matriarch Ignaria" type="custom" buff="ampfire:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Matriarch Ignaria (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_warlord_zhardakkan" name="Bane of Warlord Zhardakkan" namePt="Flagelo de Warlord Zhardakkan" type="custom" buff="ampfire:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Warlord Zhardakkan (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_wyrmlord_azhrakar" name="Bane of Wyrmlord Azhrakar" namePt="Flagelo de Wyrmlord Azhrakar" type="custom" buff="ampdeath:7;maxhealth:400;criticalchance:2;experience:1" description="Take down Wyrmlord Azhrakar (tier 4 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_archfiend_zulkarath" name="Bane of Archfiend Zulkarath" namePt="Flagelo de Archfiend Zulkarath" type="custom" buff="ampfire:10;maxhealth:700;criticalchance:3;criticaldamage:5;experience:2" description="Take down Archfiend Zulkarath (tier 5 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_deathwyrm_nekhrazul" name="Bane of Deathwyrm Nekhrazul" namePt="Flagelo de Deathwyrm Nekhrazul" type="custom" buff="ampdeath:10;maxhealth:700;criticalchance:3;criticaldamage:5;experience:2" description="Take down Deathwyrm Nekhrazul (tier 5 invasion boss) dealing at least 2% of its life."/>
+	<title id="boss_hellforged_overlord_malgorath" name="Bane of Hellforged Overlord Malgorath" namePt="Flagelo de Hellforged Overlord Malgorath" type="custom" buff="ampenergy:10;maxhealth:700;criticalchance:3;criticaldamage:5;experience:2" description="Take down Hellforged Overlord Malgorath (tier 5 invasion boss) dealing at least 2% of its life."/>
 
 	<!-- Boss collections (custom): given when the character has all the boss titles of the tier -->
-	<title id="conqueror_tier_1" name="Warband Breaker" type="custom" buff="maxhealth:200;experience:1" description="Earn the 4 boss titles of tier 1 (the &quot;Bane of ...&quot; titles)."/>
-	<title id="conqueror_tier_2" name="Siege Breaker" type="custom" buff="maxhealth:300;dodge:2;experience:1" description="Earn the 7 boss titles of tier 2 (the &quot;Bane of ...&quot; titles)."/>
-	<title id="conqueror_tier_3" name="Calamity Breaker" type="custom" buff="maxhealth:500;criticalchance:2;experience:2" description="Earn the 5 boss titles of tier 3 (the &quot;Bane of ...&quot; titles)."/>
-	<title id="conqueror_tier_4" name="Legion Breaker" type="custom" buff="maxhealth:800;criticalchance:3;experience:2;criticaldamage:5" description="Earn the 5 boss titles of tier 4 (the &quot;Bane of ...&quot; titles)."/>
-	<title id="conqueror_tier_5" name="Hellbreaker" type="custom" buff="maxhealth:1200;criticalchance:4;criticaldamage:10;experience:3" description="Earn the 3 boss titles of tier 5 (the &quot;Bane of ...&quot; titles)."/>
-	<title id="conqueror_all" name="Bane of Invasions" type="custom" hidden="1" buff="maxhealth:1500;experience:5;criticalchance:5;criticaldamage:15;cooldownreduction:3" description="Earn all the boss titles."/>
+	<title id="conqueror_tier_1" name="Warband Breaker" namePt="Destruidor de Bandos" type="custom" buff="maxhealth:200;experience:1" description="Earn the 4 boss titles of tier 1 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_tier_2" name="Siege Breaker" namePt="Destruidor de Cercos" type="custom" buff="maxhealth:300;dodge:2;experience:1" description="Earn the 7 boss titles of tier 2 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_tier_3" name="Calamity Breaker" namePt="Destruidor de Calamidades" type="custom" buff="maxhealth:500;criticalchance:2;experience:2" description="Earn the 5 boss titles of tier 3 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_tier_4" name="Legion Breaker" namePt="Destruidor de Legiões" type="custom" buff="maxhealth:800;criticalchance:3;experience:2;criticaldamage:5" description="Earn the 5 boss titles of tier 4 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_tier_5" name="Hellbreaker" namePt="Quebra-Infernos" type="custom" buff="maxhealth:1200;criticalchance:4;criticaldamage:10;experience:3" description="Earn the 3 boss titles of tier 5 (the &quot;Bane of ...&quot; titles)."/>
+	<title id="conqueror_all" name="Bane of Invasions" namePt="Flagelo das Invasões" type="custom" hidden="1" buff="maxhealth:1500;experience:5;criticalchance:5;criticaldamage:15;cooldownreduction:3" description="Earn all the boss titles."/>
 </titles>

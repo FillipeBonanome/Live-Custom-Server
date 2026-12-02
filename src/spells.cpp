@@ -271,6 +271,37 @@ Position Spells::getCasterPosition(Creature* creature, Direction dir)
 	return getNextPosition(dir, creature->getPosition());
 }
 
+// Direction used by direction-based spells (waves/beams). When config
+// "wavesTurnToTarget" is enabled and the caster has a valid attacked target,
+// the caster turns toward it instead of using its current facing.
+static Direction getCastDirection(Creature* creature)
+{
+	if(g_config.getBool(ConfigManager::WAVES_TURN_TO_TARGET))
+	{
+		Creature* target = creature->getAttackedCreature();
+		if(target && target != creature && target->getHealth() > 0 && creature->canSeeCreature(target)
+			&& target->getPosition().z == creature->getPosition().z && target->getPosition() != creature->getPosition())
+		{
+			// pick the dominant axis so the wave faces the target's general side
+			const Position& from = creature->getPosition();
+			const Position& to = target->getPosition();
+			int32_t dx = to.x - from.x, dy = to.y - from.y;
+			Direction dir;
+			if(std::abs(dx) >= std::abs(dy))
+				dir = dx > 0 ? EAST : WEST;
+			else
+				dir = dy > 0 ? SOUTH : NORTH;
+
+			if(dir != creature->getDirection())
+				g_game.internalCreatureTurn(creature, dir);
+
+			return dir;
+		}
+	}
+
+	return creature->getDirection();
+}
+
 bool BaseSpell::castSpell(Creature* creature)
 {
 	if(!creature)
@@ -341,7 +372,7 @@ bool CombatSpell::castSpell(Creature* creature)
 		LuaVariant var;
 		var.type = VARIANT_POSITION;
 		if(needDirection)
-			var.pos = Spells::getCasterPosition(creature, creature->getDirection());
+			var.pos = Spells::getCasterPosition(creature, getCastDirection(creature));
 		else
 			var.pos = creature->getPosition();
 
@@ -350,7 +381,7 @@ bool CombatSpell::castSpell(Creature* creature)
 
 	Position pos;
 	if(needDirection)
-		pos = Spells::getCasterPosition(creature, creature->getDirection());
+		pos = Spells::getCasterPosition(creature, getCastDirection(creature));
 	else
 		pos = creature->getPosition();
 
@@ -372,7 +403,7 @@ bool CombatSpell::castSpell(Creature* creature, Creature* target)
 			if(needTarget)
 				var.pos = target->getPosition();
 			else if(needDirection)
-				var.pos = Spells::getCasterPosition(creature, creature->getDirection());
+				var.pos = Spells::getCasterPosition(creature, getCastDirection(creature));
 			else
 				var.pos = creature->getPosition();
 		}
@@ -1225,7 +1256,7 @@ bool InstantSpell::castInstant(Player* player, const std::string& param, bool ig
 		else
 		{
 			var.type = VARIANT_POSITION;
-			var.pos = Spells::getCasterPosition(player, player->getDirection());
+			var.pos = Spells::getCasterPosition(player, getCastDirection(player));
 			if(!checkInstantSpell(player, var.pos, ignoreVocation))
 				return false;
 		}
@@ -1241,7 +1272,7 @@ bool InstantSpell::castInstant(Player* player, const std::string& param, bool ig
 	{
 		var.type = VARIANT_POSITION;
 		if(needDirection)
-			var.pos = Spells::getCasterPosition(player, player->getDirection());
+			var.pos = Spells::getCasterPosition(player, getCastDirection(player));
 		else
 			var.pos = player->getPosition();
 
@@ -1289,7 +1320,7 @@ bool InstantSpell::castSpell(Creature* creature)
 	if(needDirection)
 	{
 		var.type = VARIANT_POSITION;
-		var.pos = Spells::getCasterPosition(creature, creature->getDirection());
+		var.pos = Spells::getCasterPosition(creature, getCastDirection(creature));
 	}
 	else
 	{
@@ -1335,7 +1366,7 @@ bool InstantSpell::castForce(Creature* creature)
 	}
 
 	var.type = VARIANT_POSITION;
-	var.pos = needDirection ? Spells::getCasterPosition(creature, creature->getDirection()) : creature->getPosition();
+	var.pos = needDirection ? Spells::getCasterPosition(creature, getCastDirection(creature)) : creature->getPosition();
 	return internalCastSpell(creature, var);
 }
 

@@ -136,6 +136,7 @@ bool Titles::load()
 		if(!readXMLString(p, "name", def.name) || def.name.empty())
 			def.name = def.id;
 
+		readXMLString(p, "namePt", def.namePt);
 		readXMLString(p, "description", def.description);
 		if(readXMLInteger(p, "hidden", intValue))
 			def.hidden = intValue != 0;
@@ -260,10 +261,10 @@ const TitleDef* Titles::getTitle(const std::string& id) const
 	return NULL;
 }
 
-std::string Titles::getName(const std::string& id) const
+std::string Titles::getName(const std::string& id, bool portuguese/* = false*/) const
 {
 	const TitleDef* def = getTitle(id);
-	return def ? def->name : "";
+	return def ? def->getName(portuguese) : "";
 }
 
 std::vector<const TitleDef*> Titles::getOwned(const Player* player) const
@@ -287,7 +288,10 @@ bool Titles::unlock(Player* player, const std::string& id, bool announce/* = tru
 	player->addTitle(def->id, time(NULL));
 	if(announce)
 	{
-		player->sendTextMessage(MSG_EVENT_ADVANCE, "New title unlocked: " + def->name + ". Speak with King Johnny to wear it.");
+		if(player->isPortuguese())
+			player->sendTextMessage(MSG_EVENT_ADVANCE, "Novo titulo desbloqueado: " + def->getName(true) + ". Fale com o King Johnny para usa-lo.");
+		else
+			player->sendTextMessage(MSG_EVENT_ADVANCE, "New title unlocked: " + def->name + ". Speak with King Johnny to wear it.");
 		g_game.addMagicEffect(player->getPosition(), MAGIC_EFFECT_FIREWORK_BLUE);
 	}
 
@@ -316,7 +320,7 @@ bool Titles::equip(Player* player, const std::string& param, std::string& name)
 	{
 		for(std::vector<const TitleDef*>::const_iterator it = owned.begin(); it != owned.end(); ++it)
 		{
-			if((*it)->id == text || asLowerCaseString((*it)->name) == text)
+			if((*it)->id == text || asLowerCaseString((*it)->name) == text || (!(*it)->namePt.empty() && asLowerCaseString((*it)->namePt) == text))
 			{
 				chosen = *it;
 				break;
@@ -329,7 +333,7 @@ bool Titles::equip(Player* player, const std::string& param, std::string& name)
 
 	player->setEquippedTitle(chosen->id);
 	apply(player);
-	name = chosen->name;
+	name = chosen->getName(player->isPortuguese());
 	return true;
 }
 
@@ -457,7 +461,7 @@ std::string Titles::getOwnedText(const Player* player) const
 		if(number)
 			ss << ", ";
 
-		ss << "[" << ++number << "] " << (*it)->name;
+		ss << "[" << ++number << "] " << (*it)->getName(player->isPortuguese());
 		if(!(*it)->buffText.empty())
 			ss << " (" << (*it)->buffText << ")";
 	}
@@ -478,7 +482,7 @@ std::string Titles::getListText(const Player* player, const std::string& param) 
 	std::stringstream ss;
 	ss << "Titles of " << player->getName() << ": " << player->getTitles().size() << "/" << definitions.size() << " unlocked.";
 	if(!player->getEquippedTitle().empty())
-		ss << " Wearing: " << getName(player->getEquippedTitle()) << ".";
+		ss << " Wearing: " << getName(player->getEquippedTitle(), player->isPortuguese()) << ".";
 
 	ss << std::endl << "Page " << page << "/" << pages << ". Use !titles <page>. Speak with King Johnny to change your title." << std::endl << std::endl;
 
@@ -488,7 +492,7 @@ std::string Titles::getListText(const Player* player, const std::string& param) 
 		const TitleDef& def = definitions[i];
 		if(player->hasTitle(def.id))
 		{
-			ss << "[x] " << def.name;
+			ss << "[x] " << def.getName(player->isPortuguese());
 			if(!def.buffText.empty())
 				ss << " - " << def.buffText;
 		}
@@ -496,7 +500,7 @@ std::string Titles::getListText(const Player* player, const std::string& param) 
 			ss << "[ ] ??? (hidden)";
 		else
 		{
-			ss << "[ ] " << def.name << " (" << getRequirement(def) << ")";
+			ss << "[ ] " << def.getName(player->isPortuguese()) << " (" << getRequirement(def) << ")";
 			if(!def.buffText.empty())
 				ss << " - " << def.buffText;
 		}

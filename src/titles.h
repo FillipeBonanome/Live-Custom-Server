@@ -34,7 +34,7 @@ struct TitleDef
 {
 	TitleDef(): type(TITLE_CUSTOM), skill(SKILL_FIST), goal(1), hidden(false), bestiaryId(0) {}
 
-	std::string id, name, description;
+	std::string id, name, namePt, description;
 	TitleType_t type;
 	skills_t skill; //TITLE_SKILL (SKILL__MAGLEVEL = magic level)
 	uint32_t goal;
@@ -43,6 +43,9 @@ struct TitleDef
 	uint32_t bestiaryId; //TITLE_KILL: resolved from the monster
 	std::vector<std::pair<ConditionParam_t, int32_t> > buffs;
 	std::string buffText; //"+2 sword fighting, +3% dodge"
+
+	//name in the language of the player (namePt is optional, falls back to the english name)
+	const std::string& getName(bool portuguese) const {return portuguese && !namePt.empty() ? namePt : name;}
 };
 
 //Titles: unlocked and worn per character. The worn title gives its buffs (a permanent CONDITION_ATTRIBUTES) and shows when
@@ -63,7 +66,7 @@ class Titles
 		bool load();
 
 		const TitleDef* getTitle(const std::string& id) const;
-		std::string getName(const std::string& id) const;
+		std::string getName(const std::string& id, bool portuguese = false) const;
 
 		//titles the player has, in the order of the catalog
 		std::vector<const TitleDef*> getOwned(const Player* player) const;
