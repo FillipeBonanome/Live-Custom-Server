@@ -27,10 +27,10 @@
 	<elements>
 		<element icePercent="20"/>
 		<element holyPercent="-25"/>
+		<element earthPercent="35"/>
+		<element deathPercent="85"/>
 	</elements>
 	<immunities>
-		<immunity death="1"/>
-		<immunity earth="1"/>
 		<immunity paralyze="1"/>
 		<immunity lifedrain="1"/>
 		<immunity drunk="1"/>

@@ -872,6 +872,7 @@ if(Modules == nil) then
 					else
 						local names = {}
 						table.insert(names, name)
+						if(name:sub(-1) ~= "s") then table.insert(names, name .. "s") end -- plural: "sell minotaur leathers"
 						self:addBuyableItem(names, itemid, cost, subType, realName)
 					end
 				else
@@ -916,6 +917,7 @@ if(Modules == nil) then
 				if(name ~= nil and itemid ~= nil and cost ~= nil) then
 					local names = {}
 					table.insert(names, name)
+					if(name:sub(-1) ~= "s") then table.insert(names, name .. "s") end -- plural: "sell minotaur leathers"
 					self:addSellableItem(names, itemid, cost, realName)
 				else
 					print('[Warning] NpcSystem:', 'Parameter(s) missing for item:', name, itemid, cost)
@@ -961,6 +963,7 @@ if(Modules == nil) then
 				else
 					local names = {}
 					table.insert(names, name)
+					if(name:sub(-1) ~= "s") then table.insert(names, name .. "s") end -- plural: "sell minotaur leathers"
 					self:addBuyableItemContainer(names, container, itemid, cost, subType, realName)
 				end
 			else
@@ -1224,11 +1227,24 @@ if(Modules == nil) then
 			[TAG_ITEMNAME] = self.npcHandler.shopItems[itemid].realName
 		}
 
-		if(subType < 1) then
+		-- the window always sends subtype 1, but stackable items (most loot) have the size of the stack as subtype:
+		-- only fluid containers (flasks) really use the subtype, for the rest match any
+		if(subType < 1 or not isItemFluidContainer(itemid)) then
 			subType = -1
 		end
 
-		if(doPlayerRemoveItem(cid, itemid, amount, subType, ignoreEquipped and true or false)) then
+		-- "ignore equipped" only matters for gear: for loot (paws, leathers...) selling from anywhere is the same thing
+		ignoreEquipped = ignoreEquipped and true or false
+		if(ignoreEquipped) then
+			local info = getItemInfo(itemid)
+			if(info and info.armor == 0 and info.attack == 0 and info.defense == 0 and info.weaponType == 0) then
+				ignoreEquipped = false
+			end
+		end
+
+		local removed = doPlayerRemoveItem(cid, itemid, amount, subType, ignoreEquipped)
+
+		if(removed) then
 			local msg = self.npcHandler:getMessage(MESSAGE_SOLD)
 			msg = self.npcHandler:parseMessage(msg, parseInfo)
 			doPlayerSendTextMessage(cid, MESSAGE_INFO_DESCR, msg)

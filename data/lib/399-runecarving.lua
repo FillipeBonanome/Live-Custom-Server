@@ -150,7 +150,8 @@ function RuneCarving.carve(cid, name)
 	end
 
 	-- the rune goes first: if it does not fit the player keeps everything
-	if(not doPlayerAddItem(cid, recipe.rune, 1)) then
+	-- == false: a rune that stacks with one the player already has returns nil, and only a real failure returns false
+	if(doPlayerAddItem(cid, recipe.rune, 1) == false) then
 		return false, "You have no room (or capacity) for the rune."
 	end
 
@@ -276,7 +277,7 @@ function RuneCarving.buyGem(cid, name)
 	end
 
 	-- the gem goes first: if it does not fit the player keeps the gold
-	if(not doPlayerAddItem(cid, gem.id, 1)) then
+	if(doPlayerAddItem(cid, gem.id, 1) == false) then
 		return false, "You have no room (or capacity) for the gem."
 	end
 

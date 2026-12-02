@@ -42,10 +42,11 @@ Invasions = {
 	strengthMax = 1.5,
 	strengthSpan = 80,
 	-- extra multiplier on the amount of invaders of every wave (2.5 = two and a half times more monsters)
-	countMultiplier = 2.5,
-	-- the amount of invaders also grows by this fraction for each online player after the first (up to the max)
-	playerScaleStep = 0.05,
-	playerScaleMax = 1.5,
+	countMultiplier = 1.625,
+	-- the amount of invaders also grows by this fraction for each online player after the first (up to the max):
+	-- +60% at 30 players (0.6 / 29 per extra player)
+	playerScaleStep = 0.6 / 29,
+	playerScaleMax = 1.6,
 
 	-- the monsters of a wave appear little by little during waveSpawnTime seconds (they are drawn in random order) and the wave lasts
 	-- waveDuration seconds: the next wave only comes after all the monsters of the current one appeared AND (waveDuration seconds
