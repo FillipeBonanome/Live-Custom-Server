@@ -1,4 +1,3 @@
-local SEARCH_ACTION_ID = 45001   -- actionId temporario (nao pode estar em uso por outro script)
 local COOLDOWN = 60 * 1000       -- 60s
 local VAMPIRE_CHANCE = 20        -- %
 local ITEM_CHANCE = 50           -- %
@@ -16,25 +15,21 @@ local LOOT = {
 
 local NEIGHBOURS = {{0,1},{1,0},{0,-1},{-1,0},{1,1},{-1,-1},{1,-1},{-1,1}}
 
-local function resetItem(uid)
-	local thing = getThing(uid)
-	if thing and thing.uid > 0 and getItemAttribute(uid, "aid") == SEARCH_ACTION_ID then
-		doItemEraseAttribute(uid, "aid")
-	end
-end
+-- cooldown em memoria por posicao do caixao (nao usa uid/aid do item: o uid some se o item for movido/removido e o aid ficaria preso)
+local cooldowns = {}
 
 function onUse(cid, item, fromPosition, itemEx, toPosition)
 	local ppos = getCreaturePosition(cid)
+	local key = fromPosition.x .. "," .. fromPosition.y .. "," .. fromPosition.z
 
-	if getItemAttribute(item.uid, "aid") == SEARCH_ACTION_ID then
+	if cooldowns[key] and os.mtime() < cooldowns[key] then
 		doPlayerSendTextMessage(cid, MESSAGE_INFO_DESCR, "You found nothing.")
 		doSendMagicEffect(ppos, CONST_ME_POFF)
 		return true
 	end
 
 	-- cooldown de 60s em qualquer uso
-	doItemSetAttribute(item.uid, "aid", SEARCH_ACTION_ID)
-	addEvent(resetItem, COOLDOWN, item.uid)
+	cooldowns[key] = os.mtime() + COOLDOWN
 
 	local found = false
 
