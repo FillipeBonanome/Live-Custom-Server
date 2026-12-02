@@ -29,6 +29,7 @@ extern Game g_game;
 
 static const char* UNIQUE_ATTR = "unique";
 static const char* UNIQUE_BONUS_ATTR = "uniquebonus";
+static const char* UNIQUE_LEVEL_ATTR = "uniquelevel";
 
 //item attributes an unique may replace (xml attribute = custom item attribute)
 static const char* intAttributes[] = {"attack", "extraattack", "defense", "extradefense", "armor", "attackspeed", "hitchance", "shootrange"};
@@ -89,6 +90,10 @@ bool Uniques::load()
 
 		readXMLString(p, "article", unique.article);
 		readXMLString(p, "description", unique.description);
+
+		unique.level = 0;
+		if(readXMLInteger(p, "level", intValue))
+			unique.level = std::max((int32_t)0, intValue);
 
 		unique.chance = 0.;
 		if(readXMLString(p, "chance", strValue))
@@ -180,6 +185,7 @@ void Uniques::clearUnique(Item* item)
 
 	item->eraseAttribute(UNIQUE_ATTR);
 	item->eraseAttribute(UNIQUE_BONUS_ATTR);
+	item->eraseAttribute(UNIQUE_LEVEL_ATTR);
 	item->eraseAttribute("name");
 	item->eraseAttribute("article");
 	item->eraseAttribute("description");
@@ -225,6 +231,9 @@ bool Uniques::setUnique(Item* item, const std::string& name) const
 
 		if(!unique->bonuses.empty())
 			item->setAttribute(UNIQUE_BONUS_ATTR, unique->bonuses);
+
+		if(unique->level > 0)
+			item->setAttribute(UNIQUE_LEVEL_ATTR, unique->level);
 	}
 
 	if(!rarity.empty())
@@ -281,6 +290,13 @@ std::string Uniques::getDescription(const Item* item) const
 		return "";
 
 	std::string result = "\nunique item";
+	if(uint32_t level = getLevel(item))
+	{
+		std::stringstream ss;
+		ss << "\nrequired level: " << level;
+		result += ss.str();
+	}
+
 	if(const std::string* data = item->getStringAttribute(UNIQUE_BONUS_ATTR))
 	{
 		std::string bonuses = Rarity::formatBonuses(*data);
@@ -298,4 +314,13 @@ std::string Uniques::getEquipBonuses(const Item* item)
 
 	const std::string* data = item->getStringAttribute(UNIQUE_BONUS_ATTR);
 	return data ? *data : "";
+}
+
+uint32_t Uniques::getLevel(const Item* item)
+{
+	if(!item)
+		return 0;
+
+	const int32_t* level = item->getIntegerAttribute(UNIQUE_LEVEL_ATTR);
+	return (level && *level > 0) ? (uint32_t)*level : 0;
 }

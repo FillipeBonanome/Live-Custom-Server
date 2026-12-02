@@ -29,6 +29,7 @@
 
 #include "combat.h"
 #include "game.h"
+#include "uniques.h"
 #include "configmanager.h"
 
 extern Game g_game;
@@ -607,6 +608,13 @@ uint32_t MoveEvents::onCreatureMove(Creature* actor, Creature* creature, const T
 
 bool MoveEvents::onPlayerEquip(Player* player, Item* item, slots_t slot, bool isCheck)
 {
+	//unique items can have their own required level (data/XML/uniques.xml, "level")
+	if(uint32_t uniqueLevel = Uniques::getLevel(item))
+	{
+		if(player->getLevel() < uniqueLevel && !player->hasFlag(PlayerFlag_IgnoreEquipCheck) && !player->isItemAbilityEnabled(slot))
+			return false;
+	}
+
 	if(MoveEvent* moveEvent = getEvent(item, MOVE_EVENT_EQUIP, slot))
 		return moveEvent->fireEquip(player, item, slot, isCheck);
 

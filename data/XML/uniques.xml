@@ -5,6 +5,7 @@
 	id: item id the unique is based on (stackable items and containers are not allowed).
 	article, description: optional article ("the") and description shown when looking at the item.
 	attack, extraattack, defense, extradefense, armor, attackspeed, hitchance, shootrange: optional, replace the values of the original item.
+	level: optional, level the player needs to equip the unique (copied to the item like the other values; shown as "required level").
 	chance, monsters: optional natural drop. chance is the % (accepts decimals) of the item (id) dropped by a monster
 		becoming this unique; monsters is a comma separated list of monster names (empty = any monster).
 		Without chance the unique only exists through scripts (doItemSetUnique) or the /unique command.
@@ -14,663 +15,663 @@
 -->
 <uniques>
 	<!-- Dragon scale mails and royal helmets. chance = % of the normal drop of the monster that becomes the unique. -->
-	<unique name="Emberscale Mail" id="2492" article="the" armor="17" chance="25" monsters="Dragon Lord" description="Scales soaked in dragon fire. It is warm to the touch.">
+	<unique name="Emberscale Mail" id="2492" level="70" article="the" armor="17" chance="25" monsters="Dragon Lord" description="Scales soaked in dragon fire. It is warm to the touch.">
 		<attribute name="onhitelementalfire" value="6"/>
 		<attribute name="elementalpenetrationfire" value="8"/>
 		<attribute name="maxhealthpoints" value="150"/>
 	</unique>
-	<unique name="Frostbound Scale Mail" id="2492" article="the" armor="17" chance="25" monsters="Frost Dragon" description="Scales frozen by an ancient winter. Frost crawls over its surface.">
+	<unique name="Frostbound Scale Mail" id="2492" level="70" article="the" armor="17" chance="25" monsters="Frost Dragon" description="Scales frozen by an ancient winter. Frost crawls over its surface.">
 		<attribute name="onhitelementalice" value="6"/>
 		<attribute name="elementalpenetrationice" value="8"/>
 		<attribute name="maxmanapoints" value="150"/>
 	</unique>
-	<unique name="Duskscale Mail" id="2492" article="the" armor="18" chance="25" monsters="Undead Dragon" description="Darkness seeps from the dead scales, feeding on the life around it.">
+	<unique name="Duskscale Mail" id="2492" level="175" article="the" armor="18" chance="25" monsters="Undead Dragon" description="Darkness seeps from the dead scales, feeding on the life around it.">
 		<attribute name="onhitelementaldeath" value="6"/>
 		<attribute name="elementalpenetrationdeath" value="8"/>
 		<attribute name="lifeleech" value="2"/>
 	</unique>
-	<unique name="Wraithvenom Scale Mail" id="2492" article="the" armor="18" chance="25" monsters="Ghastly Dragon" description="A pale, ghostly light flows through its poisoned scales. Its wearer is haunted by a spectral venom.">
+	<unique name="Wraithvenom Scale Mail" id="2492" level="130" article="the" armor="18" chance="25" monsters="Ghastly Dragon" description="A pale, ghostly light flows through its poisoned scales. Its wearer is haunted by a spectral venom.">
 		<attribute name="onhitelementalearth" value="8"/>
 		<attribute name="elementalpenetrationearth" value="8"/>
 		<attribute name="dodge" value="4"/>
 		<attribute name="manaleech" value="2"/>
 	</unique>
-	<unique name="Helm of Cinders" id="2498" article="the" armor="11" chance="25" monsters="Dragon Lord" description="A royal helmet glowing with the embers of a dragon's breath.">
+	<unique name="Helm of Cinders" id="2498" level="70" article="the" armor="11" chance="25" monsters="Dragon Lord" description="A royal helmet glowing with the embers of a dragon's breath.">
 		<attribute name="onhitelementalfire" value="3"/>
 		<attribute name="elementalpenetrationfire" value="4"/>
 		<attribute name="maxhealthpoints" value="60"/>
 	</unique>
-	<unique name="Rimecrest Helmet" id="2498" article="the" armor="11" chance="25" monsters="Frost Dragon" description="A royal helmet crowned with ice that never melts.">
+	<unique name="Rimecrest Helmet" id="2498" level="70" article="the" armor="11" chance="25" monsters="Frost Dragon" description="A royal helmet crowned with ice that never melts.">
 		<attribute name="onhitelementalice" value="3"/>
 		<attribute name="elementalpenetrationice" value="4"/>
 		<attribute name="maxmanapoints" value="60"/>
 	</unique>
 	<!-- Boss uniques: dropped by the invasion bosses through data/lib/401-boss-loot.lua (no natural chance here). -->
 	<!-- Chief Grumbak (tier 1) -->
-	<unique name="Grumbak's Frostcleaver" id="2452" attack="50" defense="15" description="A troll chieftain's club, its head furred with frost.">
+	<unique name="Grumbak's Frostcleaver" id="2452" level="60" attack="50" defense="15" description="A troll chieftain's club, its head furred with frost.">
 		<attribute name="onhitelementalice" value="4"/>
 		<attribute name="skillclub" value="2"/>
 		<attribute name="maxhealthpoints" value="80"/>
 	</unique>
-	<unique name="Frozen Chieftain's Furs" id="2464" armor="7" description="Mail lined with the pelts of the frozen hills.">
+	<unique name="Frozen Chieftain's Furs" id="2464" level="60" armor="7" description="Mail lined with the pelts of the frozen hills.">
 		<attribute name="elementalpenetrationice" value="3"/>
 		<attribute name="maxhealthpoints" value="80"/>
 		<attribute name="bonusarmor" value="2"/>
 	</unique>
 	<!-- Fenrak Moonfang (tier 1) -->
-	<unique name="Moonfang Blade" id="2419" article="the" attack="20" defense="13" description="A curved blade that shines under any moon.">
+	<unique name="Moonfang Blade" id="2419" level="60" article="the" attack="20" defense="13" description="A curved blade that shines under any moon.">
 		<attribute name="criticalchance" value="3"/>
 		<attribute name="speed" value="10"/>
 		<attribute name="skillsword" value="2"/>
 	</unique>
-	<unique name="Alpha's Pelt Mail" id="2464" armor="7" description="The thick pelt of a pack alpha sewn over chain.">
+	<unique name="Alpha's Pelt Mail" id="2464" level="60" armor="7" description="The thick pelt of a pack alpha sewn over chain.">
 		<attribute name="dodge" value="3"/>
 		<attribute name="speed" value="10"/>
 		<attribute name="maxhealthpoints" value="80"/>
 	</unique>
 	<!-- Queen Silkara (tier 1) -->
-	<unique name="Silkara's Venom Fang" id="2383" attack="25" defense="21" description="A blade carved from the fang of the brood mother.">
+	<unique name="Silkara's Venom Fang" id="2383" level="60" attack="25" defense="21" description="A blade carved from the fang of the brood mother.">
 		<attribute name="onhitelementalearth" value="4"/>
 		<attribute name="elementalpenetrationearth" value="3"/>
 		<attribute name="criticalchance" value="3"/>
 	</unique>
-	<unique name="Brood Mother's Crown" id="2457" armor="7" description="A helmet woven with spider silk that never tears.">
+	<unique name="Brood Mother's Crown" id="2457" level="60" armor="7" description="A helmet woven with spider silk that never tears.">
 		<attribute name="dodge" value="3"/>
 		<attribute name="elementalpenetrationearth" value="3"/>
 		<attribute name="maxmanapoints" value="80"/>
 	</unique>
 	<!-- Warlord Ruzad (tier 1) -->
-	<unique name="Ruzad's Warbrand" id="2429" attack="29" defense="18" description="The axe the warlord swung at the head of his horde.">
+	<unique name="Ruzad's Warbrand" id="2429" level="60" attack="29" defense="18" description="The axe the warlord swung at the head of his horde.">
 		<attribute name="skillaxe" value="2"/>
 		<attribute name="criticaldamage" value="8"/>
 		<attribute name="onhitelementalphysical" value="4"/>
 	</unique>
-	<unique name="Warlord's Crushing Helm" id="2475" armor="9" description="Dented by a hundred duels and still standing.">
+	<unique name="Warlord's Crushing Helm" id="2475" level="60" armor="9" description="Dented by a hundred duels and still standing.">
 		<attribute name="maxhealthpoints" value="80"/>
 		<attribute name="bonusarmor" value="2"/>
 		<attribute name="blockcount" value="1"/>
 	</unique>
 	<!-- Captain Blackreef (tier 2) -->
-	<unique name="Blackreef Cutlass" id="2413" attack="28" defense="23" description="A pirate captain's blade, blackened by cannon smoke.">
+	<unique name="Blackreef Cutlass" id="2413" level="90" attack="28" defense="23" description="A pirate captain's blade, blackened by cannon smoke.">
 		<attribute name="onhitelementalfire" value="6"/>
 		<attribute name="criticalchance" value="5"/>
 		<attribute name="speed" value="20"/>
 	</unique>
-	<unique name="Captain's Sea Coat" id="2464" armor="7" description="A heavy coat that smells of salt, powder and gold.">
+	<unique name="Captain's Sea Coat" id="2464" level="90" armor="7" description="A heavy coat that smells of salt, powder and gold.">
 		<attribute name="dodge" value="4"/>
 		<attribute name="maxhealthpoints" value="130"/>
 		<attribute name="bonusloot" value="5"/>
 	</unique>
 	<!-- Empress Aethra (tier 2) -->
-	<unique name="Aethra's Spearbow" id="2456"  description="A bow strung with the hair of an amazon empress.">
+	<unique name="Aethra's Spearbow" id="2456" level="90"  description="A bow strung with the hair of an amazon empress.">
 		<attribute name="basedamage" value="8"/>
 		<attribute name="skilldist" value="3"/>
 		<attribute name="criticaldamage" value="12"/>
 		<attribute name="onhitelementalphysical" value="6"/>
 	</unique>
-	<unique name="Empress Circlet" id="2498" armor="10" description="A helmet worn by the one who rules the amazons.">
+	<unique name="Empress Circlet" id="2498" level="90" armor="10" description="A helmet worn by the one who rules the amazons.">
 		<attribute name="dodge" value="4"/>
 		<attribute name="maxmanapoints" value="130"/>
 		<attribute name="cooldownreduction" value="5"/>
 	</unique>
 	<!-- Forgemaster Brokk (tier 2) -->
-	<unique name="Brokk's Forgehammer" id="2391" attack="47" defense="10" description="A hammer still warm from the great forge.">
+	<unique name="Brokk's Forgehammer" id="2391" level="90" attack="47" defense="10" description="A hammer still warm from the great forge.">
 		<attribute name="onhitelementalfire" value="6"/>
 		<attribute name="skillclub" value="3"/>
 		<attribute name="criticalchance" value="5"/>
 	</unique>
-	<unique name="Forgemaster's Plate" id="2503" armor="11" description="Dwarven plate tempered in the great forge.">
+	<unique name="Forgemaster's Plate" id="2503" level="90" armor="11" description="Dwarven plate tempered in the great forge.">
 		<attribute name="bonusarmor" value="3"/>
 		<attribute name="maxhealthpoints" value="130"/>
 		<attribute name="blockcount" value="1"/>
 	</unique>
 	<!-- Hexlord Mokthar (tier 2) -->
-	<unique name="Mokthar's Hex Staff" id="2190"  description="A twisted wand crackling with a minotaur's hex.">
+	<unique name="Mokthar's Hex Staff" id="2190" level="90"  description="A twisted wand crackling with a minotaur's hex.">
 		<attribute name="magiclevelpoints" value="1"/>
 		<attribute name="onhitelementalenergy" value="6"/>
 		<attribute name="maxmanapoints" value="130"/>
 	</unique>
-	<unique name="Hexlord Horns" id="2480" armor="5" description="A helmet crowned with the horns of a cursed bull.">
+	<unique name="Hexlord Horns" id="2480" level="90" armor="5" description="A helmet crowned with the horns of a cursed bull.">
 		<attribute name="elementalpenetrationenergy" value="5"/>
 		<attribute name="maxmanapoints" value="130"/>
 		<attribute name="manaleech" value="2"/>
 	</unique>
 	<!-- Hierarch Ssurrak (tier 2) -->
-	<unique name="Ssurrak's Sunblade" id="2407" article="the" attack="38" defense="30" description="A blade that drinks the sun like a lizard on a rock.">
+	<unique name="Ssurrak's Sunblade" id="2407" level="90" article="the" attack="38" defense="30" description="A blade that drinks the sun like a lizard on a rock.">
 		<attribute name="onhitelementalearth" value="6"/>
 		<attribute name="skillsword" value="3"/>
 		<attribute name="lifeleech" value="2"/>
 	</unique>
-	<unique name="Hierarch's Scale Shield" id="2509" defense="23" description="A shield tiled with the scales of the legion's priests.">
+	<unique name="Hierarch's Scale Shield" id="2509" level="90" defense="23" description="A shield tiled with the scales of the legion's priests.">
 		<attribute name="skillshield" value="3"/>
 		<attribute name="elementalpenetrationearth" value="5"/>
 		<attribute name="maxhealthpoints" value="130"/>
 	</unique>
 	<!-- Titan Korg (tier 2) -->
-	<unique name="Korg's Boulder Maul" id="2445" attack="40" defense="16" description="A club carved from a mountain rock.">
+	<unique name="Korg's Boulder Maul" id="2445" level="90" attack="40" defense="16" description="A club carved from a mountain rock.">
 		<attribute name="skillclub" value="3"/>
 		<attribute name="maxhealthpoints" value="130"/>
 		<attribute name="criticaldamage" value="12"/>
 	</unique>
-	<unique name="Titan's Greaves" id="2647" armor="8" description="Plate legs made for something much larger than you.">
+	<unique name="Titan's Greaves" id="2647" level="90" armor="8" description="Plate legs made for something much larger than you.">
 		<attribute name="maxhealthpoints" value="130"/>
 		<attribute name="bonusarmor" value="3"/>
 		<attribute name="blockcount" value="1"/>
 	</unique>
 	<!-- Vizier Khalzar (tier 2) -->
-	<unique name="Khalzar's Lamp Wand" id="2187"  description="A wand that came out of a lamp, and still hums.">
+	<unique name="Khalzar's Lamp Wand" id="2187" level="90"  description="A wand that came out of a lamp, and still hums.">
 		<attribute name="magiclevelpoints" value="1"/>
 		<attribute name="onhitelementalenergy" value="6"/>
 		<attribute name="cooldownreduction" value="5"/>
 	</unique>
-	<unique name="Vizier's Slippers" id="2646" armor="5" description="Boots that barely touch the ground.">
+	<unique name="Vizier's Slippers" id="2646" level="90" armor="5" description="Boots that barely touch the ground.">
 		<attribute name="speed" value="20"/>
 		<attribute name="maxmanapoints" value="130"/>
 		<attribute name="dodge" value="4"/>
 	</unique>
 	<!-- Glaciarch Vorthrax (tier 3) -->
-	<unique name="Vorthrax Icebrand" id="2393" attack="49" defense="22" description="A sword of blue ice that never melts.">
+	<unique name="Vorthrax Icebrand" id="2393" level="120" attack="49" defense="22" description="A sword of blue ice that never melts.">
 		<attribute name="onhitelementalice" value="9"/>
 		<attribute name="elementalpenetrationice" value="7"/>
 		<attribute name="skillsword" value="4"/>
 	</unique>
-	<unique name="Glaciarch's Plate" id="2463" armor="12" description="Plate armor frozen into a single piece.">
+	<unique name="Glaciarch's Plate" id="2463" level="120" armor="12" description="Plate armor frozen into a single piece.">
 		<attribute name="elementalpenetrationice" value="7"/>
 		<attribute name="maxhealthpoints" value="200"/>
 		<attribute name="bonusarmor" value="4"/>
 	</unique>
 	<!-- Iron Overseer Kragmor (tier 3) -->
-	<unique name="Kragmor's Overclock Axe" id="2378" attack="28" defense="10" description="An axe wired to the foundry's energy core.">
+	<unique name="Kragmor's Overclock Axe" id="2378" level="120" attack="28" defense="10" description="An axe wired to the foundry's energy core.">
 		<attribute name="onhitelementalenergy" value="9"/>
 		<attribute name="skillaxe" value="4"/>
 		<attribute name="cooldownreduction" value="8"/>
 	</unique>
-	<unique name="Overseer's Servo Boots" id="2645" armor="5" description="Boots with small golems' gears in the soles.">
+	<unique name="Overseer's Servo Boots" id="2645" level="120" armor="5" description="Boots with small golems' gears in the soles.">
 		<attribute name="speed" value="30"/>
 		<attribute name="blockcount" value="2"/>
 		<attribute name="maxhealthpoints" value="200"/>
 	</unique>
 	<!-- Necrarch Mortheus (tier 3) -->
-	<unique name="Mortheus' Harvest Rod" id="2185"  description="The rod that harvests what the dead leave behind.">
+	<unique name="Mortheus' Harvest Rod" id="2185" level="120"  description="The rod that harvests what the dead leave behind.">
 		<attribute name="onhitelementaldeath" value="9"/>
 		<attribute name="magiclevelpoints" value="2"/>
 		<attribute name="lifeleech" value="2"/>
 	</unique>
-	<unique name="Harvester's Amulet" id="2170" article="the"  description="A silver amulet that hums with stolen life.">
+	<unique name="Harvester's Amulet" id="2170" level="120" article="the"  description="A silver amulet that hums with stolen life.">
 		<attribute name="manaleech" value="2"/>
 		<attribute name="elementalpenetrationdeath" value="7"/>
 		<attribute name="maxmanapoints" value="200"/>
 	</unique>
 	<!-- Nightmare Weaver Syrelith (tier 3) -->
-	<unique name="Syrelith's Dreamthread" id="2186"  description="A rod that spins nightmares into a thread.">
+	<unique name="Syrelith's Dreamthread" id="2186" level="120"  description="A rod that spins nightmares into a thread.">
 		<attribute name="magiclevelpoints" value="2"/>
 		<attribute name="dodge" value="6"/>
 		<attribute name="cooldownreduction" value="8"/>
 	</unique>
-	<unique name="Nightmare Greaves" id="2477" armor="10" description="Legs woven from sleep that never ends.">
+	<unique name="Nightmare Greaves" id="2477" level="120" armor="10" description="Legs woven from sleep that never ends.">
 		<attribute name="dodge" value="6"/>
 		<attribute name="maxmanapoints" value="200"/>
 		<attribute name="speed" value="30"/>
 	</unique>
 	<!-- Pyrothane the Cinderlord (tier 3) -->
-	<unique name="Pyrothane's Cinderblade" id="2392" attack="38" defense="20" description="A blade that burns even in the snow.">
+	<unique name="Pyrothane's Cinderblade" id="2392" level="120" attack="38" defense="20" description="A blade that burns even in the snow.">
 		<attribute name="onhitelementalfire" value="9"/>
 		<attribute name="elementalpenetrationfire" value="7"/>
 		<attribute name="criticalchance" value="7"/>
 	</unique>
-	<unique name="Cinderlord's Shield" id="2516" defense="34" description="A dragon shield glowing at the edges.">
+	<unique name="Cinderlord's Shield" id="2516" level="120" defense="34" description="A dragon shield glowing at the edges.">
 		<attribute name="elementalpenetrationfire" value="7"/>
 		<attribute name="maxhealthpoints" value="200"/>
 		<attribute name="skillshield" value="4"/>
 	</unique>
 	<!-- Countess Sanguessa (tier 4) -->
-	<unique name="Sanguessa's Bloodthorn" id="2408" attack="57" defense="38" description="A sword that drinks and never gets full.">
+	<unique name="Sanguessa's Bloodthorn" id="2408" level="150" attack="57" defense="38" description="A sword that drinks and never gets full.">
 		<attribute name="lifeleech" value="3"/>
 		<attribute name="onhitelementaldeath" value="12"/>
 		<attribute name="criticaldamage" value="25"/>
 	</unique>
-	<unique name="Countess' Crimson Mantle" id="2487" armor="15" description="A crown armor dyed by the blood moon.">
+	<unique name="Countess' Crimson Mantle" id="2487" level="150" armor="15" description="A crown armor dyed by the blood moon.">
 		<attribute name="lifeleech" value="3"/>
 		<attribute name="dodge" value="8"/>
 		<attribute name="maxhealthpoints" value="300"/>
 	</unique>
 	<!-- Forgelord Vexmar (tier 4) -->
-	<unique name="Vexmar's Plaguehammer" id="2444" attack="52" defense="12" description="A hammer forged in the plague and cooled in poison.">
+	<unique name="Vexmar's Plaguehammer" id="2444" level="150" attack="52" defense="12" description="A hammer forged in the plague and cooled in poison.">
 		<attribute name="onhitelementalearth" value="12"/>
 		<attribute name="skillclub" value="6"/>
 		<attribute name="lifeleech" value="3"/>
 	</unique>
-	<unique name="Plagueforged Legs" id="2488" armor="10" description="Crown legs eaten and remade by the plague.">
+	<unique name="Plagueforged Legs" id="2488" level="150" armor="10" description="Crown legs eaten and remade by the plague.">
 		<attribute name="elementalpenetrationearth" value="9"/>
 		<attribute name="maxhealthpoints" value="300"/>
 		<attribute name="bonusarmor" value="6"/>
 	</unique>
 	<!-- Matriarch Ignaria (tier 4) -->
-	<unique name="Ignaria's Embertongue" id="2191"  description="A wand that speaks in fire.">
+	<unique name="Ignaria's Embertongue" id="2191" level="150"  description="A wand that speaks in fire.">
 		<attribute name="onhitelementalfire" value="12"/>
 		<attribute name="magiclevelpoints" value="3"/>
 		<attribute name="cooldownreduction" value="10"/>
 	</unique>
-	<unique name="Matriarch's Flamecrown" id="2498" armor="11" description="A royal helmet wreathed in a crown of fire.">
+	<unique name="Matriarch's Flamecrown" id="2498" level="150" armor="11" description="A royal helmet wreathed in a crown of fire.">
 		<attribute name="elementalpenetrationfire" value="9"/>
 		<attribute name="maxmanapoints" value="300"/>
 		<attribute name="manaleech" value="3"/>
 	</unique>
 	<!-- Warlord Zhardakkan (tier 4) -->
-	<unique name="Zhardakkan's Drakebreaker" id="2432" attack="42" defense="16" description="An axe that has split a hundred draken shields.">
+	<unique name="Zhardakkan's Drakebreaker" id="2432" level="150" attack="42" defense="16" description="An axe that has split a hundred draken shields.">
 		<attribute name="onhitelementalfire" value="12"/>
 		<attribute name="skillaxe" value="6"/>
 		<attribute name="criticaldamage" value="25"/>
 	</unique>
-	<unique name="Draken Warplate" id="2492" armor="17" description="Scale mail of the draken high command.">
+	<unique name="Draken Warplate" id="2492" level="150" armor="17" description="Scale mail of the draken high command.">
 		<attribute name="bonusarmor" value="6"/>
 		<attribute name="maxhealthpoints" value="300"/>
 		<attribute name="blockcount" value="2"/>
 	</unique>
 	<!-- Wyrmlord Azhrakar (tier 4) -->
-	<unique name="Azhrakar's Wyrmfang" id="2455"  description="A crossbow made from the jaw of a wyrm.">
+	<unique name="Azhrakar's Wyrmfang" id="2455" level="150"  description="A crossbow made from the jaw of a wyrm.">
 		<attribute name="basedamage" value="15"/>
 		<attribute name="skilldist" value="6"/>
 		<attribute name="onhitelementaldeath" value="12"/>
 		<attribute name="criticalchance" value="9"/>
 	</unique>
-	<unique name="Wyrmlord's Aegis" id="2519" defense="36" description="A crown shield with a dragon skull in the middle.">
+	<unique name="Wyrmlord's Aegis" id="2519" level="150" defense="36" description="A crown shield with a dragon skull in the middle.">
 		<attribute name="skillshield" value="6"/>
 		<attribute name="maxhealthpoints" value="300"/>
 		<attribute name="elementalpenetrationdeath" value="9"/>
 	</unique>
 	<!-- Archfiend Zulkarath (tier 5) -->
-	<unique name="Zulkarath's Hellbrand" id="2400" attack="54" defense="35" description="A sword that was drawn from the heart of the rift.">
+	<unique name="Zulkarath's Hellbrand" id="2400" level="180" attack="54" defense="35" description="A sword that was drawn from the heart of the rift.">
 		<attribute name="onhitelementalfire" value="16"/>
 		<attribute name="skillsword" value="8"/>
 		<attribute name="criticaldamage" value="35"/>
 	</unique>
-	<unique name="Archfiend's Demonplate" id="2472" armor="20" description="Plate armor of living hellstone.">
+	<unique name="Archfiend's Demonplate" id="2472" level="180" armor="20" description="Plate armor of living hellstone.">
 		<attribute name="maxhealthpoints" value="450"/>
 		<attribute name="bonusarmor" value="8"/>
 		<attribute name="elementalpenetrationfire" value="12"/>
 	</unique>
 	<!-- Deathwyrm Nekhrazul (tier 5) -->
-	<unique name="Nekhrazul's Grave Staff" id="2185"  description="A rod made from a bone of the oldest dead dragon.">
+	<unique name="Nekhrazul's Grave Staff" id="2185" level="180"  description="A rod made from a bone of the oldest dead dragon.">
 		<attribute name="magiclevelpoints" value="4"/>
 		<attribute name="onhitelementaldeath" value="16"/>
 		<attribute name="lifeleech" value="4"/>
 	</unique>
-	<unique name="Deathwyrm Crown" id="2493" armor="13" description="A demon helmet that grew a dragon's horns.">
+	<unique name="Deathwyrm Crown" id="2493" level="180" armor="13" description="A demon helmet that grew a dragon's horns.">
 		<attribute name="elementalpenetrationdeath" value="12"/>
 		<attribute name="maxmanapoints" value="450"/>
 		<attribute name="cooldownreduction" value="12"/>
 	</unique>
 	<!-- Hellforged Overlord Malgorath (tier 5) -->
-	<unique name="Malgorath's Hellmaul" id="2421" attack="55" defense="35" description="A hammer that carries the thunder of hell.">
+	<unique name="Malgorath's Hellmaul" id="2421" level="180" attack="55" defense="35" description="A hammer that carries the thunder of hell.">
 		<attribute name="onhitelementalenergy" value="16"/>
 		<attribute name="skillclub" value="8"/>
 		<attribute name="criticaldamage" value="35"/>
 	</unique>
-	<unique name="Overlord's Hellshield" id="2520" defense="41" description="A demon shield forged in the legion's furnace.">
+	<unique name="Overlord's Hellshield" id="2520" level="180" defense="41" description="A demon shield forged in the legion's furnace.">
 		<attribute name="skillshield" value="8"/>
 		<attribute name="maxhealthpoints" value="450"/>
 		<attribute name="blockcount" value="3"/>
 	</unique>
 	<!-- Monster uniques: variants of items already in the loot of the monsters. chance = % of that item's normal drop that becomes the unique. -->
-	<unique name="Tuskbound Mail" id="2484" chance="50" monsters="Orc" description="A studded armor that carries the mark of the Orc.">
+	<unique name="Tuskbound Mail" id="2484" level="10" chance="50" monsters="Orc" description="A studded armor that carries the mark of the Orc.">
 		<attribute name="onhitelementalphysical" value="2"/>
 		<attribute name="elementalpenetrationphysical" value="3"/>
 		<attribute name="maxhealthpoints" value="30"/>
 	</unique>
-	<unique name="Rattling Helm" id="2473" chance="100" monsters="Skeleton" description="A viking helmet that carries the mark of the Skeleton.">
+	<unique name="Rattling Helm" id="2473" level="10" chance="100" monsters="Skeleton" description="A viking helmet that carries the mark of the Skeleton.">
 		<attribute name="onhitelementaldeath" value="2"/>
 		<attribute name="elementalpenetrationdeath" value="3"/>
 		<attribute name="maxmanapoints" value="30"/>
 	</unique>
-	<unique name="Spearhead Greaves" id="2468" chance="50" monsters="Orc Spearman" description="A studded legs that carries the mark of the Orc Spearman.">
+	<unique name="Spearhead Greaves" id="2468" level="15" chance="50" monsters="Orc Spearman" description="A studded legs that carries the mark of the Orc Spearman.">
 		<attribute name="elementalpenetrationphysical" value="3"/>
 		<attribute name="dodge" value="1"/>
 		<attribute name="maxhealthpoints" value="30"/>
 	</unique>
-	<unique name="Slimebound Bulwark" id="2530" chance="100" monsters="Rotworm" description="A copper shield that carries the mark of the Rotworm.">
+	<unique name="Slimebound Bulwark" id="2530" level="10" chance="100" monsters="Rotworm" description="A copper shield that carries the mark of the Rotworm.">
 		<attribute name="skillshield" value="1"/>
 		<attribute name="blockcount" value="1"/>
 		<attribute name="maxhealthpoints" value="30"/>
 	</unique>
-	<unique name="Leafwoven Bow" id="2456" chance="100" monsters="Elf" description="A bow that carries the mark of the Elf.">
+	<unique name="Leafwoven Bow" id="2456" level="10" chance="100" monsters="Elf" description="A bow that carries the mark of the Elf.">
 		<attribute name="basedamage" value="2"/>
 		<attribute name="skilldist" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="elementalpenetrationearth" value="3"/>
 	</unique>
-	<unique name="Prospector&apos;s Bulwark" id="2530" chance="100" monsters="Dwarf" description="A copper shield that carries the mark of the Dwarf.">
+	<unique name="Prospector&apos;s Bulwark" id="2530" level="10" chance="100" monsters="Dwarf" description="A copper shield that carries the mark of the Dwarf.">
 		<attribute name="skillshield" value="1"/>
 		<attribute name="blockcount" value="1"/>
 		<attribute name="maxhealthpoints" value="30"/>
 	</unique>
-	<unique name="Bullhorn Mail" id="2464" chance="50" monsters="Minotaur" description="A chain armor that carries the mark of the Minotaur.">
+	<unique name="Bullhorn Mail" id="2464" level="10" chance="50" monsters="Minotaur" description="A chain armor that carries the mark of the Minotaur.">
 		<attribute name="onhitelementalphysical" value="2"/>
 		<attribute name="elementalpenetrationphysical" value="3"/>
 		<attribute name="maxhealthpoints" value="30"/>
 	</unique>
-	<unique name="Tusked Mail" id="2464" chance="100" monsters="Orc Warrior" description="A chain armor that carries the mark of the Orc Warrior.">
+	<unique name="Tusked Mail" id="2464" level="15" chance="100" monsters="Orc Warrior" description="A chain armor that carries the mark of the Orc Warrior.">
 		<attribute name="onhitelementalphysical" value="2"/>
 		<attribute name="elementalpenetrationphysical" value="3"/>
 		<attribute name="maxhealthpoints" value="30"/>
 	</unique>
-	<unique name="Bladesister Blade" id="2385" chance="25" monsters="Amazon" description="A sabre that carries the mark of the Amazon.">
+	<unique name="Bladesister Blade" id="2385" level="15" chance="25" monsters="Amazon" description="A sabre that carries the mark of the Amazon.">
 		<attribute name="skillsword" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="onhitelementalphysical" value="2"/>
 	</unique>
-	<unique name="Taut Mail" id="2465" chance="100" monsters="Minotaur Archer" description="A brass armor that carries the mark of the Minotaur Archer.">
+	<unique name="Taut Mail" id="2465" level="15" chance="100" monsters="Minotaur Archer" description="A brass armor that carries the mark of the Minotaur Archer.">
 		<attribute name="onhitelementalphysical" value="2"/>
 		<attribute name="elementalpenetrationphysical" value="3"/>
 		<attribute name="maxhealthpoints" value="30"/>
 	</unique>
-	<unique name="Carrion Mail" id="2463" chance="100" monsters="Carrion Worm" description="A plate armor that carries the mark of the Carrion Worm.">
+	<unique name="Carrion Mail" id="2463" level="10" chance="100" monsters="Carrion Worm" description="A plate armor that carries the mark of the Carrion Worm.">
 		<attribute name="onhitelementalearth" value="2"/>
 		<attribute name="elementalpenetrationearth" value="3"/>
 		<attribute name="maxhealthpoints" value="30"/>
 	</unique>
-	<unique name="Riveted Crossbow" id="2455" chance="100" monsters="Dwarf Soldier" description="A crossbow that carries the mark of the Dwarf Soldier.">
+	<unique name="Riveted Crossbow" id="2455" level="20" chance="100" monsters="Dwarf Soldier" description="A crossbow that carries the mark of the Dwarf Soldier.">
 		<attribute name="basedamage" value="2"/>
 		<attribute name="skilldist" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="elementalpenetrationphysical" value="3"/>
 	</unique>
-	<unique name="Featherlight Bow" id="2456" chance="50" monsters="Elf Scout" description="A bow that carries the mark of the Elf Scout.">
+	<unique name="Featherlight Bow" id="2456" level="20" chance="50" monsters="Elf Scout" description="A bow that carries the mark of the Elf Scout.">
 		<attribute name="basedamage" value="2"/>
 		<attribute name="skilldist" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="elementalpenetrationearth" value="3"/>
 	</unique>
-	<unique name="Tattered Helm" id="2473" chance="100" monsters="Ghoul" description="A viking helmet that carries the mark of the Ghoul.">
+	<unique name="Tattered Helm" id="2473" level="15" chance="100" monsters="Ghoul" description="A viking helmet that carries the mark of the Ghoul.">
 		<attribute name="onhitelementaldeath" value="2"/>
 		<attribute name="elementalpenetrationdeath" value="3"/>
 		<attribute name="maxmanapoints" value="30"/>
 	</unique>
-	<unique name="Wingbound Cleaver" id="2387" chance="100" monsters="Valkyrie" description="A double axe that carries the mark of the Valkyrie.">
+	<unique name="Wingbound Cleaver" id="2387" level="20" chance="100" monsters="Valkyrie" description="A double axe that carries the mark of the Valkyrie.">
 		<attribute name="skillaxe" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="onhitelementalice" value="2"/>
 	</unique>
-	<unique name="Salvaged Band" id="2207" chance="100" monsters="Damaged Worker Golem" description="A sword ring that carries the mark of the Damaged Worker Golem.">
+	<unique name="Salvaged Band" id="2207" level="20" chance="100" monsters="Damaged Worker Golem" description="A sword ring that carries the mark of the Damaged Worker Golem.">
 		<attribute name="speed" value="10"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="elementalpenetrationenergy" value="3"/>
 	</unique>
-	<unique name="Hexed Cleaver" id="2418" chance="100" monsters="Witch" description="A golden sickle that carries the mark of the Witch.">
+	<unique name="Hexed Cleaver" id="2418" level="20" chance="100" monsters="Witch" description="A golden sickle that carries the mark of the Witch.">
 		<attribute name="skillaxe" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="onhitelementaldeath" value="2"/>
 	</unique>
-	<unique name="Cyclopean Helm" id="2490" chance="100" monsters="Cyclops" description="A dark helmet that carries the mark of the Cyclops.">
+	<unique name="Cyclopean Helm" id="2490" level="20" chance="100" monsters="Cyclops" description="A dark helmet that carries the mark of the Cyclops.">
 		<attribute name="onhitelementalphysical" value="2"/>
 		<attribute name="elementalpenetrationphysical" value="3"/>
 		<attribute name="maxmanapoints" value="30"/>
 	</unique>
-	<unique name="Wrapped Blade" id="2411" chance="100" monsters="Mummy" description="A poison dagger that carries the mark of the Mummy.">
+	<unique name="Wrapped Blade" id="2411" level="25" chance="100" monsters="Mummy" description="A poison dagger that carries the mark of the Mummy.">
 		<attribute name="skillsword" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="onhitelementaldeath" value="2"/>
 	</unique>
-	<unique name="Horned Cleaver" id="2387" chance="100" monsters="Minotaur Guard" description="A double axe that carries the mark of the Minotaur Guard.">
+	<unique name="Horned Cleaver" id="2387" level="20" chance="100" monsters="Minotaur Guard" description="A double axe that carries the mark of the Minotaur Guard.">
 		<attribute name="skillaxe" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="onhitelementalphysical" value="2"/>
 	</unique>
-	<unique name="Rune-forged Cleaver" id="2387" chance="31.6" monsters="Dwarf Guard" description="A double axe that carries the mark of the Dwarf Guard.">
+	<unique name="Rune-forged Cleaver" id="2387" level="30" chance="31.6" monsters="Dwarf Guard" description="A double axe that carries the mark of the Dwarf Guard.">
 		<attribute name="skillaxe" value="1"/>
 		<attribute name="criticalchance" value="1"/>
 		<attribute name="onhitelementalphysical" value="2"/>
 	</unique>
-	<unique name="Moonleaf Pendant" id="2125" chance="100" monsters="Elf Arcanist" description="A crystal necklace that carries the mark of the Elf Arcanist.">
+	<unique name="Moonleaf Pendant" id="2125" level="25" chance="100" monsters="Elf Arcanist" description="A crystal necklace that carries the mark of the Elf Arcanist.">
 		<attribute name="maxhealthpoints" value="30"/>
 		<attribute name="onhitelementalearth" value="2"/>
 		<attribute name="dodge" value="1"/>
 	</unique>
-	<unique name="Drone-forged Cleaver" id="2381" chance="100" monsters="Cyclops Drone" description="A halberd that carries the mark of the Cyclops Drone.">
+	<unique name="Drone-forged Cleaver" id="2381" level="30" chance="100" monsters="Cyclops Drone" description="A halberd that carries the mark of the Cyclops Drone.">
 		<attribute name="skillaxe" value="1"/>
 		<attribute name="criticalchance" value="2"/>
 		<attribute name="onhitelementalphysical" value="3"/>
 	</unique>
-	<unique name="Anvilborn Helm" id="2490" chance="100" monsters="Cyclops Smith" description="A dark helmet that carries the mark of the Cyclops Smith.">
+	<unique name="Anvilborn Helm" id="2490" level="40" chance="100" monsters="Cyclops Smith" description="A dark helmet that carries the mark of the Cyclops Smith.">
 		<attribute name="onhitelementalfire" value="3"/>
 		<attribute name="elementalpenetrationfire" value="4"/>
 		<attribute name="maxmanapoints" value="50"/>
 	</unique>
-	<unique name="Crimson Blade" id="2383" chance="100" monsters="Vampire" description="A spike sword that carries the mark of the Vampire.">
+	<unique name="Crimson Blade" id="2383" level="40" chance="100" monsters="Vampire" description="A spike sword that carries the mark of the Vampire.">
 		<attribute name="skillsword" value="1"/>
 		<attribute name="criticalchance" value="2"/>
 		<attribute name="onhitelementaldeath" value="3"/>
 	</unique>
-	<unique name="Venomous Blade" id="7408" chance="100" monsters="Wyvern" description="A wyvern fang that carries the mark of the Wyvern.">
+	<unique name="Venomous Blade" id="7408" level="45" chance="100" monsters="Wyvern" description="A wyvern fang that carries the mark of the Wyvern.">
 		<attribute name="skillsword" value="1"/>
 		<attribute name="criticalchance" value="2"/>
 		<attribute name="onhitelementalearth" value="3"/>
 	</unique>
-	<unique name="Rib-forged Mail" id="2463" chance="100" monsters="Bonebeast" description="A plate armor that carries the mark of the Bonebeast.">
+	<unique name="Rib-forged Mail" id="2463" level="40" chance="100" monsters="Bonebeast" description="A plate armor that carries the mark of the Bonebeast.">
 		<attribute name="onhitelementaldeath" value="3"/>
 		<attribute name="elementalpenetrationdeath" value="4"/>
 		<attribute name="maxhealthpoints" value="50"/>
 	</unique>
-	<unique name="Ember-scaled Maul" id="2434" chance="100" monsters="Dragon" description="A dragon hammer that carries the mark of the Dragon.">
+	<unique name="Ember-scaled Maul" id="2434" level="45" chance="100" monsters="Dragon" description="A dragon hammer that carries the mark of the Dragon.">
 		<attribute name="skillclub" value="1"/>
 		<attribute name="criticalchance" value="2"/>
 		<attribute name="onhitelementalfire" value="3"/>
 	</unique>
-	<unique name="Gilded Mail" id="2463" chance="100" monsters="Ancient Scarab" description="A plate armor that carries the mark of the Ancient Scarab.">
+	<unique name="Gilded Mail" id="2463" level="45" chance="100" monsters="Ancient Scarab" description="A plate armor that carries the mark of the Ancient Scarab.">
 		<attribute name="onhitelementalearth" value="3"/>
 		<attribute name="elementalpenetrationearth" value="4"/>
 		<attribute name="maxhealthpoints" value="50"/>
 	</unique>
-	<unique name="Mireborn Garb" id="8873" chance="100" monsters="Bog Raider" description="A hibiscus dress that carries the mark of the Bog Raider.">
+	<unique name="Mireborn Garb" id="8873" level="55" chance="100" monsters="Bog Raider" description="A hibiscus dress that carries the mark of the Bog Raider.">
 		<attribute name="onhitelementalearth" value="3"/>
 		<attribute name="elementalpenetrationearth" value="4"/>
 		<attribute name="maxhealthpoints" value="50"/>
 	</unique>
-	<unique name="Geode Maul" id="2436" chance="100" monsters="Massive Earth Elemental" description="A skull staff that carries the mark of the Massive Earth Elemental.">
+	<unique name="Geode Maul" id="2436" level="70" chance="100" monsters="Massive Earth Elemental" description="A skull staff that carries the mark of the Massive Earth Elemental.">
 		<attribute name="skillclub" value="1"/>
 		<attribute name="criticalchance" value="2"/>
 		<attribute name="onhitelementalearth" value="3"/>
 	</unique>
-	<unique name="Charged Helm" id="7901" chance="100" monsters="Massive Energy Elemental" description="A lightning headband that carries the mark of the Massive Energy Elemental.">
+	<unique name="Charged Helm" id="7901" level="55" chance="100" monsters="Massive Energy Elemental" description="A lightning headband that carries the mark of the Massive Energy Elemental.">
 		<attribute name="onhitelementalenergy" value="3"/>
 		<attribute name="elementalpenetrationenergy" value="4"/>
 		<attribute name="maxmanapoints" value="50"/>
 	</unique>
-	<unique name="Silkbound Helm" id="7901" chance="100" monsters="Giant Spider" description="A lightning headband that carries the mark of the Giant Spider.">
+	<unique name="Silkbound Helm" id="7901" level="55" chance="100" monsters="Giant Spider" description="A lightning headband that carries the mark of the Giant Spider.">
 		<attribute name="onhitelementalearth" value="3"/>
 		<attribute name="elementalpenetrationearth" value="4"/>
 		<attribute name="maxmanapoints" value="50"/>
 	</unique>
-	<unique name="Phylactery Pendant" id="2171" chance="100" monsters="Lich" description="A platinum amulet that carries the mark of the Lich.">
+	<unique name="Phylactery Pendant" id="2171" level="55" chance="100" monsters="Lich" description="A platinum amulet that carries the mark of the Lich.">
 		<attribute name="maxhealthpoints" value="50"/>
 		<attribute name="onhitelementaldeath" value="3"/>
 		<attribute name="dodge" value="2"/>
 	</unique>
-	<unique name="Molten Garb" id="7899" chance="100" monsters="Massive Fire Elemental" description="A magma coat that carries the mark of the Massive Fire Elemental.">
+	<unique name="Molten Garb" id="7899" level="80" chance="100" monsters="Massive Fire Elemental" description="A magma coat that carries the mark of the Massive Fire Elemental.">
 		<attribute name="onhitelementalfire" value="3"/>
 		<attribute name="elementalpenetrationfire" value="4"/>
 		<attribute name="maxhealthpoints" value="50"/>
 	</unique>
-	<unique name="Legion Greaves" id="11298" chance="100" monsters="Lizard Legionnaire" description="A zaoan legs that carries the mark of the Lizard Legionnaire.">
+	<unique name="Legion Greaves" id="11298" level="50" chance="100" monsters="Lizard Legionnaire" description="A zaoan legs that carries the mark of the Lizard Legionnaire.">
 		<attribute name="elementalpenetrationphysical" value="5"/>
 		<attribute name="dodge" value="3"/>
 		<attribute name="maxhealthpoints" value="80"/>
 	</unique>
-	<unique name="Valorous Crown" id="2491" chance="100" monsters="Hero" description="A crown helmet that carries the mark of the Hero.">
+	<unique name="Valorous Crown" id="2491" level="60" chance="100" monsters="Hero" description="A crown helmet that carries the mark of the Hero.">
 		<attribute name="onhitelementalphysical" value="4"/>
 		<attribute name="elementalpenetrationphysical" value="5"/>
 		<attribute name="maxmanapoints" value="80"/>
 	</unique>
-	<unique name="Renegade Cleaver" id="2381" chance="100" monsters="Renegade Knight" description="A halberd that carries the mark of the Renegade Knight.">
+	<unique name="Renegade Cleaver" id="2381" level="45" chance="100" monsters="Renegade Knight" description="A halberd that carries the mark of the Renegade Knight.">
 		<attribute name="skillaxe" value="2"/>
 		<attribute name="criticalchance" value="3"/>
 		<attribute name="onhitelementalphysical" value="4"/>
 	</unique>
-	<unique name="Piston Maul" id="7452" chance="100" monsters="Worker Golem" description="A spiked squelcher that carries the mark of the Worker Golem.">
+	<unique name="Piston Maul" id="7452" level="50" chance="100" monsters="Worker Golem" description="A spiked squelcher that carries the mark of the Worker Golem.">
 		<attribute name="skillclub" value="2"/>
 		<attribute name="criticalchance" value="3"/>
 		<attribute name="onhitelementalenergy" value="4"/>
 	</unique>
-	<unique name="High Guard&apos;s Treads" id="11297" chance="100" monsters="Lizard High Guard" description="A zaoan shoes that carries the mark of the Lizard High Guard.">
+	<unique name="High Guard&apos;s Treads" id="11297" level="50" chance="100" monsters="Lizard High Guard" description="A zaoan shoes that carries the mark of the Lizard High Guard.">
 		<attribute name="speed" value="15"/>
 		<attribute name="dodge" value="3"/>
 		<attribute name="elementalpenetrationphysical" value="5"/>
 	</unique>
-	<unique name="Moonfang Greaves" id="2647" chance="100" monsters="Werewolf" description="A plate legs that carries the mark of the Werewolf.">
+	<unique name="Moonfang Greaves" id="2647" level="65" chance="100" monsters="Werewolf" description="A plate legs that carries the mark of the Werewolf.">
 		<attribute name="elementalpenetrationphysical" value="5"/>
 		<attribute name="dodge" value="3"/>
 		<attribute name="maxhealthpoints" value="80"/>
 	</unique>
-	<unique name="Emerald Garb" id="8871" chance="100" monsters="Wyrm" description="A focus cape that carries the mark of the Wyrm.">
+	<unique name="Emerald Garb" id="8871" level="70" chance="100" monsters="Wyrm" description="A focus cape that carries the mark of the Wyrm.">
 		<attribute name="onhitelementalearth" value="4"/>
 		<attribute name="elementalpenetrationearth" value="5"/>
 		<attribute name="maxhealthpoints" value="80"/>
 	</unique>
-	<unique name="Tarnished Cleaver" id="2381" chance="100" monsters="Vile Grandmaster" description="A halberd that carries the mark of the Vile Grandmaster.">
+	<unique name="Tarnished Cleaver" id="2381" level="55" chance="100" monsters="Vile Grandmaster" description="A halberd that carries the mark of the Vile Grandmaster.">
 		<attribute name="skillaxe" value="2"/>
 		<attribute name="criticalchance" value="3"/>
 		<attribute name="onhitelementaldeath" value="4"/>
 	</unique>
-	<unique name="Hydra-scaled Helm" id="2475" chance="100" monsters="Hydra" description="A warrior helmet that carries the mark of the Hydra.">
+	<unique name="Hydra-scaled Helm" id="2475" level="75" chance="100" monsters="Hydra" description="A warrior helmet that carries the mark of the Hydra.">
 		<attribute name="onhitelementalearth" value="4"/>
 		<attribute name="elementalpenetrationearth" value="5"/>
 		<attribute name="maxmanapoints" value="80"/>
 	</unique>
-	<unique name="Tidal Maul" id="7424" chance="76.9" monsters="Sea Serpent" description="A lunar staff that carries the mark of the Sea Serpent.">
+	<unique name="Tidal Maul" id="7424" level="85" chance="76.9" monsters="Sea Serpent" description="A lunar staff that carries the mark of the Sea Serpent.">
 		<attribute name="skillclub" value="2"/>
 		<attribute name="criticalchance" value="3"/>
 		<attribute name="onhitelementalice" value="4"/>
 	</unique>
-	<unique name="Warbanner Treads" id="11297" chance="100" monsters="Draken Warmaster" description="A zaoan shoes that carries the mark of the Draken Warmaster.">
+	<unique name="Warbanner Treads" id="11297" level="80" chance="100" monsters="Draken Warmaster" description="A zaoan shoes that carries the mark of the Draken Warmaster.">
 		<attribute name="speed" value="15"/>
 		<attribute name="dodge" value="3"/>
 		<attribute name="elementalpenetrationfire" value="5"/>
 	</unique>
-	<unique name="Tuskhide Wand" id="2188" chance="100" monsters="Behemoth" description="A wand of decay that carries the mark of the Behemoth.">
+	<unique name="Tuskhide Wand" id="2188" level="90" chance="100" monsters="Behemoth" description="A wand of decay that carries the mark of the Behemoth.">
 		<attribute name="magiclevelpoints" value="1"/>
 		<attribute name="onhitelementalphysical" value="4"/>
 		<attribute name="maxmanapoints" value="80"/>
 	</unique>
-	<unique name="Ruinous Maul" id="7427" chance="100" monsters="Destroyer" description="A chaos mace that carries the mark of the Destroyer.">
+	<unique name="Ruinous Maul" id="7427" level="80" chance="100" monsters="Destroyer" description="A chaos mace that carries the mark of the Destroyer.">
 		<attribute name="skillclub" value="2"/>
 		<attribute name="criticalchance" value="3"/>
 		<attribute name="onhitelementalphysical" value="4"/>
 	</unique>
-	<unique name="Brimstone Maul" id="2394" chance="40" monsters="Hellspawn" description="A morning star that carries the mark of the Hellspawn.">
+	<unique name="Brimstone Maul" id="2394" level="80" chance="40" monsters="Hellspawn" description="A morning star that carries the mark of the Hellspawn.">
 		<attribute name="skillclub" value="2"/>
 		<attribute name="criticalchance" value="3"/>
 		<attribute name="onhitelementalfire" value="4"/>
 	</unique>
-	<unique name="Siege-forged Maul" id="7422" chance="100" monsters="War Golem" description="A jade hammer that carries the mark of the War Golem.">
+	<unique name="Siege-forged Maul" id="7422" level="90" chance="100" monsters="War Golem" description="A jade hammer that carries the mark of the War Golem.">
 		<attribute name="skillclub" value="2"/>
 		<attribute name="criticalchance" value="3"/>
 		<attribute name="onhitelementalenergy" value="4"/>
 	</unique>
-	<unique name="Withered Garb" id="7884" chance="100" monsters="Blightwalker" description="A terra mantle that carries the mark of the Blightwalker.">
+	<unique name="Withered Garb" id="7884" level="140" chance="100" monsters="Blightwalker" description="A terra mantle that carries the mark of the Blightwalker.">
 		<attribute name="onhitelementaldeath" value="5"/>
 		<attribute name="elementalpenetrationdeath" value="7"/>
 		<attribute name="maxhealthpoints" value="120"/>
 	</unique>
-	<unique name="Corroded Greaves" id="7885" chance="100" monsters="Defiler" description="A terra legs that carries the mark of the Defiler.">
+	<unique name="Corroded Greaves" id="7885" level="90" chance="100" monsters="Defiler" description="A terra legs that carries the mark of the Defiler.">
 		<attribute name="elementalpenetrationearth" value="7"/>
 		<attribute name="dodge" value="4"/>
 		<attribute name="maxhealthpoints" value="120"/>
 	</unique>
-	<unique name="Ashen Band" id="2167" chance="34" monsters="Infernalist" description="A energy ring that carries the mark of the Infernalist.">
+	<unique name="Ashen Band" id="2167" level="80" chance="34" monsters="Infernalist" description="A energy ring that carries the mark of the Infernalist.">
 		<attribute name="speed" value="20"/>
 		<attribute name="criticalchance" value="4"/>
 		<attribute name="elementalpenetrationfire" value="7"/>
 	</unique>
-	<unique name="Stonegaze Garb" id="7884" chance="100" monsters="Medusa" description="A terra mantle that carries the mark of the Medusa.">
+	<unique name="Stonegaze Garb" id="7884" level="105" chance="100" monsters="Medusa" description="A terra mantle that carries the mark of the Medusa.">
 		<attribute name="onhitelementalearth" value="5"/>
 		<attribute name="elementalpenetrationearth" value="7"/>
 		<attribute name="maxhealthpoints" value="120"/>
 	</unique>
-	<unique name="Dawnfire Helm" id="2663" chance="68.5" monsters="Dawnfire Asura" description="A mystic turban that carries the mark of the Dawnfire Asura.">
+	<unique name="Dawnfire Helm" id="2663" level="85" chance="68.5" monsters="Dawnfire Asura" description="A mystic turban that carries the mark of the Dawnfire Asura.">
 		<attribute name="onhitelementalfire" value="5"/>
 		<attribute name="elementalpenetrationfire" value="7"/>
 		<attribute name="maxmanapoints" value="120"/>
 	</unique>
-	<unique name="Moonlit Rod" id="2185" chance="61" monsters="Midnight Asura" description="A necrotic rod that carries the mark of the Midnight Asura.">
+	<unique name="Moonlit Rod" id="2185" level="90" chance="61" monsters="Midnight Asura" description="A necrotic rod that carries the mark of the Midnight Asura.">
 		<attribute name="magiclevelpoints" value="2"/>
 		<attribute name="onhitelementaldeath" value="5"/>
 		<attribute name="maxmanapoints" value="120"/>
 	</unique>
-	<unique name="Scythe-touched Blade" id="7418" chance="100" monsters="Grim Reaper" description="A nightmare blade that carries the mark of the Grim Reaper.">
+	<unique name="Scythe-touched Blade" id="7418" level="125" chance="100" monsters="Grim Reaper" description="A nightmare blade that carries the mark of the Grim Reaper.">
 		<attribute name="skillsword" value="2"/>
 		<attribute name="criticalchance" value="4"/>
 		<attribute name="onhitelementaldeath" value="5"/>
 	</unique>
-	<unique name="Cruel Cleaver" id="7412" chance="100" monsters="Dark Torturer" description="A butcher's axe that carries the mark of the Dark Torturer.">
+	<unique name="Cruel Cleaver" id="7412" level="135" chance="100" monsters="Dark Torturer" description="A butcher's axe that carries the mark of the Dark Torturer.">
 		<attribute name="skillaxe" value="2"/>
 		<attribute name="criticalchance" value="4"/>
 		<attribute name="onhitelementaldeath" value="5"/>
 	</unique>
-	<unique name="Bone-plated Cleaver" id="2430" chance="46.2" monsters="Skeleton Elite Warrior" description="A knight axe that carries the mark of the Skeleton Elite Warrior.">
+	<unique name="Bone-plated Cleaver" id="2430" level="145" chance="46.2" monsters="Skeleton Elite Warrior" description="A knight axe that carries the mark of the Skeleton Elite Warrior.">
 		<attribute name="skillaxe" value="2"/>
 		<attribute name="criticalchance" value="4"/>
 		<attribute name="onhitelementaldeath" value="5"/>
 	</unique>
-	<unique name="Champion Garb" id="8872" chance="100" monsters="Undead Elite Gladiator" description="A belted cape that carries the mark of the Undead Elite Gladiator.">
+	<unique name="Champion Garb" id="8872" level="145" chance="100" monsters="Undead Elite Gladiator" description="A belted cape that carries the mark of the Undead Elite Gladiator.">
 		<attribute name="onhitelementaldeath" value="5"/>
 		<attribute name="elementalpenetrationdeath" value="7"/>
 		<attribute name="maxhealthpoints" value="120"/>
 	</unique>
-	<unique name="Demonbound Blade" id="2393" chance="39.5" monsters="Demon" description="A giant sword that carries the mark of the Demon.">
+	<unique name="Demonbound Blade" id="2393" level="145" chance="39.5" monsters="Demon" description="A giant sword that carries the mark of the Demon.">
 		<attribute name="skillsword" value="3"/>
 		<attribute name="criticalchance" value="5"/>
 		<attribute name="onhitelementalfire" value="7"/>
 	</unique>
-	<unique name="Sealed Blade" id="2376" chance="57" monsters="Crypt Warrior" description="A sword that carries the mark of the Crypt Warrior.">
+	<unique name="Sealed Blade" id="2376" level="145" chance="57" monsters="Crypt Warrior" description="A sword that carries the mark of the Crypt Warrior.">
 		<attribute name="skillsword" value="3"/>
 		<attribute name="criticalchance" value="5"/>
 		<attribute name="onhitelementaldeath" value="7"/>
 	</unique>
-	<unique name="Cinderfang Blade" id="2393" chance="75" monsters="Hellhound" description="A giant sword that carries the mark of the Hellhound.">
+	<unique name="Cinderfang Blade" id="2393" level="170" chance="75" monsters="Hellhound" description="A giant sword that carries the mark of the Hellhound.">
 		<attribute name="skillsword" value="3"/>
 		<attribute name="criticalchance" value="5"/>
 		<attribute name="onhitelementalfire" value="7"/>
 	</unique>
-	<unique name="Ironheart Mail" id="2466" chance="56.3" monsters="Juggernaut" description="A golden armor that carries the mark of the Juggernaut.">
+	<unique name="Ironheart Mail" id="2466" level="210" chance="56.3" monsters="Juggernaut" description="A golden armor that carries the mark of the Juggernaut.">
 		<attribute name="onhitelementalphysical" value="7"/>
 		<attribute name="elementalpenetrationphysical" value="9"/>
 		<attribute name="maxhealthpoints" value="200"/>
 	</unique>
 	<!-- Rare bows (data/monster loot, 1/500). chance = % of the drops of the bow that become the unique. -->
-	<unique name="Whisperwind Bow" id="7438" article="the" hitchance="9" shootrange="7" chance="10" description="An elven bow that makes no sound at all. Arrows leave it like a breath of wind.">
+	<unique name="Whisperwind Bow" id="7438" level="30" article="the" hitchance="9" shootrange="7" chance="10" description="An elven bow that makes no sound at all. Arrows leave it like a breath of wind.">
 		<attribute name="basedamage" value="5"/>
 		<attribute name="skilldist" value="2"/>
 		<attribute name="criticalchance" value="3"/>
 		<attribute name="criticaldamage" value="8"/>
 	</unique>
-	<unique name="Webbound Silkbow" id="8857" hitchance="6" shootrange="7" chance="10" description="A bow strung with spider silk that clings to whatever it touches.">
+	<unique name="Webbound Silkbow" id="8857" level="45" hitchance="6" shootrange="7" chance="10" description="A bow strung with spider silk that clings to whatever it touches.">
 		<attribute name="basedamage" value="6"/>
 		<attribute name="skilldist" value="3"/>
 		<attribute name="elementalpenetrationphysical" value="4"/>
 		<attribute name="dodge" value="3"/>
 	</unique>
-	<unique name="Hornblast Bow" id="8855" attack="5" shootrange="7" chance="10" description="A hornbow whose arrows burst on impact.">
+	<unique name="Hornblast Bow" id="8855" level="55" attack="5" shootrange="7" chance="10" description="A hornbow whose arrows burst on impact.">
 		<attribute name="basedamage" value="8"/>
 		<attribute name="skilldist" value="3"/>
 		<attribute name="criticaldamage" value="10"/>
 		<attribute name="onhitelementalphysical" value="5"/>
 		<attribute name="elementalpenetrationphysical" value="5"/>
 	</unique>
-	<unique name="Venomstring of Yol" id="8856" article="the" hitchance="10" chance="10" description="The string is soaked in a venom that never dries.">
+	<unique name="Venomstring of Yol" id="8856" level="65" article="the" hitchance="10" chance="10" description="The string is soaked in a venom that never dries.">
 		<attribute name="basedamage" value="8"/>
 		<attribute name="skilldist" value="4"/>
 		<attribute name="onhitelementalearth" value="6"/>
 		<attribute name="elementalpenetrationearth" value="8"/>
 		<attribute name="lifeleech" value="1"/>
 	</unique>
-	<unique name="Elethriel's Frostweave" id="8858" article="the" attack="10" chance="10" description="An elemental bow wrapped in a frost that spreads along the arrows.">
+	<unique name="Elethriel's Frostweave" id="8858" level="75" article="the" attack="10" chance="10" description="An elemental bow wrapped in a frost that spreads along the arrows.">
 		<attribute name="basedamage" value="9"/>
 		<attribute name="skilldist" value="4"/>
 		<attribute name="onhitelementalice" value="6"/>
 		<attribute name="elementalpenetrationice" value="8"/>
 		<attribute name="cooldownreduction" value="3"/>
 	</unique>
-	<unique name="Warsinger's Emberbow" id="8854" article="the" attack="6" hitchance="8" shootrange="8" chance="10" description="A war song sung in fire. Every arrow leaves with a spark.">
+	<unique name="Warsinger's Emberbow" id="8854" level="85" article="the" attack="6" hitchance="8" shootrange="8" chance="10" description="A war song sung in fire. Every arrow leaves with a spark.">
 		<attribute name="basedamage" value="10"/>
 		<attribute name="skilldist" value="5"/>
 		<attribute name="criticalchance" value="3"/>
@@ -678,37 +679,186 @@
 		<attribute name="elementalpenetrationfire" value="10"/>
 	</unique>
 	<!-- Rare crossbows (data/monster loot, 1/500). chance = % of the drops of the crossbow that become the unique. -->
-	<unique name="Tinkerer's Repeater" id="8849" article="the" hitchance="5" shootrange="6" chance="10" description="A crossbow reworked by a dwarven tinkerer. Every part of it has been replaced at least twice.">
+	<unique name="Tinkerer's Repeater" id="8849" level="50" article="the" hitchance="5" shootrange="6" chance="10" description="A crossbow reworked by a dwarven tinkerer. Every part of it has been replaced at least twice.">
 		<attribute name="basedamage" value="6"/>
 		<attribute name="skilldist" value="3"/>
 		<attribute name="elementalpenetrationphysical" value="5"/>
 		<attribute name="cooldownreduction" value="2"/>
 	</unique>
-	<unique name="Stormchain Bolter" id="8850" article="the" attack="12" shootrange="4" chance="10" description="A bolter whose chain crackles with captured lightning.">
+	<unique name="Stormchain Bolter" id="8850" level="65" article="the" attack="12" shootrange="4" chance="10" description="A bolter whose chain crackles with captured lightning.">
 		<attribute name="basedamage" value="8"/>
 		<attribute name="skilldist" value="3"/>
 		<attribute name="onhitelementalenergy" value="6"/>
 		<attribute name="elementalpenetrationenergy" value="8"/>
 		<attribute name="criticalchance" value="2"/>
 	</unique>
-	<unique name="Sovereign's Crossbow" id="8851" article="the" attack="8" hitchance="5" chance="10" description="A royal crossbow made for a ruler who never missed.">
+	<unique name="Sovereign's Crossbow" id="8851" level="135" article="the" attack="8" hitchance="5" chance="10" description="A royal crossbow made for a ruler who never missed.">
 		<attribute name="basedamage" value="12"/>
 		<attribute name="skilldist" value="5"/>
 		<attribute name="criticalchance" value="6"/>
 		<attribute name="criticaldamage" value="20"/>
 	</unique>
-	<unique name="Nightgazer's Devileye" id="8852" article="the" attack="24" hitchance="-10" chance="10" description="The eye in its stock follows every living thing in the room.">
+	<unique name="Nightgazer's Devileye" id="8852" level="105" article="the" attack="24" hitchance="-10" chance="10" description="The eye in its stock follows every living thing in the room.">
 		<attribute name="basedamage" value="10"/>
 		<attribute name="skilldist" value="4"/>
 		<attribute name="onhitelementaldeath" value="6"/>
 		<attribute name="elementalpenetrationdeath" value="8"/>
 		<attribute name="lifeleech" value="2"/>
 	</unique>
-	<unique name="Slagforged Ironworker" id="8853" article="the" attack="8" chance="10" description="Still warm from the foundry, its frame shrugs off blows.">
+	<unique name="Slagforged Ironworker" id="8853" level="85" article="the" attack="8" chance="10" description="Still warm from the foundry, its frame shrugs off blows.">
 		<attribute name="basedamage" value="7"/>
 		<attribute name="skilldist" value="4"/>
 		<attribute name="elementalpenetrationphysical" value="8"/>
 		<attribute name="bonusarmor" value="4"/>
 		<attribute name="maxhealthpoints" value="120"/>
+	</unique>
+	<!-- Elemental bows (levels 100-500): 5 versions each of Yol's Bow (earth), Elethriel's Elemental Bow (ice) and Warsinger Bow (fire).
+		No natural drop: very rare, they only exist through scripts / the /unique command. -->
+	<!-- Yol's bow (earth / poison) -->
+	<unique name="Thornvenom Bow" id="8856" level="100" article="the" attack="12" hitchance="10" shootrange="7" description="Barbed wood that weeps poison. The thorns stay in whatever they hit.">
+		<attribute name="basedamage" value="30"/>
+		<attribute name="skilldist" value="6"/>
+		<attribute name="onhitelementalearth" value="10"/>
+		<attribute name="elementalpenetrationearth" value="12"/>
+		<attribute name="lifeleech" value="1"/>
+		<attribute name="dodge" value="3"/>
+		<attribute name="maxhealthpoints" value="100"/>
+	</unique>
+	<unique name="Blightroot Warbow" id="8856" level="186" article="the" attack="16" hitchance="12" shootrange="8" description="A bow grown, not built, from a root that drinks poison. The arrows leave it already rotting.">
+		<attribute name="basedamage" value="49"/>
+		<attribute name="skilldist" value="8"/>
+		<attribute name="onhitelementalearth" value="14"/>
+		<attribute name="elementalpenetrationearth" value="16"/>
+		<attribute name="lifeleech" value="2"/>
+		<attribute name="dodge" value="4"/>
+		<attribute name="criticalchance" value="4"/>
+	</unique>
+	<unique name="Plaguebloom Longbow" id="8856" level="271" article="the" attack="20" hitchance="12" shootrange="8" description="Flowers open along the limbs every time it is drawn. Nothing that smells them recovers.">
+		<attribute name="basedamage" value="69"/>
+		<attribute name="skilldist" value="10"/>
+		<attribute name="onhitelementalearth" value="18"/>
+		<attribute name="elementalpenetrationearth" value="20"/>
+		<attribute name="lifeleech" value="3"/>
+		<attribute name="maxhealthpoints" value="300"/>
+		<attribute name="criticaldamage" value="15"/>
+	</unique>
+	<unique name="Verdant Deathsting" id="8856" level="357" article="the" attack="25" hitchance="14" shootrange="9" description="The sting of a forest that decided to hunt. Its venom learns from every wound.">
+		<attribute name="basedamage" value="88"/>
+		<attribute name="skilldist" value="12"/>
+		<attribute name="onhitelementalearth" value="22"/>
+		<attribute name="elementalpenetrationearth" value="25"/>
+		<attribute name="lifeleech" value="4"/>
+		<attribute name="dodge" value="6"/>
+		<attribute name="criticalchance" value="7"/>
+		<attribute name="maxhealthpoints" value="450"/>
+	</unique>
+	<unique name="Yol's Sovereign Venom" id="8856" level="443" article="the" attack="32" hitchance="16" shootrange="9" description="The bow Yol keeps for kings. A single scratch from its arrows is a verdict.">
+		<attribute name="basedamage" value="107"/>
+		<attribute name="skilldist" value="15"/>
+		<attribute name="onhitelementalearth" value="28"/>
+		<attribute name="elementalpenetrationearth" value="30"/>
+		<attribute name="lifeleech" value="5"/>
+		<attribute name="manaleech" value="3"/>
+		<attribute name="dodge" value="8"/>
+		<attribute name="criticaldamage" value="35"/>
+		<attribute name="maxhealthpoints" value="650"/>
+	</unique>
+	<!-- Elethriel's bow (ice) -->
+	<unique name="Hoarfrost Elementbow" id="8858" level="129" article="the" attack="12" hitchance="10" shootrange="7" description="Frost clings to the string and to anything it touches.">
+		<attribute name="basedamage" value="36"/>
+		<attribute name="skilldist" value="6"/>
+		<attribute name="onhitelementalice" value="10"/>
+		<attribute name="elementalpenetrationice" value="12"/>
+		<attribute name="cooldownreduction" value="3"/>
+		<attribute name="maxmanapoints" value="120"/>
+		<attribute name="dodge" value="2"/>
+	</unique>
+	<unique name="Glacierpierce Bow" id="8858" level="214" article="the" attack="16" hitchance="12" shootrange="8" description="Its arrows are shards of an old glacier. They do not melt in the wound.">
+		<attribute name="basedamage" value="56"/>
+		<attribute name="skilldist" value="8"/>
+		<attribute name="onhitelementalice" value="14"/>
+		<attribute name="elementalpenetrationice" value="16"/>
+		<attribute name="cooldownreduction" value="4"/>
+		<attribute name="criticalchance" value="4"/>
+		<attribute name="maxmanapoints" value="200"/>
+	</unique>
+	<unique name="Rimeheart Elementbow" id="8858" level="300" article="the" attack="20" hitchance="12" shootrange="8" description="The frost inside this bow never rests. It spreads through the string and hardens whatever the arrows touch.">
+		<attribute name="basedamage" value="75"/>
+		<attribute name="skilldist" value="10"/>
+		<attribute name="onhitelementalice" value="18"/>
+		<attribute name="elementalpenetrationice" value="20"/>
+		<attribute name="cooldownreduction" value="6"/>
+		<attribute name="criticaldamage" value="15"/>
+		<attribute name="maxmanapoints" value="250"/>
+	</unique>
+	<unique name="Winterbane Arc" id="8858" level="386" article="the" attack="25" hitchance="14" shootrange="9" description="Drawing it feels like holding a winter in your hands. The target only feels it afterwards.">
+		<attribute name="basedamage" value="94"/>
+		<attribute name="skilldist" value="12"/>
+		<attribute name="onhitelementalice" value="22"/>
+		<attribute name="elementalpenetrationice" value="25"/>
+		<attribute name="cooldownreduction" value="8"/>
+		<attribute name="criticalchance" value="7"/>
+		<attribute name="criticaldamage" value="30"/>
+		<attribute name="maxmanapoints" value="400"/>
+	</unique>
+	<unique name="Elethriel's Eternal Winter" id="8858" level="471" article="the" attack="32" hitchance="16" shootrange="9" description="The bow of an elven queen who froze her own kingdom to keep it. Its cold has not ended since.">
+		<attribute name="basedamage" value="114"/>
+		<attribute name="skilldist" value="15"/>
+		<attribute name="onhitelementalice" value="28"/>
+		<attribute name="elementalpenetrationice" value="30"/>
+		<attribute name="cooldownreduction" value="10"/>
+		<attribute name="criticalchance" value="10"/>
+		<attribute name="criticaldamage" value="40"/>
+		<attribute name="manaleech" value="4"/>
+		<attribute name="maxmanapoints" value="600"/>
+	</unique>
+	<!-- Warsinger bow (fire) -->
+	<unique name="Emberchant Bow" id="8854" level="157" article="the" attack="12" hitchance="10" shootrange="7" description="A war chant sung low, in embers. Every arrow leaves with a spark.">
+		<attribute name="basedamage" value="43"/>
+		<attribute name="skilldist" value="6"/>
+		<attribute name="onhitelementalfire" value="10"/>
+		<attribute name="elementalpenetrationfire" value="12"/>
+		<attribute name="criticalchance" value="3"/>
+		<attribute name="speed" value="10"/>
+		<attribute name="maxhealthpoints" value="100"/>
+	</unique>
+	<unique name="Cindersong Warbow" id="8854" level="243" article="the" attack="16" hitchance="12" shootrange="8" description="The song of a burnt city, still sung by the wood.">
+		<attribute name="basedamage" value="62"/>
+		<attribute name="skilldist" value="8"/>
+		<attribute name="onhitelementalfire" value="14"/>
+		<attribute name="elementalpenetrationfire" value="16"/>
+		<attribute name="criticalchance" value="5"/>
+		<attribute name="criticaldamage" value="15"/>
+		<attribute name="speed" value="15"/>
+	</unique>
+	<unique name="Sunscorch Warbow" id="8854" level="329" article="the" attack="20" hitchance="12" shootrange="8" description="A war song sung by a dying sun. The arrows are lit before they leave the string.">
+		<attribute name="basedamage" value="81"/>
+		<attribute name="skilldist" value="10"/>
+		<attribute name="onhitelementalfire" value="18"/>
+		<attribute name="elementalpenetrationfire" value="20"/>
+		<attribute name="criticalchance" value="7"/>
+		<attribute name="criticaldamage" value="25"/>
+		<attribute name="maxhealthpoints" value="300"/>
+	</unique>
+	<unique name="Pyreheart Warsinger" id="8854" level="414" article="the" attack="25" hitchance="14" shootrange="9" description="The heart of a pyre carved into a bow. Its arrows are still burning when they arrive.">
+		<attribute name="basedamage" value="101"/>
+		<attribute name="skilldist" value="12"/>
+		<attribute name="onhitelementalfire" value="22"/>
+		<attribute name="elementalpenetrationfire" value="25"/>
+		<attribute name="criticalchance" value="9"/>
+		<attribute name="criticaldamage" value="35"/>
+		<attribute name="speed" value="25"/>
+		<attribute name="lifeleech" value="3"/>
+	</unique>
+	<unique name="Warsinger's Final Verse" id="8854" level="500" article="the" attack="32" hitchance="16" shootrange="9" description="The last verse of the warsinger's song. Whoever hears it to the end is already ash.">
+		<attribute name="basedamage" value="120"/>
+		<attribute name="skilldist" value="15"/>
+		<attribute name="onhitelementalfire" value="28"/>
+		<attribute name="elementalpenetrationfire" value="30"/>
+		<attribute name="criticalchance" value="12"/>
+		<attribute name="criticaldamage" value="45"/>
+		<attribute name="speed" value="35"/>
+		<attribute name="lifeleech" value="4"/>
+		<attribute name="maxhealthpoints" value="600"/>
 	</unique>
 </uniques>

@@ -57,6 +57,9 @@ class Uniques
 		//rolled bonuses that act on the player while the item is equipped ("key:value,key:value")
 		static std::string getEquipBonuses(const Item* item);
 
+		//level the player needs to equip the unique (0 = none), copied to the item when it becomes unique
+		static uint32_t getLevel(const Item* item);
+
 	private:
 		Uniques() {}
 
@@ -70,6 +73,7 @@ class Uniques
 		{
 			std::string name, article, description, bonuses;
 			uint16_t itemId;
+			int32_t level;
 			double chance;
 			std::vector<std::string> monsters; //lower case, empty = any
 			std::vector<IntAttribute> attributes;
