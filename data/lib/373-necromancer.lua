@@ -102,10 +102,12 @@ end
 
 -- poison of the spells of the Necromancer (Venom Touch/Orb/Wave, fmin/fmax = factors of the hit that poisons) with the glyph: glyph.poison = {ticks, mult} (longer / stronger
 -- poison) and glyph.slow = {percent, duration} (the poisoned creature is slowed)
+Necro.poisonTicks = 4 -- default duration of the poison in ticks of 1s (was 10)
+
 function Necro.poisonTarget(cid, target, glyph, fmin, fmax)
-	local ticks, mult = 10, 1
+	local ticks, mult = Necro.poisonTicks, 1
 	if(glyph and glyph.poison) then
-		ticks, mult = glyph.poison.ticks or 10, glyph.poison.mult or 1
+		ticks, mult = glyph.poison.ticks or Necro.poisonTicks, glyph.poison.mult or 1
 	end
 
 	local condition = createConditionObject(CONDITION_POISON)
@@ -172,7 +174,7 @@ end
 function Necro.poisonCondition(cid, ticks, fmin, fmax)
 	local condition = createConditionObject(CONDITION_POISON)
 	setConditionParam(condition, CONDITION_PARAM_DELAYED, 1)
-	addDamageCondition(condition, ticks or 10, 1000, -Necro.poisonTick(cid, fmin, fmax))
+	addDamageCondition(condition, ticks or Necro.poisonTicks, 1000, -Necro.poisonTick(cid, fmin, fmax))
 	return condition
 end
 
