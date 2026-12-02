@@ -13461,8 +13461,12 @@
 	</spawn>
 	<spawn centerx="1107" centery="388" centerz="10" radius="10">
 		<monster name="Amazon" x="-1" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-6" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-9" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="-1" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="7" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-7" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="0" y="6" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-7" y="10" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="-3" y="10" z="10" spawntime="61" direction="2" />
 	</spawn>
@@ -13585,26 +13589,38 @@
 	</spawn>
 	<spawn centerx="1085" centery="396" centerz="10" radius="12">
 		<monster name="Amazon" x="-1" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="1" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="-2" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="10" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="6" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="1" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-1" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1129" centery="397" centerz="10" radius="7">
 		<monster name="Valkyrie" x="1" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-2" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-4" y="0" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="3" y="0" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="6" y="1" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1149" centery="397" centerz="10" radius="9">
+		<monster name="Amazon" x="1" y="-7" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="3" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-3" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="3" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-3" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-1" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="2" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="3" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1167" centery="397" centerz="10" radius="11">
 		<monster name="Valkyrie" x="-3" y="-8" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="-2" y="-8" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="0" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-3" y="0" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="1" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-2" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="771" centery="398" centerz="10" radius="16">
 		<monster name="Dragon Lord" x="12" y="6" z="10" spawntime="61" direction="2" />
@@ -13669,6 +13685,7 @@
 		<monster name="Midnight Asura" x="2" y="12" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1107" centery="402" centerz="10" radius="9">
+		<monster name="Amazon" x="4" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="-5" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-5" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="0" y="2" z="10" spawntime="61" direction="2" />
@@ -13768,9 +13785,11 @@
 		<monster name="Hellspawn" x="3" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1107" centery="418" centerz="10" radius="11">
+		<monster name="Amazon" x="-3" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-8" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="3" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="-2" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-6" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="4" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="847" centery="419" centerz="10" radius="8">
@@ -13792,10 +13811,12 @@
 		<monster name="Orc" x="0" y="0" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1132" centery="420" centerz="10" radius="7">
+		<monster name="Amazon" x="-2" y="-5" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="1" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="-4" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-2" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="1" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="5" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="665" centery="421" centerz="10" radius="12">
 		<monster name="Ancient Scarab" x="6" y="-9" z="10" spawntime="61" direction="2" />
@@ -13815,13 +13836,18 @@
 		<monster name="Orc" x="-1" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1160" centery="421" centerz="10" radius="11">
+		<monster name="Amazon" x="-8" y="-10" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="3" y="-7" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-4" y="-6" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="-3" y="-5" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="0" y="-5" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-3" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="5" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-9" y="0" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-2" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-11" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-5" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="1" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="7" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="1" y="7" z="10" spawntime="61" direction="2" />
@@ -13903,12 +13929,15 @@
 	<spawn centerx="867" centery="429" centerz="10" radius="8" />
 	<spawn centerx="1085" centery="429" centerz="10" radius="14">
 		<monster name="Valkyrie" x="-1" y="-12" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="2" y="-10" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-2" y="-6" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="1" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="2" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="2" y="5" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="13" y="6" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="2" y="9" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="13" y="11" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="943" centery="431" centerz="10" radius="6">
 		<monster name="Orc Spearman" x="-6" y="0" z="10" spawntime="61" direction="2" />
@@ -13981,11 +14010,13 @@
 		<monster name="Giant Spider" x="-6" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1101" centery="437" centerz="10" radius="7">
+		<monster name="Amazon" x="2" y="-5" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="3" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1113" centery="437" centerz="10" radius="9">
 		<monster name="Amazon" x="1" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-1" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="0" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="872" centery="438" centerz="10" radius="8">
@@ -13999,8 +14030,10 @@
 		<monster name="Hellspawn" x="-7" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1132" centery="438" centerz="10" radius="8">
+		<monster name="Amazon" x="1" y="-8" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="1" y="-6" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="2" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-1" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="510" centery="439" centerz="10" radius="5">
@@ -14010,9 +14043,11 @@
 		<monster name="Carrion Worm" x="-1" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1160" centery="439" centerz="10" radius="9">
+		<monster name="Amazon" x="-5" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="3" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="-3" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="3" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Amazon" x="-7" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="521" centery="441" centerz="10" radius="5">
