@@ -29,7 +29,7 @@
 	<defenses armor="50" defense="60"/>
 	<elements>
 		<element energyPercent="55"/>
-		<element earthPercent="60"/>
+		<element earthPercent="5"/>
 		<element icePercent="-15"/>
 		<element holyPercent="-20"/>
 		<element deathPercent="40"/>

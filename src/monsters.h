@@ -103,6 +103,7 @@ class MonsterType
 		int32_t defense, armor, health, healthMax, baseSpeed, lookCorpse, corpseUnique, corpseAction,
 			maxSummons, targetDistance, runAwayHealth, conditionImmunities, damageImmunities,
 			lightLevel, lightColor, changeTargetSpeed, changeTargetChance;
+		bool noRetreat;
 		uint32_t yellChance, yellSpeedTicks, staticAttackChance, manaCost, bestiaryId;
 		std::vector<uint32_t> bestiaryKills, bestiaryPoints;
 		uint64_t experience;

@@ -1170,6 +1170,11 @@ bool Monster::getNextStep(Direction& dir, uint32_t& flags)
 	}
 	else if(isSummon() || followCreature)
 	{
+		//noretreat: already able to attack the target, so stand still instead of backing off to keep targetdistance
+		if(mType->noRetreat && !isFleeing() && followCreature && attackedCreature == followCreature &&
+			canUseAttack(getPosition(), attackedCreature))
+			return false;
+
 		result = Creature::getNextStep(dir, flags);
 		if(!result)
 		{

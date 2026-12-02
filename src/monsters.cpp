@@ -46,6 +46,7 @@ void MonsterType::reset()
 {
 	canPushItems = canPushCreatures = isSummonable = isIllusionable = isConvinceable = isLureable = isWalkable = hideName = hideHealth = false;
 	pushable = isAttackable = isHostile = true;
+	noRetreat = false;
 
 	outfit.lookHead = outfit.lookBody = outfit.lookLegs = outfit.lookFeet = outfit.lookType = outfit.lookTypeEx = outfit.lookAddons = 0;
 	runAwayHealth = manaCost = lightLevel = lightColor = yellSpeedTicks = yellChance = changeTargetSpeed = changeTargetChance = 0;
@@ -1105,6 +1106,9 @@ bool Monsters::loadMonster(const std::string& file, const std::string& monsterNa
 
 						mType->targetDistance = std::max(1, intValue);
 					}
+
+					if(readXMLString(tmpNode, "noretreat", strValue))
+						mType->noRetreat = booleanString(strValue);
 
 					if(readXMLInteger(tmpNode, "runonhealth", intValue))
 						mType->runAwayHealth = intValue;

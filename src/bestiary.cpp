@@ -376,19 +376,45 @@ std::string Bestiary::getDescription(const Player* player, const MonsterType* mT
 		if(loot.empty())
 			ss << "  none\n";
 
-		bool chances = BESTIARY_KNOWS(BESTIARY_REVEAL_FULL);
-		for(BestiaryLoot::const_iterator it = loot.begin(); it != loot.end(); ++it)
+		std::string footer;
+		if(god)
+			footer = "\nGod: every value is shown, regardless of your kills.";
+		else if(level < maxLevel)
 		{
-			ss << "  " << it->first;
-			if(chances)
-				ss << " (" << std::fixed << std::setprecision(2) << (it->second * 100. / MAX_LOOTCHANCE) << "%)" << std::setprecision(6);
-
-			ss << "\n";
+			std::stringstream next;
+			next << "\nNext level in " << (levels[level] - kills) << " kill(s).";
+			footer = next.str();
 		}
-	}
-	else
-		ss << "\nElemental properties and loot: ???\n";
+		else
+			footer = "\nYou know everything about this creature.";
 
+		// the client box accepts at most 1018 characters (see ProtocolGame::sendFYIBox): cut the loot list to fit
+		const size_t limit = 1018 - footer.length() - 24; // 24 = room for the "... and N more" line
+		bool chances = BESTIARY_KNOWS(BESTIARY_REVEAL_FULL);
+		size_t shown = 0;
+		for(BestiaryLoot::const_iterator it = loot.begin(); it != loot.end(); ++it, ++shown)
+		{
+			std::stringstream line;
+			line << "  " << it->first;
+			if(chances)
+				line << " (" << std::fixed << std::setprecision(2) << (it->second * 100. / MAX_LOOTCHANCE) << "%)";
+
+			line << "\n";
+			if((size_t)ss.tellp() + line.str().length() > limit)
+			{
+				ss << "  ... and " << (loot.size() - shown) << " more\n";
+				break;
+			}
+
+			ss << line.str();
+		}
+
+		ss << footer;
+		#undef BESTIARY_KNOWS
+		return ss.str();
+	}
+
+	ss << "\nElemental properties and loot: ???\n";
 	if(god)
 		ss << "\nGod: every value is shown, regardless of your kills.";
 	else if(level < maxLevel)
