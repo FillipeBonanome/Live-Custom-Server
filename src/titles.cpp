@@ -64,6 +64,7 @@ static const TitleBuffName buffNames[] =
 	{"criticalchance", "critical chance", CONDITIONPARAM_BONUS_CRITICALCHANCE, true},
 	{"criticaldamage", "critical damage", CONDITIONPARAM_BONUS_CRITICALDAMAGE, true},
 	{"cooldownreduction", "cooldown reduction", CONDITIONPARAM_BONUS_COOLDOWNREDUCTION, true},
+	{"basedamage", "base damage", CONDITIONPARAM_BONUS_BASE_DAMAGE, true},
 	{"ampphysical", "physical damage", CONDITIONPARAM_ELEMAMP_PHYSICAL, true},
 	{"ampenergy", "energy damage", CONDITIONPARAM_ELEMAMP_ENERGY, true},
 	{"ampearth", "earth damage", CONDITIONPARAM_ELEMAMP_EARTH, true},

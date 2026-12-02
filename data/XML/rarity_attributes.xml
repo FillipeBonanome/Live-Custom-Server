@@ -4,7 +4,7 @@
 	Final value = round(base * multiplier of the rarity), minimum 1.
 	name: attribute (same names used in items.xml):
 		bonusarmor, bonusarmorpercent, bonusdefense, bonusdefensepercent, cooldownreduction, lifeleech, manaleech,
-		bonusexperience, bonusloot, dodge, criticalchance, criticaldamage, blockcount, criticalhealing,
+		bonusexperience, bonusloot, dodge, criticalchance, criticaldamage, blockcount, criticalhealing, basedamage,
 		elementalpenetration[element], onhitelemental[element] (physical, energy, earth, fire, ice, holy, death, drown),
 		skillfist, skillclub, skillsword, skillaxe, skilldist, skillshield, skillfish,
 		maxhealthpoints, maxmanapoints, magiclevelpoints, speed,

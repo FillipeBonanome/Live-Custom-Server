@@ -6,7 +6,7 @@ Adiciona atributos extras a itens, condições (buffs) e ao jogador. Eles são l
 | Grupo | Atributos |
 |---|---|
 | Defesa | `bonusarmor`, `bonusarmorpercent`, `bonusdefense`, `bonusdefensepercent`, `blockcount`, `dodge`, `soulamount` |
-| Ofensivos | `criticalchance`, `criticaldamage`, `criticalhealing`, `elementalamplification<elemento>` (ou `all`), `elementalpenetration<elemento>`, `onhitelemental<elemento>` |
+| Ofensivos | `criticalchance`, `criticaldamage`, `criticalhealing`, `basedamage` (+X% no dano dos ataques básicos melee/distance/fist; focado em bows/crossbows), `elementalamplification<elemento>` (ou `all`), `elementalpenetration<elemento>`, `onhitelemental<elemento>` |
 | Recursos | `lifeleech`, `manaleech`, `maxhealthpoints`, `maxmanapoints`, `magiclevelpoints`, `speed` |
 | Economia | `bonusexperience`, `bonusloot`, `cooldownreduction` |
 | Skills | `skillfist`, `skillclub`, `skillsword`, `skillaxe`, `skilldist`, `skillshield`, `skillfish` |

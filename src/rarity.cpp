@@ -74,6 +74,7 @@ static const RarityAttribute attributeTable[] =
 	{"criticaldamage", "critical damage", RATTR_BONUS, BONUS_CRITICAL_DAMAGE},
 	{"blockcount", "block count", RATTR_BONUS, BONUS_BLOCK_COUNT},
 	{"criticalhealing", "critical healing", RATTR_BONUS, BONUS_CRITICAL_HEALING},
+	{"basedamage", "base damage", RATTR_BONUS, BONUS_BASE_DAMAGE},
 	{"elementalpenetrationphysical", "physical penetration", RATTR_BONUS, BONUS_PENETRATION_PHYSICAL},
 	{"elementalpenetrationenergy", "energy penetration", RATTR_BONUS, BONUS_PENETRATION_ENERGY},
 	{"elementalpenetrationearth", "earth penetration", RATTR_BONUS, BONUS_PENETRATION_EARTH},

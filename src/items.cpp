@@ -1359,7 +1359,12 @@ void Items::parseItemNode(xmlNodePtr itemNode, uint32_t id)
 				if(readXMLInteger(itemAttributesNode, "value", intValue))
 					it.abilities.bonus[BONUS_BLOCK_COUNT] += intValue;
 			}
-			else if(tmpStrValue == "criticalhealing")
+			else if(tmpStrValue == "basedamage")
+				{
+					if(readXMLInteger(itemAttributesNode, "value", intValue))
+						it.abilities.bonus[BONUS_BASE_DAMAGE] += intValue;
+				}
+				else if(tmpStrValue == "criticalhealing")
 			{
 				if(readXMLInteger(itemAttributesNode, "value", intValue))
 					it.abilities.bonus[BONUS_CRITICAL_HEALING] += intValue;

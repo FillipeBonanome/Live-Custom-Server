@@ -926,6 +926,8 @@ bool Weapon::useFist(Player* player, Creature* target)
 
 	maxDamage = std::floor(maxDamage);
 	int32_t damage = -random_range(0, (int32_t)maxDamage, DISTRO_NORMAL);
+	if(player->getVarBonus(BONUS_BASE_DAMAGE) > 0)
+		damage = (int32_t)(((int64_t)damage * (100 + player->getVarBonus(BONUS_BASE_DAMAGE))) / 100);
 
 	CombatParams fist;
 	fist.blockedByArmor = true;
@@ -966,6 +968,11 @@ bool Weapon::internalUseWeapon(Player* player, Item* item, Creature* target, int
 //one hit of the basic attack with all the effects of the attributes of the items
 void Weapon::doHit(Player* player, Item* item, Creature* target, int32_t damage) const
 {
+	//base damage bonus (+X%) of the items/conditions
+	int32_t baseDamage = player->getVarBonus(BONUS_BASE_DAMAGE);
+	if(baseDamage > 0)
+		damage = (int32_t)(((int64_t)damage * (100 + baseDamage)) / 100);
+
 	//armorPierce is read by Creature::blockHit while the damage is made
 	player->setAttackArmorPierce(std::min((int32_t)100, getAttackAttr(player, item, &ItemType::armorPierce, true)));
 

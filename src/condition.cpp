@@ -620,7 +620,7 @@ void ConditionAttributes::endCondition(Creature* creature, ConditionEnd_t)
 bool ConditionAttributes::setParam(ConditionParam_t param, int32_t value)
 {
 	bool ret = ConditionGeneric::setParam(param, value);
-	if(param >= CONDITIONPARAM_BONUS_BLOCKCOUNT && param <= CONDITIONPARAM_BONUS_ABSORB_DROWN)
+	if(param >= CONDITIONPARAM_BONUS_BLOCKCOUNT && param <= CONDITIONPARAM_BONUS_BASE_DAMAGE)
 	{
 		//same order as Bonus_t
 		bonus[BONUS_BLOCK_COUNT + (param - CONDITIONPARAM_BONUS_BLOCKCOUNT)] = value;

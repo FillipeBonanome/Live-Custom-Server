@@ -11535,6 +11535,7 @@ int32_t LuaInterface::luaGetItemInfo(lua_State* L)
 	setField(L, "criticalDamage", item->abilities.bonus[BONUS_CRITICAL_DAMAGE]);
 	setField(L, "blockCount", item->abilities.bonus[BONUS_BLOCK_COUNT]);
 	setField(L, "criticalHealing", item->abilities.bonus[BONUS_CRITICAL_HEALING]);
+	setField(L, "baseDamage", item->abilities.bonus[BONUS_BASE_DAMAGE]);
 	setField(L, "penetrationPhysical", item->abilities.bonus[BONUS_PENETRATION_PHYSICAL]);
 	setField(L, "penetrationEnergy", item->abilities.bonus[BONUS_PENETRATION_ENERGY]);
 	setField(L, "penetrationEarth", item->abilities.bonus[BONUS_PENETRATION_EARTH]);
