@@ -23,6 +23,7 @@
 #include "game.h"
 #include "configmanager.h"
 #include "tools.h"
+#include "uniques.h"
 
 extern Game g_game;
 extern ConfigManager g_config;
@@ -74,6 +75,97 @@ static int32_t getEnchant(Player* player, Item* item)
 		return 0;
 
 	return std::max(0, std::min(4, atoi(value.c_str())));
+}
+
+//The power of the basic attack with ammunition comes only from the launcher (bow, crossbow): the ammunition has no attack, it only brings effects
+//and damage conversion (items.xml convertfire, convertice, convertearth, convertenergy...: percent of the damage that becomes that element,
+//ignoring the armor of the target). Valid for every vocation.
+
+struct Conversion
+{
+	Conversion() {memset(percent, 0, sizeof(percent));}
+	bool any() const
+	{
+		for(int32_t i = ELEMAMP_FIRST + 1; i <= ELEMAMP_LAST; ++i)
+		{
+			if(percent[i] > 0)
+				return true;
+		}
+
+		return false;
+	}
+
+	int32_t percent[ELEMAMP_LAST + 1];
+};
+
+//conversion of the ammunition (plus the one of the launcher)
+static Conversion getConversion(Player* player, Item* item)
+{
+	Conversion conversion;
+	if(item->getWeaponType() != WEAPON_AMMO)
+		return conversion;
+
+	const ItemType* types[2] = {&Item::items[item->getID()], NULL};
+	if(Item* bow = player->getWeapon(true))
+		types[1] = &Item::items[bow->getID()];
+
+	int32_t total = 0;
+	for(int32_t i = ELEMAMP_FIRST + 1; i <= ELEMAMP_LAST; ++i)
+	{
+		int32_t value = types[0]->conversion[i] + (types[1] ? types[1]->conversion[i] : 0);
+		value = std::min(value, 100 - total);
+		conversion.percent[i] = std::max((int32_t)0, value);
+		total += conversion.percent[i];
+	}
+
+	return conversion;
+}
+
+//the damage (negative) of a hit of the basic attack: with a conversion, the part that becomes an element is dealt as that element (no armor,
+//only the resistance of the element) and the rest keeps the combat type of the weapon. The distance effect is shown once.
+static void dealDamage(Player* player, Creature* target, int32_t damage, const CombatParams& params, const Conversion& conversion)
+{
+	if(damage >= 0 || !conversion.any())
+	{
+		Combat::doCombatHealth(player, target, damage, damage, params);
+		return;
+	}
+
+	static const CombatType_t types[] = {COMBAT_PHYSICALDAMAGE, COMBAT_ENERGYDAMAGE, COMBAT_EARTHDAMAGE,
+		COMBAT_FIREDAMAGE, COMBAT_ICEDAMAGE, COMBAT_HOLYDAMAGE, COMBAT_DEATHDAMAGE, COMBAT_DROWNDAMAGE};
+
+	int32_t parts[ELEMAMP_LAST + 1], rest = damage;
+	for(int32_t i = ELEMAMP_FIRST + 1; i <= ELEMAMP_LAST; ++i)
+	{
+		parts[i] = (int32_t)(((int64_t)damage * conversion.percent[i]) / 100);
+		rest -= parts[i];
+	}
+
+	bool effect = true;
+	if(rest < 0)
+	{
+		Combat::doCombatHealth(player, target, rest, rest, params);
+		effect = false;
+	}
+
+	for(int32_t i = ELEMAMP_FIRST + 1; i <= ELEMAMP_LAST; ++i)
+	{
+		if(parts[i] >= 0)
+			continue;
+
+		if(target->isRemoved() || target->getHealth() <= 0)
+			return;
+
+		CombatParams element = params;
+		element.combatType = types[i];
+		element.blockedByArmor = false;
+		element.blockedByShield = false;
+		if(!effect)
+			element.effects.distance = SHOOT_EFFECT_NONE;
+
+		effect = false;
+		Combat::doCombatHealth(player, target, parts[i], parts[i], element);
+	}
 }
 
 //"area" attribute of the items (items.xml): the basic attack also hits the creatures around the target.
@@ -142,6 +234,7 @@ static void doSplash(Player* player, Item* item, const Position& center, Creatur
 
 	std::vector<MagicEffect_t> effects = player->getEffectTypes(item);
 
+	Conversion conversion = getConversion(player, item);
 	std::vector<uint32_t> ids;
 	for(std::list<Tile*>::iterator it = tiles.begin(); it != tiles.end(); ++it)
 	{
@@ -170,7 +263,7 @@ static void doSplash(Player* player, Item* item, const Position& center, Creatur
 		if(target && !target->isRemoved() && target->getHealth() > 0)
 		{
 			player->setLastDamageDealt(0);
-			Combat::doCombatHealth(player, target, damage, damage, splash);
+			dealDamage(player, target, damage, splash, conversion);
 			applyOnHitElemental(player, target, player->getLastDamageDealt(), splash.origin);
 		}
 	}
@@ -203,7 +296,7 @@ static const int32_t CHAIN_RANGE = 4;
 static const int32_t CHAIN_DELAY = 150;
 
 //one jump of the chain: finds the nearest valid creature around the last one hit, hits it and schedules the next jump
-static void doChainJump(uint32_t playerId, Position last, std::set<uint32_t> hit, int32_t bounceDamage, int32_t bouncesLeft, CombatParams params)
+static void doChainJump(uint32_t playerId, Position last, std::set<uint32_t> hit, int32_t bounceDamage, int32_t bouncesLeft, CombatParams params, Conversion conversion)
 {
 	Player* player = g_game.getPlayerByID(playerId);
 	if(!player || player->isRemoved() || bouncesLeft <= 0)
@@ -245,12 +338,12 @@ static void doChainJump(uint32_t playerId, Position last, std::set<uint32_t> hit
 	bounce.effects.distance = SHOOT_EFFECT_NONE;
 
 	player->setLastDamageDealt(0);
-	Combat::doCombatHealth(player, best, bounceDamage, bounceDamage, bounce);
+	dealDamage(player, best, bounceDamage, bounce, conversion);
 	applyOnHitElemental(player, best, player->getLastDamageDealt(), bounce.origin);
 
 	if(bouncesLeft > 1)
 		Scheduler::getInstance().addEvent(createSchedulerTask(CHAIN_DELAY,
-			boost::bind(&doChainJump, playerId, target, hit, bounceDamage, bouncesLeft - 1, params)));
+			boost::bind(&doChainJump, playerId, target, hit, bounceDamage, bouncesLeft - 1, params, conversion)));
 }
 
 static void doChainLightning(Player* player, Item* item, Creature* first, int32_t damage, const CombatParams& params)
@@ -282,7 +375,7 @@ static void doChainLightning(Player* player, Item* item, Creature* first, int32_
 	std::set<uint32_t> hit;
 	hit.insert(first->getID());
 	Scheduler::getInstance().addEvent(createSchedulerTask(CHAIN_DELAY,
-		boost::bind(&doChainJump, player->getID(), first->getPosition(), hit, bounceDamage, bounces, params)));
+		boost::bind(&doChainJump, player->getID(), first->getPosition(), hit, bounceDamage, bounces, params, getConversion(player, item))));
 }
 
 //paralyze attribute (items.xml): after a hit of the basic attack there is a chance of slowing the target
@@ -503,6 +596,7 @@ static void doPierce(Player* player, Item* item, Creature* first, int32_t damage
 		}
 	}
 
+	Conversion conversion = getConversion(player, item);
 	Position last = to;
 	for(std::vector<std::pair<uint32_t, Position> >::iterator it = found.begin(); it != found.end(); ++it)
 	{
@@ -517,7 +611,7 @@ static void doPierce(Player* player, Item* item, Creature* first, int32_t damage
 		hit.effects.distance = SHOOT_EFFECT_NONE;
 
 		player->setLastDamageDealt(0);
-		Combat::doCombatHealth(player, creature, pierceDamage, pierceDamage, hit);
+		dealDamage(player, creature, pierceDamage, hit, conversion);
 		applyOnHitElemental(player, creature, player->getLastDamageDealt(), hit.origin);
 	}
 }
@@ -977,7 +1071,7 @@ void Weapon::doHit(Player* player, Item* item, Creature* target, int32_t damage)
 	player->setAttackArmorPierce(std::min((int32_t)100, getAttackAttr(player, item, &ItemType::armorPierce, true)));
 
 	player->setLastDamageDealt(0);
-	Combat::doCombatHealth(player, target, damage, damage, params);
+	dealDamage(player, target, damage, params, getConversion(player, item));
 	int32_t dealt = player->getLastDamageDealt();
 	applyOnHitElemental(player, target, dealt, params.origin);
 	doSplash(player, item, target->getPosition(), target, damage, params);
@@ -1515,8 +1609,14 @@ int32_t WeaponDistance::getWeaponDamage(const Player* player, const Creature* ta
 	int32_t attackValue = ammoAttackValue;
 	if(item->getWeaponType() == WEAPON_AMMO)
 	{
+		//the ammunition has no attack: the power comes from the launcher (one that is not unique adds its bowattack of items.xml)
+		attackValue = 0;
 		if(Item* bow = const_cast<Player*>(player)->getWeapon(true))
-			attackValue += bow->getAttack() + bow->getExtraAttack();
+		{
+			attackValue = bow->getAttack() + bow->getExtraAttack();
+			if(Uniques::getName(bow).empty())
+				attackValue += Item::items[bow->getID()].bowAttack;
+		}
 	}
 
 	int32_t attackSkill = player->getSkill(SKILL_DIST, SKILL_LEVEL);

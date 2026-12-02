@@ -289,22 +289,8 @@ std::string Uniques::getDescription(const Item* item) const
 	if(getName(item).empty())
 		return "";
 
-	std::string result = "\nunique item";
-	if(uint32_t level = getLevel(item))
-	{
-		std::stringstream ss;
-		ss << "\nrequired level: " << level;
-		result += ss.str();
-	}
-
-	if(const std::string* data = item->getStringAttribute(UNIQUE_BONUS_ATTR))
-	{
-		std::string bonuses = Rarity::formatBonuses(*data);
-		if(!bonuses.empty())
-			result += "\nunique bonus: " + bonuses;
-	}
-
-	return result;
+	//the bonuses are not listed here: they are recalculated into the attributes of the item (Item::getDescription)
+	return "\nunique item";
 }
 
 std::string Uniques::getEquipBonuses(const Item* item)

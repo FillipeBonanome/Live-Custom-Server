@@ -11494,6 +11494,7 @@ int32_t LuaInterface::luaGetItemInfo(lua_State* L)
 	setField(L, "charges", item->charges);
 	setField(L, "decayTime", item->decayTime);
 	setField(L, "attackSpeed", item->attackSpeed);
+	setField(L, "bowAttack", item->bowAttack);
 	setField(L, "wieldInfo", item->wieldInfo);
 	setField(L, "minRequiredLevel", item->minReqLevel);
 	setField(L, "minRequiredMagicLevel", item->minReqMagicLevel);

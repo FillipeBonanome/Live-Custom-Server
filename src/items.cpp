@@ -98,6 +98,8 @@ ItemType::ItemType()
 	charges	= 0;
 	hitChance = maxHitChance = breakChance = -1;
 	area = chainDamage = chainChance = chainBounces = 0;
+	bowAttack = 0;
+	memset(conversion, 0, sizeof(conversion));
 	paralyzeAmount = paralyzeChance = paralyzeDuration = 0;
 	rootChance = rootDuration = 0;
 	armorPierce = ammoSave = pierceDamage = pierceChance = pierceTargets = stunChance = stunDuration = 0;
@@ -1038,6 +1040,31 @@ void Items::parseItemNode(xmlNodePtr itemNode, uint32_t id)
 					else
 						std::clog << "[Warning - Items::loadFromXml] root needs \"chance,duration\" (item " << id << ")" << std::endl;
 				}
+			}
+			else if(tmpStrValue == "bowattack")
+			{
+				if(readXMLInteger(itemAttributesNode, "value", intValue))
+					it.bowAttack = std::max(0, intValue);
+			}
+			else if(tmpStrValue.size() > 7 && tmpStrValue.substr(0, 7) == "convert")
+			{
+				//convert<element>: percent of the damage of the basic attack that becomes that element (ignores the armor)
+				static const char* elements[] = {"physical", "energy", "earth", "fire", "ice", "holy", "death", "drown"};
+				bool found = false;
+				for(int32_t i = ELEMAMP_FIRST + 1; i <= ELEMAMP_LAST; ++i)
+				{
+					if(tmpStrValue.substr(7) != elements[i])
+						continue;
+
+					found = true;
+					if(readXMLInteger(itemAttributesNode, "value", intValue))
+						it.conversion[i] = std::max(0, std::min(100, intValue));
+
+					break;
+				}
+
+				if(!found)
+					std::clog << "[Warning - Items::loadFromXml] Unknown key value " << strValue << std::endl;
 			}
 			else if(tmpStrValue == "armorpierce")
 			{

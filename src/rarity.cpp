@@ -780,6 +780,39 @@ std::string Rarity::getEquipBonuses(const Item* item)
 	return result;
 }
 
+void Rarity::addToAbilities(const std::string& data, Abilities& abilities)
+{
+	if(data.empty())
+		return;
+
+	std::vector<std::pair<std::string, int32_t> > bonuses;
+	parseBonuses(data, bonuses);
+	for(std::vector<std::pair<std::string, int32_t> >::const_iterator it = bonuses.begin(); it != bonuses.end(); ++it)
+	{
+		const RarityAttribute* info = getAttribute(it->first);
+		if(!info)
+			continue;
+
+		switch(info->kind)
+		{
+			case RATTR_BONUS:
+				abilities.bonus[info->index] += it->second;
+				break;
+			case RATTR_SKILL:
+				abilities.skills[info->index] += it->second;
+				break;
+			case RATTR_STAT:
+				abilities.stats[info->index] += it->second;
+				break;
+			case RATTR_SPEED:
+				abilities.speed += it->second;
+				break;
+			default:
+				break;
+		}
+	}
+}
+
 void Rarity::applyEquipBonuses(Player* player, const std::string& data, bool add)
 {
 	if(!player || data.empty())

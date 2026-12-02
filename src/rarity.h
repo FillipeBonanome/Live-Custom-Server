@@ -21,6 +21,7 @@
 #include "const.h"
 
 struct RarityAttribute;
+struct Abilities;
 class Item;
 class Player;
 class Container;
@@ -70,6 +71,9 @@ class Rarity
 
 		//rolled attributes that act on the player while the item is equipped (the "raritybonus" without attack/defense/armor)
 		static std::string getEquipBonuses(const Item* item);
+
+		//adds the bonuses ("key:value,key:value", like getEquipBonuses) to the abilities of an item, so the description shows the recalculated total
+		static void addToAbilities(const std::string& data, Abilities& abilities);
 
 		//true if the key is an attribute that acts on the player while equipped (everything but attack/defense/armor)
 		static bool isEquipAttribute(const std::string& key);

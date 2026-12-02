@@ -786,6 +786,11 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 	if(item)
 		subType = item->getSubType();
 
+	//abilities shown in the description: the ones of the item plus the bonuses of an unique, which are recalculated into them
+	Abilities abilities = it.abilities;
+	if(item)
+		Rarity::addToAbilities(Uniques::getEquipBonuses(item), abilities);
+
 	bool dot = true;
 	if(it.isRune() && !g_enchants->isEnchantItem(it.id))
 	{
@@ -1001,7 +1006,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 
 		for(uint16_t i = SKILL_FIRST; i <= SKILL_LAST; i++)
 		{
-			if(!it.abilities.skills[i])
+			if(!abilities.skills[i])
 				continue;
 
 			if(begin)
@@ -1012,10 +1017,10 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 			else
 				s << ", ";
 
-			s << getSkillName(i) << " " << std::showpos << (int32_t)it.abilities.skills[i] << std::noshowpos;
+			s << getSkillName(i) << " " << std::showpos << (int32_t)abilities.skills[i] << std::noshowpos;
 		}
 
-		if(it.abilities.stats[STAT_MAGICLEVEL])
+		if(abilities.stats[STAT_MAGICLEVEL])
 		{
 			if(begin)
 			{
@@ -1025,7 +1030,23 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 			else
 				s << ", ";
 
-			s << "magic level " << std::showpos << (int32_t)it.abilities.stats[STAT_MAGICLEVEL] << std::noshowpos;
+			s << "magic level " << std::showpos << (int32_t)abilities.stats[STAT_MAGICLEVEL] << std::noshowpos;
+		}
+
+		for(int32_t stat = STAT_MAXHEALTH; stat <= STAT_MAXMANA; ++stat)
+		{
+			if(!abilities.stats[stat])
+				continue;
+
+			if(begin)
+			{
+				begin = false;
+				s << " (";
+			}
+			else
+				s << ", ";
+
+			s << (stat == STAT_MAXHEALTH ? "max health " : "max mana ") << std::showpos << abilities.stats[stat] << std::noshowpos;
 		}
 
 		// TODO: we should find some better way of completing this
@@ -1192,7 +1213,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 
 		for(int32_t i = BONUS_FIRST; i <= BONUS_LAST; ++i)
 		{
-			if(!it.abilities.bonus[i])
+			if(!abilities.bonus[i])
 				continue;
 
 			if(begin)
@@ -1204,12 +1225,12 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 				s << ", ";
 
 			static const char* bonusNames[] = {"armor", "armor", "defense", "defense", "soul", "cooldown reduction", "life leech", "mana leech", "experience", "loot", "dodge", "critical chance", "critical damage", "block count", "critical healing", "physical penetration", "energy penetration", "earth penetration", "fire penetration", "ice penetration", "holy penetration", "death penetration", "drown penetration", "physical on hit", "energy on hit", "earth on hit", "fire on hit", "ice on hit", "holy on hit", "death on hit", "drown on hit", "physical resistance", "energy resistance", "earth resistance", "fire resistance", "ice resistance", "holy resistance", "death resistance", "drown resistance", "base damage"};
-			s << bonusNames[i] << " " << std::showpos << it.abilities.bonus[i] << std::noshowpos;
+			s << bonusNames[i] << " " << std::showpos << abilities.bonus[i] << std::noshowpos;
 			if(i == BONUS_ARMOR_PERCENT || i == BONUS_DEFENSE_PERCENT || (i >= BONUS_COOLDOWN_REDUCTION && i != BONUS_BLOCK_COUNT))
 				s << "%";
 		}
 
-		if(it.abilities.speed)
+		if(abilities.speed)
 		{
 			if(begin)
 			{
@@ -1219,7 +1240,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 			else
 				s << ", ";
 
-			s << "speed " << std::showpos << (int32_t)(it.abilities.speed / 2) << std::noshowpos;
+			s << "speed " << std::showpos << (int32_t)(abilities.speed / 2) << std::noshowpos;
 		}
 
 		if(it.abilities.invisible)
@@ -1290,7 +1311,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 		if(!begin)
 			s << ")";
 	}
-	else if(it.armor || (item && item->getArmor()) || it.showAttributes)
+	else if(it.armor || (item && item->getArmor()) || it.showAttributes || (item && !Uniques::getEquipBonuses(item).empty()))
 	{
 		int32_t tmp = it.armor;
 		if(item)
@@ -1305,7 +1326,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 
 		for(uint16_t i = SKILL_FIRST; i <= SKILL_LAST; i++)
 		{
-			if(!it.abilities.skills[i])
+			if(!abilities.skills[i])
 				continue;
 
 			if(begin)
@@ -1316,10 +1337,10 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 			else
 				s << ", ";
 
-			s << getSkillName(i) << " " << std::showpos << (int32_t)it.abilities.skills[i] << std::noshowpos;
+			s << getSkillName(i) << " " << std::showpos << (int32_t)abilities.skills[i] << std::noshowpos;
 		}
 
-		if(it.abilities.stats[STAT_MAGICLEVEL])
+		if(abilities.stats[STAT_MAGICLEVEL])
 		{
 			if(begin)
 			{
@@ -1329,7 +1350,23 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 			else
 				s << ", ";
 
-			s << "magic level " << std::showpos << (int32_t)it.abilities.stats[STAT_MAGICLEVEL] << std::noshowpos;
+			s << "magic level " << std::showpos << (int32_t)abilities.stats[STAT_MAGICLEVEL] << std::noshowpos;
+		}
+
+		for(int32_t stat = STAT_MAXHEALTH; stat <= STAT_MAXMANA; ++stat)
+		{
+			if(!abilities.stats[stat])
+				continue;
+
+			if(begin)
+			{
+				begin = false;
+				s << " (";
+			}
+			else
+				s << ", ";
+
+			s << (stat == STAT_MAXHEALTH ? "max health " : "max mana ") << std::showpos << abilities.stats[stat] << std::noshowpos;
 		}
 
 		// TODO: we should find some better way of completing this
@@ -1496,7 +1533,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 
 		for(int32_t i = BONUS_FIRST; i <= BONUS_LAST; ++i)
 		{
-			if(!it.abilities.bonus[i])
+			if(!abilities.bonus[i])
 				continue;
 
 			if(begin)
@@ -1508,12 +1545,12 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 				s << ", ";
 
 			static const char* bonusNames[] = {"armor", "armor", "defense", "defense", "soul", "cooldown reduction", "life leech", "mana leech", "experience", "loot", "dodge", "critical chance", "critical damage", "block count", "critical healing", "physical penetration", "energy penetration", "earth penetration", "fire penetration", "ice penetration", "holy penetration", "death penetration", "drown penetration", "physical on hit", "energy on hit", "earth on hit", "fire on hit", "ice on hit", "holy on hit", "death on hit", "drown on hit", "physical resistance", "energy resistance", "earth resistance", "fire resistance", "ice resistance", "holy resistance", "death resistance", "drown resistance", "base damage"};
-			s << bonusNames[i] << " " << std::showpos << it.abilities.bonus[i] << std::noshowpos;
+			s << bonusNames[i] << " " << std::showpos << abilities.bonus[i] << std::noshowpos;
 			if(i == BONUS_ARMOR_PERCENT || i == BONUS_DEFENSE_PERCENT || (i >= BONUS_COOLDOWN_REDUCTION && i != BONUS_BLOCK_COUNT))
 				s << "%";
 		}
 
-		if(it.abilities.speed)
+		if(abilities.speed)
 		{
 			if(begin)
 			{
@@ -1523,7 +1560,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 			else
 				s << ", ";
 
-			s << "speed " << std::showpos << (int32_t)(it.abilities.speed / 2) << std::noshowpos;
+			s << "speed " << std::showpos << (int32_t)(abilities.speed / 2) << std::noshowpos;
 		}
 
 		if(it.abilities.invisible)
@@ -1660,23 +1697,50 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance, const
 	if(dot)
 		s << ".";
 
-	if(it.wieldInfo)
+	//ammunition that turns part of the damage of the basic attack into an element (items.xml convertfire, convertice...)
+	{
+		static const char* conversionNames[] = {"physical", "energy", "earth", "fire", "ice", "holy", "death", "drown"};
+		std::stringstream conversion;
+		for(int32_t i = ELEMAMP_FIRST + 1; i <= ELEMAMP_LAST; ++i)
+		{
+			if(!it.conversion[i])
+				continue;
+
+			if(conversion.tellp() > 0)
+				conversion << ", ";
+
+			conversion << it.conversion[i] << "% " << conversionNames[i];
+		}
+
+		if(conversion.tellp() > 0)
+			s << std::endl << "It converts the damage of the attack into " << conversion.str() << " damage (ignores armor).";
+	}
+
+	//an unique can have its own required level (uniques.xml): it replaces the level of the item (when it is higher) or adds the message
+	uint32_t wieldInfo = it.wieldInfo, wieldLevel = it.minReqLevel;
+	if(uint32_t uniqueLevel = Uniques::getLevel(item))
+	{
+		wieldInfo |= WIELDINFO_LEVEL;
+		wieldLevel = std::max(wieldLevel, uniqueLevel);
+	}
+
+	if(wieldInfo)
 	{
 		s << std::endl << "It can only be wielded properly by ";
-		if(it.wieldInfo & WIELDINFO_PREMIUM)
+		if(wieldInfo & WIELDINFO_PREMIUM)
 			s << "premium ";
 
-		if(it.wieldInfo & WIELDINFO_VOCREQ)
+		if(wieldInfo & WIELDINFO_VOCREQ)
 			s << it.vocationString;
 		else
 			s << "players";
 
-		if(it.wieldInfo & WIELDINFO_LEVEL)
-			s << " of level " << (int32_t)it.minReqLevel << " or higher";
+		if(wieldInfo & WIELDINFO_LEVEL)
+			s << " of level " << (int32_t)wieldLevel << " or higher";
 
-		if(it.wieldInfo & WIELDINFO_MAGLV)
+		if(wieldInfo & WIELDINFO_MAGLV)
 		{
-			if(it.wieldInfo & WIELDINFO_LEVEL)
+			if(wieldInfo & WIELDINFO_LEVEL)
 				s << " and";
 			else
 				s << " of";

@@ -177,6 +177,9 @@ class ItemType
 		uint16_t transformUseTo[2], transformToFree, transformEquipTo, transformDeEquipTo,
 			id, clientId, maxItems, slotPosition, wieldPosition, speed, maxTextLen, writeOnceItemId;
 
+		//bowAttack: attack a launcher (bow, crossbow) that is not unique adds to its own attack, because the ammunition has no attack (items.xml, key bowattack)
+		//conversion: percent of the damage of the basic attack that the ammunition turns into each element (keys convertfire, convertice...)
+		int32_t bowAttack, conversion[ELEMAMP_LAST + 1];
 		int32_t attack, extraAttack, defense, extraDefense, armor, breakChance, hitChance, maxHitChance, area, chainDamage, chainChance, chainBounces,
 			paralyzeAmount, paralyzeChance, paralyzeDuration, runeLevel, runeMagLevel, lightLevel, lightColor, decayTo, rotateTo, alwaysOnTopOrder;
 		uint32_t shootRange, charges, decayTime, attackSpeed, wieldInfo, minReqLevel, minReqMagicLevel,

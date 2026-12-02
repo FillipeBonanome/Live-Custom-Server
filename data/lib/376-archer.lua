@@ -120,6 +120,54 @@ Archer.buffs = {
 	}
 }
 
+-- Elemental Resonance ---------------------------------------------------------------------------------------------------------
+-- The pieces of the same element work together: the ENCHANTMENT, the elemental BOW (Warsinger = fire, Yol's = poison, Elethriel's = ice,
+-- Composite Hornbow = energy, normal or unique) and the elemental ARROW (flaming, poison/earth, shiver, flash). The enchantment is the base: each
+-- of the other two that matches it adds one level of Resonance (1 = 2 of 3 pieces, 2 = 3 of 3), a permanent buff that gives base damage,
+-- elemental damage on hit and penetration to the basic attack and a multiplier to the damage of the spells (Archer.values).
+-- Archer.resonanceLevel(cid) returns the level (0 to 2) and the element; refreshed once a second by Archer.refresh.
+Archer.bowElements = {[8854] = "fire", [8856] = "poison", [8858] = "ice", [8855] = "energy"}
+Archer.arrowElements = {[7840] = "fire", [2545] = "poison", [7850] = "poison", [7839] = "ice", [7838] = "energy"}
+
+Archer.resonance = {
+	-- per level: base damage %, elemental damage on hit % (of the element), penetration % (of the element), spell damage multiplier
+	{base = 15, onhit = 0, pen = 0, spell = 1.10},
+	{base = 35, onhit = 10, pen = 10, spell = 1.25},
+	-- poison already has the strongest damage over time (poison arrow): base damage, on hit and spells count only this much of the bonus
+	scale = {fire = 1, ice = 1, energy = 1, poison = 0.5}
+}
+
+local resonancePenetration = {
+	fire = CONDITION_PARAM_PENETRATION_FIRE, poison = CONDITION_PARAM_PENETRATION_EARTH,
+	ice = CONDITION_PARAM_PENETRATION_ICE, energy = CONDITION_PARAM_PENETRATION_ENERGY
+}
+
+-- the buffs: resonance_<element>_<level>, subIds 8720 to 8727
+for _, key in ipairs(Archer.order) do
+	local element = Archer.elements[key]
+	local scale = Archer.resonance.scale[key]
+	for level = 1, 2 do
+		local data = Archer.resonance[level]
+		local params = {[CONDITION_PARAM_BASE_DAMAGE] = math.floor(data.base * scale)}
+		if(data.onhit > 0) then
+			params[element.onhit] = math.floor(data.onhit * scale)
+			params[resonancePenetration[key]] = data.pen
+		end
+
+		local text = "+" .. params[CONDITION_PARAM_BASE_DAMAGE] .. "% base damage"
+		if(data.onhit > 0) then
+			text = text .. ", +" .. params[element.onhit] .. "% " .. string.lower(element.name) .. " on hit, +" .. data.pen .. "% " .. string.lower(element.name) .. " penetration"
+		end
+
+		local spell = 1 + (data.spell - 1) * scale
+		text = text .. " and +" .. math.floor((spell - 1) * 100 + 0.5) .. "% spell damage."
+		Archer.buffs["resonance_" .. key .. "_" .. level] = {
+			name = "Resonance: " .. element.name .. " (" .. (level + 1) .. "/3)", category = "Resonance", subId = 8720 + (element.index - 1) * 2 + (level - 1),
+			duration = 0, description = "Enchantment, bow and arrow in tune. " .. text, params = params, silent = true
+		}
+	end
+end
+
 -- extra: more condition params to add on top of the ones of the buff (e.g. Elemental Surge adds +40% of the current element)
 function Archer.addBuff(cid, key, extra)
 	local def = Archer.buffs[key]
@@ -189,8 +237,89 @@ function Archer.toggle(cid, element)
 	return new
 end
 
+-- item id of the distance weapon in the hands (0 when there is none) and of the item in the ammo slot (0 when empty)
+local function bowId(cid)
+	for _, slot in ipairs({CONST_SLOT_LEFT, CONST_SLOT_RIGHT}) do
+		local item = getPlayerSlotItem(cid, slot)
+		if(item and item.uid ~= 0 and item.itemid ~= 0) then
+			local info = getItemInfo(item.itemid)
+			if(info and info.weaponType == WEAPON_DIST) then
+				return item.itemid
+			end
+		end
+	end
+
+	return 0
+end
+
+local function ammoId(cid)
+	local item = getPlayerSlotItem(cid, CONST_SLOT_AMMO)
+	return (item and item.uid ~= 0) and item.itemid or 0
+end
+
+-- Resonance level (0 to 2) and the element of the active enchantment; 0 without enchantment
+function Archer.resonanceLevel(cid)
+	local element = Archer.element(cid)
+	if(element == "physical") then
+		return 0, element
+	end
+
+	local level = 0
+	if(Archer.bowElements[bowId(cid)] == element) then
+		level = level + 1
+	end
+
+	if(Archer.arrowElements[ammoId(cid)] == element) then
+		level = level + 1
+	end
+
+	return level, element
+end
+
+-- multiplier of the damage of the spells given by the Resonance (1 when there is none)
+function Archer.resonanceMultiplier(cid)
+	local level, element = Archer.resonanceLevel(cid)
+	if(level <= 0) then
+		return 1
+	end
+
+	return 1 + (Archer.resonance[level].spell - 1) * Archer.resonance.scale[element]
+end
+
+-- keeps the Resonance buff in tune with the pieces that are equipped now (once a second, with the Enchant)
+function Archer.refreshResonance(cid)
+	local level, element = Archer.resonanceLevel(cid)
+	local buff = getCreatureBuffByCategory(cid, "Resonance")
+	local active = type(buff) == "table"
+
+	if(level <= 0) then
+		if(active) then
+			removeCreatureBuff(cid, "Resonance")
+			doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "Your equipment is no longer in tune with your enchantment: the Resonance faded.")
+		end
+
+		return
+	end
+
+	local def = Archer.buffs["resonance_" .. element .. "_" .. level]
+	-- the buff list is saved with the player but the condition is not: check both
+	if(active and buff.name == def.name and getCreatureCondition(cid, CONDITION_ATTRIBUTES, def.subId)) then
+		return
+	end
+
+	if(active) then
+		removeCreatureBuff(cid, "Resonance")
+	end
+
+	Archer.addBuff(cid, "resonance_" .. element .. "_" .. level)
+	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_BLUE)
+	doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, def.name .. ": " .. def.description)
+end
+
 -- keeps the Enchant buff of the current element in place (after login, death...). Called once a second by globalevents/archer.lua.
 function Archer.refresh(cid)
+	Archer.refreshResonance(cid)
+
 	local element = Archer.element(cid)
 	if(element == "physical") then
 		if(hasCreatureBuff(cid, "Enchant")) then
@@ -225,15 +354,23 @@ function Archer.bow(cid)
 	return nil
 end
 
+-- The arrows have no attack: the power comes only from the bow, like the basic attack (WeaponDistance::getWeaponDamage). A unique bow has its own
+-- attack (item attribute); the other ones also add their bowattack (items.xml).
 function Archer.power(cid)
-	local bow = Archer.bow(cid)
-	local attack = bow and ((bow.attack or 0) + (bow.extraAttack or 0)) or 0
+	local attack = 0
+	for _, slot in ipairs({CONST_SLOT_LEFT, CONST_SLOT_RIGHT}) do
+		local item = getPlayerSlotItem(cid, slot)
+		if(item and item.uid ~= 0 and item.itemid ~= 0) then
+			local info = getItemInfo(item.itemid)
+			if(info and info.weaponType == WEAPON_DIST) then
+				local custom = getItemAttribute(item.uid, "attack")
+				attack = (tonumber(custom) or info.attack or 0) + (info.extraAttack or 0)
+				if(not getItemUnique(item.uid)) then
+					attack = attack + (info.bowAttack or 0)
+				end
 
-	local ammo = getPlayerSlotItem(cid, CONST_SLOT_AMMO)
-	if(ammo and ammo.uid ~= 0 and ammo.itemid ~= 0) then
-		local info = getItemInfo(ammo.itemid)
-		if(info and info.weaponType == WEAPON_AMMO and info.ammoType == 2) then
-			attack = attack + (info.attack or 0)
+				break
+			end
 		end
 	end
 
@@ -244,6 +381,10 @@ end
 function Archer.values(cid, fmin, fmax, raw)
 	local power, base = Archer.power(cid), getPlayerLevel(cid) / 5
 	local mult = (not raw and SpellBalance and SpellBalance.classDamage(cid)) or 1
+	if(not raw) then
+		mult = mult * Archer.resonanceMultiplier(cid)
+	end
+
 	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
 end
 

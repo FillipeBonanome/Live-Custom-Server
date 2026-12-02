@@ -712,10 +712,10 @@
 		<attribute name="bonusarmor" value="4"/>
 		<attribute name="maxhealthpoints" value="120"/>
 	</unique>
-	<!-- Elemental bows (levels 100-500): 5 versions each of Yol's Bow (earth), Elethriel's Elemental Bow (ice) and Warsinger Bow (fire).
+	<!-- Elemental bows (levels 100-500): 5 versions each of Yol's Bow (earth), Elethriel's Elemental Bow (ice), Warsinger Bow (fire) and Composite Hornbow (energy).
 		No natural drop: very rare, they only exist through scripts / the /unique command. -->
 	<!-- Yol's bow (earth / poison) -->
-	<unique name="Thornvenom Bow" id="8856" level="100" article="the" attack="12" hitchance="10" shootrange="7" description="Barbed wood that weeps poison. The thorns stay in whatever they hit.">
+	<unique name="Thornvenom Bow" id="8856" level="100" article="the" attack="34" hitchance="10" shootrange="7" description="Barbed wood that weeps poison. The thorns stay in whatever they hit.">
 		<attribute name="basedamage" value="30"/>
 		<attribute name="skilldist" value="6"/>
 		<attribute name="onhitelementalearth" value="10"/>
@@ -724,7 +724,7 @@
 		<attribute name="dodge" value="3"/>
 		<attribute name="maxhealthpoints" value="100"/>
 	</unique>
-	<unique name="Blightroot Warbow" id="8856" level="186" article="the" attack="16" hitchance="12" shootrange="8" description="A bow grown, not built, from a root that drinks poison. The arrows leave it already rotting.">
+	<unique name="Blightroot Warbow" id="8856" level="184" article="the" attack="46" hitchance="12" shootrange="8" description="A bow grown, not built, from a root that drinks poison. The arrows leave it already rotting.">
 		<attribute name="basedamage" value="49"/>
 		<attribute name="skilldist" value="8"/>
 		<attribute name="onhitelementalearth" value="14"/>
@@ -733,8 +733,8 @@
 		<attribute name="dodge" value="4"/>
 		<attribute name="criticalchance" value="4"/>
 	</unique>
-	<unique name="Plaguebloom Longbow" id="8856" level="271" article="the" attack="20" hitchance="12" shootrange="8" description="Flowers open along the limbs every time it is drawn. Nothing that smells them recovers.">
-		<attribute name="basedamage" value="69"/>
+	<unique name="Plaguebloom Longbow" id="8856" level="268" article="the" attack="58" hitchance="12" shootrange="8" description="Flowers open along the limbs every time it is drawn. Nothing that smells them recovers.">
+		<attribute name="basedamage" value="68"/>
 		<attribute name="skilldist" value="10"/>
 		<attribute name="onhitelementalearth" value="18"/>
 		<attribute name="elementalpenetrationearth" value="20"/>
@@ -742,8 +742,8 @@
 		<attribute name="maxhealthpoints" value="300"/>
 		<attribute name="criticaldamage" value="15"/>
 	</unique>
-	<unique name="Verdant Deathsting" id="8856" level="357" article="the" attack="25" hitchance="14" shootrange="9" description="The sting of a forest that decided to hunt. Its venom learns from every wound.">
-		<attribute name="basedamage" value="88"/>
+	<unique name="Verdant Deathsting" id="8856" level="353" article="the" attack="69" hitchance="14" shootrange="9" description="The sting of a forest that decided to hunt. Its venom learns from every wound.">
+		<attribute name="basedamage" value="87"/>
 		<attribute name="skilldist" value="12"/>
 		<attribute name="onhitelementalearth" value="22"/>
 		<attribute name="elementalpenetrationearth" value="25"/>
@@ -752,8 +752,8 @@
 		<attribute name="criticalchance" value="7"/>
 		<attribute name="maxhealthpoints" value="450"/>
 	</unique>
-	<unique name="Yol's Sovereign Venom" id="8856" level="443" article="the" attack="32" hitchance="16" shootrange="9" description="The bow Yol keeps for kings. A single scratch from its arrows is a verdict.">
-		<attribute name="basedamage" value="107"/>
+	<unique name="Yol's Sovereign Venom" id="8856" level="437" article="the" attack="81" hitchance="16" shootrange="9" description="The bow Yol keeps for kings. A single scratch from its arrows is a verdict.">
+		<attribute name="basedamage" value="106"/>
 		<attribute name="skilldist" value="15"/>
 		<attribute name="onhitelementalearth" value="28"/>
 		<attribute name="elementalpenetrationearth" value="30"/>
@@ -764,8 +764,8 @@
 		<attribute name="maxhealthpoints" value="650"/>
 	</unique>
 	<!-- Elethriel's bow (ice) -->
-	<unique name="Hoarfrost Elementbow" id="8858" level="129" article="the" attack="12" hitchance="10" shootrange="7" description="Frost clings to the string and to anything it touches.">
-		<attribute name="basedamage" value="36"/>
+	<unique name="Hoarfrost Elementbow" id="8858" level="121" article="the" attack="37" hitchance="10" shootrange="7" description="Frost clings to the string and to anything it touches.">
+		<attribute name="basedamage" value="35"/>
 		<attribute name="skilldist" value="6"/>
 		<attribute name="onhitelementalice" value="10"/>
 		<attribute name="elementalpenetrationice" value="12"/>
@@ -773,8 +773,8 @@
 		<attribute name="maxmanapoints" value="120"/>
 		<attribute name="dodge" value="2"/>
 	</unique>
-	<unique name="Glacierpierce Bow" id="8858" level="214" article="the" attack="16" hitchance="12" shootrange="8" description="Its arrows are shards of an old glacier. They do not melt in the wound.">
-		<attribute name="basedamage" value="56"/>
+	<unique name="Glacierpierce Bow" id="8858" level="205" article="the" attack="49" hitchance="12" shootrange="8" description="Its arrows are shards of an old glacier. They do not melt in the wound.">
+		<attribute name="basedamage" value="54"/>
 		<attribute name="skilldist" value="8"/>
 		<attribute name="onhitelementalice" value="14"/>
 		<attribute name="elementalpenetrationice" value="16"/>
@@ -782,8 +782,8 @@
 		<attribute name="criticalchance" value="4"/>
 		<attribute name="maxmanapoints" value="200"/>
 	</unique>
-	<unique name="Rimeheart Elementbow" id="8858" level="300" article="the" attack="20" hitchance="12" shootrange="8" description="The frost inside this bow never rests. It spreads through the string and hardens whatever the arrows touch.">
-		<attribute name="basedamage" value="75"/>
+	<unique name="Rimeheart Elementbow" id="8858" level="289" article="the" attack="61" hitchance="12" shootrange="8" description="The frost inside this bow never rests. It spreads through the string and hardens whatever the arrows touch.">
+		<attribute name="basedamage" value="73"/>
 		<attribute name="skilldist" value="10"/>
 		<attribute name="onhitelementalice" value="18"/>
 		<attribute name="elementalpenetrationice" value="20"/>
@@ -791,8 +791,8 @@
 		<attribute name="criticaldamage" value="15"/>
 		<attribute name="maxmanapoints" value="250"/>
 	</unique>
-	<unique name="Winterbane Arc" id="8858" level="386" article="the" attack="25" hitchance="14" shootrange="9" description="Drawing it feels like holding a winter in your hands. The target only feels it afterwards.">
-		<attribute name="basedamage" value="94"/>
+	<unique name="Winterbane Arc" id="8858" level="374" article="the" attack="72" hitchance="14" shootrange="9" description="Drawing it feels like holding a winter in your hands. The target only feels it afterwards.">
+		<attribute name="basedamage" value="92"/>
 		<attribute name="skilldist" value="12"/>
 		<attribute name="onhitelementalice" value="22"/>
 		<attribute name="elementalpenetrationice" value="25"/>
@@ -801,8 +801,8 @@
 		<attribute name="criticaldamage" value="30"/>
 		<attribute name="maxmanapoints" value="400"/>
 	</unique>
-	<unique name="Elethriel's Eternal Winter" id="8858" level="471" article="the" attack="32" hitchance="16" shootrange="9" description="The bow of an elven queen who froze her own kingdom to keep it. Its cold has not ended since.">
-		<attribute name="basedamage" value="114"/>
+	<unique name="Elethriel's Eternal Winter" id="8858" level="458" article="the" attack="84" hitchance="16" shootrange="9" description="The bow of an elven queen who froze her own kingdom to keep it. Its cold has not ended since.">
+		<attribute name="basedamage" value="111"/>
 		<attribute name="skilldist" value="15"/>
 		<attribute name="onhitelementalice" value="28"/>
 		<attribute name="elementalpenetrationice" value="30"/>
@@ -813,8 +813,8 @@
 		<attribute name="maxmanapoints" value="600"/>
 	</unique>
 	<!-- Warsinger bow (fire) -->
-	<unique name="Emberchant Bow" id="8854" level="157" article="the" attack="12" hitchance="10" shootrange="7" description="A war chant sung low, in embers. Every arrow leaves with a spark.">
-		<attribute name="basedamage" value="43"/>
+	<unique name="Emberchant Bow" id="8854" level="142" article="the" attack="40" hitchance="10" shootrange="7" description="A war chant sung low, in embers. Every arrow leaves with a spark.">
+		<attribute name="basedamage" value="39"/>
 		<attribute name="skilldist" value="6"/>
 		<attribute name="onhitelementalfire" value="10"/>
 		<attribute name="elementalpenetrationfire" value="12"/>
@@ -822,8 +822,8 @@
 		<attribute name="speed" value="10"/>
 		<attribute name="maxhealthpoints" value="100"/>
 	</unique>
-	<unique name="Cindersong Warbow" id="8854" level="243" article="the" attack="16" hitchance="12" shootrange="8" description="The song of a burnt city, still sung by the wood.">
-		<attribute name="basedamage" value="62"/>
+	<unique name="Cindersong Warbow" id="8854" level="226" article="the" attack="52" hitchance="12" shootrange="8" description="The song of a burnt city, still sung by the wood.">
+		<attribute name="basedamage" value="58"/>
 		<attribute name="skilldist" value="8"/>
 		<attribute name="onhitelementalfire" value="14"/>
 		<attribute name="elementalpenetrationfire" value="16"/>
@@ -831,8 +831,8 @@
 		<attribute name="criticaldamage" value="15"/>
 		<attribute name="speed" value="15"/>
 	</unique>
-	<unique name="Sunscorch Warbow" id="8854" level="329" article="the" attack="20" hitchance="12" shootrange="8" description="A war song sung by a dying sun. The arrows are lit before they leave the string.">
-		<attribute name="basedamage" value="81"/>
+	<unique name="Sunscorch Warbow" id="8854" level="311" article="the" attack="63" hitchance="12" shootrange="8" description="A war song sung by a dying sun. The arrows are lit before they leave the string.">
+		<attribute name="basedamage" value="77"/>
 		<attribute name="skilldist" value="10"/>
 		<attribute name="onhitelementalfire" value="18"/>
 		<attribute name="elementalpenetrationfire" value="20"/>
@@ -840,8 +840,8 @@
 		<attribute name="criticaldamage" value="25"/>
 		<attribute name="maxhealthpoints" value="300"/>
 	</unique>
-	<unique name="Pyreheart Warsinger" id="8854" level="414" article="the" attack="25" hitchance="14" shootrange="9" description="The heart of a pyre carved into a bow. Its arrows are still burning when they arrive.">
-		<attribute name="basedamage" value="101"/>
+	<unique name="Pyreheart Warsinger" id="8854" level="395" article="the" attack="75" hitchance="14" shootrange="9" description="The heart of a pyre carved into a bow. Its arrows are still burning when they arrive.">
+		<attribute name="basedamage" value="96"/>
 		<attribute name="skilldist" value="12"/>
 		<attribute name="onhitelementalfire" value="22"/>
 		<attribute name="elementalpenetrationfire" value="25"/>
@@ -850,8 +850,8 @@
 		<attribute name="speed" value="25"/>
 		<attribute name="lifeleech" value="3"/>
 	</unique>
-	<unique name="Warsinger's Final Verse" id="8854" level="500" article="the" attack="32" hitchance="16" shootrange="9" description="The last verse of the warsinger's song. Whoever hears it to the end is already ash.">
-		<attribute name="basedamage" value="120"/>
+	<unique name="Warsinger's Final Verse" id="8854" level="479" article="the" attack="87" hitchance="16" shootrange="9" description="The last verse of the warsinger's song. Whoever hears it to the end is already ash.">
+		<attribute name="basedamage" value="115"/>
 		<attribute name="skilldist" value="15"/>
 		<attribute name="onhitelementalfire" value="28"/>
 		<attribute name="elementalpenetrationfire" value="30"/>
@@ -860,5 +860,56 @@
 		<attribute name="speed" value="35"/>
 		<attribute name="lifeleech" value="4"/>
 		<attribute name="maxhealthpoints" value="600"/>
+	</unique>
+	<!-- Hornbow (energy) -->
+	<unique name="Stormhorn Longbow" id="8855" level="163" article="the" attack="43" hitchance="10" shootrange="7" description="A hornbow strung with a cord that crackles in the dry air. Every arrow carries a little of the storm.">
+		<attribute name="basedamage" value="44"/>
+		<attribute name="skilldist" value="6"/>
+		<attribute name="onhitelementalenergy" value="10"/>
+		<attribute name="elementalpenetrationenergy" value="12"/>
+		<attribute name="criticalchance" value="4"/>
+		<attribute name="speed" value="15"/>
+	</unique>
+	<unique name="Thunderstring Bow" id="8855" level="247" article="the" attack="55" hitchance="12" shootrange="8" description="The string hums before every shot. What the arrows touch jumps to the next target.">
+		<attribute name="basedamage" value="63"/>
+		<attribute name="skilldist" value="8"/>
+		<attribute name="onhitelementalenergy" value="14"/>
+		<attribute name="elementalpenetrationenergy" value="16"/>
+		<attribute name="criticalchance" value="5"/>
+		<attribute name="speed" value="20"/>
+		<attribute name="cooldownreduction" value="3"/>
+	</unique>
+	<unique name="Voltaic Arc" id="8855" level="332" article="the" attack="66" hitchance="12" shootrange="8" description="Coils of copper wind around the limbs. The arrows leave it already charged.">
+		<attribute name="basedamage" value="82"/>
+		<attribute name="skilldist" value="10"/>
+		<attribute name="onhitelementalenergy" value="18"/>
+		<attribute name="elementalpenetrationenergy" value="20"/>
+		<attribute name="criticalchance" value="7"/>
+		<attribute name="speed" value="25"/>
+		<attribute name="cooldownreduction" value="4"/>
+		<attribute name="criticaldamage" value="15"/>
+	</unique>
+	<unique name="Skyrend Hornbow" id="8855" level="416" article="the" attack="78" hitchance="14" shootrange="9" description="A hornbow that remembers every storm it was carried through. Its arrows arrive before the sound of the shot.">
+		<attribute name="basedamage" value="101"/>
+		<attribute name="skilldist" value="12"/>
+		<attribute name="onhitelementalenergy" value="22"/>
+		<attribute name="elementalpenetrationenergy" value="25"/>
+		<attribute name="criticalchance" value="9"/>
+		<attribute name="speed" value="35"/>
+		<attribute name="cooldownreduction" value="6"/>
+		<attribute name="criticaldamage" value="30"/>
+		<attribute name="manaleech" value="2"/>
+	</unique>
+	<unique name="Tempest Sovereign" id="8855" level="500" article="the" attack="90" hitchance="16" shootrange="9" description="The bow that called the first thunderstorm. Nothing it points at stays standing in the rain.">
+		<attribute name="basedamage" value="120"/>
+		<attribute name="skilldist" value="15"/>
+		<attribute name="onhitelementalenergy" value="28"/>
+		<attribute name="elementalpenetrationenergy" value="30"/>
+		<attribute name="criticalchance" value="12"/>
+		<attribute name="speed" value="45"/>
+		<attribute name="cooldownreduction" value="8"/>
+		<attribute name="criticaldamage" value="45"/>
+		<attribute name="manaleech" value="4"/>
+		<attribute name="maxmanapoints" value="500"/>
 	</unique>
 </uniques>

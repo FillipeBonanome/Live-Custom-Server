@@ -166,3 +166,27 @@ Todas são `conjure` (`event="function"`, `conjureItem`) definidas em `data/spel
 | Forge Infernal Bolt | `exevo sagitta inferno` | 60 | 400 | 20 | infernal bolt | 6529 | crossbow |
 
 Spell ids de 257 (Forge Arrow) a 269 (Forge Infernal Bolt), na ordem da tabela. A coluna "Arma" é a arma que usa essa munição (flecha no bow, bolt na crossbow).
+
+## Ressonância elemental (arco + flecha + encantamento)
+O encantamento ativo é a base. Cada peça que combina com ele soma um nível de Resonance (buff permanente "Resonance: <Elemento> (2/3)" ou "(3/3)", categoria `Resonance`, subIds 8720-8727), reavaliado a cada 1s em `Archer.refresh` (`data/lib/376-archer.lua`):
+
+| Elemento (encantamento) | Arco | Flecha |
+|---|---|---|
+| fogo | Warsinger Bow (8854) e seus uniques | Flaming Arrow (7840) |
+| veneno | Yol's Bow (8856) e seus uniques | Poison Arrow (2545) / Earth Arrow (7850) |
+| gelo | Elethriel's Elemental Bow (8858) e seus uniques | Shiver Arrow (7839) |
+| energia | Composite Hornbow (8855) e seus uniques | Flash Arrow (7838) |
+
+- 2/3 (uma peça combina): +15% base damage e +10% de dano das magias.
+- 3/3 (as duas combinam): +35% base damage, +10% de dano elemental on hit, +10% de penetração do elemento e +25% de dano das magias.
+- Veneno conta só metade do bônus de dano (base damage, on hit e magias), porque a Poison Arrow já tem o maior dano ao longo do tempo.
+- Tabelas em `Archer.bowElements`, `Archer.arrowElements` e `Archer.resonance`. O multiplicador das magias entra em `Archer.values`.
+- Os 20 arcos únicos (5 por elemento, níveis 100-500) estão em `data/XML/uniques.xml` (doc 11).
+
+## Arco e flecha: o poder vem do arco (todas as classes)
+Vale para qualquer vocação que atire com munição (código em `src/weapons.cpp`, atributos em `data/items/items.xml`):
+- **Poder do tiro básico só do arco/besta**: a munição não soma ataque (`WeaponDistance::getWeaponDamage`). Um arco/besta que não é unique soma o atributo `bowattack` do `items.xml` (21 nos arcos, 30 nas bestas, igual à flecha/virote comum de antes). Um unique usa o `attack` próprio (os 20 arcos elementais têm 34 a 90, linear com o nível 100-500). `Archer.power` (magias) segue a mesma regra.
+- **Conversão de dano**: atributos `convertfire`, `convertice`, `convertearth`, `convertenergy`, `convertholy`, `convertdeath`, `convertdrown` (% 0-100) na munição, e também no arco (somam, até 100%). A parte convertida é dano do elemento, ignora a armadura e só sofre a resistência do elemento. Vale no golpe, na área (splash), no chain lightning e no pierce. Aparece no look da munição.
+- Flaming Arrow = 100% fogo, Poison Arrow e Earth Arrow = 100% terra, Shiver Arrow = 100% gelo, Flash Arrow = 100% energia. Burst, Sniper e Onyx continuam físicas (área, armor pierce, pierce).
+- Poison Arrow `poison 10,100,2`; Flaming Arrow `burn 12,40,4`.
+- **Só a Ressonância é exclusiva do Archer** (seção acima).
