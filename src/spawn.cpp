@@ -32,7 +32,7 @@ extern Monsters g_monsters;
 extern Game g_game;
 
 #define MINSPAWN_INTERVAL 1000
-#define DEFAULTSPAWN_INTERVAL 60000
+#define DEFAULTSPAWN_INTERVAL 5000
 
 Spawns::Spawns()
 {
