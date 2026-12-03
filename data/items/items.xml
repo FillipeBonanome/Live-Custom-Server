@@ -3610,8 +3610,8 @@
         <attribute key="slotType" value="two-handed" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="5" />
+        <attribute key="attack" value="30" />
         <attribute key="armorPierce" value="5" />
-        <attribute key="bowattack" value="30" />
     </item>
     <item id="2456" article="a" name="bow">
         <attribute key="weight" value="3100" />
@@ -3619,8 +3619,8 @@
         <attribute key="slotType" value="two-handed" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
+        <attribute key="attack" value="21" />
         <attribute key="dodge" value="1" />
-        <attribute key="bowattack" value="21" />
     </item>
     <item id="2457" article="a" name="steel helmet">
         <attribute key="weight" value="4600" />
@@ -4308,7 +4308,6 @@
     <item id="2543" article="a" name="bolt" plural="bolts">
         <attribute key="weight" value="80" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="30" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="bolt" />
@@ -4318,7 +4317,6 @@
     <item id="2544" article="an" name="arrow" plural="arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="21" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
@@ -4328,7 +4326,6 @@
     <item id="2545" article="a" name="poison arrow" plural="poison arrows">
         <attribute key="weight" value="80" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="19" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
@@ -4340,25 +4337,26 @@
     <item id="2546" article="a" name="burst arrow" plural="burst arrows">
         <attribute key="weight" value="90" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="24" />
         <attribute key="area" value="2" />
         <attribute key="effectType" value="explosionarea,explosion,firearea" />
         <attribute key="hitChance" value="100" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="shootType" value="burstarrow" />
+        <attribute key="onhitelementalphysical" value="7" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="2547" article="a" name="power bolt" plural="power bolts">
         <attribute key="weight" value="80" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="40" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="shootType" value="powerbolt" />
         <attribute key="armorPierce" value="20" />
         <attribute key="knockback" value="25,2" />
+        <attribute key="onhitelementalenergy" value="15" />
+        <attribute key="onhitelementalice" value="15" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="2548" article="a" name="pitch fork">
@@ -9258,7 +9256,7 @@
         <attribute key="slotType" value="two-handed" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="6" />
-        <attribute key="bowattack" value="30" />
+        <attribute key="attack" value="30" />
     </item>
     <item id="5804" article="a" name="nose ring">
         <attribute key="weight" value="50" />
@@ -11390,7 +11388,6 @@
     <item id="6529" article="an" name="infernal bolt" plural="infernal bolts">
         <attribute key="weight" value="90" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="43" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="bolt" />
@@ -11398,6 +11395,8 @@
         <attribute key="armorPierce" value="30" />
         <attribute key="stun" value="15,1500" />
         <attribute key="knockback" value="15,1" />
+        <attribute key="onhitelementalfire" value="20" />
+        <attribute key="onhitelementaldeath" value="20" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="6530" article="a" name="pair of old worn soft boots">
@@ -12287,7 +12286,6 @@
     <item id="7363" article="a" name="piercing bolt" plural="piercing bolts">
         <attribute key="weight" value="80" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="33" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="bolt" />
@@ -12299,19 +12297,18 @@
     <item id="7364" article="a" name="sniper arrow" plural="sniper arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="27" />
         <attribute key="maxHitChance" value="100" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="shootType" value="sniperarrow" />
         <attribute key="armorPierce" value="15" />
         <attribute key="ammoSave" value="10" />
+        <attribute key="onhitelementalphysical" value="15" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="7365" article="an" name="onyx arrow" plural="onyx arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="36" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
@@ -12319,6 +12316,7 @@
         <attribute key="armorPierce" value="25" />
         <attribute key="ammoSave" value="15" />
         <attribute key="pierce" value="50,25,2" />
+        <attribute key="onhitelementalphysical" value="35" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="7366" article="a" name="viper star" plural="viper stars">
@@ -12842,10 +12840,10 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
+        <attribute key="attack" value="21" />
         <attribute key="hitChance" value="5" />
         <attribute key="multishot" value="1,5" />
         <attribute key="criticalChance" value="3" />
-        <attribute key="bowattack" value="21" />
     </item>
     <item id="7439" article="a" name="berserk potion">
         <attribute key="weight" value="200" />
@@ -13962,7 +13960,6 @@
     <item id="7838" article="a" name="flash arrow" plural="flash arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="21" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
@@ -13974,7 +13971,6 @@
     <item id="7839" article="a" name="shiver arrow" plural="shiver arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="21" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
@@ -13986,7 +13982,6 @@
     <item id="7840" article="a" name="flaming arrow" plural="flaming arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="21" />
         <attribute key="area" value="1" />
         <attribute key="effectType" value="firearea,fireattack" />
         <attribute key="maxHitChance" value="90" />
@@ -14032,7 +14027,6 @@
     <item id="7850" article="an" name="earth arrow" plural="earth arrows">
         <attribute key="weight" value="70" />
         <attribute key="slotType" value="ammo" />
-        <attribute key="attack" value="21" />
         <attribute key="maxHitChance" value="90" />
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
@@ -15412,10 +15406,10 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="5" />
+        <attribute key="attack" value="30" />
         <attribute key="hitChance" value="1" />
         <attribute key="armorPierce" value="10" />
         <attribute key="ammoSave" value="10" />
-        <attribute key="bowattack" value="30" />
     </item>
     <item id="8850" article="a" name="chain bolter">
         <attribute key="weight" value="5500" />
@@ -15423,9 +15417,8 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="3" />
-        <attribute key="attack" value="8" />
+        <attribute key="attack" value="38" />
         <attribute key="multishot" value="3,40" />
-        <attribute key="bowattack" value="30" />
     </item>
     <item id="8851" article="a" name="royal crossbow">
         <attribute key="weight" value="12000" />
@@ -15434,10 +15427,9 @@
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="6" />
         <attribute key="hitChance" value="3" />
-        <attribute key="attack" value="5" />
+        <attribute key="attack" value="35" />
         <attribute key="criticalChance" value="12" />
         <attribute key="criticalDamage" value="15" />
-        <attribute key="bowattack" value="30" />
     </item>
     <item id="8852" article="the" name="devileye">
         <attribute key="weight" value="5500" />
@@ -15446,11 +15438,10 @@
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="6" />
         <attribute key="hitChance" value="-20" />
-        <attribute key="attack" value="20" />
+        <attribute key="attack" value="50" />
         <attribute key="onHitElementalDeath" value="8" />
         <attribute key="curse" value="15,25,5" />
         <attribute key="pierce" value="60,25,2" />
-        <attribute key="bowattack" value="30" />
     </item>
     <item id="8853" article="the" name="ironworker">
         <attribute key="weight" value="5500" />
@@ -15458,10 +15449,9 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="5" />
-        <attribute key="attack" value="4" />
+        <attribute key="attack" value="34" />
         <attribute key="absorbPercentPhysical" value="8" />
         <attribute key="armorPierce" value="25" />
-        <attribute key="bowattack" value="30" />
     </item>
     <item id="8854" article="a" name="warsinger bow">
         <attribute key="weight" value="4500" />
@@ -15470,9 +15460,8 @@
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="7" />
         <attribute key="hitChance" value="5" />
-        <attribute key="attack" value="3" />
+        <attribute key="attack" value="24" />
         <attribute key="onHitElementalFire" value="8" />
-        <attribute key="bowattack" value="21" />
     </item>
     <item id="8855" article="a" name="composite hornbow">
         <attribute key="weight" value="5200" />
@@ -15481,9 +15470,8 @@
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
         <attribute key="hitChance" value="2" />
-        <attribute key="attack" value="3" />
+        <attribute key="attack" value="24" />
         <attribute key="area" value="1" />
-        <attribute key="bowattack" value="21" />
     </item>
     <item id="8856" article="a" name="yol's bow">
         <attribute key="weight" value="3500" />
@@ -15491,10 +15479,10 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="7" />
+        <attribute key="attack" value="21" />
         <attribute key="hitChance" value="7" />
         <attribute key="onHitElementalEarth" value="8" />
         <attribute key="poison" value="15,25,5" />
-        <attribute key="bowattack" value="21" />
     </item>
     <item id="8857" article="a" name="silkweaver bow">
         <attribute key="weight" value="2200" />
@@ -15502,9 +15490,9 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
+        <attribute key="attack" value="21" />
         <attribute key="hitChance" value="3" />
         <attribute key="root" value="5,500" />
-        <attribute key="bowattack" value="21" />
     </item>
     <item id="8858" article="a" name="elethriel's elemental bow">
         <attribute key="weight" value="4400" />
@@ -15512,10 +15500,9 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="4" />
-        <attribute key="attack" value="7" />
+        <attribute key="attack" value="28" />
         <attribute key="onHitElementalIce" value="8" />
         <attribute key="paralyze" value="25,15,2000" />
-        <attribute key="bowattack" value="21" />
     </item>
     <item fromid="8859" toid="8864" />
     <item id="8865" article="a" name="dark lord's cape">

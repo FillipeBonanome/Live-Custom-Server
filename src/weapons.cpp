@@ -1609,14 +1609,10 @@ int32_t WeaponDistance::getWeaponDamage(const Player* player, const Creature* ta
 	int32_t attackValue = ammoAttackValue;
 	if(item->getWeaponType() == WEAPON_AMMO)
 	{
-		//the ammunition has no attack: the power comes from the launcher (one that is not unique adds its bowattack of items.xml)
+		//the ammunition has no attack: the power comes from the launcher (bow, crossbow)
 		attackValue = 0;
 		if(Item* bow = const_cast<Player*>(player)->getWeapon(true))
-		{
 			attackValue = bow->getAttack() + bow->getExtraAttack();
-			if(Uniques::getName(bow).empty())
-				attackValue += Item::items[bow->getID()].bowAttack;
-		}
 	}
 
 	int32_t attackSkill = player->getSkill(SKILL_DIST, SKILL_LEVEL);

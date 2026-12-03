@@ -355,7 +355,7 @@ function Archer.bow(cid)
 end
 
 -- The arrows have no attack: the power comes only from the bow, like the basic attack (WeaponDistance::getWeaponDamage). A unique bow has its own
--- attack (item attribute); the other ones also add their bowattack (items.xml).
+-- attack (item attribute); the other ones use the attack of items.xml.
 function Archer.power(cid)
 	local attack = 0
 	for _, slot in ipairs({CONST_SLOT_LEFT, CONST_SLOT_RIGHT}) do
@@ -365,10 +365,6 @@ function Archer.power(cid)
 			if(info and info.weaponType == WEAPON_DIST) then
 				local custom = getItemAttribute(item.uid, "attack")
 				attack = (tonumber(custom) or info.attack or 0) + (info.extraAttack or 0)
-				if(not getItemUnique(item.uid)) then
-					attack = attack + (info.bowAttack or 0)
-				end
-
 				break
 			end
 		end
