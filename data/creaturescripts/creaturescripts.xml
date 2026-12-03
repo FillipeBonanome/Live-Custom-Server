@@ -36,6 +36,8 @@
 	<event type="kill" name="InvasionKill" event="script" value="invasion_kill.lua"/>
 	<event type="kill" name="BossTitleKill" event="script" value="boss_title_kill.lua"/>
 	<event type="death" name="InvasionDeath" event="script" value="invasion_death.lua"/>
+	<event type="death" name="DungeonDeath" event="script" value="dungeon_death.lua"/>
+	<event type="login" name="DungeonLogin" event="script" value="dungeon_login.lua"/>
 	<event type="login" name="TaskLogin" event="script" value="task_login.lua"/>
 	<event type="kill" name="TaskKill" event="script" value="task_kill.lua"/>
 	<event type="login" name="GuildLevelLogin" event="script" value="guildlevel_login.lua"/>

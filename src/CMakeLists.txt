@@ -16,6 +16,10 @@ set(theforgottenserver_SRC
   ${CMAKE_CURRENT_LIST_DIR}/connection.cpp
   ${CMAKE_CURRENT_LIST_DIR}/container.cpp
   ${CMAKE_CURRENT_LIST_DIR}/creature.cpp
+  ${CMAKE_CURRENT_LIST_DIR}/dungeongen.cpp
+  ${CMAKE_CURRENT_LIST_DIR}/dungeon_shapes.cpp
+  ${CMAKE_CURRENT_LIST_DIR}/dungeon_bsp.cpp
+  ${CMAKE_CURRENT_LIST_DIR}/dungeon_tables.cpp
   ${CMAKE_CURRENT_LIST_DIR}/creatureevent.cpp
   ${CMAKE_CURRENT_LIST_DIR}/cylinder.cpp
   ${CMAKE_CURRENT_LIST_DIR}/database.cpp

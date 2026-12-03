@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster monsterId="775" name="Ashen Lord Vaelor" nameDescription="ashen lord vaelor, the cinder tyrant" race="undead" experience="1800" speed="220" manacost="0">
+  <health now="18000" max="18000"/>
+  <look type="37" head="78" body="94" legs="77" feet="79" corpse="5963"/>
+  <targetchange interval="5000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" skill="60" attack="55"/>
+    <attack name="AI Think" interval="1000" chance="100"/>
+  </attacks>
+  <defenses armor="30" defense="30"/>
+  <elements>
+    <element firePercent="100"/>
+    <element deathPercent="50"/>
+    <element icePercent="-20"/>
+    <element holyPercent="-20"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+    <immunity drunk="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="The ash remembers everything."/>
+    <voice sentence="Burn, and join my crypt!"/>
+    <voice sentence="Cinders to cinders."/>
+  </voices>
+  <loot>
+    <item id="2148" chance="100000" countmax="120"/> -- gold coin
+    <item id="2160" chance="9000"/> -- crystal coin
+    <item id="7590" chance="6000" countmax="2"/> -- great mana potion
+    <item id="8473" chance="6000" countmax="2"/> -- ultimate health potion
+  </loot>
+</monster>

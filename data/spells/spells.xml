@@ -1366,4 +1366,24 @@
 		<vocation id="25"/>
 		<vocation id="26"/>
 	</instant>
+	<!-- Dungeon bosses -->
+	<instant name="Vaelor Ash Rain" words="ai vaelor ash rain" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/vaelor ash rain.lua"/>
+	<instant name="Vaelor Cinder Cone" words="ai vaelor cinder cone" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/vaelor cinder cone.lua"/>
+	<instant name="Vaelor Ember Nova" words="ai vaelor ember nova" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/vaelor ember nova.lua"/>
+	<instant name="Vaelor Soul Chain" words="ai vaelor soul chain" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/vaelor soul chain.lua"/>
+	<instant name="Vaelor Ash Field" words="ai vaelor ash field" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/vaelor ash field.lua"/>
+	<instant name="Vaelor Pyre Collapse" words="ai vaelor pyre collapse" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/vaelor pyre collapse.lua"/>
+	<instant name="Kaldrak Shield Bash" words="ai kaldrak shield bash" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/kaldrak shield bash.lua"/>
+	<instant name="Kaldrak Iron Waves" words="ai kaldrak iron waves" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/kaldrak iron waves.lua"/>
+	<instant name="Kaldrak Oathbound" words="ai kaldrak oathbound" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/kaldrak oathbound.lua"/>
+	<instant name="Kaldrak Spear Lanes" words="ai kaldrak spear lanes" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/kaldrak spear lanes.lua"/>
+	<instant name="Kaldrak Verdict" words="ai kaldrak verdict" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/kaldrak verdict.lua"/>
+	<instant name="Kaldrak Fallen Oath" words="ai kaldrak fallen oath" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/kaldrak fallen oath.lua"/>
+	<instant name="Vaelor Grave Call" words="ai vaelor grave call" lvl="1" mana="0" prem="0" aggressive="0" needlearn="1" event="script" value="ai/vaelor grave call.lua"/>
+	<instant name="Vaelor Ash Ward" words="ai vaelor ash ward" lvl="1" mana="0" prem="0" aggressive="0" needlearn="1" event="script" value="ai/vaelor ash ward.lua"/>
+	<instant name="Kaldrak Call Garrison" words="ai kaldrak call garrison" lvl="1" mana="0" prem="0" aggressive="0" needlearn="1" event="script" value="ai/kaldrak call garrison.lua"/>
+	<instant name="Kaldrak Bastion" words="ai kaldrak bastion" lvl="1" mana="0" prem="0" aggressive="0" needlearn="1" event="script" value="ai/kaldrak bastion.lua"/>
+	<instant name="Matriarch Acid Spit" words="ai matriarch acid spit" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/matriarch acid spit.lua"/>
+	<instant name="Matriarch Burrow Quake" words="ai matriarch burrow quake" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/matriarch burrow quake.lua"/>
+	<instant name="Matriarch Brood Call" words="ai matriarch brood call" lvl="1" mana="0" prem="0" aggressive="0" needlearn="1" event="script" value="ai/matriarch brood call.lua"/>
 </spells>

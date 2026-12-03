@@ -59,6 +59,7 @@
 #include "vocation.h"
 #include "status.h"
 #include "game.h"
+#include "dungeongen.h"
 #include "chat.h"
 
 extern Game g_game;
@@ -2606,6 +2607,15 @@ void LuaInterface::registerFunctions()
 
 	//doCleanMap()
 	lua_register(m_luaState, "doCleanMap", LuaInterface::luaDoCleanMap);
+
+	//doDungeonGenerate(preset, pos, width, height[, seed])
+	lua_register(m_luaState, "doDungeonGenerate", LuaInterface::luaDoDungeonGenerate);
+
+	//doDungeonClear(pos, width, height)
+	lua_register(m_luaState, "doDungeonClear", LuaInterface::luaDoDungeonClear);
+
+	//doDungeonReload()
+	lua_register(m_luaState, "doDungeonReload", LuaInterface::luaDoDungeonReload);
 
 	//doRefreshMap()
 	lua_register(m_luaState, "doRefreshMap", LuaInterface::luaDoRefreshMap);
@@ -11339,6 +11349,84 @@ int32_t LuaInterface::luaDoCleanMap(lua_State* L)
 	return 1;
 }
 
+static void pushDungeonPositions(lua_State* L, const char* name, const std::vector<Position>& list)
+{
+	lua_pushstring(L, name);
+	lua_newtable(L);
+	for(size_t i = 0; i < list.size(); ++i)
+	{
+		lua_pushnumber(L, i + 1);
+		LuaInterface::pushPosition(L, list[i], 0);
+		LuaInterface::pushTable(L);
+	}
+
+	LuaInterface::pushTable(L);
+}
+
+int32_t LuaInterface::luaDoDungeonGenerate(lua_State* L)
+{
+	//doDungeonGenerate(preset, pos, width, height[, seed])
+	//Generates the preset (data/dungeons/presets) in the region and returns {width, height, start, boss, pathLength, gate, spots, spawns, arena}
+	//(positions are tables x, y, z), or false and the reason.
+	uint32_t seed = (uint32_t)time(NULL);
+	if(lua_gettop(L) > 4)
+		seed = (uint32_t)popNumber(L);
+
+	int32_t height = (int32_t)popNumber(L), width = (int32_t)popNumber(L);
+	PositionEx pos;
+	popPosition(L, pos);
+
+	std::string preset = popString(L), error;
+	DungeonResult result;
+	if(!g_dungeonGen->generate(preset, pos, width, height, seed, result, error))
+	{
+		lua_pushboolean(L, false);
+		lua_pushstring(L, error.c_str());
+		return 2;
+	}
+
+	lua_newtable(L);
+	setField(L, "width", result.width);
+	setField(L, "height", result.height);
+	setField(L, "pathLength", result.pathLength);
+	setField(L, "seed", (int32_t)seed);
+
+	lua_pushstring(L, "start");
+	pushPosition(L, result.start, 0);
+	pushTable(L);
+
+	lua_pushstring(L, "boss");
+	pushPosition(L, result.boss, 0);
+	pushTable(L);
+
+	pushDungeonPositions(L, "gate", result.gate);
+	pushDungeonPositions(L, "spots", result.spots);
+	pushDungeonPositions(L, "spawns", result.spawns);
+	pushDungeonPositions(L, "arena", result.arena);
+	return 1;
+}
+
+int32_t LuaInterface::luaDoDungeonClear(lua_State* L)
+{
+	//doDungeonClear(pos, width, height)
+	//Removes every item (ground included) of the region
+	int32_t height = (int32_t)popNumber(L), width = (int32_t)popNumber(L);
+	PositionEx pos;
+	popPosition(L, pos);
+
+	g_dungeonGen->clear(pos, width, height);
+	lua_pushboolean(L, true);
+	return 1;
+}
+
+int32_t LuaInterface::luaDoDungeonReload(lua_State* L)
+{
+	//doDungeonReload()
+	//Reloads data/dungeons/materials/*.xml
+	lua_pushboolean(L, g_dungeonGen->loadMaterials());
+	return 1;
+}
+
 int32_t LuaInterface::luaDoRefreshMap(lua_State* L)
 {
 	//doRefreshMap()
@@ -11494,7 +11582,6 @@ int32_t LuaInterface::luaGetItemInfo(lua_State* L)
 	setField(L, "charges", item->charges);
 	setField(L, "decayTime", item->decayTime);
 	setField(L, "attackSpeed", item->attackSpeed);
-	setField(L, "bowAttack", item->bowAttack);
 	setField(L, "wieldInfo", item->wieldInfo);
 	setField(L, "minRequiredLevel", item->minReqLevel);
 	setField(L, "minRequiredMagicLevel", item->minReqMagicLevel);

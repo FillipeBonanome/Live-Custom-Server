@@ -397,6 +397,11 @@
 	<monster name="Orc" file="orcs/orc.xml"/>
 	<monster name="Warlord Ruzad" file="orcs/warlord ruzad.xml"/>
 
+	<!-- Dungeon bosses -->
+	<monster name="Ashen Lord Vaelor" file="dungeons/ashen lord vaelor.xml"/>
+	<monster name="Fallen Warden Kaldrak" file="dungeons/fallen warden kaldrak.xml"/>
+	<monster name="Rotworm Matriarch" file="dungeons/rotworm matriarch.xml"/>
+
 	<!-- Invasion bosses (tier I) -->
 	<monster name="Queen Silkara" file="Arachnids/Queen Silkara.xml"/>
 	<monster name="Chief Grumbak" file="Trolls/Chief Grumbak.xml"/>

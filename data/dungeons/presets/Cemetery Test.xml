@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<dungeon_preset>
+	<v key="algorithm" value="0" />
+	<v key="floor_brush" value="8" name="cave" />
+	<v key="wall_brush" value="0" name="earth" />
+	<v key="pillars" value="1" />
+	<v key="fill_brush" value="0" />
+	<v key="corridor_floor" value="0" />
+	<v key="street_brush" value="0" name="black marble floor" />
+	<v key="yard_brush" value="0" name="black marble floor" />
+	<v key="city_wall_brush" value="0" name="earth" />
+	<v key="interior_brush" value="0" name="black marble floor" />
+	<v key="cave_fill" value="45" />
+	<v key="cave_iterations" value="5" />
+	<v key="drunkard_fill" value="40" />
+	<v key="drunkard_walkers" value="1" />
+	<v key="min_room_size" value="10" />
+	<v key="corridor_width" value="2" />
+	<v key="corridor_style" value="0" />
+	<v key="extra_loops" value="15" />
+	<v key="room_variety" value="60" />
+	<v key="block_size" value="14" />
+	<v key="block_size_variation" value="4" />
+	<v key="street_width" value="3" />
+	<v key="street_width_variation" value="1" />
+	<v key="building_margin" value="2" />
+	<v key="building_margin_variation" value="2" />
+	<v key="building_density" value="85" />
+	<v key="wfc_band_0" value="0" name="black marble floor" />
+	<v key="wfc_weight_0" value="20" />
+	<v key="wfc_band_1" value="0" name="black marble floor" />
+	<v key="wfc_weight_1" value="20" />
+	<v key="wfc_band_2" value="0" name="black marble floor" />
+	<v key="wfc_weight_2" value="20" />
+	<v key="wfc_band_3" value="0" name="black marble floor" />
+	<v key="wfc_weight_3" value="20" />
+	<v key="wfc_band_4" value="0" name="black marble floor" />
+	<v key="wfc_weight_4" value="20" />
+	<v key="theme_coverage" value="100" />
+	<v key="special_tileset" value="1" />
+	<v key="special_count_0" value="0" />
+	<v key="special_ground_0" value="0" />
+	<v key="special_doodad_0" value="0" />
+	<v key="special_count_1" value="0" />
+	<v key="special_ground_1" value="0" />
+	<v key="special_doodad_1" value="0" />
+	<v key="special_count_2" value="0" />
+	<v key="special_ground_2" value="0" />
+	<v key="special_doodad_2" value="0" />
+	<v key="special_count_3" value="0" />
+	<v key="special_ground_3" value="0" />
+	<v key="special_doodad_3" value="0" />
+	<v key="spawns_enabled" value="1" />
+	<v key="spawn_radius" value="10" />
+	<v key="spawn_time" value="61" />
+	<v key="spawn_min" value="2" />
+	<v key="spawn_max" value="2" />
+	<v key="spawn_auto_radius" value="1" />
+	<v key="spawn_cover" value="1" />
+	<v key="spawn_mix" value="0" />
+	<floor brush="black marble floor" mode="1" percent="25" size="6" />
+	<decor brush="rubbish" where="0" placement="2" chance="10" />
+	<monster name="Lich" from="0" to="100" />
+	<monster name="Bonebeast" from="0" to="100" />
+</dungeon_preset>

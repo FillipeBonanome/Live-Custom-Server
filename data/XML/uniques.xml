@@ -912,4 +912,49 @@
 		<attribute name="manaleech" value="4"/>
 		<attribute name="maxmanapoints" value="500"/>
 	</unique>
+	<!-- Dungeon uniques (rewards of the dungeons, data/lib/411-dungeons-defs.lua): they only exist through the dungeon rewards -->
+	<!-- Rotworm Lair (level 8) -->
+	<unique name="Wormgnaw Club" id="2382" level="8" article="the" attack="11" description="A club gnawed smooth by a hundred rotworm jaws.">
+		<attribute name="skillclub" value="2"/>
+		<attribute name="criticalchance" value="2"/>
+	</unique>
+	<unique name="Matriarch's Fang" id="2379" level="8" article="the" attack="12" description="A fang of the rotworm matriarch, sharp enough to be a dagger.">
+		<attribute name="skillsword" value="1"/>
+		<attribute name="criticalchance" value="3"/>
+	</unique>
+	<unique name="Rotbound Cap" id="2461" level="8" article="the" armor="3" description="Leather stiffened by the slime of the lair.">
+		<attribute name="maxhealthpoints" value="20"/>
+	</unique>
+	<unique name="Burrower's Boots" id="2643" level="8" article="the" armor="2" description="Boots made for crawling through tight tunnels.">
+		<attribute name="speed" value="10"/>
+	</unique>
+	<unique name="Gland Pendant" id="2170" level="8" article="the" description="A dried gland on a string. It smells awful and it feels lucky.">
+		<attribute name="maxhealthpoints" value="30"/>
+		<attribute name="dodge" value="1"/>
+	</unique>
+	<!-- Crypt of Ash (level 50) -->
+	<unique name="Ashcrypt Warhammer" id="2417" level="50" article="the" attack="32" description="A hammer forged from the cinders of the crypt.">
+		<attribute name="onhitelementalfire" value="4"/>
+		<attribute name="skillclub" value="2"/>
+	</unique>
+	<unique name="Cinderweave Robe" id="2656" level="50" article="the" armor="12" description="A robe woven from ash and cold embers.">
+		<attribute name="magiclevelpoints" value="1"/>
+		<attribute name="maxmanapoints" value="60"/>
+	</unique>
+	<unique name="Crypt Warden's Greaves" id="2647" level="50" article="the" armor="9" description="Greaves of the one who kept the crypt shut.">
+		<attribute name="maxhealthpoints" value="80"/>
+		<attribute name="blockcount" value="1"/>
+	</unique>
+	<!-- Keep of the Fallen (level 80) -->
+	<unique name="Fallen Warden's Blade" id="2393" level="80" article="the" attack="46" description="The blade of a warden who never left his post.">
+		<attribute name="skillsword" value="3"/>
+		<attribute name="criticalchance" value="3"/>
+	</unique>
+	<unique name="Oathbound Bulwark" id="2514" level="80" article="the" defense="38" description="A shield bound by an oath older than the keep.">
+		<attribute name="skillshield" value="3"/>
+		<attribute name="dodge" value="2"/>
+	</unique>
+	<unique name="Keepguard Helm" id="2475" level="80" article="the" armor="9" description="The helm of the last guard of the keep.">
+		<attribute name="maxhealthpoints" value="100"/>
+	</unique>
 </uniques>
