@@ -76,40 +76,22 @@ local function findSpell(query)
 	return nil, matches
 end
 
--- the comment at the top of the script of the spell, as one text
-local function getDescription(spell)
+-- the script of the spell (data/spells/scripts/...), or nil
+local function readScript(spell)
 	local script = spell.attrs.value
 	if(not script or script == "") then
-		return nil
+		return nil, nil
 	end
 
-	local content = readFile(getDataDir() .. "spells/scripts/" .. script)
-	if(not content) then
-		return nil
-	end
-
-	local lines = {}
-	for line in (content .. "\n"):gmatch("(.-)\r?\n") do
-		local comment = line:match("^%s*%-%-%s?(.*)$")
-		if(not comment) then
-			break
-		end
-
-		table.insert(lines, comment)
-	end
-
-	local text = table.concat(lines, "\n"):gsub("^%s+", ""):gsub("%s+$", "")
-	-- scripts whose comment starts with the notes about the glyphs have no description of the spell itself
-	if(text == "" or text:find("^Glyphs")) then
-		return nil
-	end
-
-	if(#text > MAX_DESCRIPTION) then
-		text = text:sub(1, MAX_DESCRIPTION) .. "..."
-	end
-
-	return text
+	return readFile(getDataDir() .. "spells/scripts/" .. script), script:gsub("%.lua$", "")
 end
+
+local ELEMENT_NAMES = {
+	physical = {en = "physical", pt = "fisico"}, energy = {en = "energy", pt = "energia"}, earth = {en = "earth", pt = "terra"},
+	fire = {en = "fire", pt = "fogo"}, ice = {en = "ice", pt = "gelo"}, holy = {en = "holy", pt = "sagrado"},
+	death = {en = "death", pt = "morte"}, drown = {en = "drown", pt = "afogamento"}, ["life drain"] = {en = "life drain", pt = "dreno de vida"},
+	["mana drain"] = {en = "mana drain", pt = "dreno de mana"}
+}
 
 local TEXTS = {
 	usage = {
@@ -140,6 +122,20 @@ local TEXTS = {
 	no = {en = "no", pt = "nao"},
 	all = {en = "all", pt = "todas"},
 	glyphs = {en = "Glyphs:", pt = "Glifos:"},
+	yourDamage = {en = "Your damage: ", pt = "Seu dano: "},
+	yourHeal = {en = "Your healing: ", pt = "Sua cura: "},
+	yourHot = {en = "Your healing over time: ", pt = "Sua cura ao longo do tempo: "},
+	inTotal = {en = " in total", pt = " no total"},
+	fallbackDamage = {en = "Hurts your enemies with %s damage.", pt = "Fere seus inimigos com dano de %s."},
+	fallbackDamageTarget = {en = "Hits your target with %s damage.", pt = "Atinge seu alvo com dano de %s."},
+	fallbackDamageArea = {en = "Hurts every enemy in an area with %s damage.", pt = "Fere todos os inimigos numa area com dano de %s."},
+	fallbackHeal = {en = "Restores health.", pt = "Recupera vida."},
+	glyphYours = {en = "Your glyph: ", pt = "Seu glifo: "},
+	glyphNone = {en = "You have no glyph on this spell.", pt = "Voce nao tem glifo nesta magia."},
+	glyphInfo = {
+		en = "Glyphs need level %d. The first one costs %d bestiary points and changing it costs %d gold coins (see !glyphs).",
+		pt = "Glifos pedem level %d. O primeiro custa %d pontos de bestiary e trocar custa %d moedas de ouro (veja !glyphs)."
+	},
 	noDescription = {
 		en = "(no description written for this spell)",
 		pt = "(esta magia ainda nao tem descricao)"
@@ -202,6 +198,8 @@ function onSay(cid, words, param, channel)
 
 	local a = spell.attrs
 	local lines = {spell.name, ""}
+	local scriptText = readScript(spell)
+	local description = scriptText and SpellInfo and SpellInfo.description(scriptText, spell.name) or nil
 	if(spell.words ~= "") then
 		table.insert(lines, t(cid, "words") .. spell.words)
 	end
@@ -246,6 +244,26 @@ function onSay(cid, words, param, channel)
 	local vocations = vocationNames(spell.vocations)
 	table.insert(lines, t(cid, "vocations") .. (vocations or t(cid, "all")))
 
+	-- what the spell does for THIS player (damage or healing), when it can be computed
+	local content, key = readScript(spell)
+	local values
+	if(content and key and SpellInfo) then
+		local ok, result = pcall(SpellInfo.values, cid, key, content)
+		values = ok and result or nil
+	end
+
+	if(values) then
+		local range = values.min .. " - " .. values.max
+		if(values.kind == "damage") then
+			local el = values.element and ELEMENT_NAMES[values.element]
+			table.insert(lines, t(cid, "yourDamage") .. range .. (el and (" (" .. Language.text(cid, el) .. ")") or ""))
+		elseif(values.kind == "heal over time") then
+			table.insert(lines, t(cid, "yourHot") .. range .. t(cid, "inTotal"))
+		else
+			table.insert(lines, t(cid, "yourHeal") .. range)
+		end
+	end
+
 	if(a.needtarget == "1") then
 		table.insert(lines, t(cid, "needTarget"))
 	end
@@ -254,10 +272,21 @@ function onSay(cid, words, param, channel)
 		table.insert(lines, t(cid, "needWeapon"))
 	end
 
-	table.insert(lines, "")
-	table.insert(lines, getDescription(spell) or t(cid, "noDescription"))
+	if(not description and values) then
+		if(values.kind == "damage") then
+			local el = values.element and ELEMENT_NAMES[values.element]
+			local name = el and Language.text(cid, el) or ""
+			local hasArea = scriptText and (scriptText:find("createCombatArea", 1, true) or scriptText:find("setCombatArea", 1, true))
+			description = string.format(t(cid, hasArea and "fallbackDamageArea" or (a.needtarget == "1" and "fallbackDamageTarget" or "fallbackDamage")), name)
+		else
+			description = t(cid, "fallbackHeal")
+		end
+	end
 
-	-- glyphs of the spell (data/lib/403-glyphs.lua), in the language of the player
+	table.insert(lines, "")
+	table.insert(lines, description or t(cid, "noDescription"))
+
+	-- glyphs of the spell (data/lib/403-glyphs.lua), in the language of the player. The client window draws them as a small tree.
 	local glyphSpell = Glyphs and Glyphs.spell and Glyphs.spell(spell.name)
 	if(glyphSpell) then
 		table.insert(lines, "")
@@ -268,6 +297,10 @@ function onSay(cid, words, param, channel)
 				table.insert(lines, letter .. ") " .. glyph.name .. ": " .. Glyphs.description(cid, glyph))
 			end
 		end
+
+		local chosen = Glyphs.chosenLetter(cid, glyphSpell)
+		table.insert(lines, chosen and (t(cid, "glyphYours") .. chosen) or t(cid, "glyphNone"))
+		table.insert(lines, string.format(t(cid, "glyphInfo"), Glyphs.requiredLevel(glyphSpell), Glyphs.cost(glyphSpell), Glyphs.swapGold(glyphSpell)))
 	end
 
 	doShowTextDialog(cid, 2175, table.concat(lines, "\n"))
