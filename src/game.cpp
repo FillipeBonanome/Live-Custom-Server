@@ -4745,6 +4745,14 @@ bool Game::combatChangeHealth(CombatType_t combatType, Creature* attacker, Creat
 							if(heal > 0)
 							{
 								leecher->gainHealth(leecher, heal);
+								if(g_config.getBool(ConfigManager::SHOW_HEALING_DAMAGE) && !leecher->isGhost())
+								{
+									char buffer[20];
+									sprintf(buffer, "+%d", heal);
+									addAnimatedText(getSpectators(leecher->getPosition()), leecher->getPosition(),
+										g_config.getNumber(ConfigManager::HEALTH_HEALING_COLOR), buffer);
+								}
+
 								std::stringstream ss;
 								ss << (leecher->isPortuguese() ? "Voce recuperou " : "You healed ") << heal << (leecher->isPortuguese() ? " de vida com roubo de vida." : " hitpoints from life leech.");
 								leecher->sendTextMessage(MSG_STATUS_DEFAULT, ss.str());
@@ -4758,6 +4766,14 @@ bool Game::combatChangeHealth(CombatType_t combatType, Creature* attacker, Creat
 							if(gain > 0)
 							{
 								leecher->changeMana(gain);
+								if(g_config.getBool(ConfigManager::SHOW_HEALING_DAMAGE) && !leecher->isGhost())
+								{
+									char buffer[20];
+									sprintf(buffer, "+%d", gain);
+									addAnimatedText(getSpectators(leecher->getPosition()), leecher->getPosition(),
+										g_config.getNumber(ConfigManager::MANA_HEALING_COLOR), buffer);
+								}
+
 								std::stringstream ss;
 								ss << (leecher->isPortuguese() ? "Voce ganhou " : "You gained ") << gain << (leecher->isPortuguese() ? " de mana com roubo de mana." : " mana from mana leech.");
 								leecher->sendTextMessage(MSG_STATUS_DEFAULT, ss.str());
