@@ -7,11 +7,11 @@ local descriptions = {
 	[0] = "Starting character without a vocation.",
 	[1] = "Glass cannon mage. Masters fire, energy and death magic and deals heavy ranged damage, but has low health.",
 	[2] = "Nature mage. Uses ice and earth magic for damage and has the strongest healing spells for himself and allies.",
-	[3] = "Ranged fighter. Shoots from a distance with high precision and also uses holy magic.",
+	[3] = "Holy crusader. Fights with any weapon (sword, axe, club, bow, crossbow), blesses it with holy damage on hit, builds Fervor with basic attacks and spends it on powerful finishers. Three Aspects (Wrath, Mercy, Vigil) change his role.",
 	[4] = "Frontline warrior. Very resistant, with the most health and the strongest melee attacks, but almost no mana.",
 	[5] = "Promoted Sorcerer. More regeneration and less loss on death, with the same destructive magic.",
 	[6] = "Promoted Druid. More regeneration and less loss on death, with stronger healing and nature magic.",
-	[7] = "Promoted Paladin. Deadlier at range and more resistant, with less loss on death.",
+	[7] = "Promoted Paladin. More regeneration, more resistant and with less loss on death, plus the exclusive Avenging Wrath and Divine Bulwark.",
 	[8] = "Promoted Knight. Even tougher in melee and with less loss on death.",
 	[9] = "Holy support mage. Heals and buffs the group while hurting enemies with medium damage and medium range.",
 	[10] = "Promoted Cleric. More regeneration, less loss on death and exclusive holy spells.",
@@ -39,7 +39,7 @@ local descriptions = {
 local ratings = {
 	[1]  = {8, 7, 10, 2, 3, 2},  -- Sorcerer: fire/energy/death burst, the best area damage, very fragile
 	[2]  = {7, 5, 6, 5, 3, 9},   -- Druid: the strongest heals, ice/earth damage in the middle
-	[3]  = {8, 6, 4, 5, 5, 3},   -- Paladin: ranged, depends on the basic attack, kites
+	[3]  = {6, 6, 5, 6, 4, 4},   -- Paladin: any weapon, Fervor from basic attacks, Aspects, light group support
 	[4]  = {9, 6, 7, 10, 3, 3},  -- Knight: most health and defense, simple to play
 	[9]  = {6, 3, 5, 6, 3, 10},  -- Cleric: heals and buffs the group, half damage
 	[11] = {4, 6, 4, 6, 3, 4},   -- Necromancer: summons (corpses and souls) to manage, they tank and deal damage
@@ -84,18 +84,24 @@ local function findVocation(cid, name)
 	return partial
 end
 
--- "Vocation list", then one line per base vocation: id|name|promotedName|premium|current|description|promotedDescription|ratings
+-- "Vocation list", then one line per base vocation: id|name|promotedName|premium|current|description|promotedDescription|ratings|locked
+-- A secret vocation that the account did not unlock is sent as "????" with only the ratings (0 to 10), nothing else leaks.
 local function sendList(cid)
 	local playerVocation = getPlayerVocation(cid)
 	local lines = {"Vocation list"}
 	for id = 1, 30 do
 		local info = getVocationInfo(id)
-		if(info and info.fromVocation == id and isVisible(cid, id)) then
-			local promoted = info.promotedVocation ~= id and info.promotedVocation > 0 and getVocationInfo(info.promotedVocation) or nil
-			local current = (playerVocation == id or (promoted and playerVocation == promoted.id)) and 1 or 0
-			table.insert(lines, table.concat({id, info.name, promoted and promoted.name or "", info.needPremium and 1 or 0, current,
-				descriptions[id] or info.description, promoted and (descriptions[promoted.id] or promoted.description) or "",
-				table.concat(ratings[id] or {0, 0, 0, 0, 0, 0}, ",")}, "|"))
+		if(info and info.fromVocation == id) then
+			local rates = table.concat(ratings[id] or {0, 0, 0, 0, 0, 0}, ",")
+			if(isVisible(cid, id)) then
+				local promoted = info.promotedVocation ~= id and info.promotedVocation > 0 and getVocationInfo(info.promotedVocation) or nil
+				local current = (playerVocation == id or (promoted and playerVocation == promoted.id)) and 1 or 0
+				table.insert(lines, table.concat({id, info.name, promoted and promoted.name or "", info.needPremium and 1 or 0, current,
+					descriptions[id] or info.description, promoted and (descriptions[promoted.id] or promoted.description) or "",
+					rates, 0}, "|"))
+			else
+				table.insert(lines, table.concat({id, "????", "", 0, 0, "", "", rates, 1}, "|"))
+			end
 		end
 	end
 
