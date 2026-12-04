@@ -4623,6 +4623,19 @@ bool Game::combatBlockHit(CombatType_t combatType, Creature* attacker, Creature*
 	return true;
 }
 
+//session damage statistics of the players (only the player itself counts, not its summons)
+static void recordDamageStats(Creature* attacker, Creature* target, CombatType_t combatType, int32_t damage)
+{
+	if(Player* victim = target->getPlayer())
+		victim->addDamageReceived(combatType, damage);
+
+	if(attacker && attacker != target)
+	{
+		if(Player* dealer = attacker->getPlayer())
+			dealer->addDamageDealt(combatType, damage);
+	}
+}
+
 bool Game::combatChangeHealth(CombatType_t combatType, Creature* attacker, Creature* target, int32_t healthChange,
 	MagicEffect_t hitEffect/* = MAGIC_EFFECT_UNKNOWN*/, Color_t hitColor/* = COLOR_UNKNOWN*/, bool force/* = false*/,
 	uint32_t origin/* = ORIGIN_NONE*/)
@@ -4655,6 +4668,9 @@ bool Game::combatChangeHealth(CombatType_t combatType, Creature* attacker, Creat
 
 		if(deny)
 			return false;
+
+		if(Player* healed = target->getPlayer())
+			healed->addHealingDone(std::min(healthChange, healed->getMaxHealth() - healed->getHealth()));
 
 		target->gainHealth(attacker, healthChange);
 		if(g_config.getBool(ConfigManager::SHOW_HEALING_DAMAGE) && !target->isGhost() &&
@@ -4707,6 +4723,7 @@ bool Game::combatChangeHealth(CombatType_t combatType, Creature* attacker, Creat
 						return false;
 
 					target->drainMana(attacker, combatType, manaDamage);
+					recordDamageStats(attacker, target, combatType, manaDamage);
 					char buffer[20];
 					sprintf(buffer, "%d", manaDamage);
 
@@ -4730,6 +4747,7 @@ bool Game::combatChangeHealth(CombatType_t combatType, Creature* attacker, Creat
 					return false;
 
 				target->drainHealth(attacker, combatType, damage);
+				recordDamageStats(attacker, target, combatType, damage);
 				addCreatureHealth(list, target);
 
 				if(attacker && attacker != target && combatToElementalAmp(combatType) >= 0)

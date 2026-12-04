@@ -587,6 +587,21 @@ class Player : public Creature, public Cylinder
 		int32_t getVarBonus(Bonus_t bonus) const {return varBonus[bonus];}
 		uint32_t reduceCooldown(uint32_t ticks) const;
 		virtual uint32_t getMaxBlockCount() const {return (uint32_t)std::max((int32_t)0, 2 + varBonus[BONUS_BLOCK_COUNT]);}
+		//damage statistics of the session (sent to the OTClient window by extended opcode, see data/creaturescripts/scripts/extendedopcode.lua)
+		enum {DAMAGE_STATS_TYPES = 12}; //one slot per CombatType_t bit (1 << index)
+		struct DamageStats
+		{
+			uint64_t dealt[DAMAGE_STATS_TYPES], received[DAMAGE_STATS_TYPES], healed;
+			time_t since;
+			DamageStats() {reset();}
+			void reset() {memset(dealt, 0, sizeof(dealt)); memset(received, 0, sizeof(received)); healed = 0; since = time(NULL);}
+		};
+		const DamageStats& getDamageStats() const {return damageStats;}
+		void resetDamageStats() {damageStats.reset();}
+		void addDamageDealt(CombatType_t type, int32_t value) {addDamageStat(damageStats.dealt, type, value);}
+		void addDamageReceived(CombatType_t type, int32_t value) {addDamageStat(damageStats.received, type, value);}
+		void addHealingDone(int32_t value) {if(value > 0) damageStats.healed += value;}
+
 		int32_t getLastDamageDealt() const {return lastDamageDealt;}
 		void setLastDamageDealt(int32_t damage) {lastDamageDealt = damage;}
 		//percent of the armor of the target ignored by the basic attack being made (set only while the attack is resolved, see weapons.cpp)
@@ -1277,6 +1292,22 @@ class Player : public Creature, public Cylinder
 		int32_t varElementalAmp[ELEMAMP_LAST + 1];
 		int32_t varBonus[BONUS_LAST + 1];
 		int32_t lastDamageDealt, attackArmorPierce;
+		DamageStats damageStats;
+
+		static void addDamageStat(uint64_t* table, CombatType_t type, int32_t value)
+		{
+			if(value <= 0)
+				return;
+
+			for(int32_t i = 0; i < DAMAGE_STATS_TYPES; ++i)
+			{
+				if(type == (CombatType_t)(1 << i))
+				{
+					table[i] += value;
+					return;
+				}
+			}
+		}
 		int32_t messageBuffer;
 		int32_t bloodHitCount;
 		int32_t shieldBlockCount;

@@ -2217,6 +2217,12 @@ void LuaInterface::registerFunctions()
 	//doPlayerSendBestiary(cid, monsterName) - empty name shows the bestiary help; returns false if the monster is unknown
 	lua_register(m_luaState, "doPlayerSendBestiary", LuaInterface::luaDoPlayerSendBestiary);
 
+	//getPlayerDamageStats(cid) - "elapsedSeconds|healed|dealt0,...,dealt11|received0,...,received11" (index = bit of CombatType_t)
+	lua_register(m_luaState, "getPlayerDamageStats", LuaInterface::luaGetPlayerDamageStats);
+
+	//doPlayerResetDamageStats(cid)
+	lua_register(m_luaState, "doPlayerResetDamageStats", LuaInterface::luaDoPlayerResetDamageStats);
+
 	//doPlayerSendBestiaryList(cid) - sends the discovered monsters of the player to the client bestiary window
 	lua_register(m_luaState, "doPlayerSendBestiaryList", LuaInterface::luaDoPlayerSendBestiaryList);
 
@@ -9107,6 +9113,51 @@ int32_t LuaInterface::luaDoPlayerSendBestiaryList(lua_State* L)
 	player->setWriteItem(NULL, 0);
 	player->sendTextWindow(BESTIARY_DIALOG_ITEM_ID, Bestiary::getInstance()->getList(player));
 	lua_pushboolean(L, true);
+	return 1;
+}
+
+int32_t LuaInterface::luaGetPlayerDamageStats(lua_State* L)
+{
+	//getPlayerDamageStats(cid)
+	ScriptEnviroment* env = getEnv();
+	if(Player* player = env->getPlayerByUID(popNumber(L)))
+	{
+		const Player::DamageStats& stats = player->getDamageStats();
+		std::stringstream ss;
+		ss << std::max((time_t)0, time(NULL) - stats.since) << "|" << stats.healed << "|";
+		for(int32_t i = 0; i < Player::DAMAGE_STATS_TYPES; ++i)
+			ss << (i ? "," : "") << stats.dealt[i];
+
+		ss << "|";
+		for(int32_t i = 0; i < Player::DAMAGE_STATS_TYPES; ++i)
+			ss << (i ? "," : "") << stats.received[i];
+
+		lua_pushstring(L, ss.str().c_str());
+	}
+	else
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+	}
+
+	return 1;
+}
+
+int32_t LuaInterface::luaDoPlayerResetDamageStats(lua_State* L)
+{
+	//doPlayerResetDamageStats(cid)
+	ScriptEnviroment* env = getEnv();
+	if(Player* player = env->getPlayerByUID(popNumber(L)))
+	{
+		player->resetDamageStats();
+		lua_pushboolean(L, true);
+	}
+	else
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+	}
+
 	return 1;
 }
 
