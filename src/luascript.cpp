@@ -9137,7 +9137,10 @@ int32_t LuaInterface::luaDoPlayerSendBestiary(lua_State* L)
 	}
 
 	player->setWriteItem(NULL, 0);
-	player->sendTextWindow(BESTIARY_DIALOG_ITEM_ID, Bestiary::getInstance()->getDescription(player, mType));
+	if(player->isUsingOtclient())
+		player->sendExtendedOpcode(108, Bestiary::getInstance()->getDetailData(player, mType)); //sheet of the client module game_bestiary
+	else
+		player->sendTextWindow(BESTIARY_DIALOG_ITEM_ID, Bestiary::getInstance()->getDescription(player, mType));
 	lua_pushboolean(L, true);
 	return 1;
 }

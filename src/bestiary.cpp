@@ -581,6 +581,111 @@ std::string Bestiary::getClientData(const Player* player, const std::string& req
 	return ss.str();
 }
 
+//loot ids with the best chance of each item (containers are opened; an item that appears twice keeps the bigger chance)
+static void collectLootIds(const LootItems& list, std::map<uint16_t, uint32_t>& out)
+{
+	for(LootItems::const_iterator it = list.begin(); it != list.end(); ++it)
+	{
+		if(!it->childLoot.empty())
+		{
+			collectLootIds(it->childLoot, out);
+			continue;
+		}
+
+		if(it->ids.empty() || Item::items[it->ids[0]].name.empty())
+			continue;
+
+		uint32_t& chance = out[it->ids[0]];
+		chance = std::max(chance, it->chance);
+	}
+}
+
+//rarity group of a drop chance (percent): the client shows the items grouped by it
+static const char* getLootTier(double percent)
+{
+	if(percent >= 5.)
+		return "common";
+
+	if(percent >= 1.)
+		return "uncommon";
+
+	if(percent >= 0.2)
+		return "rare";
+
+	return "veryrare";
+}
+
+//data of the OTClient bestiary sheet of a monster (extended opcode 108), one record per line:
+//"D|name|id" / "S|outfit" / "K|kills|level|maxLevel|expBonus|points|maxPoints|killsToNext|killsPerLevel"
+//"H|hitpoints" "E|experience" / "A|armor|defense|speed" (? when not known yet) / "V|elementsKnown|lootKnown|chancesKnown"
+//"R|element|percent" (positive = resistance, negative = weakness, 100 = immune) / "L|itemId|clientId|name|tier|chance" (chance in percent, -1 hidden)
+std::string Bestiary::getDetailData(const Player* player, const MonsterType* mType) const
+{
+	const std::vector<uint32_t>& levels = getKillsPerLevel(mType);
+	uint32_t kills = player->getBestiaryKills(mType->bestiaryId), level = getLevel(mType, kills), maxLevel = levels.size();
+	const bool god = player->getAccess() >= 5;
+	#define BESTIARY_KNOWS(reveal) (god || level >= std::min<uint32_t>(reveal, maxLevel))
+
+	std::stringstream ss;
+	ss << "D|" << mType->name << "|" << mType->bestiaryId << "\n";
+	ss << "S|" << getOutfitText(mType) << "\n";
+	ss << "K|" << kills << "|" << level << "|" << maxLevel << "|" << (level * g_config.getDouble(ConfigManager::BESTIARY_EXP_PER_LEVEL)) << "|"
+		<< getPointsUpToLevel(mType, level) << "|" << getPointsUpToLevel(mType, maxLevel) << "|" << (level < maxLevel ? levels[level] - kills : 0) << "|";
+	for(uint32_t i = 0; i < levels.size(); ++i)
+		ss << (i ? "," : "") << levels[i];
+
+	ss << "\n";
+	const bool basic = BESTIARY_KNOWS(BESTIARY_REVEAL_BASIC), defense = BESTIARY_KNOWS(BESTIARY_REVEAL_DEFENSE),
+		elements = BESTIARY_KNOWS(BESTIARY_REVEAL_ELEMENTS), chances = god || (maxLevel > 0 && level >= maxLevel);
+	if(basic)
+		ss << "H|" << mType->healthMax << "\n" << "E|" << mType->experience << "\n";
+
+	if(defense)
+		ss << "A|" << mType->armor << "|" << mType->defense << "|" << mType->baseSpeed << "\n";
+	else
+		ss << "A|?|?|?\n";
+
+	ss << "V|" << (elements ? 1 : 0) << "|" << (elements ? 1 : 0) << "|" << (chances ? 1 : 0) << "\n";
+	if(!elements)
+		return ss.str();
+
+	static const struct {CombatType_t type; const char* name;} resists[] = {
+		{COMBAT_PHYSICALDAMAGE, "physical"}, {COMBAT_ENERGYDAMAGE, "energy"}, {COMBAT_EARTHDAMAGE, "earth"},
+		{COMBAT_FIREDAMAGE, "fire"}, {COMBAT_ICEDAMAGE, "ice"}, {COMBAT_HOLYDAMAGE, "holy"},
+		{COMBAT_DEATHDAMAGE, "death"}, {COMBAT_DROWNDAMAGE, "drown"}
+	};
+	for(uint32_t i = 0; i < sizeof(resists) / sizeof(resists[0]); ++i)
+	{
+		int32_t value = 0;
+		ElementMap::const_iterator it = mType->elementMap.find(resists[i].type);
+		if(it != mType->elementMap.end())
+			value = it->second;
+
+		if(mType->damageImmunities & (uint32_t)resists[i].type)
+			value = 100;
+
+		ss << "R|" << resists[i].name << "|" << std::min(100, value) << "\n";
+	}
+
+	std::map<uint16_t, uint32_t> loot;
+	collectLootIds(mType->lootItems, loot);
+	for(std::map<uint16_t, uint32_t>::const_iterator it = loot.begin(); it != loot.end(); ++it)
+	{
+		const ItemType& type = Item::items[it->first];
+		double percent = it->second * 100. / MAX_LOOTCHANCE;
+		ss << "L|" << it->first << "|" << type.clientId << "|" << type.name << "|" << getLootTier(percent) << "|";
+		if(chances)
+			ss << std::fixed << std::setprecision(2) << percent << std::defaultfloat;
+		else
+			ss << -1;
+
+		ss << "\n";
+	}
+
+	#undef BESTIARY_KNOWS
+	return ss.str();
+}
+
 std::string Bestiary::getDescription(const Player* player, const MonsterType* mType) const
 {
 	const std::vector<uint32_t>& levels = getKillsPerLevel(mType);
