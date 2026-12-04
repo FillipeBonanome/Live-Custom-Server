@@ -379,6 +379,53 @@ VFX.register("assassin_slash", function(target, o)
 	return VFX.Line(target, CONST_ME_BLOCKHIT, {to = o.to, direction = o.direction, length = 2, interval = 60})
 end)
 
+-- backstab: two stabs at the same time, from both sides of the assassin into the back of the target (o.from = attacker).
+-- At the same moment blood splatters on random sqm around the target; each one leaves a puddle on that same sqm
+-- (BloodMage.makePuddle, so it vanishes by itself; sprites 2016 and 2025 are not used)
+Assassin.backstabFx = {radius = 2, splatters = 9, puddleItems = {2019, 2028}}
+
+local function sign(n)
+	return n > 0 and 1 or (n < 0 and -1 or 0)
+end
+
+local function splat(at, items)
+	doSendMagicEffect(at, CONST_ME_DRAWBLOOD)
+	if(BloodMage and BloodMage.makePuddle) then
+		pcall(BloodMage.makePuddle, at, "pool", items)
+	end
+end
+
+VFX.register("assassin_backstab", function(target, o)
+	local pos = VFX.resolvePosition(target)
+	if(not pos) then
+		return false
+	end
+
+	local cfg = Assassin.backstabFx
+	local from = o.from or pos
+	local dx, dy = sign(pos.x - from.x), sign(pos.y - from.y)
+	if(dx == 0 and dy == 0) then
+		dy = 1
+	end
+
+	-- both knives start in the sqm at each side of the assassin (perpendicular to the direction of the blow) and hit the back at once
+	for _, side in ipairs({{-dy, dx}, {dy, -dx}}) do
+		local start = {x = from.x + side[1], y = from.y + side[2], z = from.z}
+		doSendDistanceShoot(start, pos, CONST_ANI_THROWINGKNIFE)
+	end
+	doSendMagicEffect(pos, CONST_ME_BLOODYSTEPS)
+
+	-- blood: every splatter (and puddle) appears at once, at the moment of the damage
+	for i = 1, cfg.splatters do
+		local at = {x = pos.x + math.random(-cfg.radius, cfg.radius), y = pos.y + math.random(-cfg.radius, cfg.radius), z = pos.z}
+		if(not (at.x == pos.x and at.y == pos.y) and getTileInfo(at) ~= false) then
+			splat(at, cfg.puddleItems)
+		end
+	end
+
+	return true
+end)
+
 -- shadow step: o.from = where the assassin was, target = destination
 VFX.register("assassin_step", function(target, o)
 	return VFX.Teleport(o.from, target, {ani = CONST_ANI_DEATH, height = 2, travel = 200, outEffect = CONST_ME_SMOKE, inEffect = CONST_ME_SMOKE})

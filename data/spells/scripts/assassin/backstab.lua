@@ -19,6 +19,7 @@ function onCastSpell(cid, var)
 	end
 
 	Assassin.hit(cid, target, config.damage[1], config.damage[2], COMBAT_PHYSICALDAMAGE, CONST_ME_DRAWBLOOD)
+	Assassin.fx("assassin_backstab", target, {from = getCreaturePosition(cid)})
 	if(glyph and glyph.buff) then
 		Assassin.addBuff(cid, "assassins_prey")
 	end

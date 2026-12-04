@@ -315,7 +315,7 @@ end
 local puddleCount, tokens = 0, 0
 
 -- puddle on the tile (protection zones and missing tiles excluded). A tile that already has one only renews its life
-function BloodMage.makePuddle(pos, kind)
+function BloodMage.makePuddle(pos, kind, items)
 	local info = getTileInfo(pos)
 	if(type(info) ~= "table" or info.protection) then
 		return false
@@ -340,7 +340,8 @@ function BloodMage.makePuddle(pos, kind)
 			return false
 		end
 
-		local itemId = BloodMage.puddleItems[math.random(#BloodMage.puddleItems)]
+		items = items or BloodMage.puddleItems
+		local itemId = items[math.random(#items)]
 		doCreateItem(itemId, BloodMage.puddleFluid, tile)
 		BloodMage.puddles[puddleKey] = {pos = tile, kind = kind or "pool", token = tokens, itemId = itemId}
 	end
