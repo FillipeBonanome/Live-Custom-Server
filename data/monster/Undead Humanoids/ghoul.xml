@@ -40,20 +40,21 @@
   </immunities>
   <loot>
     <item id="2148" countmax="64" chance1="100000" chancemax="0"/>
-    <item id="3976" countmax="10" chance1="34621" chancemax="0"/>
+    <item id="3976" countmax="10" chance1="27023" chancemax="0"/>
     <item id="2148" countmax="30" chance1="100000" chancemax="0"/>
-    <item id="2050" chance="13848"/>
-    <item id="2483" chance="6924"/>
-    <item id="2473" chance="4615"/>
-    <item id="2398" chance="13848"/>
-    <item id="5913" countmax="2" chance1="36351" chancemax="0"/>
+    <item id="2050" chance="10809"/>
+    <item id="2483" chance="5405"/>
+    <item id="2473" chance="3602"/>
+    <item id="2398" chance="10809"/>
+    <item id="5913" countmax="2" chance1="28374" chancemax="0"/>
     <item id="1987" chance="69242">
       <inside>
-        <item id="2460" chance="4615"/>
-        <item id="2229" countmax="2" chance1="13848" chancemax="0"/>
-        <item id="2403" chance="6924"/>
-        <item id="2168" chance="1731"/>
+        <item id="2460" chance="3602"/>
+        <item id="2229" countmax="2" chance1="10809" chancemax="0"/>
+        <item id="2403" chance="5405"/>
+        <item id="2168" chance="1351"/>
       </inside>
     </item>
+	<!-- balance: nerf (rare drops scaled by level) -->
   </loot>
 </monster>

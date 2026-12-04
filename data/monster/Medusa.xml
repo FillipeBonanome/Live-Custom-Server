@@ -59,8 +59,8 @@
     <item id="2148" countmax="80" chance1="100000" chancemax="0"/>
     <item id="2671" countmax="3" chance="60000"/>
     <item id="7590" countmax="2" chance="60000"/>
-    <item id="2476" chance="200"/>
-    <item id="2536" chance="10000"/>
+    <item id="2476" chance="172"/>
+    <item id="2536" chance="8580"/>
     <item id="3976" countmax="10" chance1="50000" chancemax="0"/>
     <item id="2004" chance="100000">
       <inside>
@@ -68,10 +68,11 @@
         <item id="2469" chance="400"/><!-- dragon scale legs -->
         <item id="7887" chance="2000"/>
         <item id="7885" chance="100"/>
-        <item id="7884" chance="250"/>
+        <item id="7884" chance="215"/>
         <item id="7413" chance="1000"/>
         <item id="8473" countmax="2" chance1="50000" chancemax="0"/>
       </inside>
     </item>
+	<!-- balance: nerf (rare drops scaled by level) -->
   </loot>
 </monster>

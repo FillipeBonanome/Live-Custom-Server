@@ -42,5 +42,6 @@
 <loot>
 <item id="2152" countmax="4" chance="100000"/><!-- platinum coin (balance) -->
 <item id="7899" chance="250"/><!-- unique base -->
+	<item id="2152" countmax="16" chance1="100000"/> <!-- balance: loot by level (gold) -->
 </loot>
 </monster>

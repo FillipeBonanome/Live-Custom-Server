@@ -56,5 +56,6 @@
 <item id="5876" countmax="1" chance="1350"/>
 </inside>
 </item>
+	<item id="2152" countmax="3" chance1="100000"/> <!-- balance: loot by level (gold) -->
 </loot>
 </monster>

@@ -68,12 +68,14 @@
 			<inside>
 				<item id="7893" chance="300"/> <!-- lightning boots -->
 				<item id="9980" chance="800"/> <!-- crystal of power -->
-				<item id="2645" chance="700"/> <!-- steel boots -->
+				<item id="2645" chance="555"/> <!-- steel boots -->
 				<item id="5880" chance="22500"/> <!-- iron ore -->
-				<item id="7403" chance="2350"/> <!-- berserker -->
-				<item id="7422" chance="1111"/> <!-- jade hammer -->
+				<item id="7403" chance="1865"/> <!-- berserker -->
+				<item id="7422" chance="882"/> <!-- jade hammer -->
 			</inside>
 		</item>
 		<item id="8850" chance="200"/>
+	<item id="2152" countmax="3" chance1="100000"/> <!-- balance: loot by level (gold) -->
+	<!-- balance: nerf (rare drops scaled by level) -->
 	</loot>
 </monster>

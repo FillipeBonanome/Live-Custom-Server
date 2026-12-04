@@ -57,5 +57,6 @@
    <item id="5944" chance="9750"/> --Soul Orb
   <item id="7885" chance="250"/><!-- unique base -->
   <item id="8856" chance="200"/>
+	<item id="2152" countmax="17" chance1="100000"/> <!-- balance: loot by level (gold) -->
 </loot>
 </monster>

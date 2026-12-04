@@ -52,5 +52,6 @@
 	<item id="2487" chance="500" /> -- crown armor
 </inside>
 </item>
+	<item id="2152" countmax="2" chance1="100000"/> <!-- balance: loot by level (gold) -->
 </loot>
 </monster>

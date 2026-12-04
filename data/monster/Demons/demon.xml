@@ -72,8 +72,8 @@
  	<item id="2148" countmax="100" chance1="100000" chancemax="0"/> -- gold coins
  	<item id="2148" countmax="100" chance1="100000" chancemax="0"/> -- gold coins
 	<item id="2152" countmax="3" chance1="33333" chancemax="2000"/> --Plat
- 	<item id="2514" chance="1900"/> --mastermind shield
- 	<item id="2472" chance="200"/> --magic plate armor
+ 	<item id="2514" chance="668"/> --mastermind shield
+ 	<item id="2472" chance="70"/> --magic plate armor
 	<item id="2795" countmax="6" chance1="7500"/> --Fire Mushroom
  	<item id="5906" countmax="1" chance="45000"/> -- demon dust
 	<item id="5954" countmax="1" chance="3518"/> -- demon horn
@@ -84,11 +84,11 @@
 	<item id="7591" chance="4500"/> -- GHP
  	<item id="1987" chance="100000">
 		<inside>
-		 	<item id="2393" chance="3800"/> --giantsword
-		 	<item id="2432" chance="3800"/> --fire axe
+		 	<item id="2393" chance="1335"/> --giantsword
+		 	<item id="2432" chance="1335"/> --fire axe
 			<item id="2214" chance="2222"/> --ring of healing
-			<item id="2396" chance="600"/> --ice rapier
-			<item id="2179" chance="1100"/> --golden ring
+			<item id="2396" chance="211"/> --ice rapier
+			<item id="2179" chance="387"/> --golden ring
 			<item id="2795" countmax="6" chance1="13000"/> --fire mushroom
 			<item id="2678" countmax="3" chance1="10000" chancemax="0"/> --coconut
 			<item id="2148" countmax="100" chance1="100000" chancemax="0"/> -- gold coin
@@ -96,10 +96,10 @@
 			<item id="2462" chance="3200"/> --devil helmet
 			<item id="2171" chance="2200"/> --platinum amulet
 			<item id="2387" chance="32000"/> --double axe
-			<item id="2470" chance="100"/> --golden legs
-			<item id="7382" chance="300"/> -- Demonrage Sword
-			<item id="7393" chance="1700"/> -- Demon Trophy
-			<item id="2520" chance="150"/> --demon shield
+			<item id="2470" chance="35"/> --golden legs
+			<item id="7382" chance="105"/> -- Demonrage Sword
+			<item id="7393" chance="597"/> -- Demon Trophy
+			<item id="2520" chance="53"/> --demon shield
 			<item id="2418" chance="1500"/> --golden sickle
 			<item id="2377" chance="6666"/> --two-handed sword
 		</inside>
@@ -107,5 +107,6 @@
  	<item id="8854" chance="200"/>
  	<item id="8851" chance="200"/>
 	<item id="2493" chance="150"/><!-- demon helmet (set) -->
+	<!-- balance: nerf (rare drops scaled by level) -->
 </loot>
 </monster>

@@ -56,5 +56,6 @@
       <item id="2129" chance="6666"/>
       <item id="2666" countmax="2" chance1="33333" chancemax="0"/>
       <item id="10573" chance="4500"/> <!-- cyclops toe -->
+	<item id="2152" countmax="1" chance1="100000"/> <!-- balance: loot by level (gold) -->
       </loot>
   </monster>

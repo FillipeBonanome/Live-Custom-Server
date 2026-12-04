@@ -75,6 +75,7 @@
       </item> 
       <item id="8850" chance="200"/>
     	<item id="2500" chance="250"/><!-- amazon armor (set) -->
+	<item id="2152" countmax="3" chance1="100000"/> <!-- balance: loot by level (gold) -->
 </loot> 
   </monster>
   

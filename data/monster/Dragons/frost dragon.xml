@@ -57,27 +57,28 @@
 	</voices>
   <loot>
     <item id="2148" countmax="100" chance1="100000" chancemax="0"/>
-    <item id="2672" countmax="5" chance1="20000" chancemax="0"/>
-    <item id="2033" chance="1818"/>
-    <item id="1976" chance="3333"/>
-    <item id="2413" chance="5000"/>
-	<item id="7290" chance="30000"/>
-    <item id="7378" countmax="2" chance1="2000" chancemax="0"/>
-    <item id="2546" countmax="5" chance1="2500" chancemax="0"/>
-    <item id="2547" countmax="10" chance1="2222" chancemax="0"/>
-    <item id="2796" countmax="1" chance1="6666" chancemax="0"/>
+    <item id="2672" countmax="5" chance1="16208" chancemax="0"/>
+    <item id="2033" chance="1473"/>
+    <item id="1976" chance="2701"/>
+    <item id="2413" chance="4052"/>
+	<item id="7290" chance="24312"/>
+    <item id="7378" countmax="2" chance1="1621" chancemax="0"/>
+    <item id="2546" countmax="5" chance1="2026" chancemax="0"/>
+    <item id="2547" countmax="10" chance1="1801" chancemax="0"/>
+    <item id="2796" countmax="1" chance1="5402" chancemax="0"/>
     <item id="1987" chance="100000">
       <inside>
         <item id="2148" countmax="100" chance1="100000" chancemax="0"/>
-        <item id="2528" chance="1333"/>
-		<item id="7441" chance="2222"/>
-        <item id="7402" chance="1666"/>
-		<item id="2498" chance="1300"/>
-		<item id="2492" chance="1300"/>
+        <item id="2528" chance="333"/>
+		<item id="7441" chance="1801"/>
+        <item id="7402" chance="416"/>
+		<item id="2498" chance="325"/>
+		<item id="2492" chance="325"/>
       </inside>
     </item>
     <item id="8858" chance="200"/>
   	<item id="7897" chance="250"/><!-- glacier robe (set) -->
 	<item id="7902" chance="300"/><!-- glacier mask (set) -->
+	<!-- balance: nerf (rare drops scaled by level) -->
 </loot>
  </monster>

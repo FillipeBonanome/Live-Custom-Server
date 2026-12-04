@@ -48,7 +48,7 @@
     <voice sentence="I will sing a tune at your grave."/>
   </voices>
   <loot>
-    <item id="2491" chance="1200"/>
+    <item id="2491" chance="933"/>
     <item id="2148" countmax="100" chance1="100000" chancemax="0"/>
     <item id="2120" chance="20000"/>
     <item id="1949" chance="10000"/>
@@ -61,19 +61,20 @@
     <item id="1987" chance="100000">
       <inside>
         <item id="2377" chance="1500"/>
-        <item id="2487" chance="600"/> --crow armor
-        <item id="2392" chance="700"/>
-        <item id="2519" chance="900"/>
-        <item id="2488" chance="800"/>
+        <item id="2487" chance="466"/> --crow armor
+        <item id="2392" chance="544"/>
+        <item id="2519" chance="700"/>
+        <item id="2488" chance="622"/>
         <item id="2071" chance="10000"/>
         <item id="2544" countmax="13" chance1="20000" chancemax="0"/>
         <item id="2652" chance="10000"/>
         <item id="2164" chance="1000"/>
         <item id="7364" countmax="8" chance="2000"/>
-        <item id="2391" chance="1333"/>
+        <item id="2391" chance="1036"/>
         <item id="2744" chance="20000"/>
       </inside>
     </item>
     <item id="8855" chance="200"/>
+	<!-- balance: nerf (rare drops scaled by level) -->
   </loot>
 </monster>

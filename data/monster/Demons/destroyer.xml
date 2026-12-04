@@ -47,21 +47,23 @@
   </voices>
   <loot>
    <item id="2148" countmax="82" chance1="100000" chancemax="0"/> --Gold Coins
-   <item id="2645" chance="2222"/> --Steel Boots
+   <item id="2645" chance="930"/> --Steel Boots
    <item id="2152" countmax="3" chance1="20000" chancemax="0"/> --Platinum Coins
-   <item id="2393" chance="1300"/> --Giant Sword
-   <item id="5741" chance="1000"/> --Skull Helmet
-   <item id="7419" chance="1900"/> --Dreaded cleaver
+   <item id="2393" chance="544"/> --Giant Sword
+   <item id="5741" chance="418"/> --Skull Helmet
+   <item id="7419" chance="795"/> --Dreaded cleaver
    <item id="2666" countmax="5" chance1="30000" chancemax="0"/> --Meat
    <item id="1987" chance="100000"> --Bag
       <inside>
          <item id="2463" chance="6666"/> --Plate Armor
          <item id="2416" chance="9999"/> --Crowbar
          <item id="2489" chance="2500"/> --Dark Armor
-		 <item id="7427" chance="1500"/> --Chaos mace
+		 <item id="7427" chance="627"/> --Chaos mace
      </inside>
    </item>
    <item id="8853" chance="200"/>
  	<item id="2516" chance="200"/><!-- dragon shield (set) -->
+	<item id="2152" countmax="2" chance1="100000"/> <!-- balance: loot by level (gold) -->
+	<!-- balance: nerf (rare drops scaled by level) -->
 </loot>
 </monster>

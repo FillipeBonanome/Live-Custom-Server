@@ -46,5 +46,6 @@
 <item id="7901" chance="150"/><!-- unique base -->
 <item id="8850" chance="200"/>
 	<item id="7898" chance="300"/><!-- lightning robe (set) -->
+	<item id="2152" countmax="8" chance1="100000"/> <!-- balance: loot by level (gold) -->
 </loot>
 </monster>

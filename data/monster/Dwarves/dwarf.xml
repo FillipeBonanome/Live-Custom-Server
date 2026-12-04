@@ -32,18 +32,19 @@
 		<voice sentence="Hail Durin!"/>
 	</voices>
   <loot>
-    <item id="3976" countmax="10" chance1="14055" chancemax="0"/>
+    <item id="3976" countmax="10" chance1="7829" chancemax="0"/>
     <item id="2148" countmax="15" chance1="100000" chancemax="0"/>
-    <item id="2388" chance="1873"/>
-    <item id="2386" chance="1405"/>
-    <item id="2484" chance="5622"/>
-    <item id="2530" chance="1873"/>
-    <item id="2649" chance="2811"/>
-    <item id="5880" chance="10962" countmax="2" /> -- iron ore
+    <item id="2388" chance="1043"/>
+    <item id="2386" chance="783"/>
+    <item id="2484" chance="3132"/>
+    <item id="2530" chance="1043"/>
+    <item id="2649" chance="1566"/>
+    <item id="5880" chance="6106" countmax="2" /> -- iron ore
     <item id="1987" chance="28110">
       <inside>
-        <item id="2787" countmax="2" chance1="5622" chancemax="0"/>
+        <item id="2787" countmax="2" chance1="3132" chancemax="0"/>
       </inside>
     </item>
+	<!-- balance: nerf (rare drops scaled by level) -->
   </loot>
 </monster>

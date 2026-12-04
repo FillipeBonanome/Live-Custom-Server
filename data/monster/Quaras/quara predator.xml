@@ -54,5 +54,6 @@
 			<item id="5741" chance="1100" /> -- skull helmet
 		</inside>
 	</item>
+	<item id="2152" countmax="2" chance1="100000"/> <!-- balance: loot by level (gold) -->
 </loot>
 </monster>

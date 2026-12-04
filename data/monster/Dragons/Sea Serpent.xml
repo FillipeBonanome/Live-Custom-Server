@@ -68,6 +68,7 @@
 <item id="8858" chance="200"/>
 	<item id="7896" chance="250"/><!-- glacier kilt (set) -->
 	<item id="7892" chance="300"/><!-- glacier shoes (set) -->
+	<item id="2152" countmax="3" chance1="100000"/> <!-- balance: loot by level (gold) -->
 </loot>
 </monster>
 
