@@ -179,4 +179,15 @@
 		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
 		<skill fist="1.5" club="1.8" sword="1.8" axe="1.8" distance="1.8" shielding="1.5" fishing="1.1" experience="1.0"/>
 	</vocation>
+	<!-- Spiritblade (secret): swordsman with spirit blades that strike on their own. See doc/sistemas/64-spiritblade.md -->
+	<vocation id="31" name="Spiritblade" secret="spiritblade_pact" description="a spiritblade" needpremium="0" gaincap="20" gainhp="11" gainmana="14" gainhpticks="2" gainhpamount="5" gainmanaticks="2" gainmanaamount="4" manamultiplier="2.0" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="31">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
+		<skill fist="4.0" club="4.0" sword="1.1" axe="4.0" distance="4.0" shielding="1.5" fishing="1.1" experience="1.0"/>
+	</vocation>
+
+	<!-- Soulsworn: promotion of the Spiritblade (premium), also uses all the Spiritblade spells; 5 blades -->
+	<vocation id="32" name="Soulsworn" needpremium="1" description="a soulsworn" gaincap="20" gainhp="11" gainmana="14" gainhpticks="2" gainhpamount="8" gainmanaticks="2" gainmanaamount="7" manamultiplier="2.0" attackspeed="2000" soulmax="200" gainsoulticks="15" fromvoc="31" lessloss="30">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
+		<skill fist="4.0" club="4.0" sword="1.1" axe="4.0" distance="4.0" shielding="1.5" fishing="1.1" experience="1.0"/>
+	</vocation>
 </vocations>

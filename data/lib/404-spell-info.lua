@@ -136,6 +136,7 @@ local CLASSES = {
 		heal = function(lib, cid, key, a, b) return lib.values(cid, a, b, true) end},
 	hydromancer = {lib = "Hydromancer", damage = function(lib, cid, key, a, b) return lib.values(cid, a, b) end,
 		heal = function(lib, cid, key, a, b) return lib.values(cid, a, b, true) end},
+	spiritblade = {lib = "Spiritblade", damage = function(lib, cid, key, a, b) return lib.values(cid, a, b) end},
 	bard = {lib = "Bard", damage = function(lib, cid, key, a, b) return lib.values(cid, a, b) end,
 		heal = function(lib, cid, key, a, b) return lib.values(cid, a, b, true) end},
 	monk = {lib = "Monk", damage = function(lib, cid, key, a, b) return lib.values(cid, a, b) end,

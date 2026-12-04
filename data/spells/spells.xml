@@ -1550,4 +1550,61 @@
 		<vocation id="29"/>
 		<vocation id="30"/>
 	</instant>
+	<!-- Spiritblade (vocation 31) and Soulsworn (32): spell ids 360 to 373. Scripts in data/spells/scripts/spiritblade (lib data/lib/387-spiritblade.lua). Design: doc/sistemas/64-spiritblade.md -->
+	<instant name="Spirit Slash" spellid="360" group="attack" cooldown="2000" groupcooldown="1500" words="exori gladi" lvl="8" mana="10" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="spiritblade/spirit slash.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Bind Blade" spellid="361" group="support" cooldown="6000" groupcooldown="1000" words="utevo gladi" lvl="10" mana="25" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="spiritblade/bind blade.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Blade Volley" spellid="362" group="attack" cooldown="6000" groupcooldown="1500" words="exori mas gladi" lvl="16" mana="40" prem="0" range="6" needtarget="1" blockwalls="1" needlearn="0" event="script" value="spiritblade/blade volley.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Orbit Guard" spellid="363" group="support" cooldown="20000" groupcooldown="1000" words="utamo gladi" lvl="20" mana="50" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="spiritblade/orbit guard.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Spirit Lance" spellid="364" group="attack" cooldown="7000" groupcooldown="1500" words="exori ico gladi" lvl="24" mana="55" prem="0" direction="1" needlearn="0" event="script" value="spiritblade/spirit lance.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Cleaving Arc" spellid="365" group="attack" cooldown="5000" groupcooldown="1500" words="exori hur gladi" lvl="26" mana="60" prem="0" direction="1" needlearn="0" event="script" value="spiritblade/cleaving arc.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Blade Dance" spellid="366" group="attack" cooldown="12000" groupcooldown="1500" words="exevo gladi" lvl="30" mana="80" prem="0"  needlearn="0" event="script" value="spiritblade/blade dance.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Consecrate" spellid="367" group="support" cooldown="20000" groupcooldown="1000" words="utito san gladi" lvl="34" mana="60" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="spiritblade/consecrate.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Sheathe" spellid="368" group="healing" cooldown="25000" groupcooldown="1000" words="exura gladi" lvl="38" mana="40" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="spiritblade/sheathe.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Piercing Flurry" spellid="369" group="attack" cooldown="10000" groupcooldown="1500" words="exori gran gladi" lvl="42" mana="90" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="spiritblade/piercing flurry.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Soulbind" spellid="370" group="support" cooldown="15000" groupcooldown="1000" words="utamo san gladi" lvl="46" mana="70" prem="0" range="5" aggressive="0" selftarget="1" needlearn="0" event="script" value="spiritblade/soulbind.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Spirit Surge" spellid="371" group="support" cooldown="40000" groupcooldown="1000" words="utito gladi" lvl="50" mana="100" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="spiritblade/spirit surge.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Shatter" spellid="372" group="attack" cooldown="25000" groupcooldown="1500" words="exevo gran gladi" lvl="60" mana="200" prem="0"  needlearn="0" event="script" value="spiritblade/shatter.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
+	<instant name="Spectral Legion" spellid="373" group="support" cooldown="60000" groupcooldown="1000" words="exevo gran mas gladi" lvl="80" mana="300" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="spiritblade/spectral legion.lua">
+		<vocation id="31"/>
+		<vocation id="32"/>
+	</instant>
 </spells>

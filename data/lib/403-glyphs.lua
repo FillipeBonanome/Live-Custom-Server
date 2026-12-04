@@ -23,7 +23,7 @@
 -- The ORDER of Glyphs.spells defines the storage of each spell (glyphStorageBase + position): never reorder, add at the end.
 
 Glyphs = {
-	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight, 25 = hydromancer, 27 = monk, 29 = bard (promotions follow)
+	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight, 25 = hydromancer, 27 = monk, 29 = bard, 31 = spiritblade (promotions follow)
 }
 
 -- name, key (script in data/spells/scripts, no extension), level (lvl in spells.xml), the glyphs and vocation (base vocation that
@@ -2122,6 +2122,95 @@ Glyphs.spells = {
 		B = {name = "Echoing Finale", description = "Half of your Tempo stays after the Crescendo.",
 			descriptionPt = "Metade do seu Tempo permanece depois do Crescendo.",
 			echo = {keep = 0.5}}
+	}},
+	-- --- Spiritblade (vocation 31; the Soulsworn uses them too). Bind Blade, Soulbind and Spectral Legion have no glyphs. Spell scripts: data/spells/scripts/spiritblade/* ---
+	{name = "Spirit Slash", key = "spiritblade/spirit slash", level = 8, vocation = 31, glyphs = {
+		A = {name = "Echo Slash", description = "30% chance of a second slash right after, for 60% of the damage.",
+			descriptionPt = "30% de chance de um segundo golpe logo em seguida, com 60% do dano.",
+			echo = {chance = 30, mult = 0.6}},
+		B = {name = "Blade Burst", description = "Every blade strikes the enemy at once, each for 70% of its damage (instead of one blade).",
+			descriptionPt = "Todas as laminas golpeiam o inimigo de uma vez, cada uma com 70% do dano (em vez de uma lamina).",
+			burst = {mult = 0.7}}
+	}},
+	{name = "Blade Volley", key = "spiritblade/blade volley", level = 16, vocation = 31, glyphs = {
+		A = {name = "Seeking Volley", description = "The volley reaches 6 sqm instead of 4.",
+			descriptionPt = "A saraivada alcanca 6 sqm em vez de 4.",
+			seeking = {range = 6}},
+		B = {name = "Returning Volley", description = "The blades hit again on the way back, each for 50% of the damage.",
+			descriptionPt = "As laminas atingem de novo na volta, cada uma com 50% do dano.",
+			return_ = {mult = 0.5}}
+	}},
+	{name = "Orbit Guard", key = "spiritblade/orbit guard", level = 20, vocation = 31, glyphs = {
+		A = {name = "Long Guard", description = "The guard lasts 12 seconds instead of 8.",
+			descriptionPt = "A guarda dura 12 segundos em vez de 8.",
+			long = {duration = 12000}},
+		B = {name = "Heavy Guard", description = "Each blade gives 5% less damage instead of 3% (at most 30%).",
+			descriptionPt = "Cada lamina da 5% de reducao em vez de 3% (maximo 30%).",
+			heavy = {percent = 5}}
+	}},
+	{name = "Spirit Lance", key = "spiritblade/spirit lance", level = 24, vocation = 31, glyphs = {
+		A = {name = "Long Lance", description = "The lance reaches 7 sqm instead of 5.",
+			descriptionPt = "A lanca alcanca 7 sqm em vez de 5.",
+			long = {length = 7}},
+		B = {name = "Heavy Lance", description = "+30% damage.",
+			descriptionPt = "+30% de dano.",
+			heavy = {mult = 1.3}}
+	}},
+	{name = "Cleaving Arc", key = "spiritblade/cleaving arc", level = 26, vocation = 31, glyphs = {
+		A = {name = "Wide Arc", description = "The arc is 5 sqm wide.",
+			descriptionPt = "O arco tem 5 sqm de largura.",
+			wide = true},
+		B = {name = "Shock Arc", description = "Every enemy hit is pushed 1 sqm (not bosses).",
+			descriptionPt = "Todo inimigo atingido e empurrado 1 sqm (nao vale para bosses).",
+			shock = true}
+	}},
+	{name = "Blade Dance", key = "spiritblade/blade dance", level = 30, vocation = 31, glyphs = {
+		A = {name = "Long Dance", description = "The dance lasts 6 seconds instead of 4.",
+			descriptionPt = "A danca dura 6 segundos em vez de 4.",
+			long = {seconds = 6}},
+		B = {name = "Wide Dance", description = "The dance reaches 2 sqm around you instead of 1.",
+			descriptionPt = "A danca alcanca 2 sqm ao seu redor em vez de 1.",
+			wide = true}
+	}},
+	{name = "Consecrate", key = "spiritblade/consecrate", level = 34, vocation = 31, glyphs = {
+		A = {name = "Lasting Blessing", description = "The blessing lasts 20 seconds instead of 12.",
+			descriptionPt = "A bencao dura 20 segundos em vez de 12.",
+			lasting = {duration = 20}},
+		B = {name = "Radiant Blades", description = "+25% damage while the blades are blessed.",
+			descriptionPt = "+25% de dano enquanto as laminas estao abencoadas.",
+			radiant = {mult = 1.25}}
+	}},
+	{name = "Sheathe", key = "spiritblade/sheathe", level = 38, vocation = 31, glyphs = {
+		A = {name = "Deep Sheathe", description = "You are healed 8% of your maximum health for each blade (instead of 5%).",
+			descriptionPt = "Voce e curado em 8% da vida maxima por lamina (em vez de 5%).",
+			deep = {percent = 8}},
+		B = {name = "Quick Return", description = "The blades come back every 3 seconds instead of every 8.",
+			descriptionPt = "As laminas voltam a cada 3 segundos em vez de 8.",
+			quick = true}
+	}},
+	{name = "Piercing Flurry", key = "spiritblade/piercing flurry", level = 42, vocation = 31, glyphs = {
+		A = {name = "Wide Flurry", description = "Each blade strike also hits an enemy within 1 sqm of the target, for 50% of the damage.",
+			descriptionPt = "Cada golpe de lamina tambem atinge um inimigo a ate 1 sqm do alvo, com 50% do dano.",
+			wide = {mult = 0.5}},
+		B = {name = "Finishing Flurry", description = "+40% damage against a target below 40% of its health.",
+			descriptionPt = "+40% de dano contra um alvo abaixo de 40% da vida.",
+			finish = {below = 40, mult = 1.4}}
+	}},
+	{name = "Spirit Surge", key = "spiritblade/spirit surge", level = 50, vocation = 31, glyphs = {
+		A = {name = "Long Surge", description = "The surge lasts 12 seconds instead of 8.",
+			descriptionPt = "A investida dura 12 segundos em vez de 8.",
+			long = {duration = 12}},
+		B = {name = "Frenzied Blades", description = "The blades strike 3 times as fast instead of 2.",
+			descriptionPt = "As laminas golpeiam 3 vezes mais rapido em vez de 2.",
+			frenzy = {rate = 3}}
+	}},
+	{name = "Shatter", key = "spiritblade/shatter", level = 60, vocation = 31, glyphs = {
+		A = {name = "Grand Shatter", description = "+50% damage for each blade spent (instead of 35%).",
+			descriptionPt = "+50% de dano por lamina gasta (em vez de 35%).",
+			grand = {perBlade = 0.5}},
+		B = {name = "Mending Shatter", description = "You are healed 3% of your maximum health for each blade spent.",
+			descriptionPt = "Voce e curado em 3% da vida maxima por lamina gasta.",
+			mend = {percent = 3}}
 	}}
 }
 

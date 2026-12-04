@@ -168,4 +168,6 @@
 	<achievement id="monk_pact" name="Path of the Open Hand" type="skill" skill="fist" goal="50" points="15" hidden="1" category="Secret" description="Reach fist fighting 50 and learn to fight with the open hand."/>
 	<!-- Secret vocation (hidden): unlocks the Bard for the whole account (vocations.xml, secret="bard_pact"). Requirement: reach magic level 50 with any character of the account (any vocation). -->
 	<achievement id="bard_pact" name="Song of the Arcane" type="skill" skill="magic" goal="50" points="15" hidden="1" category="Secret" description="Reach magic level 50 and learn that magic can also be sung."/>
+	<!-- Secret vocation (hidden): unlocks the Spiritblade for the whole account (vocations.xml, secret="spiritblade_pact"). Requirement: reach sword fighting 60 with any character of the account (any vocation). -->
+	<achievement id="spiritblade_pact" name="Blade of the Spirit" type="skill" skill="sword" goal="60" points="15" hidden="1" category="Secret" description="Reach sword fighting 60 and learn that a sword remembers every hand that held it."/>
 </achievements>

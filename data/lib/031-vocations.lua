@@ -58,6 +58,10 @@ function isBard(cid)
 	return isInArray({29, 30}, getPlayerVocation(cid))
 end
 
+function isSpiritblade(cid)
+	return isInArray({31, 32}, getPlayerVocation(cid))
+end
+
 function isRookie(cid)
 	return isInArray({0}, getPlayerVocation(cid))
 end
