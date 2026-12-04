@@ -1,6 +1,8 @@
 -- !vocation <name>
--- Shows the information of a vocation in a text dialog.
+-- Shows the information of a vocation in a text dialog (client window game_vocationinfo).
 -- Without a name, shows the vocation of the player.
+-- !vocations
+-- Lists the vocations with their description (client window game_vocations).
 local descriptions = {
 	[0] = "Starting character without a vocation.",
 	[1] = "Glass cannon mage. Masters fire, energy and death magic and deals heavy ranged damage, but has low health.",
@@ -24,15 +26,31 @@ local descriptions = {
 	[19] = "Tank mage in heavy armor. Clubs only. Most spells are physical (Stone Strike, Tremor Wave, Fissure) and he raises crystals to shape the battlefield. A gem in the ammo slot (violet, yellow, green, red or blue) turns half of his damage into that element and Stone Skin protects him against it.",
 	[20] = "Promoted Geomancer. More regeneration and less loss on death.",
 	[23] = "Secret vocation. Sword and shield bruiser with more melee damage than the Knight, but his heals are slow (healing over time). From level 20 he binds himself to an elemental dragon (fire, ice, poison or death) and every spell changes its element and effect; at level 50 he can turn into that dragon. Cannot drink great or ultimate health potions.",
-	[24] = "Promoted Dragon Knight. More regeneration and less loss on death."
+	[24] = "Promoted Dragon Knight. More regeneration and less loss on death.",
+	[21] = "Secret vocation. A physical caster at range that pays for its spells with health. Bleeds enemies, spills blood puddles and drinks them to build Satiety, which makes every spell stronger. Below 40% health he enters a frenzy with more damage and leech.",
+	[22] = "Promoted Blood Mage. More regeneration, less loss on death, more bleeding stacks and exclusive spells.",
+	[25] = "Secret vocation. A water support that controls the battlefield: pushes, pulls and swaps enemies, exhausts them and stacks Drowning. The only class that deals drown damage. Low damage, but light heals for himself and his allies.",
+	[26] = "Promoted Hydromancer. More regeneration, less loss on death, more Drowning stacks and exclusive spells."
 }
 
-local function findVocation(name)
+-- secret vocations: only listed/found for the players whose account unlocked the achievement (the promotion goes with its base)
+local secrets = {
+	[21] = "blood_moon_pact", [22] = "blood_moon_pact",
+	[23] = "dragon_bond_pact", [24] = "dragon_bond_pact",
+	[25] = "sea_serpent_pact", [26] = "sea_serpent_pact"
+}
+
+local function isVisible(cid, id)
+	local achievement = secrets[id]
+	return not achievement or hasPlayerAchievement(cid, achievement)
+end
+
+local function findVocation(cid, name)
 	name = name:lower()
 	local partial
 	for id = 0, 30 do
 		local info = getVocationInfo(id)
-		if(info) then
+		if(info and isVisible(cid, id)) then
 			local vname = info.name:lower()
 			if(vname == name) then
 				return info
@@ -47,12 +65,34 @@ local function findVocation(name)
 	return partial
 end
 
+-- "Vocation list", then one line per base vocation: id|name|promotedName|premium|current|description|promotedDescription
+local function sendList(cid)
+	local playerVocation = getPlayerVocation(cid)
+	local lines = {"Vocation list"}
+	for id = 1, 30 do
+		local info = getVocationInfo(id)
+		if(info and info.fromVocation == id and isVisible(cid, id)) then
+			local promoted = info.promotedVocation ~= id and info.promotedVocation > 0 and getVocationInfo(info.promotedVocation) or nil
+			local current = (playerVocation == id or (promoted and playerVocation == promoted.id)) and 1 or 0
+			table.insert(lines, table.concat({id, info.name, promoted and promoted.name or "", info.needPremium and 1 or 0, current,
+				descriptions[id] or info.description, promoted and (descriptions[promoted.id] or promoted.description) or ""}, "|"))
+		end
+	end
+
+	doShowTextDialog(cid, 2161, table.concat(lines, "\n"))
+end
+
 function onSay(cid, words, param, channel)
+	if(words == "!vocations") then
+		sendList(cid)
+		return true
+	end
+
 	local info
 	if(param == "") then
 		info = getVocationInfo(getPlayerVocation(cid))
 	else
-		info = findVocation(param)
+		info = findVocation(cid, param)
 		if(not info) then
 			doPlayerSendCancel(cid, "Vocation not found.")
 			return true

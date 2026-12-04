@@ -172,7 +172,7 @@
 	<talkaction words="!attributes" event="script" value="attributes.lua"/>
 	<talkaction words="!testvoc" event="script" value="testvoc.lua"/>
 	<talkaction words="!buffs" event="script" value="buffs.lua"/>
-	<talkaction words="!vocation" event="script" value="vocation.lua"/>
+	<talkaction words="!vocation;!vocations" event="script" value="vocation.lua"/>
 
 	<talkaction log="yes" words="/rarity" access="5" event="script" value="rarity.lua"/>
 	<talkaction log="yes" words="/unique" access="5" event="script" value="unique.lua"/>
