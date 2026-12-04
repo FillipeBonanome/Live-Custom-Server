@@ -23,7 +23,7 @@
 -- The ORDER of Glyphs.spells defines the storage of each spell (glyphStorageBase + position): never reorder, add at the end.
 
 Glyphs = {
-	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight, 25 = hydromancer, 27 = monk (promotions follow)
+	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight, 25 = hydromancer, 27 = monk, 29 = bard (promotions follow)
 }
 
 -- name, key (script in data/spells/scripts, no extension), level (lvl in spells.xml), the glyphs and vocation (base vocation that
@@ -2025,6 +2025,103 @@ Glyphs.spells = {
 		B = {name = "Iron Rain", description = "The flurry reaches 2 sqm around you instead of 1.",
 			descriptionPt = "A saraivada alcanca 2 sqm ao seu redor em vez de 1.",
 			rain = {radius = 2}}
+	}},
+	-- --- Bard (vocation 29; the Maestro uses them too). The songs and the Requiem have no glyphs. Spell scripts: data/spells/scripts/bard/* ---
+	{name = "Discordant Note", key = "bard/discordant note", level = 8, vocation = 29, glyphs = {
+		A = {name = "Piercing Note", description = "30% chance that the note also hits another enemy within 2 sqm of the target, for 50% of the damage.",
+			descriptionPt = "30% de chance de a nota tambem atingir outro inimigo a ate 2 sqm do alvo, com 50% do dano.",
+			pierce = {chance = 30, mult = 0.5}},
+		B = {name = "Tempo Note", description = "With a song playing, the note gives 2 points of Tempo instead of 1.",
+			descriptionPt = "Com uma cancao tocando, a nota da 2 pontos de Tempo em vez de 1.",
+			tempo = {points = 2}}
+	}},
+	{name = "Resonance", key = "bard/resonance", level = 26, vocation = 29, glyphs = {
+		A = {name = "Wide Chord", description = "The wave is 5 sqm wide.",
+			descriptionPt = "A onda tem 5 sqm de largura.",
+			wide = true},
+		B = {name = "Shockwave", description = "Every enemy hit is pushed 1 sqm (not bosses).",
+			descriptionPt = "Todo inimigo atingido e empurrado 1 sqm (nao vale para bosses).",
+			shock = true}
+	}},
+	{name = "Radiant Hymn", key = "bard/radiant hymn", level = 16, vocation = 29, glyphs = {
+		A = {name = "Healing Hymn", description = "The ally (or you) with the lowest health within 5 sqm is healed for 30% of the damage dealt.",
+			descriptionPt = "O aliado (ou voce) com menos vida em 5 sqm e curado em 30% do dano causado.",
+			mend = {percent = 30}},
+		B = {name = "Twin Hymn", description = "A second hymn on the same enemy 0.3 seconds later, for 50% of the damage.",
+			descriptionPt = "Um segundo hino no mesmo inimigo 0,3 segundo depois, com 50% do dano.",
+			twin = {mult = 0.5, delay = 300}}
+	}},
+	{name = "Choir of Light", key = "bard/choir of light", level = 34, vocation = 29, glyphs = {
+		A = {name = "Grand Choir", description = "The choir reaches 3 sqm instead of 2.",
+			descriptionPt = "O coro alcanca 3 sqm em vez de 2.",
+			grand = true},
+		B = {name = "Healing Choir", description = "You and the allies within the radius are healed for 35% of the damage of the choir.",
+			descriptionPt = "Voce e os aliados no raio sao curados em 35% do dano do coro.",
+			heal = {percent = 35}}
+	}},
+	{name = "Dirge", key = "bard/dirge", level = 22, vocation = 29, glyphs = {
+		A = {name = "Lingering Dirge", description = "The lingering damage is 70% of the hit, over 6 seconds (instead of 40% over 4).",
+			descriptionPt = "O dano que fica e 70% do golpe, em 6 segundos (em vez de 40% em 4).",
+			linger = {percent = 70, ticks = 6}},
+		B = {name = "Soul Siphon", description = "You are healed for 20% of the damage of the hit.",
+			descriptionPt = "Voce e curado em 20% do dano do golpe.",
+			siphon = {percent = 20}}
+	}},
+	{name = "Funeral March", key = "bard/funeral march", level = 42, vocation = 29, glyphs = {
+		A = {name = "Mournful March", description = "The slow is 40% for 4 seconds (instead of 20% for 3).",
+			descriptionPt = "A lentidao e de 40% por 4 segundos (em vez de 20% por 3).",
+			mournful = {percent = 40, duration = 4000}},
+		B = {name = "Grave Echo", description = "The march reaches 3 sqm instead of 2.",
+			descriptionPt = "A marcha alcanca 3 sqm em vez de 2.",
+			echo = true}
+	}},
+	{name = "Soothing Verse", key = "bard/soothing verse", level = 10, vocation = 29, glyphs = {
+		A = {name = "Lifeline Verse", description = "+30% healing on a target below 50% health.",
+			descriptionPt = "+30% de cura em um alvo abaixo de 50% de vida.",
+			lifeline = {percent = 50, heal = 1.3}},
+		B = {name = "Shared Verse", description = "When you heal an ally, you also heal yourself for 50% of it.",
+			descriptionPt = "Quando voce cura um aliado, tambem cura a si mesmo em 50%.",
+			shared = {self = 0.5}}
+	}},
+	{name = "Rally", key = "bard/rally", level = 30, vocation = 29, glyphs = {
+		A = {name = "Long Rally", description = "The shield lasts 8 seconds instead of 4.",
+			descriptionPt = "O escudo dura 8 segundos em vez de 4.",
+			long = {duration = 8000}},
+		B = {name = "Rally Cry", description = "It reaches you and every ally within the radius of your songs.",
+			descriptionPt = "Alcanca voce e todo aliado no raio das suas cancoes.",
+			cry = true}
+	}},
+	{name = "Quickstep", key = "bard/quickstep", level = 38, vocation = 29, glyphs = {
+		A = {name = "Long Step", description = "The haste lasts 6 seconds instead of 4.",
+			descriptionPt = "O haste dura 6 segundos em vez de 4.",
+			long = {duration = 6000}},
+		B = {name = "Gust", description = "It also removes the paralysis of you and the allies.",
+			descriptionPt = "Tambem remove a paralisia de voce e dos aliados.",
+			gust = true}
+	}},
+	{name = "Silencing Chord", key = "bard/silencing chord", level = 46, vocation = 29, glyphs = {
+		A = {name = "Lingering Chord", description = "The chord lasts 6 seconds instead of 4.",
+			descriptionPt = "O acorde dura 6 segundos em vez de 4.",
+			linger = {duration = 6000}},
+		B = {name = "Heavy Chord", description = "Range 6 sqm and a slow of 70% on monsters.",
+			descriptionPt = "Alcance de 6 sqm e lentidao de 70% em monstros.",
+			heavy = {range = 6, percent = 70}}
+	}},
+	{name = "Encore", key = "bard/encore", level = 50, vocation = 29, glyphs = {
+		A = {name = "Strong Encore", description = "The repeat has 80% of the effect instead of 60%.",
+			descriptionPt = "A repeticao tem 80% do efeito em vez de 60%.",
+			strong = {mult = 0.8}},
+		B = {name = "Double Encore", description = "The verse is repeated twice (0.5 seconds apart), each with 40% of the effect.",
+			descriptionPt = "O verso e repetido duas vezes (0,5 segundo de intervalo), cada uma com 40% do efeito.",
+			double = {mult = 0.4, delay = 500}}
+	}},
+	{name = "Crescendo", key = "bard/crescendo", level = 55, vocation = 29, glyphs = {
+		A = {name = "Grand Finale", description = "+30% damage and healing.",
+			descriptionPt = "+30% de dano e de cura.",
+			grand = {mult = 1.3}},
+		B = {name = "Echoing Finale", description = "Half of your Tempo stays after the Crescendo.",
+			descriptionPt = "Metade do seu Tempo permanece depois do Crescendo.",
+			echo = {keep = 0.5}}
 	}}
 }
 

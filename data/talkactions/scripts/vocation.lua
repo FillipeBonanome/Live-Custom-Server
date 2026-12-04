@@ -32,7 +32,9 @@ local descriptions = {
 	[25] = "Secret vocation. A water support that controls the battlefield: pushes, pulls and swaps enemies, exhausts them and stacks Drowning. The only class that deals drown damage. Low damage, but light heals for himself and his allies.",
 	[26] = "Promoted Hydromancer. More regeneration, less loss on death, more Drowning stacks and exclusive spells.",
 	[27] = "Secret vocation. A bare-handed technician: fists only, no weapons. Chains different strikes to build Combo points and spends them on a finisher (Dragon Fist, Hundred Fists). Switches between the Tiger (damage, pushes), Crane (defense) and Dragon (heals) stances.",
-	[28] = "Promoted Monk. More regeneration, less loss on death, one more Combo point (6) and exclusive spells."
+	[28] = "Promoted Monk. More regeneration, less loss on death, one more Combo point (6) and exclusive spells.",
+	[29] = "Secret vocation. A support of songs that also hurts. Plays one song at a time (buffs the party, pulses damage on the enemies and builds Tempo that makes his verses stronger), with physical, holy and death verses, light heals and an instrument as a wand.",
+	[30] = "Promoted Bard. More regeneration, less loss on death, two songs at once, a wider radius, more Tempo and exclusive spells."
 }
 
 -- ratings (0 to 10) shown as a radar chart in the client window of !vocations. Order: ease of play, single target damage, area damage,
@@ -52,7 +54,8 @@ local ratings = {
 	[21] = {4, 4, 5, 6, 4, 2},   -- Blood Mage: health costs, bleeding and puddles, sustain
 	[23] = {5, 6, 7, 8, 5, 4},   -- Dragon Knight: sword and shield, heals over time, Draconic Charge
 	[25] = {4, 2, 3, 4, 5, 9},   -- Hydromancer: control (push, pull, exhaust), light heals, Current Rush
-	[27] = {5, 7, 6, 6, 7, 2}    -- Monk: combos and stances (rhythm), Flying Step, medium defense
+	[27] = {5, 7, 6, 6, 7, 2},   -- Monk: combos and stances (rhythm), Flying Step, medium defense
+	[29] = {6, 5, 7, 3, 3, 9}    -- Bard: songs (aura on/off) and Tempo, physical/holy/death damage from pulses, party buffs
 }
 
 -- secret vocations: only listed/found for the players whose account unlocked the achievement (the promotion goes with its base)
@@ -60,7 +63,8 @@ local secrets = {
 	[21] = "blood_moon_pact", [22] = "blood_moon_pact",
 	[23] = "dragon_bond_pact", [24] = "dragon_bond_pact",
 	[25] = "sea_serpent_pact", [26] = "sea_serpent_pact",
-	[27] = "monk_pact", [28] = "monk_pact"
+	[27] = "monk_pact", [28] = "monk_pact",
+	[29] = "bard_pact", [30] = "bard_pact"
 }
 
 local function isVisible(cid, id)

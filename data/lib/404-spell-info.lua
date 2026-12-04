@@ -136,6 +136,8 @@ local CLASSES = {
 		heal = function(lib, cid, key, a, b) return lib.values(cid, a, b, true) end},
 	hydromancer = {lib = "Hydromancer", damage = function(lib, cid, key, a, b) return lib.values(cid, a, b) end,
 		heal = function(lib, cid, key, a, b) return lib.values(cid, a, b, true) end},
+	bard = {lib = "Bard", damage = function(lib, cid, key, a, b) return lib.values(cid, a, b) end,
+		heal = function(lib, cid, key, a, b) return lib.values(cid, a, b, true) end},
 	monk = {lib = "Monk", damage = function(lib, cid, key, a, b) return lib.values(cid, a, b) end,
 		healOverTime = function(lib, cid, key, a, b)
 			local power, base = lib.power(cid), getPlayerLevel(cid) / 3

@@ -166,4 +166,6 @@
 	<achievement id="sea_serpent_pact" name="Voice of the Tides" type="kill" monster="Sea Serpent" goal="250" points="15" hidden="1" category="Secret" description="Slay 250 Sea Serpents and learn to command the water."/>
 	<!-- Secret vocation (hidden): unlocks the Monk for the whole account (vocations.xml, secret="monk_pact"). Requirement: reach fist fighting 50 with any character of the account (any vocation). -->
 	<achievement id="monk_pact" name="Path of the Open Hand" type="skill" skill="fist" goal="50" points="15" hidden="1" category="Secret" description="Reach fist fighting 50 and learn to fight with the open hand."/>
+	<!-- Secret vocation (hidden): unlocks the Bard for the whole account (vocations.xml, secret="bard_pact"). Requirement: reach magic level 50 with any character of the account (any vocation). -->
+	<achievement id="bard_pact" name="Song of the Arcane" type="skill" skill="magic" goal="50" points="15" hidden="1" category="Secret" description="Reach magic level 50 and learn that magic can also be sung."/>
 </achievements>

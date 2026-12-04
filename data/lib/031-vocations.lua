@@ -54,6 +54,10 @@ function isMonk(cid)
 	return isInArray({27, 28}, getPlayerVocation(cid))
 end
 
+function isBard(cid)
+	return isInArray({29, 30}, getPlayerVocation(cid))
+end
+
 function isRookie(cid)
 	return isInArray({0}, getPlayerVocation(cid))
 end

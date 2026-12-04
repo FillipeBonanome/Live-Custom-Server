@@ -800,4 +800,38 @@
 		<vocation id="0"/>
 		<vocation id="27"/>
 	</melee>
+
+	<!-- Instruments (flute, lyre, lute, horn...): wands of the Bard (29/30), physical damage. See doc/sistemas/63-bard.md -->
+	<wand id="2374" level="1" mana="2" type="physical" event="function" value="default"> <!-- Wooden Flute -->
+		<vocation id="0"/>
+		<vocation id="29"/>
+	</wand>
+	<wand id="2070" level="8" mana="3" type="physical" event="function" value="default"> <!-- Flute -->
+		<vocation id="0"/>
+		<vocation id="29"/>
+	</wand>
+	<wand id="2074" level="14" mana="4" type="physical" event="function" value="default"> <!-- Panpipes -->
+		<vocation id="0"/>
+		<vocation id="29"/>
+	</wand>
+	<wand id="2071" level="22" mana="5" type="physical" event="function" value="default"> <!-- Lyre -->
+		<vocation id="0"/>
+		<vocation id="29"/>
+	</wand>
+	<wand id="2072" level="30" mana="7" type="physical" event="function" value="default"> <!-- Lute -->
+		<vocation id="0"/>
+		<vocation id="29"/>
+	</wand>
+	<wand id="2079" level="38" mana="9" type="physical" event="function" value="default"> <!-- Horn -->
+		<vocation id="0"/>
+		<vocation id="29"/>
+	</wand>
+	<wand id="3957" level="45" mana="11" type="physical" event="function" value="default"> <!-- War Horn -->
+		<vocation id="0"/>
+		<vocation id="29"/>
+	</wand>
+	<wand id="2077" level="55" mana="13" type="physical" event="function" value="default"> <!-- Royal Fanfare -->
+		<vocation id="0"/>
+		<vocation id="29"/>
+	</wand>
 </weapons>

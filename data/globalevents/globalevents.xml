@@ -38,4 +38,5 @@
 <globalevent name="weekendevents_start" type="start" event="script" value="weekendevents.lua"/>
 <globalevent name="weekendevents" interval="30000" event="script" value="weekendevents.lua"/>
 <globalevent name="ghostmail" interval="2000" event="script" value="ghostmail.lua"/>
+	<globalevent name="bard" interval="1000" event="script" value="bard.lua"/>
 </globalevents>

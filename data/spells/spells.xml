@@ -1481,4 +1481,73 @@
 		<vocation id="27"/>
 		<vocation id="28"/>
 	</instant>
+	<!-- Bard (vocation 29) and Maestro (30): spell ids 343 to 359. Scripts in data/spells/scripts/bard (lib data/lib/386-bard.lua). Design: doc/sistemas/63-bard.md -->
+	<instant name="Discordant Note" spellid="343" group="attack" cooldown="1500" groupcooldown="1500" words="exori son" lvl="8" mana="10" prem="0" range="4" needtarget="1" blockwalls="1" needlearn="0" event="script" value="bard/discordant note.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="War March" spellid="344" group="support" cooldown="1000" groupcooldown="1000" words="utito son" lvl="12" mana="20" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="bard/war march.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Radiant Hymn" spellid="345" group="attack" cooldown="2000" groupcooldown="1500" words="exori san son" lvl="16" mana="25" prem="0" range="4" needtarget="1" blockwalls="1" needlearn="0" event="script" value="bard/radiant hymn.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Lullaby" spellid="346" group="support" cooldown="1000" groupcooldown="1000" words="utura son" lvl="18" mana="30" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="bard/lullaby.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Dirge" spellid="347" group="attack" cooldown="3000" groupcooldown="1500" words="exori mort son" lvl="22" mana="30" prem="0" range="4" needtarget="1" blockwalls="1" needlearn="0" event="script" value="bard/dirge.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Soothing Verse" spellid="348" group="healing" cooldown="2000" groupcooldown="1000" words="exura son" lvl="10" mana="25" prem="0" range="5" aggressive="0" selftarget="1" needlearn="0" event="script" value="bard/soothing verse.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Resonance" spellid="349" group="attack" cooldown="5000" groupcooldown="1500" words="exevo son" lvl="26" mana="50" prem="0" direction="1" needlearn="0" event="script" value="bard/resonance.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Ballad of Iron" spellid="350" group="support" cooldown="1000" groupcooldown="1000" words="utamo son" lvl="28" mana="30" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="bard/ballad of iron.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Rally" spellid="351" group="support" cooldown="12000" groupcooldown="1000" words="exana son" lvl="30" mana="50" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="bard/rally.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Choir of Light" spellid="352" group="attack" cooldown="8000" groupcooldown="1500" words="exevo san son" lvl="34" mana="70" prem="0"  needlearn="0" event="script" value="bard/choir of light.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Dissonant Chant" spellid="353" group="support" cooldown="1000" groupcooldown="1000" words="utana son" lvl="36" mana="30" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="bard/dissonant chant.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Quickstep" spellid="354" group="support" cooldown="15000" groupcooldown="1000" words="utani hur son" lvl="38" mana="60" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="bard/quickstep.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Funeral March" spellid="355" group="attack" cooldown="8000" groupcooldown="1500" words="exevo mort son" lvl="42" mana="90" prem="0"  needlearn="0" event="script" value="bard/funeral march.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Silencing Chord" spellid="356" group="support" cooldown="15000" groupcooldown="1000" words="exana mort son" lvl="46" mana="80" prem="0" range="6" needtarget="1" blockwalls="1" needlearn="0" event="script" value="bard/silencing chord.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Encore" spellid="357" group="support" cooldown="8000" groupcooldown="1000" words="utevo son" lvl="50" mana="40" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="bard/encore.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Crescendo" spellid="358" group="attack" cooldown="10000" groupcooldown="1500" words="exevo gran son" lvl="55" mana="120" prem="0"  needlearn="0" event="script" value="bard/crescendo.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
+	<instant name="Requiem" spellid="359" group="support" cooldown="60000" groupcooldown="1000" words="exevo gran mas son" lvl="80" mana="250" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="bard/requiem.lua">
+		<vocation id="29"/>
+		<vocation id="30"/>
+	</instant>
 </spells>

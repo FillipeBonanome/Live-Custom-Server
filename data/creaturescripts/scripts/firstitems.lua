@@ -155,6 +155,19 @@ firstItems[27] =
 2643
 }
 
+-- Bard: wooden flute (an instrument is a wand for him)
+firstItems[29] =
+{
+2173,
+2511,
+2374,
+2124,
+2460,
+2478,
+2643
+}
+
+-- promoted vocations use the list of their base vocation (and unknown ones fall back to none)
 local function getFirstItems(cid)
 local voc = getPlayerVocation(cid)
 if firstItems[voc] then

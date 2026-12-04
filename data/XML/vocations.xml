@@ -168,4 +168,15 @@
 		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="0.9"/>
 		<skill fist="1.1" club="4.0" sword="4.0" axe="4.0" distance="4.0" shielding="1.5" fishing="1.1" experience="1.0"/>
 	</vocation>
+	<!-- Bard (secret): support of songs that also hurts. Instruments as wands, Tempo, 4 songs. See doc/sistemas/63-bard.md -->
+	<vocation id="29" name="Bard" secret="bard_pact" description="a bard" needpremium="0" gaincap="10" gainhp="6" gainmana="26" gainhpticks="2" gainhpamount="3" gainmanaticks="2" gainmanaamount="6" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="29">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
+		<skill fist="1.5" club="1.8" sword="1.8" axe="1.8" distance="1.8" shielding="1.5" fishing="1.1" experience="1.0"/>
+	</vocation>
+
+	<!-- Maestro: promotion of the Bard (premium), also uses all the Bard spells; two songs at once, radius 6, 12 Tempo -->
+	<vocation id="30" name="Maestro" needpremium="1" description="a maestro" gaincap="10" gainhp="6" gainmana="26" gainhpticks="2" gainhpamount="5" gainmanaticks="2" gainmanaamount="10" manamultiplier="1.1" attackspeed="2000" soulmax="200" gainsoulticks="15" fromvoc="29" lessloss="30">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
+		<skill fist="1.5" club="1.8" sword="1.8" axe="1.8" distance="1.8" shielding="1.5" fishing="1.1" experience="1.0"/>
+	</vocation>
 </vocations>

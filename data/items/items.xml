@@ -1678,18 +1678,39 @@
     <item fromid="2066" toid="2069" article="a" name="wall lamp" />
     <item id="2070" article="a" name="flute">
         <attribute key="weight" value="200" />
+        <attribute key="weaponType" value="wand" />
+        <attribute key="attack" value="14" />
+        <attribute key="shootType" value="holy" />
+        <attribute key="range" value="4" />
+        <attribute key="showattributes" value="1" />
     </item>
     <item id="2071" article="a" name="lyre">
         <attribute key="weight" value="1250" />
+        <attribute key="weaponType" value="wand" />
+        <attribute key="attack" value="20" />
+        <attribute key="shootType" value="holy" />
+        <attribute key="range" value="4" />
+        <attribute key="showattributes" value="1" />
     </item>
     <item id="2072" article="a" name="lute">
         <attribute key="weight" value="3400" />
+        <attribute key="weaponType" value="wand" />
+        <attribute key="attack" value="23" />
+        <attribute key="shootType" value="holy" />
+        <attribute key="range" value="4" />
+        <attribute key="magicLevelPoints" value="1" />
+        <attribute key="showattributes" value="1" />
     </item>
     <item id="2073" article="a" name="drum">
         <attribute key="weight" value="3200" />
     </item>
     <item id="2074" name="panpipes">
         <attribute key="weight" value="100" />
+        <attribute key="weaponType" value="wand" />
+        <attribute key="attack" value="17" />
+        <attribute key="shootType" value="holy" />
+        <attribute key="range" value="4" />
+        <attribute key="showattributes" value="1" />
     </item>
     <item id="2075" article="a" name="simple fanfare">
         <attribute key="weight" value="2200" />
@@ -1699,12 +1720,24 @@
     </item>
     <item id="2077" article="a" name="royal fanfare">
         <attribute key="weight" value="2300" />
+        <attribute key="weaponType" value="wand" />
+        <attribute key="attack" value="31" />
+        <attribute key="shootType" value="holy" />
+        <attribute key="range" value="4" />
+        <attribute key="magicLevelPoints" value="2" />
+        <attribute key="showattributes" value="1" />
     </item>
     <item id="2078" article="a" name="post horn">
         <attribute key="weight" value="1500" />
     </item>
     <item id="2079" article="a" name="horn">
         <attribute key="weight" value="100" />
+        <attribute key="weaponType" value="wand" />
+        <attribute key="attack" value="26" />
+        <attribute key="shootType" value="holy" />
+        <attribute key="range" value="4" />
+        <attribute key="magicLevelPoints" value="1" />
+        <attribute key="showattributes" value="1" />
     </item>
     <item id="2080" article="a" name="piano">
         <attribute key="rotateTo" value="2082" />
@@ -2953,6 +2986,11 @@
     </item>
     <item id="2374" article="a" name="wooden flute">
         <attribute key="weight" value="200" />
+        <attribute key="weaponType" value="wand" />
+        <attribute key="attack" value="10" />
+        <attribute key="shootType" value="holy" />
+        <attribute key="range" value="4" />
+        <attribute key="showattributes" value="1" />
     </item>
     <item id="2375" article="a" name="gemmed lamp">
         <attribute key="description" value="It is the djinn leader's sleeping lamp." />
@@ -7410,6 +7448,12 @@
     </item>
     <item id="3957" article="a" name="war horn">
         <attribute key="weight" value="150" />
+        <attribute key="weaponType" value="wand" />
+        <attribute key="attack" value="28" />
+        <attribute key="shootType" value="holy" />
+        <attribute key="range" value="4" />
+        <attribute key="magicLevelPoints" value="2" />
+        <attribute key="showattributes" value="1" />
     </item>
     <item fromid="3958" toid="3959" article="a" name="garbage" />
     <item id="3960" article="an" name="old and used backpack">

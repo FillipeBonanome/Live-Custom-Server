@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Maestro Lysandre" script="data/npc/scripts/lysandre.lua" walkinterval="0" floorchange="0">
+	<health now="1000" max="1000"/>
+	<look type="130" head="78" body="94" legs="76" feet="114"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome, |PLAYERNAME|. I am Maestro Lysandre. Ask me about the {bard}, the {song}s, the {tempo}, the {verses}, their {spells}, their {glyph}s or how to {unlock} the path."/>
+		<parameter key="message_farewell" value="May your song never go out of tune, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Silence is part of the music. Come back when you wish to play."/>
+	</parameters>
+</npc>

@@ -3,7 +3,7 @@
 > **Status: implementada (vocação, desbloqueio, NPC, lib, 14 magias e 22 glifos); falta o NPC no mapa, balanceamento e teste no servidor.** Só a sintaxe Lua e o XML foram checados (não existe `lua` na máquina de desenvolvimento).
 
 ## Resumo
-Lutador de **mãos nuas** (skill **fist**), técnico e baseado em **ritmo**. Não usa espada, machado nem clava (o `weapons.xml` não lista a vocação 27/28 nessas armas), só **armas de fist** ([62-armas-de-fist.md](62-armas-de-fist.md)). Paga as magias com **mana**, tem **Combo** e **3 posturas**. Veja o planejamento original em [49-vocacoes-secretas.md](49-vocacoes-secretas.md).
+Lutador de **mãos nuas** (skill **fist**), técnico e baseado em **ritmo**. Luta com **armas de fist** ([62-armas-de-fist.md](62-armas-de-fist.md)) ou de mãos nuas; o poder das magias só conta o fist. **Atenção:** `itemVocationRestrictions = false` no `config.lua` desliga as listas de vocação do `weapons.xml`, então nada impede o Monk de equipar uma espada (só não ajuda) nem os outros de usar armas de fist. Paga as magias com **mana**, tem **Combo** e **3 posturas**. Veja o planejamento original em [49-vocacoes-secretas.md](49-vocacoes-secretas.md).
 
 - Vocações: **Monk** (id 27, `secret="monk_pact"`) e **Grandmaster** (id 28, premium, promoção; usa todas as magias e guarda 6 pontos de Combo).
 - Stats (`vocations.xml`): vida 11/nível, mana 14, cap 20, armor 0,9, fist 1,1 (as outras skills 4,0), shielding 1,5, ataque a cada 1,6 s.

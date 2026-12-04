@@ -3,7 +3,7 @@
 > **Status: feito (itens, `weapons.xml`, poder da Monk, arquétipo de raridade); falta testar no servidor.** O engine já tinha `weaponType="fist"` (treina a skill fist, `items.cpp`, `weapons.cpp`); só faltavam itens.
 
 ## O que mudou
-Os itens do jogo que já eram garras, patas ou armas de artes marciais viraram **fist**. Não foi criado nenhum item novo (o cliente não tem sprites extras); só mudaram o tipo e quem pode usar. **Só a Monk (27/28) usa** (mais a vocação 0, "None", como antes).
+Os itens do jogo que já eram garras, patas ou armas de artes marciais viraram **fist**. Não foi criado nenhum item novo (o cliente não tem sprites extras); só mudou o tipo. O `weapons.xml` lista só a Monk (27/28) e a vocação 0, **mas `itemVocationRestrictions = false` no `config.lua` desliga essas listas**: qualquer vocação pode equipar as armas de fist (e a Monk pode equipar espadas). Para valer, ligue a opção (isso restringe todas as armas do servidor).
 
 | Item | Id | Antes | Ataque / defesa | Level | Observação |
 |---|---|---|---|---|---|
@@ -21,7 +21,7 @@ Os itens do jogo que já eram garras, patas ou armas de artes marciais viraram *
 
 - `data/items/items.xml`: `weaponType` de 11300, 11302 e 11303 passou para `fist`; o 10309 ganhou ataque, defesa e `weaponType`.
 - `data/weapons/weapons.xml`: as 3 armas antigas perderam as vocações de antes (Knight, Paladin, Assassin etc.) e ficaram só com `0` e `27` (a promoção 28 entra junto). 10310 e 10309 ganharam entrada nova no fim do arquivo.
-- **Quem perdeu:** o **Assassin** (e quem usava Sais) deixa de poder usar os Sais; o Knight deixa de usar o Drachaku; Twin Hooks saem do Berserker, do Paladin e dos outros. As demais armas continuam como estavam.
+- **Quem perdeu:** como a restrição por vocação está desligada, ninguém perdeu o direito de equipar. O que muda é o tipo: Sais, Drachaku e Twin Hooks deixam de ser sword, club e axe, então não usam mais essas skills nem o bônus de dual wield do Assassin; passam a treinar e usar a skill fist.
 - `data/XML/rarity_archetypes.xml`: arquétipo novo `fist` (ataque, crítico, `skillfist`, leech, físico, energia, penetração), então armas de fist dropadas podem rolar raridade.
 
 ## Poder da Monk com arma

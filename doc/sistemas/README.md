@@ -60,4 +60,6 @@
 
 | [61-monk.md](61-monk.md) | Monk e Grandmaster (vocação secreta 27/28): mãos nuas, Combo, 3 posturas, 14 magias e 22 glifos, desbloqueio por fist fighting 50 |
 | [62-armas-de-fist.md](62-armas-de-fist.md) | Armas de fist: garras e armas de artes marciais (patas, Holy Claw, Twin Hooks, Claw of the Noxious Spawn, Sais, Drachaku, Dragon Claw) só para a Monk |
+| [63-bard.md](63-bard.md) | Bard e Maestro (vocação secreta 29/30): canções com pulso de dano, Tempo, 17 magias (físico, holy e death), instrumentos como armas, desbloqueio por magic level 50 |
+
 Configurações globais ficam em `config.lua` (modelo em `config.lua.dist`). Mudanças em `config.lua` e no C++ exigem reiniciar/recompilar o servidor; XMLs e scripts Lua podem ser recarregados com os comandos de reload quando disponíveis.
