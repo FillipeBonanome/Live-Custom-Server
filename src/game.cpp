@@ -6209,6 +6209,7 @@ std::string Game::getHighscoreString(uint16_t skill)
 	return ss.str();
 }
 
+//staff characters (tutors, gamemasters, community managers, gods: group id 2 or more) and deleted characters are not ranked
 Highscore Game::getHighscore(uint16_t skill)
 {
 	Highscore hs;
@@ -6220,9 +6221,9 @@ Highscore Game::getHighscore(uint16_t skill)
 	if(skill >= SKILL__MAGLEVEL)
 	{
 		if(skill == SKILL__MAGLEVEL)
-			query << "SELECT `maglevel`, `name` FROM `players` ORDER BY `maglevel` DESC, `manaspent` DESC LIMIT " << g_config.getNumber(ConfigManager::HIGHSCORES_TOP);
+			query << "SELECT `maglevel`, `name` FROM `players` WHERE `group_id` < 2 AND `deleted` = 0 ORDER BY `maglevel` DESC, `manaspent` DESC LIMIT " << g_config.getNumber(ConfigManager::HIGHSCORES_TOP);
 		else
-			query << "SELECT `level`, `name` FROM `players` ORDER BY `level` DESC, `experience` DESC LIMIT " << g_config.getNumber(ConfigManager::HIGHSCORES_TOP);
+			query << "SELECT `level`, `name` FROM `players` WHERE `group_id` < 2 AND `deleted` = 0 ORDER BY `level` DESC, `experience` DESC LIMIT " << g_config.getNumber(ConfigManager::HIGHSCORES_TOP);
 
 		if(!(result = db->storeQuery(query.str())))
 			return hs;
@@ -6244,7 +6245,7 @@ Highscore Game::getHighscore(uint16_t skill)
 	}
 	else
 	{
-		query << "SELECT `player_skills`.`value`, `players`.`name` FROM `player_skills`,`players` WHERE `player_skills`.`skillid`=" << skill << " AND `player_skills`.`player_id`=`players`.`id` ORDER BY `player_skills`.`value` DESC, `player_skills`.`count` DESC LIMIT " << g_config.getNumber(ConfigManager::HIGHSCORES_TOP);
+		query << "SELECT `player_skills`.`value`, `players`.`name` FROM `player_skills`,`players` WHERE `player_skills`.`skillid`=" << skill << " AND `player_skills`.`player_id`=`players`.`id` AND `players`.`group_id` < 2 AND `players`.`deleted` = 0 ORDER BY `player_skills`.`value` DESC, `player_skills`.`count` DESC LIMIT " << g_config.getNumber(ConfigManager::HIGHSCORES_TOP);
 		if(!(result = db->storeQuery(query.str())))
 			return hs;
 

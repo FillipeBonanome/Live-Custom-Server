@@ -489,19 +489,30 @@ std::string Achievements::getRanking(Player* player)
 	uint32_t position = 0, shown = 0, ownPosition = 0;
 	for(size_t i = 0; i < sorted.size(); ++i)
 	{
-		//the account is shown by its highest level character; staff accounts are not ranked
+		//the account is shown by its highest level character. Accounts that have ANY staff character (tutor, gamemaster, community
+		//manager, god: group id 2 or more, even a deleted one) are not ranked: the staff tests with them and levels up fast
+		{
+			DBQuery query;
+			query << "SELECT 1 FROM `players` WHERE `account_id` = " << sorted[i].second << " AND `group_id` >= 2 LIMIT 1";
+
+			DBResult* result;
+			if((result = db->storeQuery(query.str())))
+			{
+				result->free();
+				continue;
+			}
+		}
+
 		std::string name;
 		{
 			DBQuery query;
-			query << "SELECT `name`, `group_id` FROM `players` WHERE `account_id` = " << sorted[i].second << " AND `deleted` = 0 ORDER BY `level` DESC LIMIT 1";
+			query << "SELECT `name` FROM `players` WHERE `account_id` = " << sorted[i].second << " AND `deleted` = 0 ORDER BY `level` DESC LIMIT 1";
 
 			DBResult* result;
 			if(!(result = db->storeQuery(query.str())))
 				continue;
 
-			if(result->getDataInt("group_id") < 2)
-				name = result->getDataString("name");
-
+			name = result->getDataString("name");
 			result->free();
 		}
 
