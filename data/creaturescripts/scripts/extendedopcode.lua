@@ -8,6 +8,7 @@ local OPCODE_RARITY = 104 -- client module game_rarity (the containers are pushe
 local OPCODE_AUTOLOOT = 105 -- client module game_autoloot
 local OPCODE_REWARDED = 106 -- client module game_rewarded
 local OPCODE_BESTIARY = 107 -- client module game_bestiary (categories and cards)
+local OPCODE_PREY = 109 -- client module game_preywindow
 
 function onExtendedOpcode(cid, opcode, buffer)
 	if(opcode == OPCODE_DAMAGE_STATS) then
@@ -92,6 +93,10 @@ function onExtendedOpcode(cid, opcode, buffer)
 	elseif(opcode == OPCODE_BESTIARY) then
 		-- buffer: "overview" or "category|Name"
 		doPlayerSendExtendedOpcode(cid, OPCODE_BESTIARY, getPlayerBestiaryData(cid, buffer))
+	elseif(opcode == OPCODE_PREY) then
+		if(Prey and Prey.isEnabled()) then
+			doPlayerSendExtendedOpcode(cid, OPCODE_PREY, Prey.getClientData(cid))
+		end
 	end
 
 	return true

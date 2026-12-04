@@ -201,3 +201,46 @@ function Prey.describe(prey)
 	return preyType.label .. " +" .. prey.bonus .. "% (" .. preyType.text .. " " .. (monster and monster.name or prey.monster) ..
 		"), " .. Prey.formatTime(prey.expire - os.time()) .. " left."
 end
+
+-- text for the OTClient prey window (extended opcode 109):
+--   "PREY" / "N|enabled|duration" / "S|strength|label|bonus|price" per strength / "T|type|label|text" per type
+--   and, when the player has a prey: "P|monster|type|bonus|strength|secondsLeft|level|lookType|head|body|legs|feet|addons|itemClientId"
+function Prey.getClientData(cid)
+	local lines = {"PREY", "N|" .. (Prey.isEnabled() and 1 or 0) .. "|" .. Prey.getDuration()}
+	for _, strength in ipairs(Prey.strengths) do
+		table.insert(lines, table.concat({"S", strength.name, strength.label, Prey.getBonus(strength), Prey.getPrice(strength)}, "|"))
+	end
+
+	for _, preyType in ipairs(Prey.types) do
+		table.insert(lines, table.concat({"T", preyType.name, preyType.label, preyType.text}, "|"))
+	end
+
+	local prey = Prey.get(cid)
+	if(prey and prey.expire - os.time() > 0) then
+		local strengthName = ""
+		for _, strength in ipairs(Prey.strengths) do
+			if(Prey.getBonus(strength) == prey.bonus) then
+				strengthName = strength.name
+			end
+		end
+
+		local monster = Prey.findMonster(prey.monster)
+		local outfit = {}
+		local ok, info = pcall(getMonsterInfo, prey.monster)
+		if(ok and type(info) == "table" and type(info.outfit) == "table") then
+			outfit = info.outfit
+		end
+
+		local itemClientId = 0
+		if((outfit.lookTypeEx or 0) > 0) then
+			local itemInfo = getItemInfo(outfit.lookTypeEx)
+			itemClientId = itemInfo and itemInfo.clientId or 0
+		end
+
+		table.insert(lines, table.concat({"P", (tostring(monster and monster.name or prey.monster):gsub("|", " ")), prey.type, prey.bonus, strengthName,
+			prey.expire - os.time(), monster and monster.level or 0, outfit.lookType or 0, outfit.lookHead or 0, outfit.lookBody or 0,
+			outfit.lookLegs or 0, outfit.lookFeet or 0, outfit.lookAddons or 0, itemClientId}, "|"))
+	end
+
+	return table.concat(lines, "\n")
+end
