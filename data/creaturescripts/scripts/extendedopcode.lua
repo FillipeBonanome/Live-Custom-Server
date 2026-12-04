@@ -10,6 +10,47 @@ local OPCODE_REWARDED = 106 -- client module game_rewarded
 local OPCODE_BESTIARY = 107 -- client module game_bestiary (categories and cards)
 local OPCODE_PREY = 109 -- client module game_preywindow
 
+-- The server drops a string above 8192 bytes in an extended opcode (NetworkMessage::putString), and the client then fails with
+-- "InputMessage eof reached". A category with many creatures (the Bosses) is bigger than that, so it is sent in pages of at most
+-- BESTIARY_PAGE_BYTES: "L|Name|page|pages" and the lines of the page. The client asks for the next page until the last one.
+-- A category that fits in one message is sent as it always was, with no page numbers (old clients keep working with it).
+local BESTIARY_PAGE_BYTES = 7000
+
+local function sendBestiary(cid, buffer)
+	local request, page = buffer, 0
+	local base, number = buffer:match("^(category|.-)|(%d+)$")
+	if(base) then
+		request, page = base, tonumber(number)
+	end
+
+	local data = getPlayerBestiaryData(cid, request) or ""
+	if(#data <= BESTIARY_PAGE_BYTES or not request:find("^category|")) then
+		doPlayerSendExtendedOpcode(cid, OPCODE_BESTIARY, data)
+		return
+	end
+
+	local lines = {}
+	for line in data:gmatch("([^\n]*)\n") do
+		table.insert(lines, line)
+	end
+
+	local title = lines[1] or "L|"
+	local pages, current, size = {}, {}, 0
+	for i = 2, #lines do
+		if(size + #lines[i] + 1 > BESTIARY_PAGE_BYTES and #current > 0) then
+			table.insert(pages, current)
+			current, size = {}, 0
+		end
+
+		table.insert(current, lines[i])
+		size = size + #lines[i] + 1
+	end
+
+	table.insert(pages, current)
+	page = math.max(0, math.min(page, #pages - 1))
+	doPlayerSendExtendedOpcode(cid, OPCODE_BESTIARY, title .. "|" .. page .. "|" .. #pages .. "\n" .. table.concat(pages[page + 1], "\n") .. "\n")
+end
+
 function onExtendedOpcode(cid, opcode, buffer)
 	if(opcode == OPCODE_DAMAGE_STATS) then
 		-- buffer "reset" clears the statistics of the session; anything else is a plain request
@@ -91,8 +132,8 @@ function onExtendedOpcode(cid, opcode, buffer)
 			doPlayerSendExtendedOpcode(cid, OPCODE_REWARDED, RewardedMonsters.getClientData())
 		end
 	elseif(opcode == OPCODE_BESTIARY) then
-		-- buffer: "overview" or "category|Name"
-		doPlayerSendExtendedOpcode(cid, OPCODE_BESTIARY, getPlayerBestiaryData(cid, buffer))
+		-- buffer: "overview", "category|Name" or "category|Name|page" (a long category is sent in pages)
+		sendBestiary(cid, buffer)
 	elseif(opcode == OPCODE_PREY) then
 		if(Prey and Prey.isEnabled()) then
 			doPlayerSendExtendedOpcode(cid, OPCODE_PREY, Prey.getClientData(cid))

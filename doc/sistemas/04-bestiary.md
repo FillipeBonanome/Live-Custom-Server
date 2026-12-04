@@ -35,3 +35,6 @@ Todo monstro do bestiário pertence a **uma categoria** (Undead, Demon, Dragon, 
 No client próprio (`game_bestiary`) a lista aparece em **cards por categoria**: monstros **não descobertos** mostram a sprite como silhueta cinza, o nome `????` e não abrem detalhes; os descobertos mostram nome, nível e kills e abrem a ficha ao clicar. Dados por extended opcode 107 (`overview` e `category|Nome`); o client padrão continua com os comandos de texto.
 
 Os títulos de categoria (`type="category"` em `titles.xml`) contam as kills de todos os monstros da categoria (ver [48-titles.md](48-titles.md)).
+
+## Categorias grandes em páginas (opcode 107)
+O servidor descarta uma string de opcode estendido acima de **8192 bytes** (`NetworkMessage::putString`), e o cliente falha com "InputMessage eof reached". A categoria **Bosses** (250 criaturas) passa disso, então o `data/creaturescripts/scripts/extendedopcode.lua` a envia em **páginas de até 7000 bytes**: a resposta é `L|Nome|página|páginas` e o módulo `game_bestiary` do cliente pede a próxima (`category|Nome|N`) até a última, montando a lista. Uma categoria que cabe numa mensagem é enviada como antes (sem número de página), então clientes antigos só quebram nas categorias grandes. **Qualquer dado novo enviado por opcode estendido deve ficar abaixo de 8192 bytes ou ser paginado.**
