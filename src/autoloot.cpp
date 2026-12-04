@@ -48,7 +48,13 @@ bool Autoloot::findItem(const std::string& param, uint16_t& id) const
 		return false;
 
 	int32_t found = -1;
-	if(isNumbers(param))
+	if(param.length() > 2 && param.compare(0, 2, "c:") == 0 && isNumbers(param.substr(2)))
+	{
+		//"c:<id>" is the id the OTClient shows (the sprite id of the item), not the id of the server
+		const ItemType& type = Item::items.getItemIdByClientId(atoi(param.c_str() + 2));
+		found = type.name.empty() ? -1 : type.id;
+	}
+	else if(isNumbers(param))
 		found = atoi(param.c_str());
 	else
 		found = Item::items.getItemIdByName(param);
@@ -273,6 +279,48 @@ void Autoloot::onFilterCommand(Player* player, const std::string& action, const 
 	}
 
 	player->sendTextMessage(MSG_INFO_DESCR, ss.str());
+}
+
+//data of the OTClient autoloot window (extended opcode 105, see data/creaturescripts/scripts/extendedopcode.lua):
+//"A" / "M|maxItems|maxIgnored" / "R|rarity1,rarity2,...|current rarity filter" / "U|0 or 1" / "I|id|clientId|name" (list) / "X|id|clientId|name" (ignored)
+/// "T|key|label|0 or 1" (attributes of the rarity, 1 = filter on) / "TRUNC" when the list was too long
+std::string Autoloot::getClientData(const Player* player) const
+{
+	const AutolootFilters& filters = player->getAutolootFilters();
+	std::stringstream ss;
+	ss << "A\n" << "M|" << getMaxItems() << "|" << getMaxItems() << "\n";
+	ss << "R|" << g_rarity->getNames() << "|" << filters.rarity << "\n";
+	ss << "U|" << (filters.unique ? 1 : 0) << "\n";
+
+	std::vector<std::pair<std::string, std::string> > attributes;
+	Rarity::getAttributeList(attributes);
+	for(std::vector<std::pair<std::string, std::string> >::const_iterator it = attributes.begin(); it != attributes.end(); ++it)
+		ss << "T|" << it->first << "|" << it->second << "|" << (filters.attributes.find(it->first) != filters.attributes.end() ? 1 : 0) << "\n";
+
+	const AutolootList& list = player->getAutoloot();
+	for(AutolootList::const_iterator it = list.begin(); it != list.end(); ++it)
+	{
+		if(ss.tellp() > 7500)
+		{
+			ss << "TRUNC\n";
+			break;
+		}
+
+		ss << "I|" << *it << "|" << Item::items[*it].clientId << "|" << Item::items[*it].name << "\n";
+	}
+
+	for(AutolootList::const_iterator it = filters.ignore.begin(); it != filters.ignore.end(); ++it)
+	{
+		if(ss.tellp() > 12500)
+		{
+			ss << "TRUNC\n";
+			break;
+		}
+
+		ss << "X|" << *it << "|" << Item::items[*it].clientId << "|" << Item::items[*it].name << "\n";
+	}
+
+	return ss.str();
 }
 
 void Autoloot::onCommand(Player* player, const std::string& rawParam) const

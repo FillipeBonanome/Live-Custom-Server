@@ -5,6 +5,7 @@ local OPCODE_ACHIEVEMENTS = 101 -- client module game_achievements (the server a
 local OPCODE_TITLES = 102 -- client module game_titles (same push when a title unlocks)
 local OPCODE_BUFFS = 103 -- client module game_buffs
 local OPCODE_RARITY = 104 -- client module game_rarity (the containers are pushed by the server, see ProtocolGame::sendRarityContainer)
+local OPCODE_AUTOLOOT = 105 -- client module game_autoloot
 
 function onExtendedOpcode(cid, opcode, buffer)
 	if(opcode == OPCODE_DAMAGE_STATS) then
@@ -72,6 +73,16 @@ function onExtendedOpcode(cid, opcode, buffer)
 		end
 
 		doPlayerSendExtendedOpcode(cid, OPCODE_RARITY, "I|" .. table.concat(parts, ","))
+	elseif(opcode == OPCODE_AUTOLOOT) then
+		-- buffer: "overview" or one of the commands of !autoloot (add <id or name>, remove <id>, clear, rarity <name|off>, unique on|off,
+		-- attribute add|remove <key>, ignore add|remove <id or name>, filters clear). The answer is always the full state.
+		local allowed = {add = true, remove = true, clear = true, rarity = true, unique = true, attribute = true, ignore = true, filters = true}
+		local word = buffer:match("^(%a+)")
+		if(word and allowed[word]) then
+			doPlayerAutoloot(cid, buffer)
+		end
+
+		doPlayerSendExtendedOpcode(cid, OPCODE_AUTOLOOT, getPlayerAutolootData(cid))
 	end
 
 	return true

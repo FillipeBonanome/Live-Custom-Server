@@ -120,6 +120,12 @@ const RarityAttribute* Rarity::getAttribute(const std::string& key)
 	return NULL;
 }
 
+void Rarity::getAttributeList(std::vector<std::pair<std::string, std::string> >& out)
+{
+	for(size_t i = 0; i < attributeCount; ++i)
+		out.push_back(std::make_pair(std::string(attributeTable[i].key), std::string(attributeTable[i].label)));
+}
+
 bool Rarity::isEnabled() const
 {
 	return g_config.getBool(ConfigManager::RARITY_ENABLED);

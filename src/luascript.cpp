@@ -2229,6 +2229,9 @@ void LuaInterface::registerFunctions()
 	//getPlayerTitleData(cid, request) - text for the client titles window: "overview" or "list|Category"
 	lua_register(m_luaState, "getPlayerTitleData", LuaInterface::luaGetPlayerTitleData);
 
+	//getPlayerAutolootData(cid) - text for the client autoloot window
+	lua_register(m_luaState, "getPlayerAutolootData", LuaInterface::luaGetPlayerAutolootData);
+
 	//doPlayerSendBestiaryList(cid) - sends the discovered monsters of the player to the client bestiary window
 	lua_register(m_luaState, "doPlayerSendBestiaryList", LuaInterface::luaDoPlayerSendBestiaryList);
 
@@ -9063,6 +9066,21 @@ int32_t LuaInterface::luaDoPlayerAutoloot(lua_State* L)
 
 	Autoloot::getInstance()->onCommand(player, param);
 	lua_pushboolean(L, true);
+	return 1;
+}
+
+int32_t LuaInterface::luaGetPlayerAutolootData(lua_State* L)
+{
+	//getPlayerAutolootData(cid)
+	ScriptEnviroment* env = getEnv();
+	if(Player* player = env->getPlayerByUID(popNumber(L)))
+		lua_pushstring(L, Autoloot::getInstance()->getClientData(player).c_str());
+	else
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+	}
+
 	return 1;
 }
 

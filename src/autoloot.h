@@ -40,6 +40,9 @@ class Autoloot
 		//handles "!autoloot <add|remove|list|clear> [id or name]"; the answer is sent to the player
 		void onCommand(Player* player, const std::string& param) const;
 
+		//text for the client autoloot window (extended opcode): list, filters and the attributes that can be filtered
+		std::string getClientData(const Player* player) const;
+
 		//moves the corpse items listed by the corpse owner to his inventory; returns the names of the looted items
 		std::string onLoot(Player* player, Container* corpse) const;
 

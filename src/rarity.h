@@ -81,6 +81,9 @@ class Rarity
 		//true if the key is a known attribute (see rarity_attributes.xml)
 		static bool isAttribute(const std::string& key) {return getAttribute(key) != NULL;}
 
+		//every attribute that can be rolled or filtered: (key, label)
+		static void getAttributeList(std::vector<std::pair<std::string, std::string> >& out);
+
 		//adds the value to attack/defense/armor of the item (the attributes that are part of the item itself)
 		//returns false (and changes nothing) for the other attributes
 		static bool addItemAttribute(Item* item, const std::string& key, int32_t value);
