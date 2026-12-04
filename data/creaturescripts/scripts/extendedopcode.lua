@@ -3,6 +3,7 @@
 local OPCODE_DAMAGE_STATS = 100 -- client module game_damagestats
 local OPCODE_ACHIEVEMENTS = 101 -- client module game_achievements (the server also pushes "U|name" when an achievement unlocks)
 local OPCODE_TITLES = 102 -- client module game_titles (same push when a title unlocks)
+local OPCODE_BUFFS = 103 -- client module game_buffs
 
 function onExtendedOpcode(cid, opcode, buffer)
 	if(opcode == OPCODE_DAMAGE_STATS) then
@@ -32,6 +33,24 @@ function onExtendedOpcode(cid, opcode, buffer)
 		end
 
 		doPlayerSendExtendedOpcode(cid, OPCODE_TITLES, getPlayerTitleData(cid, buffer))
+	elseif(opcode == OPCODE_BUFFS) then
+		-- the active buffs of the player: "BUFFS|n" and one line per buff "name|stacks|secondsLeft|durationSeconds|description"
+		local list = {}
+		for _, buff in pairs(getCreatureBuffs(cid) or {}) do
+			table.insert(list, buff)
+		end
+
+		table.sort(list, function(a, b) return a.timeLeft < b.timeLeft end)
+		local function clean(text)
+			return (tostring(text or ""):gsub("[|\r\n]", " "))
+		end
+
+		local lines = {"BUFFS|" .. #list}
+		for _, buff in ipairs(list) do
+			table.insert(lines, table.concat({clean(buff.name), buff.stacks or 1, buff.timeLeft or 0, buff.duration or 0, clean(buff.description)}, "|"))
+		end
+
+		doPlayerSendExtendedOpcode(cid, OPCODE_BUFFS, table.concat(lines, "\n"))
 	end
 
 	return true
