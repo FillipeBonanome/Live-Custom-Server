@@ -42,6 +42,8 @@
 #include "chat.h"
 #include "configmanager.h"
 #include "game.h"
+#include "rarity.h"
+#include "uniques.h"
 
 extern Game g_game;
 extern ConfigManager g_config;
@@ -1977,6 +1979,62 @@ void ProtocolGame::sendIcons(int32_t icons)
 	}
 }
 
+//extended opcode of the client rarity module: the rarity of the items in the open containers and in the equipment slots, so the OTClient can
+//paint the border of the slots (standard clients never get it)
+#define RARITY_OPCODE 104
+
+//"unique" for the unique items, the lower case name of the rarity otherwise, empty for the items without them
+static std::string getRarityCode(const Item* item)
+{
+	if(!item)
+		return "";
+
+	if(!Uniques::getName(item).empty())
+		return "unique";
+
+	return asLowerCaseString(Rarity::getName(item));
+}
+
+//"C|containerId|slot=code,slot=code,..." (only the slots that have a rarity; the list is the full state of the container)
+void ProtocolGame::sendRarityContainer(uint8_t cid)
+{
+	if(!player || !player->isUsingOtclient())
+		return;
+
+	std::stringstream ss;
+	ss << "C|" << (int32_t)cid << "|";
+	if(Container* container = player->getContainer(cid))
+	{
+		uint32_t slot = 0;
+		for(ItemList::const_iterator it = container->getItems(); it != container->getEnd() && slot < 255; ++it, ++slot)
+		{
+			std::string code = getRarityCode(*it);
+			if(!code.empty())
+				ss << slot << "=" << code << ",";
+		}
+	}
+
+	sendExtendedOpcode(RARITY_OPCODE, ss.str());
+}
+
+//"I|slot=code,..." with the equipment slots (1 to 10)
+void ProtocolGame::sendRarityInventory()
+{
+	if(!player || !player->isUsingOtclient())
+		return;
+
+	std::stringstream ss;
+	ss << "I|";
+	for(int32_t slot = SLOT_FIRST; slot <= SLOT_AMMO; ++slot)
+	{
+		std::string code = getRarityCode(player->getInventoryItem((slots_t)slot));
+		if(!code.empty())
+			ss << slot << "=" << code << ",";
+	}
+
+	sendExtendedOpcode(RARITY_OPCODE, ss.str());
+}
+
 void ProtocolGame::sendContainer(uint32_t cid, const Container* container, bool hasParent)
 {
 	NetworkMessage_ptr msg = getOutputBuffer();
@@ -1997,6 +2055,8 @@ void ProtocolGame::sendContainer(uint32_t cid, const Container* container, bool 
 		for(uint32_t i = 0; cit != container->getEnd() && i < 255; ++cit, ++i)
 			msg->putItem(*cit);
 	}
+
+	sendRarityContainer((uint8_t)cid);
 }
 
 void ProtocolGame::sendShop(const ShopInfoList& shop)
@@ -2579,6 +2639,8 @@ void ProtocolGame::sendAddInventoryItem(slots_t slot, const Item* item)
 		TRACK_MESSAGE(msg);
 		AddInventoryItem(msg, slot, item);
 	}
+
+	sendRarityInventory();
 }
 
 void ProtocolGame::sendUpdateInventoryItem(slots_t slot, const Item* item)
@@ -2589,6 +2651,8 @@ void ProtocolGame::sendUpdateInventoryItem(slots_t slot, const Item* item)
 		TRACK_MESSAGE(msg);
 		UpdateInventoryItem(msg, slot, item);
 	}
+
+	sendRarityInventory();
 }
 
 void ProtocolGame::sendRemoveInventoryItem(slots_t slot)
@@ -2599,6 +2663,8 @@ void ProtocolGame::sendRemoveInventoryItem(slots_t slot)
 		TRACK_MESSAGE(msg);
 		RemoveInventoryItem(msg, slot);
 	}
+
+	sendRarityInventory();
 }
 
 //containers
@@ -2610,6 +2676,8 @@ void ProtocolGame::sendAddContainerItem(uint8_t cid, const Item* item)
 		TRACK_MESSAGE(msg);
 		AddContainerItem(msg, cid, item);
 	}
+
+	sendRarityContainer(cid);
 }
 
 void ProtocolGame::sendUpdateContainerItem(uint8_t cid, uint8_t slot, const Item* item)
@@ -2620,6 +2688,8 @@ void ProtocolGame::sendUpdateContainerItem(uint8_t cid, uint8_t slot, const Item
 		TRACK_MESSAGE(msg);
 		UpdateContainerItem(msg, cid, slot, item);
 	}
+
+	sendRarityContainer(cid);
 }
 
 void ProtocolGame::sendRemoveContainerItem(uint8_t cid, uint8_t slot)
@@ -2630,6 +2700,8 @@ void ProtocolGame::sendRemoveContainerItem(uint8_t cid, uint8_t slot)
 		TRACK_MESSAGE(msg);
 		RemoveContainerItem(msg, cid, slot);
 	}
+
+	sendRarityContainer(cid);
 }
 
 void ProtocolGame::sendTextWindow(uint32_t windowTextId, Item* item, uint16_t maxLen, bool canWrite)

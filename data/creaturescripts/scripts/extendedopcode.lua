@@ -4,6 +4,7 @@ local OPCODE_DAMAGE_STATS = 100 -- client module game_damagestats
 local OPCODE_ACHIEVEMENTS = 101 -- client module game_achievements (the server also pushes "U|name" when an achievement unlocks)
 local OPCODE_TITLES = 102 -- client module game_titles (same push when a title unlocks)
 local OPCODE_BUFFS = 103 -- client module game_buffs
+local OPCODE_RARITY = 104 -- client module game_rarity (the containers are pushed by the server, see ProtocolGame::sendRarityContainer)
 
 function onExtendedOpcode(cid, opcode, buffer)
 	if(opcode == OPCODE_DAMAGE_STATS) then
@@ -51,6 +52,26 @@ function onExtendedOpcode(cid, opcode, buffer)
 		end
 
 		doPlayerSendExtendedOpcode(cid, OPCODE_BUFFS, table.concat(lines, "\n"))
+	elseif(opcode == OPCODE_RARITY) then
+		-- the client asks for the rarity of the equipment slots (the containers are pushed by the server when they change)
+		local parts = {}
+		for slot = 1, 10 do
+			local item = getPlayerSlotItem(cid, slot)
+			if(item and item.uid > 0) then
+				local code = getItemUnique(item.uid)
+				if(code and code ~= "") then
+					code = "unique"
+				else
+					code = (getItemRarity(item.uid) or ""):lower()
+				end
+
+				if(code ~= "") then
+					table.insert(parts, slot .. "=" .. code)
+				end
+			end
+		end
+
+		doPlayerSendExtendedOpcode(cid, OPCODE_RARITY, "I|" .. table.concat(parts, ","))
 	end
 
 	return true

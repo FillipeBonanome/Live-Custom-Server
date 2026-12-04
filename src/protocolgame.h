@@ -326,6 +326,8 @@ class ProtocolGame : public Protocol
 		void AddShopItem(NetworkMessage_ptr msg, const ShopInfo& item);
 
 		void parseExtendedOpcode(NetworkMessage& msg);
+		void sendRarityContainer(uint8_t cid);
+		void sendRarityInventory();
 		void sendExtendedOpcode(uint8_t opcode, const std::string& buffer);
 
 		#define addGameTask(f, ...) addGameTaskInternal(0, boost::bind(f, &g_game, __VA_ARGS__))
