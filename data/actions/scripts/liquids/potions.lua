@@ -15,15 +15,15 @@ config.realAnimation = getBooleanFromString(config.realAnimation)
 local POTIONS = {
 	[8704] = {empty = 7636, splash = 2, health = {50, 100}}, -- small health potion
 	[7618] = {empty = 7636, splash = 2, health = {100, 200}}, -- health potion
-	[7588] = {empty = 7634, splash = 2, health = {200, 400}, level = 50, vocations = {3, 4, 7, 8, 15, 16, 23, 24}, vocStr = "knights, paladins, berserkers and dragon knights"}, -- strong health potion
+	[7588] = {empty = 7634, splash = 2, health = {200, 400}, level = 50, vocations = {3, 4, 7, 8, 15, 16, 23, 24, 27, 28}, vocStr = "knights, paladins, berserkers, dragon knights and monks"}, -- strong health potion
 	[7591] = {empty = 7635, splash = 2, health = {400, 600}, level = 80, vocations = {4, 8, 15, 16}, vocStr = "knights and berserkers"}, -- great health potion
 	[8473] = {empty = 7635, splash = 2, health = {650, 900}, level = 130, vocations = {4, 8, 15, 16}, vocStr = "knights and berserkers"}, -- ultimate health potion
 
 	[7620] = {empty = 7636, splash = 7, mana = {70, 130}}, -- mana potion
-	[7589] = {empty = 7634, splash = 7, mana = {110, 190}, level = 50, vocations = {1, 2, 3, 5, 6, 7, 25, 26}, vocStr = "sorcerers, druids, paladins and hydromancers"}, -- strong mana potion
+	[7589] = {empty = 7634, splash = 7, mana = {110, 190}, level = 50, vocations = {1, 2, 3, 5, 6, 7, 25, 26, 27, 28}, vocStr = "sorcerers, druids, paladins, hydromancers and monks"}, -- strong mana potion
 	[7590] = {empty = 7635, splash = 7, mana = {300, 450}, level = 80, vocations = {1, 2, 5, 6, 25, 26}, vocStr = "sorcerers, druids and hydromancers"}, -- great mana potion
 
-	[8472] = {empty = 7635, splash = 3, health = {350, 450}, mana = {240, 320}, level = 80, vocations = {3, 7, 13, 14, 17, 18}, vocStr = "paladins, assassins and archers"} -- great spirit potion
+	[8472] = {empty = 7635, splash = 3, health = {350, 450}, mana = {240, 320}, level = 80, vocations = {3, 7, 13, 14, 17, 18, 27, 28}, vocStr = "paladins, assassins, archers and monks"} -- great spirit potion
 }
 
 local exhaust = createConditionObject(CONDITION_EXHAUST)

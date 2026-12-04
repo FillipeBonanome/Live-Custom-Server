@@ -58,4 +58,6 @@
 | [59-progressao-escudos-botas.md](59-progressao-escudos-botas.md) | Escada de força dos escudos e botas dropados pelos monstros dos dailys, por faixa de level, com o que mudou |
 | [60-progressao-armas.md](60-progressao-armas.md) | Escada de força das armas dropadas pelos monstros dos dailys (corpo a corpo, distância, varinhas e rods), por faixa de level, com o que mudou |
 
+| [61-monk.md](61-monk.md) | Monk e Grandmaster (vocação secreta 27/28): mãos nuas, Combo, 3 posturas, 14 magias e 22 glifos, desbloqueio por fist fighting 50 |
+| [62-armas-de-fist.md](62-armas-de-fist.md) | Armas de fist: garras e armas de artes marciais (patas, Holy Claw, Twin Hooks, Claw of the Noxious Spawn, Sais, Drachaku, Dragon Claw) só para a Monk |
 Configurações globais ficam em `config.lua` (modelo em `config.lua.dist`). Mudanças em `config.lua` e no C++ exigem reiniciar/recompilar o servidor; XMLs e scripts Lua podem ser recarregados com os comandos de reload quando disponíveis.

@@ -637,6 +637,64 @@
 		<attribute name="elementalpenetrationphysical" value="9"/>
 		<attribute name="maxhealthpoints" value="200"/>
 	</unique>
+	<!-- Fist weapon uniques (paws, claws and martial arts weapons, weaponType fist; see doc/sistemas/62-armas-de-fist.md). chance = % of the normal drop of the item that becomes the unique. -->
+	<unique name="Packhunter&apos;s Paw" id="5897" level="8" attack="23" defense="4" chance="25" monsters="Orc,Orc Spearman,Ghoul" description="A wolf paw worn smooth by the grip of a leader.">
+		<attribute name="skillfist" value="1"/>
+		<attribute name="criticalchance" value="1"/>
+	</unique>
+	<unique name="Prowler&apos;s Paw" id="5480" level="10" attack="26" defense="5" chance="25" monsters="Elf,Elf Scout,Crocodile" description="A cat&apos;s paw that lands without a sound.">
+		<attribute name="skillfist" value="1"/>
+		<attribute name="criticalchance" value="1"/>
+		<attribute name="speed" value="10"/>
+	</unique>
+	<unique name="Mauler&apos;s Paw" id="5896" level="15" attack="28" defense="7" chance="25" monsters="Minotaur,Minotaur Archer,Minotaur Guard" description="A bear paw hardened until it swings like a club.">
+		<attribute name="skillfist" value="1"/>
+		<attribute name="maxhealthpoints" value="30"/>
+		<attribute name="onhitelementalphysical" value="2"/>
+	</unique>
+	<unique name="Blessed Claw" id="10310" level="22" attack="30" defense="3" chance="25" monsters="Mummy,Elf Arcanist,Mutated Human" description="A claw that keeps a trace of the light it was blessed with.">
+		<attribute name="skillfist" value="1"/>
+		<attribute name="criticalchance" value="2"/>
+		<attribute name="onhitelementalholy" value="3"/>
+	</unique>
+	<unique name="Frostgrip Paw" id="10566" level="25" attack="34" defense="11" chance="25" monsters="Cyclops,Dwarf Soldier,Dwarf Guard,Stone Golem" description="A polar bear paw that is cold to the touch even in a furnace.">
+		<attribute name="skillfist" value="2"/>
+		<attribute name="maxhealthpoints" value="40"/>
+		<attribute name="onhitelementalice" value="3"/>
+	</unique>
+	<unique name="Buccaneer&apos;s Hooks" id="11303" level="28" attack="37" defense="25" chance="25" monsters="Pirate Marauder,Pirate Buccaneer,Lizard Legionnaire" description="Twin hooks that have tasted more than one deck.">
+		<attribute name="skillfist" value="2"/>
+		<attribute name="criticalchance" value="3"/>
+		<attribute name="onhitelementalphysical" value="3"/>
+	</unique>
+	<unique name="Noxious Talon" id="10309" level="45" attack="43" defense="16" chance="25" monsters="Ancient Scarab,Bog Raider,Giant Spider" description="A claw that leaves the wounds it makes slow to close.">
+		<attribute name="skillfist" value="2"/>
+		<attribute name="criticalchance" value="3"/>
+		<attribute name="onhitelementalearth" value="4"/>
+	</unique>
+	<unique name="Highguard Sais" id="11300" level="55" attack="50" defense="30" chance="25" monsters="Lizard High Guard" description="Sais that were kept sharp by a guard who never slept.">
+		<attribute name="skillfist" value="3"/>
+		<attribute name="criticalchance" value="4"/>
+		<attribute name="onhitelementalphysical" value="4"/>
+	</unique>
+	<unique name="Warmaster&apos;s Drachaku" id="11302" level="60" attack="51" defense="28" chance="25" monsters="Draken Warmaster,Lizard High Guard,Hydra" description="A drachaku that cracks the air before it cracks anything else.">
+		<attribute name="skillfist" value="3"/>
+		<attribute name="criticalchance" value="4"/>
+		<attribute name="criticaldamage" value="6"/>
+		<attribute name="onhitelementalphysical" value="4"/>
+	</unique>
+	<unique name="Drakeclaw" id="5919" level="70" attack="56" defense="23" chance="25" monsters="Dragon Lord,Frost Dragon,Wyrm" description="A dragon claw that remembers the fire and the ice of the beast.">
+		<attribute name="skillfist" value="4"/>
+		<attribute name="criticalchance" value="4"/>
+		<attribute name="criticaldamage" value="8"/>
+		<attribute name="onhitelementalphysical" value="5"/>
+	</unique>
+	<unique name="Behemoth Ripclaw" id="5930" level="85" attack="62" defense="25" chance="25" monsters="Behemoth,Defiler,War Golem" description="A behemoth claw that tears through armor like paper.">
+		<attribute name="skillfist" value="5"/>
+		<attribute name="criticaldamage" value="10"/>
+		<attribute name="lifeleech" value="2"/>
+		<attribute name="onhitelementalphysical" value="6"/>
+	</unique>
 	<!-- Rare bows (data/monster loot, 1/500). chance = % of the drops of the bow that become the unique. -->
 	<unique name="Whisperwind Bow" id="7438" level="30" article="the" hitchance="9" shootrange="7" chance="10" description="An elven bow that makes no sound at all. Arrows leave it like a breath of wind.">
 		<attribute name="basedamage" value="5"/>

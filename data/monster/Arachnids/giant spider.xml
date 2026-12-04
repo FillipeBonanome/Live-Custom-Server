@@ -42,6 +42,7 @@
     <summon name="poison spider" interval="1000" chance="20" max="2"/>
   </summons>
   <loot>
+    <item id="10309" chance="600"/> <!-- fist weapons: Claw of the Noxious Spawn -->
     <item id="2148" countmax="60" chance1="100000" chancemax="0"/> --Gold
     <item id="2463" chance="2000"/> --Plate armor
     <item id="2171" chance="800"/> --P ammy

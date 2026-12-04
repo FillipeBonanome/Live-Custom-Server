@@ -62,6 +62,7 @@
     <voice sentence="HISSSS"/>
   </voices>
   <loot>
+    <item id="11302" chance="300"/> <!-- fist weapons: Drachaku -->
     <item id="2148" countmax="100" chance1="100000" chancemax="0"/> -- Gold Coin
     <item id="2148" countmax="25" chance1="100000" chancemax="0"/>
     <item id="2498" chance="700"/> -- Royal Helmet

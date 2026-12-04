@@ -38,6 +38,16 @@
 		<attribute name="onhitelementalenergy"/>
 		<attribute name="elementalpenetrationphysical"/>
 	</archetype>
+	<archetype name="fist" weapontype="fist">
+		<attribute name="attack"/>
+		<attribute name="criticalchance"/>
+		<attribute name="criticaldamage"/>
+		<attribute name="skillfist"/>
+		<attribute name="lifeleech"/>
+		<attribute name="onhitelementalphysical"/>
+		<attribute name="onhitelementalenergy"/>
+		<attribute name="elementalpenetrationphysical"/>
+	</archetype>
 	<archetype name="distance" weapontype="distance">
 		<attribute name="attack"/>
 		<attribute name="criticalchance"/>

@@ -38,6 +38,7 @@
     <voice sentence="Prek tars, dekklep zurk."/>
   </voices>
   <loot>
+    <item id="5897" chance="1500"/> <!-- fist weapons: Wolf Paw -->
     <item id="3976" countmax="10" chance1="50000" chancemax="0"/>
     <item id="2148" countmax="12" chance1="100000" chancemax="0"/>
     <item id="2666" countmax="2" chance1="33333" chancemax="0"/>

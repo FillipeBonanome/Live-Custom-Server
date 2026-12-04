@@ -50,6 +50,10 @@ function isHydromancer(cid)
 	return isInArray({25, 26}, getPlayerVocation(cid))
 end
 
+function isMonk(cid)
+	return isInArray({27, 28}, getPlayerVocation(cid))
+end
+
 function isRookie(cid)
 	return isInArray({0}, getPlayerVocation(cid))
 end

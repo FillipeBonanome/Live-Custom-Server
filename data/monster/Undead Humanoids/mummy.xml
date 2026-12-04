@@ -37,6 +37,7 @@
     <immunity invisible="1"/>
   </immunities>
   <loot>
+    <item id="10310" chance="900"/> <!-- fist weapons: Holy Claw -->
     <item id="2148" countmax="80" chance1="100000" chancemax="0"/>
     <item id="2161" chance="734"/>
     <item id="2162" chance="400"/>

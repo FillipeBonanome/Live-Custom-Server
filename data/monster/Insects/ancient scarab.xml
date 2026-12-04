@@ -51,6 +51,7 @@
     <summon name="larva" interval="1000" chance="15" max="3"/>
   </summons>
   <loot>
+    <item id="10309" chance="800"/> <!-- fist weapons: Claw of the Noxious Spawn -->
     <item id="2148" countmax="90" chance1="100000" chancemax="0"/>
     <item id="2162" chance="2500"/>
     <item id="2463" chance="2222"/>

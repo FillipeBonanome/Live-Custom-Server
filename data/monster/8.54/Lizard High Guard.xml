@@ -40,6 +40,7 @@
 <voice sentence="Grzzzzzzz!"/>
 </voices>
 <loot>
+    <item id="11302" chance="400"/> <!-- fist weapons: Drachaku -->
 <item id="2148" countmax="220" chance="10000"/>
 <item id="11238" countmax="2" chance="1200"/>
 <item id="11318" chance="2800"/>

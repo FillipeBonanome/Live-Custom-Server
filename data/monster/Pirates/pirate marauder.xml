@@ -40,6 +40,7 @@
     <voice sentence="Plundeeeeer!"/>
   </voices>
   <loot>
+    <item id="11303" chance="800"/> <!-- fist weapons: Twin Hooks -->
     <item id="2148" countmax="80" chance1="42000" chancemax="183"/>
     <item id="2376" chance="15000"/>
     <item id="2050" chance="18000"/>

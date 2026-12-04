@@ -42,6 +42,7 @@
   </voices>
   
   <loot>
+    <item id="10566" chance="1000"/> <!-- fist weapons: Polar Bear Paw -->
     <item id="2148" countmax="40" chance1="100000" chancemax="0"/>
     <item id="2209" chance="2000"/>
     <item id="2490" chance="2000"/> --Dark helmet

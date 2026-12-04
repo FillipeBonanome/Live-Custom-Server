@@ -37,6 +37,7 @@
     <voice sentence="Kaplar!"/>
   </voices>
   <loot>
+    <item id="5896" chance="1000"/> <!-- fist weapons: Bear Paw -->
     <item id="3976" countmax="10" chance1="50000" chancemax="0"/>
     <item id="2148" countmax="20" chance1="100000" chancemax="0"/>
     <item id="2666" countmax="3" chance1="70000" chancemax="0"/>

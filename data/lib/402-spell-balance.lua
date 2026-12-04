@@ -50,6 +50,7 @@ SpellBalance = {
 		[21] = 1.2,   -- Blood Mage: +20%. Nao gasta mana e tem sustain alta (leech), por isso o buff e menor que o das outras classes que estavam abaixo
 		[23] = 1.3,   -- Dragon Knight: +30%
 		[25] = 1.3,   -- Hydromancer (o Tidecaller 26 usa a base): +30%. Suporte de controle, o dano continua baixo
+		[27] = 0.7,    -- Monk (2026-12-04): estimativa inicial. Poder = fist skill + 30 (maos); paga mana, sem leech. Ainda nao simulado (ver doc/sistemas/61-monk.md)
 	},
 
 	-- por magia, SO no dano (a cura da mesma magia nao muda). Ex.: damageSpells["attack/holy ray"] = 0.5

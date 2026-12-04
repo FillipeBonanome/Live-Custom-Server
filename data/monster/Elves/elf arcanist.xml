@@ -56,6 +56,7 @@
     <voice sentence="Vihil Ealuel!"/>
   </voices>
   <loot>
+    <item id="10310" chance="800"/> <!-- fist weapons: Holy Claw -->
     <item id="3976" countmax="10" chance1="50000" chancemax="0"/>
     <item id="2148" countmax="20" chance1="100000" chancemax="0"/>
     <item id="1949" chance="10000"/>

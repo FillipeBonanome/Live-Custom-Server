@@ -145,6 +145,16 @@ firstItems[25] =
 }
 
 -- promoted vocations use the list of their base vocation (and unknown ones fall back to none)
+-- Monk: bare hands (fists only, no weapon, no shield)
+firstItems[27] =
+{
+2173,
+2124,
+2460,
+2478,
+2643
+}
+
 local function getFirstItems(cid)
 local voc = getPlayerVocation(cid)
 if firstItems[voc] then

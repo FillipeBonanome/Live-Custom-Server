@@ -78,8 +78,9 @@
 		<vocation id="0,1,2,3,4,9,11,13"/>
 		<vocation id="23"/>
 	</melee>
-	<melee id="11303" level="20" unproperly="1" event="function" value="default">
-		<vocation id="0,1,2,3,4,9,11,15"/>
+	<melee id="11303" level="20" unproperly="1" event="function" value="default"> <!-- Twin Hooks (fist weapon, Monk) -->
+		<vocation id="0"/>
+		<vocation id="27"/>
 	</melee>
 	<melee id="7408" level="25" unproperly="1" event="function" value="default">
 		<vocation id="0,1,2,3,4,9,11,13"/>
@@ -141,9 +142,9 @@
 		<vocation id="0,1,2,3,4,9,11,13"/>
 		<vocation id="23"/>
 	</melee>
-	<melee id="11300" level="50" unproperly="1" event="function" value="default">
-		<vocation id="0,1,2,3,4,9,11,13"/>
-		<vocation id="23"/>
+	<melee id="11300" level="50" unproperly="1" event="function" value="default"> <!-- Sais (fist weapon, Monk) -->
+		<vocation id="0"/>
+		<vocation id="27"/>
 	</melee>
 	<melee id="11301" level="55" unproperly="1" event="function" value="default">
 		<vocation id="0,1,2,3,4,9,11,13"/>
@@ -566,9 +567,9 @@
 		<vocation id="4,19"/>
 		<vocation id="8" showInDescription="0"/>
 	</melee>
-	<melee id="11302" level="55" unproperly="1" event="function" value="default">
-		<vocation id="4,19"/>
-		<vocation id="8" showInDescription="0"/>
+	<melee id="11302" level="55" unproperly="1" event="function" value="default"> <!-- Drachaku (fist weapon, Monk) -->
+		<vocation id="0"/>
+		<vocation id="27"/>
 	</melee>
 	<melee id="7415" level="60" unproperly="1" event="function" value="default">
 		<vocation id="0,1,2,3,4,9,11,19"/>
@@ -761,4 +762,42 @@
 	<distance id="7363" level="30" event="function" value="default"/> <!-- Piercing Bolt -->
 	<distance id="2547" level="55" event="function" value="default"/> <!-- Power Bolt -->
 	<distance id="6529" level="70" event="function" value="default"/> <!-- Infernal Bolt -->
+
+	<!-- Fist weapons (claws and martial arts weapons, weaponType fist): only the Monk (27/28) uses them. See doc/sistemas/62-armas-de-fist.md -->
+	<melee id="10310" level="15" unproperly="1" event="function" value="default"> <!-- Holy Claw -->
+		<vocation id="0"/>
+		<vocation id="27"/>
+	</melee>
+	<melee id="10309" level="40" unproperly="1" event="function" value="default"> <!-- Claw of the Noxious Spawn -->
+		<vocation id="0"/>
+		<vocation id="27"/>
+	</melee>
+	<melee id="5897" level="1" unproperly="1" event="function" value="default"> <!-- Wolf Paw -->
+		<vocation id="0"/>
+		<vocation id="27"/>
+	</melee>
+	<melee id="5896" level="8" unproperly="1" event="function" value="default"> <!-- Bear Paw -->
+		<vocation id="0"/>
+		<vocation id="27"/>
+	</melee>
+	<melee id="10566" level="18" unproperly="1" event="function" value="default"> <!-- Polar Bear Paw -->
+		<vocation id="0"/>
+		<vocation id="27"/>
+	</melee>
+	<melee id="5919" level="65" unproperly="1" event="function" value="default"> <!-- Dragon Claw -->
+		<vocation id="0"/>
+		<vocation id="27"/>
+	</melee>
+	<melee id="10020" level="65" unproperly="1" event="function" value="default"> <!-- Dragon Claw -->
+		<vocation id="0"/>
+		<vocation id="27"/>
+	</melee>
+	<melee id="5480" level="4" unproperly="1" event="function" value="default"> <!-- Cat's Paw -->
+		<vocation id="0"/>
+		<vocation id="27"/>
+	</melee>
+	<melee id="5930" level="80" unproperly="1" event="function" value="default"> <!-- Behemoth Claw -->
+		<vocation id="0"/>
+		<vocation id="27"/>
+	</melee>
 </weapons>

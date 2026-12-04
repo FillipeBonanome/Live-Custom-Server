@@ -20,7 +20,7 @@
 
 	<vocation id="3" name="Paladin" description="a paladin" needpremium="0" gaincap="20" gainhp="10" gainmana="15" gainhpticks="2" gainhpamount="4" gainmanaticks="2" gainmanaamount="5" manamultiplier="1.4" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="3">
 		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
-		<skill fist="1.2" club="1.2" sword="1.2" axe="1.2" distance="1.1" shielding="1.1" fishing="1.1" experience="1.0"/>
+		<skill fist="1.12" club="1.12" sword="1.12" axe="1.12" distance="1.12" shielding="1.12" fishing="1.1" experience="1.0"/>
 	</vocation>
 
 	<vocation id="4" name="Knight" description="a knight" needpremium="0" gaincap="25" gainhp="15" gainmana="5" gainhpticks="2" gainhpamount="6" gainmanaticks="2" gainmanaamount="2" manamultiplier="3.0" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="4">
@@ -40,7 +40,7 @@
 
 	<vocation id="7" name="Royal Paladin" description="a royal paladin" needpremium="1" gaincap="20" gainhp="10" gainmana="15" gainhpticks="2" gainhpamount="7" gainmanaticks="2" gainmanaamount="8" manamultiplier="1.4" attackspeed="2000" soulmax="200" gainsoulticks="15" fromvoc="3" lessloss="30">
 		<formula meleeDamage="1.0" distDamage="1.1" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
-		<skill fist="1.2" club="1.2" sword="1.2" axe="1.2" distance="1.1" shielding="1.1" fishing="1.1" experience="1.0"/>
+		<skill fist="1.12" club="1.12" sword="1.12" axe="1.12" distance="1.12" shielding="1.12" fishing="1.1" experience="1.0"/>
 	</vocation>
 
 	<vocation id="8" name="Elite Knight" description="an elite knight" needpremium="1" gaincap="25" gainhp="15" gainmana="5" gainhpticks="2" gainhpamount="10" gainmanaticks="2" gainmanaamount="4" manamultiplier="3.0" attackspeed="2000" soulmax="200" gainsoulticks="15" fromvoc="4" lessloss="30">
@@ -156,5 +156,16 @@
 	<vocation id="26" name="Tidecaller" needpremium="1" description="a tidecaller" gaincap="10" gainhp="5" gainmana="30" gainhpticks="2" gainhpamount="5" gainmanaticks="2" gainmanaamount="10" manamultiplier="1.1" attackspeed="2000" soulmax="200" gainsoulticks="15" fromvoc="25" lessloss="30">
 		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
 		<skill fist="1.5" club="1.8" sword="1.8" axe="1.8" distance="1.8" shielding="1.5" fishing="1.1" experience="1.0"/>
+	</vocation>
+	<!-- Monk (secret): bare-handed technician. Fists only, mana, Combo points and 3 stances. See doc/sistemas/61-monk.md -->
+	<vocation id="27" name="Monk" secret="monk_pact" description="a monk" needpremium="0" gaincap="20" gainhp="11" gainmana="14" gainhpticks="2" gainhpamount="5" gainmanaticks="2" gainmanaamount="4" manamultiplier="2.0" attackspeed="1600" soulmax="100" gainsoulticks="120" fromvoc="27">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="0.9"/>
+		<skill fist="1.1" club="4.0" sword="4.0" axe="4.0" distance="4.0" shielding="1.5" fishing="1.1" experience="1.0"/>
+	</vocation>
+
+	<!-- Grandmaster: promotion of the Monk (premium), also uses all the Monk spells; one more Combo point -->
+	<vocation id="28" name="Grandmaster" needpremium="1" description="a grandmaster" gaincap="20" gainhp="11" gainmana="14" gainhpticks="2" gainhpamount="8" gainmanaticks="2" gainmanaamount="7" manamultiplier="2.0" attackspeed="1600" soulmax="200" gainsoulticks="15" fromvoc="27" lessloss="30">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="0.9"/>
+		<skill fist="1.1" club="4.0" sword="4.0" axe="4.0" distance="4.0" shielding="1.5" fishing="1.1" experience="1.0"/>
 	</vocation>
 </vocations>

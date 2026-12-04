@@ -23,7 +23,7 @@
 -- The ORDER of Glyphs.spells defines the storage of each spell (glyphStorageBase + position): never reorder, add at the end.
 
 Glyphs = {
-	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23, 25} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight, 25 = hydromancer (promotions follow)
+	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight, 25 = hydromancer, 27 = monk (promotions follow)
 }
 
 -- name, key (script in data/spells/scripts, no extension), level (lvl in spells.xml), the glyphs and vocation (base vocation that
@@ -1876,6 +1876,155 @@ Glyphs.spells = {
 		B = {name = "Lingering Depths", description = "Half of the stacks of Drowning stay on the enemy.",
 			descriptionPt = "Metade das cargas de afogamento permanece no inimigo.",
 			linger = {keep = 0.5}}
+	}},
+	-- --- paladin rework (vocation = 3, Royal Paladin included). Names and numbers are provisional (designed by Claude, not by the owner) ---
+	{name = "Radiant Strike", key = "paladin/radiant strike", level = 8, vocation = 3, glyphs = {
+		-- damage = multiplier of EACH hit: 2 hits of 1.3 / 2 = 130% of the original in total
+		A = {name = "Twin Radiance", description = "Strikes twice, 0.25 seconds apart, for a total of 130% of the original damage (1 Fervor per hit).",
+			descriptionPt = "Golpeia duas vezes, com 0,25 segundo de intervalo, num total de 130% do dano original (1 de Fervor por golpe).",
+			damage = 1.3 / 2, multi = {hits = 2, interval = 250}},
+		B = {name = "Branding Light", description = "Lowers the holy resistance of the monster by 10% for 8 seconds.",
+			descriptionPt = "Reduz em 10% a resistencia a sagrado do monstro por 8 segundos.",
+			resist = {percent = 10, duration = 8000}}
+	}},
+	{name = "Sacred Weapon", key = "paladin/sacred weapon", level = 12, vocation = 3, glyphs = {
+		A = {name = "Blazing Blessing", description = "The blessing gives +10% more holy damage on hit (25% instead of 15%).",
+			descriptionPt = "A bencao da +10% de dano sagrado no golpe (25% em vez de 15%).",
+			bonus = 10},
+		B = {name = "Shared Blessing", description = "The party within 3 sqm gets a lighter blessing (+7% holy damage on hit) for the same time.",
+			descriptionPt = "A party a ate 3 sqm recebe uma bencao mais leve (+7% de dano sagrado no golpe) pelo mesmo tempo.",
+			share = {radius = 3, percent = 7}}
+	}},
+	{name = "Shield of Dawn", key = "paladin/shield of dawn", level = 30, vocation = 3, glyphs = {
+		A = {name = "Lasting Dawn", description = "The shield lasts 9 seconds instead of 6.",
+			descriptionPt = "O escudo dura 9 segundos em vez de 6.",
+			lasting = {duration = 9000}},
+		B = {name = "Dawn's Zeal", description = "Gives 2 more Fervor (3 in total).",
+			descriptionPt = "Da mais 2 de Fervor (3 no total).",
+			fervor = 2}
+	}},
+	{name = "Aura of Devotion", key = "paladin/aura of devotion", level = 60, vocation = 3, glyphs = {
+		A = {name = "Wide Devotion", description = "The aura reaches 7 sqm instead of 4.",
+			descriptionPt = "A aura alcanca 7 sqm em vez de 4.",
+			radius = 7},
+		B = {name = "Vengeful Aura", description = "The allies in the aura also get +10% critical chance for 12 seconds.",
+			descriptionPt = "Os aliados na aura tambem recebem +10% de chance de critico por 12 segundos.",
+			critical = 10}
+	}},
+	{name = "Wrath of Heaven", key = "paladin/wrath of heaven", level = 75, vocation = 3, glyphs = {
+		-- echo: a second fall of light on the same area `delay` ms later, with `percent`% of the damage
+		A = {name = "Judgment Rain", description = "A second fall of light hits the same area 1 second later, for 50% of the damage.",
+			descriptionPt = "Uma segunda queda de luz atinge a mesma area 1 segundo depois, com 50% do dano.",
+			echo = {delay = 1000, percent = 50}},
+		B = {name = "Smiting Light", description = "Monsters hit lose 12% holy resistance for 8 seconds (before the hit).",
+			descriptionPt = "Monstros atingidos perdem 12% de resistencia a sagrado por 8 segundos (antes do golpe).",
+			resist = {percent = 12, duration = 8000}}
+	}},
+	{name = "Avenging Wrath", key = "paladin/avenging wrath", level = 85, vocation = 3, glyphs = {
+		A = {name = "Prolonged Wrath", description = "The wrath lasts 18 seconds instead of 12.",
+			descriptionPt = "A furia dura 18 segundos em vez de 12.",
+			lasting = {duration = 18000}},
+		B = {name = "Healing Wrath", description = "Casting it also heals you for 15% of your maximum health.",
+			descriptionPt = "Lancar a magia tambem cura voce em 15% da vida maxima.",
+			heal = {percent = 15}}
+	}},
+	{name = "Divine Bulwark", key = "paladin/divine bulwark", level = 90, vocation = 3, glyphs = {
+		A = {name = "Lasting Bulwark", description = "The bulwark lasts 8 seconds instead of 5.",
+			descriptionPt = "O baluarte dura 8 segundos em vez de 5.",
+			lasting = {duration = 8000}},
+		-- retaliate: when the bulwark ends, holy light bursts around you (radius `radius`) for power * min to power * max
+		B = {name = "Retaliating Bulwark", description = "When the bulwark ends, a burst of holy light hits every enemy within 2 sqm of you.",
+			descriptionPt = "Quando o baluarte termina, uma explosao de luz sagrada atinge todo inimigo a ate 2 sqm de voce.",
+			retaliate = {radius = 2, min = 1.5, max = 2.2}}
+	}},
+	-- --- Monk (vocation 27; the Grandmaster uses them too). Each spell has two glyphs with DIFFERENT purposes. Spell scripts: data/spells/scripts/monk/* ---
+	{name = "Jab", key = "monk/jab", level = 8, vocation = 27, glyphs = {
+		A = {name = "Rapid Jab", description = "20% chance of a second punch right after, for 60% of the damage.",
+			descriptionPt = "20% de chance de um segundo soco logo em seguida, com 60% do dano.",
+			rapid = {chance = 20, mult = 0.6}},
+		B = {name = "Steady Breath", description = "Half of the mana of the spell comes back.",
+			descriptionPt = "Metade da mana da magia volta.",
+			breath = {percent = 50}}
+	}},
+	{name = "Cross", key = "monk/cross", level = 12, vocation = 27, glyphs = {
+		A = {name = "Piercing Cross", description = "The punch goes through: the enemy right behind the target takes 60% of the damage.",
+			descriptionPt = "O soco atravessa: o inimigo logo atras do alvo leva 60% do dano.",
+			through = {mult = 0.6}},
+		B = {name = "Dizzying Cross", description = "The target is slowed by 30% for 3 seconds (not bosses).",
+			descriptionPt = "O alvo fica 30% mais lento por 3 segundos (nao vale para bosses).",
+			dizzy = {percent = 30, duration = 3000}}
+	}},
+	{name = "Rising Uppercut", key = "monk/rising uppercut", level = 18, vocation = 27, glyphs = {
+		A = {name = "Skyward", description = "+50% damage against a target below 40% of its health.",
+			descriptionPt = "+50% de dano contra um alvo abaixo de 40% da vida.",
+			skyward = {below = 40, mult = 1.5}},
+		B = {name = "Juggle", description = "The target is stunned (80% slower) for 1.5 seconds (not bosses).",
+			descriptionPt = "O alvo fica atordoado (80% mais lento) por 1,5 segundo (nao vale para bosses).",
+			juggle = {percent = 80, duration = 1500}}
+	}},
+	{name = "Palm Wave", key = "monk/palm wave", level = 22, vocation = 27, glyphs = {
+		A = {name = "Thunder Palm", description = "+25% damage and every enemy hit is pushed 1 sqm (not bosses).",
+			descriptionPt = "+25% de dano e todo inimigo atingido e empurrado 1 sqm (nao vale para bosses).",
+			thunder = {damage = 1.25}},
+		B = {name = "Wide Palm", description = "The wave is 5 sqm wide.",
+			descriptionPt = "A onda tem 5 sqm de largura.",
+			wide = true}
+	}},
+	{name = "Whirling Kick", key = "monk/whirling kick", level = 28, vocation = 27, glyphs = {
+		A = {name = "Spinning Wind", description = "The kick reaches 2 sqm around you instead of 1.",
+			descriptionPt = "O chute alcanca 2 sqm ao seu redor em vez de 1.",
+			wind = {radius = 2}},
+		B = {name = "Hurricane Kick", description = "3 kicks, 0.3 seconds apart, each for 50% of the damage.",
+			descriptionPt = "3 chutes, com 0,3 segundo de intervalo, cada um com 50% do dano.",
+			hurricane = {hits = 3, mult = 0.5, interval = 300}}
+	}},
+	{name = "Pressure Point", key = "monk/pressure point", level = 32, vocation = 27, glyphs = {
+		A = {name = "Deep Point", description = "The target takes 20% more physical damage for 10 seconds (instead of 15% for 6).",
+			descriptionPt = "O alvo recebe 20% a mais de dano fisico por 10 segundos (em vez de 15% por 6).",
+			deep = {percent = 20, duration = 10000}},
+		B = {name = "Nerve Strike", description = "The target is also slowed by 40% for 4 seconds (not bosses).",
+			descriptionPt = "O alvo tambem fica 40% mais lento por 4 segundos (nao vale para bosses).",
+			nerve = {percent = 40, duration = 4000}}
+	}},
+	{name = "Meditation", key = "monk/meditation", level = 14, vocation = 27, glyphs = {
+		A = {name = "Deep Breath", description = "+40% healing.",
+			descriptionPt = "+40% de cura.",
+			deep = {heal = 1.4}},
+		B = {name = "Still Mind", description = "Also gives back 5% of your maximum mana and removes harmful conditions.",
+			descriptionPt = "Tambem devolve 5% da sua mana maxima e remove condicoes ruins.",
+			still = {mana = 5, cleanse = true}}
+	}},
+	{name = "Flying Step", key = "monk/flying step", level = 20, vocation = 27, glyphs = {
+		A = {name = "Long Stride", description = "The step reaches 7 sqm instead of 5.",
+			descriptionPt = "O salto alcanca 7 sqm em vez de 5.",
+			stride = {range = 7}},
+		B = {name = "Swift Landing", description = "Haste for 3 seconds after landing.",
+			descriptionPt = "Haste por 3 segundos ao aterrissar.",
+			swift = {duration = 3000}}
+	}},
+	{name = "Inner Focus", key = "monk/inner focus", level = 36, vocation = 27, glyphs = {
+		A = {name = "Lasting Focus", description = "The focus lasts 18 seconds instead of 12.",
+			descriptionPt = "O foco dura 18 segundos em vez de 12.",
+			lasting = {duration = 18000}},
+		B = {name = "Ki Surge", description = "You start with 4 Combo points instead of 2.",
+			descriptionPt = "Voce comeca com 4 pontos de Combo em vez de 2.",
+			surge = {points = 4}}
+	}},
+	{name = "Dragon Fist", key = "monk/dragon fist", level = 40, vocation = 27, glyphs = {
+		A = {name = "Roaring Fist", description = "The punch also hits the enemy right behind the target for 50% of the damage.",
+			descriptionPt = "O soco tambem atinge o inimigo logo atras do alvo com 50% do dano.",
+			roar = {mult = 0.5}},
+		B = {name = "Final Blow", description = "+50% damage against a target below 30% of its health.",
+			descriptionPt = "+50% de dano contra um alvo abaixo de 30% da vida.",
+			final = {below = 30, mult = 1.5}}
+	}},
+	{name = "Hundred Fists", key = "monk/hundred fists", level = 55, vocation = 27, glyphs = {
+		A = {name = "Endless Flurry", description = "9 punches instead of 6, in the same time.",
+			descriptionPt = "9 socos em vez de 6, no mesmo tempo.",
+			endless = {hits = 9}},
+		B = {name = "Iron Rain", description = "The flurry reaches 2 sqm around you instead of 1.",
+			descriptionPt = "A saraivada alcanca 2 sqm ao seu redor em vez de 1.",
+			rain = {radius = 2}}
 	}}
 }
 
@@ -1922,9 +2071,9 @@ function Glyphs.spentPoints(cid)
 	return math.max(0, getPlayerStorageValue(cid, base()))
 end
 
--- points given by the staff command /glyph (tests): storage glyphStorageBase + 200 (the spells use +1 to +185; it was +99 before the berserker)
+-- points given by the staff command /glyph (tests): storage glyphStorageBase + 400 (the spells use +1 to +210; it was +200 before the monk and +99 before the berserker)
 function Glyphs.bonusPoints(cid)
-	return math.max(0, getPlayerStorageValue(cid, base() + 200))
+	return math.max(0, getPlayerStorageValue(cid, base() + 400))
 end
 
 function Glyphs.earnedPoints(cid)
@@ -1944,7 +2093,7 @@ function Glyphs.resetAll(cid)
 	end
 
 	setPlayerStorageValue(cid, base(), 0)
-	setPlayerStorageValue(cid, base() + 200, 0)
+	setPlayerStorageValue(cid, base() + 400, 0)
 end
 
 function Glyphs.freePoints(cid)

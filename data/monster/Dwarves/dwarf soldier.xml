@@ -35,6 +35,7 @@
     <voice sentence="Hail Durin!"/>
   </voices>
   <loot>
+    <item id="10566" chance="1000"/> <!-- fist weapons: Polar Bear Paw -->
     <item id="3976" countmax="10" chance1="20277" chancemax="0"/>
     <item id="2148" countmax="15" chance1="100000" chancemax="0"/>
     <item id="2543" countmax="10" chance1="8111" chancemax="0"/>

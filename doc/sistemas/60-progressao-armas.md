@@ -42,3 +42,6 @@ Todos os **uniques** de arma (conferido por script: cada monstro de `uniques.xml
 - Armas com level alto (`flame blade`, `magic longsword`, `solar axe`, `royal crossbow`) só ficam usáveis para quem já passou do level 130–140.
 - Varinhas/rods param no level 42 (ataque 26) e não há arma de caster acima disso para dropar; `staff of baiak`, `snake god's wristguard` e os spellbooks de level 60+ ficam para bosses.
 - Os pares com `decayTo` (versões elementais com cargas das armas, ex. `fire` e `ice` da `heroic axe`) não caem de nenhum monstro dos dailys, só os itens-base.
+
+## Armas de fist
+As armas de fist (patas, garras, sais, drachaku...) caem pela mesma escada de level dos monstros. Tabela de chances e uniques em [62-armas-de-fist.md](62-armas-de-fist.md).

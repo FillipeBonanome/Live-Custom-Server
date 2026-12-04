@@ -62,6 +62,7 @@
 		<voice sentence="Rrrtttarrrttarrrtta"/>		
 	</voices>
 	<loot>
+    <item id="5930" chance="300"/> <!-- fist weapons: Behemoth Claw -->
 		<item id="8309" countmax="5" chance1="50000" chancemax="0"/> <!-- nails -->
 		<item id="2148" countmax="170" chance1="100000" chancemax="0"/> <!-- gps -->
 		<item id="1987" chance="100000">

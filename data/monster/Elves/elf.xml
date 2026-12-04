@@ -46,6 +46,7 @@
     <voice sentence="Death to the defilers!"/>
   </voices>
   <loot>
+    <item id="5480" chance="1200"/> <!-- fist weapons: Cat's Paw -->
     <item id="3976" countmax="10" chance1="21347" chancemax="0"/>
     <item id="2148" countmax="15" chance1="100000" chancemax="0"/>
     <item id="2544" countmax="6" chance1="341554" chancemax="0"/>

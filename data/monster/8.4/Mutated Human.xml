@@ -45,6 +45,7 @@
 		<voice sentence="Oh by the gods! What is this... aaaaaargh!"/>
 	</voices>
 	<loot>
+    <item id="10310" chance="800"/> <!-- fist weapons: Holy Claw -->
 		<item id="2148" countmax="50" chance1="100000" chancemax="0"/> <!-- gps -->
 		<item id="3976" countmax="3" chance1="10000"/> <!-- worms -->
 		<item id="2671" chance="900"/> <!-- ham -->

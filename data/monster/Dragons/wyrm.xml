@@ -59,6 +59,7 @@
       <voice sentence="GRROARR!"/> 
     </voices> 
     <loot> 
+    <item id="5919" chance="400"/> <!-- fist weapons: Dragon Claw -->
       <item id="2672" countmax="3" chance1="9000" chancemax="0"/> -- dragon hams
       <item id="2148" countmax="100" chance1="30000" chancemax="0"/> -- gold coins
       <item id="11298" chance="1500"/> --Zaoan legs

@@ -8751,6 +8751,9 @@
     <item fromid="5478" toid="5479" article="a" name="stone wall" />
     <item id="5480" article="a" name="cat's paw">
         <attribute key="weight" value="1000" />
+        <attribute key="attack" value="22" />
+        <attribute key="defense" value="4" />
+        <attribute key="weaponType" value="fist" />
     </item>
     <item fromid="5481" toid="5482" article="a" name="little scope" />
     <item fromid="5483" toid="5484" name="wall chain cuffs" />
@@ -9373,9 +9376,15 @@
     </item>
     <item id="5896" article="a" name="bear paw" plural="bear paws">
         <attribute key="weight" value="120" />
+        <attribute key="attack" value="24" />
+        <attribute key="defense" value="6" />
+        <attribute key="weaponType" value="fist" />
     </item>
     <item id="5897" article="a" name="wolf paw" plural="wolf paws">
         <attribute key="weight" value="80" />
+        <attribute key="attack" value="20" />
+        <attribute key="defense" value="3" />
+        <attribute key="weaponType" value="fist" />
     </item>
     <item id="5898" article="a" name="beholder eye" plural="beholder eyes">
         <attribute key="description" value="You could swear it just winked at you." />
@@ -9450,6 +9459,9 @@
     </item>
     <item id="5919" article="a" name="dragon claw">
         <attribute key="weight" value="1250" />
+        <attribute key="attack" value="50" />
+        <attribute key="defense" value="20" />
+        <attribute key="weaponType" value="fist" />
     </item>
     <item id="5920" article="a" name="green dragon scale" plural="green dragon scales">
         <attribute key="weight" value="80" />
@@ -9485,6 +9497,9 @@
     </item>
     <item id="5930" article="a" name="behemoth claw" plural="behemoth claws">
         <attribute key="weight" value="1250" />
+        <attribute key="attack" value="55" />
+        <attribute key="defense" value="22" />
+        <attribute key="weaponType" value="fist" />
     </item>
     <item id="5931" name="ferumbras remains">
         <attribute key="containerSize" value="10" />
@@ -17212,6 +17227,9 @@
     <item id="10017" article="a" name="football" />
     <item id="10020" article="a" name="dragon claw">
         <attribute key="weight" value="1250" />
+        <attribute key="attack" value="50" />
+        <attribute key="defense" value="20" />
+        <attribute key="weaponType" value="fist" />
     </item>
     <item id="10021" article="a" name="pair of worn soft boots">
         <attribute key="description" value="Someone specialised in shoes might be able to repair them for you." />
@@ -17415,6 +17433,9 @@
     <item id="10309" article="a" name="claw of the noxious spawn">
         <attribute key="description" value="It's like a glove and you can't wear a ring on it. You are not sure if you should really put it on." />
         <attribute key="weight" value="500" />
+        <attribute key="attack" value="38" />
+        <attribute key="defense" value="14" />
+        <attribute key="weaponType" value="fist" />
     </item>
     <item id="10316" article="a" name="mighty helm of green sparks">
         <attribute key="description" value="This helmet spawns green stars. Awesome." />
@@ -17692,6 +17713,9 @@
     </item>
     <item id="10566" article="a" name="polar bear paw">
         <attribute key="weight" value="150" />
+        <attribute key="attack" value="30" />
+        <attribute key="defense" value="9" />
+        <attribute key="weaponType" value="fist" />
     </item>
     <item id="10567" article="a" name="scorpion tail">
         <attribute key="weight" value="120" />
@@ -18163,7 +18187,7 @@
     <item id="11300" name="sais">
         <attribute key="defense" value="27" />
         <attribute key="attack" value="45" />
-        <attribute key="weaponType" value="sword" />
+        <attribute key="weaponType" value="fist" />
         <attribute key="slotType" value="two-handed" />
         <attribute key="weight" value="5000" />
     </item>
@@ -18177,14 +18201,14 @@
     <item id="11302" name="drachaku">
         <attribute key="defense" value="25" />
         <attribute key="attack" value="46" />
-        <attribute key="weaponType" value="club" />
+        <attribute key="weaponType" value="fist" />
         <attribute key="slotType" value="two-handed" />
         <attribute key="weight" value="6000" />
     </item>
     <item id="11303" name="twin hooks">
         <attribute key="defense" value="22" />
         <attribute key="attack" value="32" />
-        <attribute key="weaponType" value="axe" />
+        <attribute key="weaponType" value="fist" />
         <attribute key="slotType" value="two-handed" />
         <attribute key="weight" value="5000" />
     </item>

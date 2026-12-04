@@ -39,6 +39,7 @@
     <voice sentence="Give up!"/>
   </voices>
   <loot>
+    <item id="11303" chance="800"/> <!-- fist weapons: Twin Hooks -->
     <item id="2148" countmax="43" chance1="40000" chancemax="0"/>
     <item id="2050" chance="6666"/>
     <item id="2385" chance="2057"/>

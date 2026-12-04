@@ -56,6 +56,7 @@
 		<voice sentence="HISSSS"/>
 	</voices>
   <loot>
+    <item id="5919" chance="400"/> <!-- fist weapons: Dragon Claw -->
     <item id="2148" countmax="100" chance1="100000" chancemax="0"/>
     <item id="2672" countmax="5" chance1="16208" chancemax="0"/>
     <item id="2033" chance="1473"/>

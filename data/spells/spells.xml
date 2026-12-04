@@ -1386,4 +1386,99 @@
 	<instant name="Matriarch Acid Spit" words="ai matriarch acid spit" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/matriarch acid spit.lua"/>
 	<instant name="Matriarch Burrow Quake" words="ai matriarch burrow quake" lvl="1" mana="0" prem="0" needlearn="1" event="script" value="ai/matriarch burrow quake.lua"/>
 	<instant name="Matriarch Brood Call" words="ai matriarch brood call" lvl="1" mana="0" prem="0" aggressive="0" needlearn="1" event="script" value="ai/matriarch brood call.lua"/>
+	<instant name="Radiant Strike" spellid="319" group="attack" cooldown="2000" groupcooldown="2000" words="exori radi" lvl="8" mana="15" prem="0" range="4" needtarget="1" blockwalls="1" needlearn="0" event="script" value="paladin/radiant strike.lua">
+		<vocation id="3"/>
+		<vocation id="7"/>
+	</instant>
+	<instant name="Sacred Weapon" spellid="320" group="support" cooldown="5000" groupcooldown="1000" words="utito sacra" lvl="12" mana="80" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="paladin/sacred weapon.lua">
+		<vocation id="3"/>
+		<vocation id="7"/>
+	</instant>
+	<instant name="Aspect of Wrath" spellid="321" group="support" cooldown="1000" groupcooldown="1000" words="utito ira" lvl="20" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="paladin/aspect of wrath.lua">
+		<vocation id="3"/>
+		<vocation id="7"/>
+	</instant>
+	<instant name="Aspect of Mercy" spellid="322" group="support" cooldown="1000" groupcooldown="1000" words="utito misera" lvl="20" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="paladin/aspect of mercy.lua">
+		<vocation id="3"/>
+		<vocation id="7"/>
+	</instant>
+	<instant name="Aspect of Vigil" spellid="323" group="support" cooldown="1000" groupcooldown="1000" words="utito vigil" lvl="20" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="paladin/aspect of vigil.lua">
+		<vocation id="3"/>
+		<vocation id="7"/>
+	</instant>
+	<instant name="Shield of Dawn" spellid="324" group="support" cooldown="14000" groupcooldown="1000" words="utamo aurora" lvl="30" mana="120" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="paladin/shield of dawn.lua">
+		<vocation id="3"/>
+		<vocation id="7"/>
+	</instant>
+	<instant name="Aura of Devotion" spellid="325" group="support" cooldown="45000" groupcooldown="1000" words="utamo mas aurora" lvl="60" mana="250" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="paladin/aura of devotion.lua">
+		<vocation id="3"/>
+		<vocation id="7"/>
+	</instant>
+	<instant name="Wrath of Heaven" spellid="326" group="attack" cooldown="25000" groupcooldown="2000" words="exevo vis aurora" lvl="75" mana="300" prem="0" range="6" needtarget="1" blockwalls="1" needlearn="0" event="script" value="paladin/wrath of heaven.lua">
+		<vocation id="3"/>
+		<vocation id="7"/>
+	</instant>
+	<instant name="Avenging Wrath" spellid="327" group="support" cooldown="60000" groupcooldown="1000" words="utito gran ira" lvl="85" mana="350" prem="1" aggressive="0" selftarget="1" needlearn="0" event="script" value="paladin/avenging wrath.lua">
+		<vocation id="7"/>
+	</instant>
+	<instant name="Divine Bulwark" spellid="328" group="support" cooldown="60000" groupcooldown="1000" words="utamo gran aurora" lvl="90" mana="280" prem="1" aggressive="0" selftarget="1" needlearn="0" event="script" value="paladin/divine bulwark.lua">
+		<vocation id="7"/>
+	</instant>
+	<!-- Monk (vocation 27) and Grandmaster (28): spell ids 329 to 342. Scripts in data/spells/scripts/monk (lib data/lib/385-monk.lua). Design: doc/sistemas/61-monk.md -->
+	<instant name="Jab" spellid="329" group="attack" cooldown="1500" groupcooldown="1500" words="exori pug" lvl="8" mana="8" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="monk/jab.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Cross" spellid="330" group="attack" cooldown="3000" groupcooldown="1500" words="exori pug dex" lvl="12" mana="20" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="monk/cross.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Rising Uppercut" spellid="331" group="attack" cooldown="6000" groupcooldown="1500" words="exori gran pug" lvl="18" mana="35" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="monk/rising uppercut.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Palm Wave" spellid="332" group="attack" cooldown="6000" groupcooldown="1500" words="exevo pug" lvl="22" mana="45" prem="0" direction="1" needlearn="0" event="script" value="monk/palm wave.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Whirling Kick" spellid="333" group="attack" cooldown="8000" groupcooldown="1500" words="exori mas pug" lvl="28" mana="60" prem="0"  needlearn="0" event="script" value="monk/whirling kick.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Pressure Point" spellid="334" group="attack" cooldown="14000" groupcooldown="1500" words="exana pug" lvl="32" mana="50" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="monk/pressure point.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Tiger Stance" spellid="335" group="support" cooldown="4000" groupcooldown="1000" words="utito pug tigris" lvl="10" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="monk/tiger stance.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Crane Stance" spellid="336" group="support" cooldown="4000" groupcooldown="1000" words="utito pug grus" lvl="10" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="monk/crane stance.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Dragon Stance" spellid="337" group="support" cooldown="4000" groupcooldown="1000" words="utito pug draco" lvl="10" mana="0" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="monk/dragon stance.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Meditation" spellid="338" group="healing" cooldown="15000" groupcooldown="1000" words="exura pug" lvl="14" mana="40" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="monk/meditation.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Flying Step" spellid="339" group="support" cooldown="10000" groupcooldown="1000" words="exani hur pug" lvl="20" mana="35" prem="0" range="7" needtarget="1" blockwalls="1" needlearn="0" event="script" value="monk/flying step.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Inner Focus" spellid="340" group="support" cooldown="40000" groupcooldown="1000" words="utori pug" lvl="36" mana="80" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="monk/inner focus.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Dragon Fist" spellid="341" group="attack" cooldown="10000" groupcooldown="1500" words="exori pug draco" lvl="40" mana="90" prem="0" range="1" needtarget="1" blockwalls="1" needlearn="0" event="script" value="monk/dragon fist.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
+	<instant name="Hundred Fists" spellid="342" group="attack" cooldown="20000" groupcooldown="1500" words="exevo gran pug" lvl="55" mana="160" prem="0"  needlearn="0" event="script" value="monk/hundred fists.lua">
+		<vocation id="27"/>
+		<vocation id="28"/>
+	</instant>
 </spells>

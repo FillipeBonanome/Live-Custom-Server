@@ -164,4 +164,6 @@
 	<achievement id="dragon_bond_pact" name="Draconic Bond" type="custom" goal="1" points="15" hidden="1" category="Secret" description="A knight who slew a hundred dragons earns their respect: bind yourself to a dragon and fight with its element."/>
 	<!-- Secret vocation (hidden): unlocks the Hydromancer for the whole account (vocations.xml, secret="sea_serpent_pact"). Requirement: slay 250 Sea Serpents (any vocation). -->
 	<achievement id="sea_serpent_pact" name="Voice of the Tides" type="kill" monster="Sea Serpent" goal="250" points="15" hidden="1" category="Secret" description="Slay 250 Sea Serpents and learn to command the water."/>
+	<!-- Secret vocation (hidden): unlocks the Monk for the whole account (vocations.xml, secret="monk_pact"). Requirement: reach fist fighting 50 with any character of the account (any vocation). -->
+	<achievement id="monk_pact" name="Path of the Open Hand" type="skill" skill="fist" goal="50" points="15" hidden="1" category="Secret" description="Reach fist fighting 50 and learn to fight with the open hand."/>
 </achievements>
