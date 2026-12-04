@@ -20,6 +20,7 @@
 #include "player.h"
 #include "game.h"
 #include "monsters.h"
+#include "bestiary.h"
 #include "condition.h"
 #include "tools.h"
 
@@ -155,6 +156,8 @@ bool Titles::load()
 				def.type = TITLE_KILL;
 			else if(strValue == "custom")
 				def.type = TITLE_CUSTOM;
+			else if(strValue == "category")
+				def.type = TITLE_CATEGORY;
 			else
 			{
 				std::clog << "[Warning - Titles::load] Unknown type \"" << strValue << "\" in title \"" << def.id << "\"." << std::endl;
@@ -189,6 +192,14 @@ bool Titles::load()
 			else
 			{
 				std::clog << "[Warning - Titles::load] Unknown skill \"" << skillName << "\" in title \"" << def.id << "\"." << std::endl;
+				continue;
+			}
+		}
+		else if(def.type == TITLE_CATEGORY)
+		{
+			if(!readXMLString(p, "category", def.category) || def.category.empty())
+			{
+				std::clog << "[Warning - Titles::load] Category title \"" << def.id << "\" without category." << std::endl;
 				continue;
 			}
 		}
@@ -372,6 +383,8 @@ bool Titles::check(Player* player, const TitleDef& def) const
 			return (def.skill == SKILL__MAGLEVEL ? player->getBaseMagicLevel() : player->getBaseSkillLevel(def.skill)) >= def.goal;
 		case TITLE_KILL:
 			return player->getBestiaryKills(def.bestiaryId) >= def.goal;
+		case TITLE_CATEGORY:
+			return g_bestiary->getCategoryKills(player, def.category) >= def.goal;
 		default:
 			break;
 	}
@@ -392,6 +405,9 @@ void Titles::checkAll(Player* player, bool announce, TitleType_t type, int32_t s
 		if(type == TITLE_KILL && bestiaryId && it->bestiaryId != bestiaryId)
 			continue;
 
+		if(type == TITLE_CATEGORY && bestiaryId && asLowerCaseString(g_bestiary->getCategory(bestiaryId)) != asLowerCaseString(it->category))
+			continue;
+
 		if(check(player, *it))
 			unlock(player, it->id, announce);
 	}
@@ -404,6 +420,7 @@ void Titles::onLogin(Player* player)
 	checkAll(player, false, TITLE_LEVEL);
 	checkAll(player, false, TITLE_SKILL);
 	checkAll(player, false, TITLE_KILL);
+	checkAll(player, false, TITLE_CATEGORY);
 
 	uint32_t gained = player->getTitles().size() - before;
 	if(gained)
@@ -429,7 +446,10 @@ void Titles::onSkill(Player* player, skills_t skill)
 void Titles::onKill(Player* player, uint32_t bestiaryId)
 {
 	if(bestiaryId)
+	{
 		checkAll(player, true, TITLE_KILL, -1, bestiaryId);
+		checkAll(player, true, TITLE_CATEGORY, -1, bestiaryId);
+	}
 }
 
 std::string Titles::getRequirement(const TitleDef& def) const
@@ -448,6 +468,9 @@ std::string Titles::getRequirement(const TitleDef& def) const
 			break;
 		case TITLE_KILL:
 			ss << "Kill " << def.goal << " " << def.monster << ".";
+			break;
+		case TITLE_CATEGORY:
+			ss << "Defeat " << def.goal << " creatures of the " << def.category << " category.";
 			break;
 		default:
 			break;
@@ -486,7 +509,8 @@ static std::string titleField(std::string text)
 	return text;
 }
 
-static const char* TITLE_CATEGORIES[] = {"Level", "Skills", "Kills", "Bosses", "Collection"};
+static const char* TITLE_CATEGORIES[] = {"Level", "Skills", "Kills", "Bosses", "Collection", "Bestiary"};
+#define TITLE_CATEGORY_COUNT 6
 
 static uint32_t titleCategory(const TitleDef& def)
 {
@@ -498,6 +522,8 @@ static uint32_t titleCategory(const TitleDef& def)
 			return 1;
 		case TITLE_KILL:
 			return 2;
+		case TITLE_CATEGORY:
+			return 5;
 		default:
 			break;
 	}
@@ -513,7 +539,7 @@ std::string Titles::getClientData(Player* player, const std::string& request) co
 
 	if(parts.empty() || parts[0] != "list")
 	{
-		uint32_t owned[5] = {0, 0, 0, 0, 0}, total[5] = {0, 0, 0, 0, 0};
+		uint32_t owned[TITLE_CATEGORY_COUNT] = {0, 0, 0, 0, 0, 0}, total[TITLE_CATEGORY_COUNT] = {0, 0, 0, 0, 0, 0};
 		for(TitleList::const_iterator it = definitions.begin(); it != definitions.end(); ++it)
 		{
 			uint32_t index = titleCategory(*it);
@@ -525,7 +551,7 @@ std::string Titles::getClientData(Player* player, const std::string& request) co
 		const TitleDef* worn = getTitle(player->getEquippedTitle());
 		ss << "O\n" << "T|" << player->getTitles().size() << "|" << definitions.size() << "|" << (worn ? worn->id : std::string()) << "|"
 			<< (worn ? titleField(worn->getName(portuguese)) : std::string()) << "|" << (worn ? titleField(worn->buffText) : std::string()) << "\n";
-		for(uint32_t i = 0; i < 5; ++i)
+		for(uint32_t i = 0; i < TITLE_CATEGORY_COUNT; ++i)
 			ss << "C|" << TITLE_CATEGORIES[i] << "|" << owned[i] << "|" << total[i] << "\n";
 
 		return ss.str();
@@ -548,6 +574,8 @@ std::string Titles::getClientData(Player* player, const std::string& request) co
 			current = std::min((uint32_t)(it->skill == SKILL__MAGLEVEL ? player->getBaseMagicLevel() : player->getBaseSkillLevel(it->skill)), goal);
 		else if(it->type == TITLE_KILL)
 			current = std::min(player->getBestiaryKills(it->bestiaryId), goal);
+		else if(it->type == TITLE_CATEGORY)
+			current = std::min(g_bestiary->getCategoryKills(player, it->category), goal);
 
 		ss << (masked ? "?" : it->id) << "|" << (masked ? "???" : titleField(it->getName(portuguese))) << "|"
 			<< (masked ? "Hidden title." : titleField(getRequirement(*it))) << "|" << (masked ? "" : titleField(it->buffText)) << "|"

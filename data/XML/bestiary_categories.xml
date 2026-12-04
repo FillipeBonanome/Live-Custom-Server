@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Bestiary categories: every monster of the bestiary belongs to ONE category, shown as cards in the client window and used by the category titles (titles.xml, type="category").
+	<category name="..." keywords="a, b, c"/>  the categories, in the order they are shown. A monster goes to the FIRST category (top to bottom) that has one of its keywords as a whole word
+		in the monster name ("giant spider" matches the keyword "spider" but "elephant" does not match "ant"). Several words in a keyword must appear together.
+	<monster name="..." category="..."/>       forces the category of one monster (checked before the keywords).
+	Monsters that match nothing go to the category named "Other". The file is read when the server starts.
+-->
+<bestiaryCategories>
+	<category name="Lycanthrope" keywords="werewolf, werebear, wereboar, werefox, weretiger, werelion, werehyaena"/>
+	<category name="Undead" keywords="skeleton, ghoul, zombie, mummy, lich, vampire, ghost, wraith, spectre, banshee, bonebeast, crypt shambler, wight, haunted, phantom, lost soul, pharaoh, ashmunrah, morguthis, omruc, rahemos, thalas, dipthrah, vashresamun, ferumbras, morgaroth, gravedigger, revenant, grim reaper, flimsy lost, demonic skeleton, wailing widow, betrayed, infernal phantom, sandstone scorpion"/>
+	<category name="Demon" keywords="demon, devil, hellhound, hellspawn, fury, imp, juggernaut, diabolic, destroyer, defiler, nightmare, plaguesmith, hand of cursed fate, hellfire, dark torturer, gozzler, massacre, hellgorak, infernalist, pit lord, fiend, archdemon, gaz'haragoth, ghazbaran, orshabaal, annihilon, hellfire fighter, silencer, spawn of, zulkarath, malgorath, nekhrazul, morshabaal, apocalypse, bazir, infernatil, tarbaz, ushuriel, zugurosh, madareth, latrivan, golgordan"/>
+	<category name="Dragon" keywords="dragon, draken, wyvern, wyrm, drake, dracola, hydra, sea serpent, ghazbaran dragon, dragonling, serpent spawn"/>
+	<category name="Slime" keywords="slime, blob, ooze, sludge, acid blob, death blob, mercury blob, green blob, jelly"/>
+	<category name="Construct" keywords="golem, construct, animated, armored, statue, wooden, sentinel, magic pillar, mimic, lava golem, war golem, toy, doll, clay guardian, crystalcrusher, iron servant, diamond servant, gold servant, metal gargoyle, marble guardian"/>
+	<category name="Elemental" keywords="elemental, fire overlord, energy overlord, earth overlord, water overlord, massive, weakened, frost, biting cold, avalanche, storm, spark, thunder, magma crawler, ignis, hellfire elemental, lightning, blazing fire, blistering, energy, fire elemental, water, boiling, cold"/>
+	<category name="Giant" keywords="giant, cyclops, behemoth, ogre, colossus, titan, warlord, frost giant"/>
+	<category name="Reptile" keywords="snake, cobra, lizard, crocodile, turtle, tortoise, naga, serpent, asp, python, basilisk, medusa, gorgon, boa, anaconda, adder, thornback, lizard sentinel, lizard snakecharmer, lizard chosen, lizard templar, lizard high guard, lizard zaogun"/>
+	<category name="Amphibic" keywords="frog, toad, salamander, newt, gecko, swamp, azure frog, orchid frog, coral frog"/>
+	<category name="Aquatic" keywords="fish, shark, crab, lobster, octopus, quara, deepling, piranha, starfish, jellyfish, krill, whale, seal, walrus, dolphin, squid, eel, mermaid, leviathan"/>
+	<category name="Bird" keywords="chicken, bird, parrot, duck, crow, eagle, flamingo, penguin, seagull, terror bird, harpy, owl, hawk, swan, goose, rooster, pelican, dove, vulture, griffin, raven, stork, peacock, carrion"/>
+	<category name="Fey" keywords="fairy, pixie, dryad, nymph, sprite, leprechaun, gnome, elf, fey, unicorn, forest fury, nature, nixie, satyr, siren, dryad"/>
+	<category name="Plant" keywords="plant, carniphila, spit nettle, bush, tree, fungus, mushroom, shrub, flower, vine, thorn, sprout, wild growth, swamp thing, bog, yielothax, spore"/>
+	<category name="Magical" keywords="gargoyle, beholder, evil eye, spectator, elder bonelord, bonelord, lamp, genie, djinn, efreet, marid, mage, wizard, warlock, sorcerer, witch, magician, conjurer, spellweaver, spellcaster, enchanter, illusion, shaman, summoner, occultist, priestess, cultist, acolyte, adept, warlocks, evil mastermind, mystic, ethereal, dark magician"/>
+	<category name="Vermin" keywords="spider, bug, ant, scarab, centipede, worm, wasp, bee, insect, scorpion, larva, swarm, tarantula, rotworm, cockroach, beetle, mosquito, locust, fly, maggot, termite, carrion worm, giant spider, poison spider, mantis, hive, wasp, tick, flea, lice, ladybug, butterfly, moth, dragonfly, grub, snail, slug, leech, silkworm, spider queen, bugs"/>
+	<category name="Mammal" keywords="bear, wolf, dog, boar, deer, sheep, rabbit, lion, tiger, panther, bat, rat, mammoth, elephant, ape, monkey, yeti, horse, donkey, badger, skunk, pig, cow, bull, hyaena, hyena, fox, mouse, mole, lynx, leopard, cougar, goat, mule, camel, kongra, sibang, merlkin, werelion, gorilla, wild boar, mutated bat, polar bear, cave bear, husky, lamb, stampor, gazelle, ferret, hound, jackal, squirrel, rhino, hippo, giraffe, zebra, antelope, llama, wolverine, warg, lion, lioness, black sheep, tiger, otter, beaver, hedgehog, porcupine, warthog, bison, yak, ox, cat"/>
+	<category name="Humanoid" keywords="orc, troll, goblin, minotaur, kobold, dworc, chakoya, gnoll, bugbear, ghnoll, mutated human, dwarf, gnome"/>
+	<category name="Human" keywords="amazon, bandit, assassin, barbarian, pirate, monk, necromancer, hunter, knight, gladiator, valkyrie, smuggler, wild warrior, nomad, adventurer, hero, priest, druid, witch, thief, mercenary, soldier, guard, militia, crusader, paladin, ranger, sage, tribesman, hunter, fugitive, dark apprentice, dark monk, outlaw, corruptor, swordsman, blood priest, shadow, wanderer, cultist, acolyte, adept, warrior, captain, commander, chieftain, archer, slayer, duelist, executioner, brigand, mercenary, marksman, rogue, berserker, gladiator, peasant, dark scribe, ruthless, heretic, tribe, tamer, ranger"/>
+	<category name="Extra Dimensional" keywords="rift, dimension, void, shaper, otherworld, cosmic, astral, aberration, eldritch, planar"/>
+	<category name="Bosses" keywords=""/>
+	<category name="Other" keywords=""/>
+
+	<!-- named creatures and bosses -->
+	<monster name="Achad" category="Bosses"/>
+	<monster name="Alezzo" category="Bosses"/>
+	<monster name="Apprentice Sheng" category="Bosses"/>
+	<monster name="Arachir The Ancient One" category="Bosses"/>
+	<monster name="Armenius (Creature)" category="Bosses"/>
+	<monster name="Ashen Lord Vaelor" category="Bosses"/>
+	<monster name="Assasin" category="Bosses"/>
+	<monster name="Axeitus Headbanger" category="Bosses"/>
+	<monster name="Azerus" category="Bosses"/>
+	<monster name="Bane Bringer" category="Bosses"/>
+	<monster name="Bane of Light" category="Bosses"/>
+	<monster name="Barbaria" category="Bosses"/>
+	<monster name="Baron Brute" category="Bosses"/>
+	<monster name="Battlemaster Zunzu" category="Bosses"/>
+	<monster name="Bibby Bloodbath" category="Bosses"/>
+	<monster name="Big Boss Trolliver" category="Bosses"/>
+	<monster name="Blightwalker" category="Bosses"/>
+	<monster name="Bloodmoon Orb" category="Bosses"/>
+	<monster name="Bloodpaw" category="Bosses"/>
+	<monster name="Bones" category="Bosses"/>
+	<monster name="Boogey" category="Bosses"/>
+	<monster name="Bovinus" category="Bosses"/>
+	<monster name="Brain Parasite" category="Bosses"/>
+	<monster name="Braindeath" category="Bosses"/>
+	<monster name="Bretzecutioner" category="Bosses"/>
+	<monster name="Brother Chill" category="Bosses"/>
+	<monster name="Brother Freeze" category="Bosses"/>
+	<monster name="Brutus Bloodbeard" category="Bosses"/>
+	<monster name="Chayenne" category="Bosses"/>
+	<monster name="Chief Grumbak" category="Bosses"/>
+	<monster name="Chikhaton" category="Bosses"/>
+	<monster name="Chizzoron the Distorter" category="Bosses"/>
+	<monster name="Clubarc The Plunderer" category="Bosses"/>
+	<monster name="Coldheart" category="Bosses"/>
+	<monster name="Condensed Sin" category="Bosses"/>
+	<monster name="Countess Sanguessa" category="Bosses"/>
+	<monster name="Crazed Beggar" category="Bosses"/>
+	<monster name="Damned Soul" category="Bosses"/>
+	<monster name="Dawnfire Asura" category="Bosses"/>
+	<monster name="Dawnfire Ember" category="Bosses"/>
+	<monster name="Deadeye Devious" category="Bosses"/>
+	<monster name="Deathbine" category="Bosses"/>
+	<monster name="Deathbringer" category="Bosses"/>
+	<monster name="Deathslicer" category="Bosses"/>
+	<monster name="Deathspawn" category="Bosses"/>
+	<monster name="Demodras" category="Bosses"/>
+	<monster name="Demora" category="Bosses"/>
+	<monster name="Desperate Soul" category="Bosses"/>
+	<monster name="Dharalion" category="Bosses"/>
+	<monster name="Diblis The Fair" category="Bosses"/>
+	<monster name="Diseased Dan" category="Bosses"/>
+	<monster name="Doctor Perhaps" category="Bosses"/>
+	<monster name="Doomfire Orb" category="Bosses"/>
+	<monster name="Doomhowl" category="Bosses"/>
+	<monster name="Dracula" category="Bosses"/>
+	<monster name="Drakenfire Totem" category="Bosses"/>
+	<monster name="Drasilla" category="Bosses"/>
+	<monster name="Dreadful Harvester" category="Bosses"/>
+	<monster name="Dreadmaw" category="Bosses"/>
+	<monster name="Durin" category="Bosses"/>
+	<monster name="Duskbringer" category="Bosses"/>
+	<monster name="Earworm" category="Bosses"/>
+	<monster name="Ekatrix" category="Bosses"/>
+	<monster name="Elvira Hammerthrust" category="Bosses"/>
+	<monster name="Empress Aethra" category="Bosses"/>
+	<monster name="Enlightened Of The Cult" category="Bosses"/>
+	<monster name="Enpa Yolo" category="Bosses"/>
+	<monster name="Enraged Sand Brood" category="Bosses"/>
+	<monster name="Essence of Darkness" category="Bosses"/>
+	<monster name="Eye Of The Seven" category="Bosses"/>
+	<monster name="Fallen Mooh'tah Master Ghar" category="Bosses"/>
+	<monster name="Fallen Warden Kaldrak" category="Bosses"/>
+	<monster name="Fazzrah" category="Bosses"/>
+	<monster name="Fenrak Moonfang" category="Bosses"/>
+	<monster name="Fernfang" category="Bosses"/>
+	<monster name="Finger Killer" category="Bosses"/>
+	<monster name="Flame of Omrafir" category="Bosses"/>
+	<monster name="Fleabringer" category="Bosses"/>
+	<monster name="Fleshcrawler" category="Bosses"/>
+	<monster name="Fluffy" category="Bosses"/>
+	<monster name="Foreman Kneebiter" category="Bosses"/>
+	<monster name="Forgelord Vexmar" category="Bosses"/>
+	<monster name="Forgemaster Brokk" category="Bosses"/>
+	<monster name="Freegoiz" category="Bosses"/>
+	<monster name="Frostfur" category="Bosses"/>
+	<monster name="Frozen Man" category="Bosses"/>
+	<monster name="Gang Member" category="Bosses"/>
+	<monster name="Gazer" category="Bosses"/>
+	<monster name="General Murius" category="Bosses"/>
+	<monster name="Glaciarch Vorthrax" category="Bosses"/>
+	<monster name="Glitterscale" category="Bosses"/>
+	<monster name="Gnarlhound" category="Bosses"/>
+	<monster name="Gnorre Chyllson" category="Bosses"/>
+	<monster name="Gorgo" category="Bosses"/>
+	<monster name="Goshnar" category="Bosses"/>
+	<monster name="Grandfather Tridian" category="Bosses"/>
+	<monster name="Grave Robber" category="Bosses"/>
+	<monster name="Gravelord Oshuran" category="Bosses"/>
+	<monster name="Greater Death Minion" category="Bosses"/>
+	<monster name="Grimgor Guteater" category="Bosses"/>
+	<monster name="Grorlam" category="Bosses"/>
+	<monster name="Hairman The Huge" category="Bosses"/>
+	<monster name="Haunter" category="Bosses"/>
+	<monster name="Hellforged Core" category="Bosses"/>
+	<monster name="Heoni" category="Bosses"/>
+	<monster name="Herald of Gloom" category="Bosses"/>
+	<monster name="Hexlord Mokthar" category="Bosses"/>
+	<monster name="Hierarch Ssurrak" category="Bosses"/>
+	<monster name="Horadron" category="Bosses"/>
+	<monster name="Ice Overlord" category="Bosses"/>
+	<monster name="Incineron" category="Bosses"/>
+	<monster name="Iron Overseer Kragmor" category="Bosses"/>
+	<monster name="Jailer" category="Bosses"/>
+	<monster name="Jesse the Wicked" category="Bosses"/>
+	<monster name="Kerberos" category="Bosses"/>
+	<monster name="Killer Caiman" category="Bosses"/>
+	<monster name="Kreebosh The Exile" category="Bosses"/>
+	<monster name="Lazarus" category="Bosses"/>
+	<monster name="Lesser Death Minion" category="Bosses"/>
+	<monster name="Lethal Lissy" category="Bosses"/>
+	<monster name="Lucifuga Aranea" category="Bosses"/>
+	<monster name="Lumenia" category="Bosses"/>
+	<monster name="Mad Scientist" category="Bosses"/>
+	<monster name="Mad Technomancer" category="Bosses"/>
+	<monster name="Magebomb" category="Bosses"/>
+	<monster name="Mahrdis" category="Bosses"/>
+	<monster name="Malicious Minion" category="Bosses"/>
+	<monster name="Malkhar Deathbringer Stop" category="Bosses"/>
+	<monster name="Matriarch Ignaria" category="Bosses"/>
+	<monster name="Memory of a Yalahari" category="Bosses"/>
+	<monster name="Mephiles" category="Bosses"/>
+	<monster name="Merikh the Slaughterer" category="Bosses"/>
+	<monster name="Midnight Asura" category="Bosses"/>
+	<monster name="Midnight Spawn" category="Bosses"/>
+	<monster name="Minishabaal" category="Bosses"/>
+	<monster name="Mornenion" category="Bosses"/>
+	<monster name="Mr. Punish" category="Bosses"/>
+	<monster name="Muglex Clan Scavenger" category="Bosses"/>
+	<monster name="Necrarch Mortheus" category="Bosses"/>
+	<monster name="Necro Bone Abomination" category="Bosses"/>
+	<monster name="Necro Phantasm" category="Bosses"/>
+	<monster name="Necropharus" category="Bosses"/>
+	<monster name="Neferi the Spy" category="Bosses"/>
+	<monster name="Nightstalker" category="Bosses"/>
+	<monster name="Norgle Glacierbeard" category="Bosses"/>
+	<monster name="Novice Of The Cult" category="Bosses"/>
+	<monster name="Oberon's Bile" category="Bosses"/>
+	<monster name="Oberon's Hate" category="Bosses"/>
+	<monster name="Oberon's Ire" category="Bosses"/>
+	<monster name="Oberon's Spite" category="Bosses"/>
+	<monster name="Ocyakao" category="Bosses"/>
+	<monster name="Orcus The Cruel" category="Bosses"/>
+	<monster name="Percht Minion" category="Bosses"/>
+	<monster name="Phantasm" category="Bosses"/>
+	<monster name="Plague Pod" category="Bosses"/>
+	<monster name="Prince Almirith" category="Bosses"/>
+	<monster name="Prince Drazzak" category="Bosses"/>
+	<monster name="Pyramo" category="Bosses"/>
+	<monster name="Pyrothane the Cinderlord" category="Bosses"/>
+	<monster name="Pythius The Rotten" category="Bosses"/>
+	<monster name="Queen Silkara" category="Bosses"/>
+	<monster name="Regenerating Mass" category="Bosses"/>
+	<monster name="Retainer of Baeloc" category="Bosses"/>
+	<monster name="Robby the Reckless" category="Bosses"/>
+	<monster name="Ron The Ripper" category="Bosses"/>
+	<monster name="Rukor Zad" category="Bosses"/>
+	<monster name="Sand Brood" category="Bosses"/>
+	<monster name="Sandcrawler" category="Bosses"/>
+	<monster name="Shardhead" category="Bosses"/>
+	<monster name="Sir Valorcrest" category="Bosses"/>
+	<monster name="Slime2" category="Bosses"/>
+	<monster name="Son Of Verminor" category="Bosses"/>
+	<monster name="Soul Scourge" category="Bosses"/>
+	<monster name="Soulbound Skull" category="Bosses"/>
+	<monster name="Souleater" category="Bosses"/>
+	<monster name="Soulless Minion" category="Bosses"/>
+	<monster name="Spectral Scum" category="Bosses"/>
+	<monster name="Spirit Of Earth" category="Bosses"/>
+	<monster name="Spirit Of Fire" category="Bosses"/>
+	<monster name="Spirit of Fertility" category="Bosses"/>
+	<monster name="Squire of Nictros" category="Bosses"/>
+	<monster name="Stolen Soul" category="Bosses"/>
+	<monster name="Stonecracker" category="Bosses"/>
+	<monster name="Sulphur Scuttler" category="Bosses"/>
+	<monster name="Superior Death Minion" category="Bosses"/>
+	<monster name="Svoren The Mad" category="Bosses"/>
+	<monster name="Teleskor" category="Bosses"/>
+	<monster name="Terofar" category="Bosses"/>
+	<monster name="Terramite" category="Bosses"/>
+	<monster name="The Abomination" category="Bosses"/>
+	<monster name="The Axeorcist" category="Bosses"/>
+	<monster name="The Blightfather" category="Bosses"/>
+	<monster name="The Bloodtusk" category="Bosses"/>
+	<monster name="The Bloodweb" category="Bosses"/>
+	<monster name="The Collector" category="Bosses"/>
+	<monster name="The Count" category="Bosses"/>
+	<monster name="The Countess Sorrow" category="Bosses"/>
+	<monster name="The Dark Dancer" category="Bosses"/>
+	<monster name="The Devourer of Secrets" category="Bosses"/>
+	<monster name="The Dreadorian" category="Bosses"/>
+	<monster name="The Hag" category="Bosses"/>
+	<monster name="The Hairy One" category="Bosses"/>
+	<monster name="The Halloween Hare" category="Bosses"/>
+	<monster name="The Handmaiden" category="Bosses"/>
+	<monster name="The Heat of Summer" category="Bosses"/>
+	<monster name="The Imperor" category="Bosses"/>
+	<monster name="The Incendier" category="Bosses"/>
+	<monster name="The Many" category="Bosses"/>
+	<monster name="The Masked Marauder" category="Bosses"/>
+	<monster name="The Mutated Pumpkin" category="Bosses"/>
+	<monster name="The Noxious Spawn" category="Bosses"/>
+	<monster name="The Obliverator" category="Bosses"/>
+	<monster name="The Old Widow" category="Bosses"/>
+	<monster name="The Plasmother" category="Bosses"/>
+	<monster name="The Snapper" category="Bosses"/>
+	<monster name="The Spellstealer" category="Bosses"/>
+	<monster name="The Voice of Ruin" category="Bosses"/>
+	<monster name="Thul" category="Bosses"/>
+	<monster name="Tiquandas Revenge" category="Bosses"/>
+	<monster name="Tomb Servant" category="Bosses"/>
+	<monster name="Tormentor" category="Bosses"/>
+	<monster name="Toxiros" category="Bosses"/>
+	<monster name="Travelling Merchant" category="Bosses"/>
+	<monster name="Tremorak" category="Bosses"/>
+	<monster name="Undead Mine Worker" category="Bosses"/>
+	<monster name="Undead Minion" category="Bosses"/>
+	<monster name="Undead Prospector" category="Bosses"/>
+	<monster name="Ungreez" category="Bosses"/>
+	<monster name="Verminor" category="Bosses"/>
+	<monster name="Vicious Squire" category="Bosses"/>
+	<monster name="Vile Grandmaster" category="Bosses"/>
+	<monster name="Vizier Khalzar" category="Bosses"/>
+	<monster name="War Servant" category="Bosses"/>
+	<monster name="Warm Fire" category="Bosses"/>
+	<monster name="Webster" category="Bosses"/>
+	<monster name="Weeping Soul" category="Bosses"/>
+	<monster name="Wild Knowledge" category="Bosses"/>
+	<monster name="Wisp" category="Bosses"/>
+	<monster name="Wyrmlord Azhrakar" category="Bosses"/>
+	<monster name="Yaga the Crone" category="Bosses"/>
+	<monster name="Yakchal" category="Bosses"/>
+	<monster name="Yalahari" category="Bosses"/>
+	<monster name="Yalahari Despoiler" category="Bosses"/>
+	<monster name="Zarabustor" category="Bosses"/>
+	<monster name="Zarcorix Of Yalahar" category="Bosses"/>
+	<monster name="Zathroth" category="Bosses"/>
+	<monster name="Zavarash" category="Bosses"/>
+	<monster name="Zevelon Duskbringer" category="Bosses"/>
+	<monster name="Zoralurk" category="Bosses"/>
+	<monster name="Zushuka" category="Bosses"/>
+</bestiaryCategories>

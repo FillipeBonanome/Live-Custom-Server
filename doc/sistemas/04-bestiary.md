@@ -25,3 +25,13 @@ Todo monstro precisa do atributo `monsterId` no XML (já adicionado aos existent
 
 ## Lua
 `doPlayerSendBestiary`, `getPlayerBestiaryKills`, `getPlayerBestiaryTracking`, `doPlayerSetBestiaryTracking`, `getMonsterBestiaryId`.
+
+## Categorias do bestiário
+Todo monstro do bestiário pertence a **uma categoria** (Undead, Demon, Dragon, Mammal, Human, Bosses, Other...), definida em `data/XML/bestiary_categories.xml`:
+- `<category name="Undead" keywords="skeleton, ghoul, ..."/>`: as categorias, na ordem em que aparecem. O monstro vai para a **primeira** categoria (de cima para baixo) que tiver uma das palavras-chave como **palavra inteira** no nome ("giant spider" casa com `spider`; "elephant" não casa com `ant`).
+- `<monster name="Zathroth" category="Bosses"/>`: força a categoria de um monstro (vale antes das palavras-chave).
+- Quem não casa com nada vai para `Other`. O arquivo é lido ao iniciar o servidor; para corrigir a categoria de um monstro, basta uma linha `<monster .../>` nova.
+
+No client próprio (`game_bestiary`) a lista aparece em **cards por categoria**: monstros **não descobertos** mostram a sprite como silhueta cinza, o nome `????` e não abrem detalhes; os descobertos mostram nome, nível e kills e abrem a ficha ao clicar. Dados por extended opcode 107 (`overview` e `category|Nome`); o client padrão continua com os comandos de texto.
+
+Os títulos de categoria (`type="category"` em `titles.xml`) contam as kills de todos os monstros da categoria (ver [48-titles.md](48-titles.md)).

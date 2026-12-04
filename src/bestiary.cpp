@@ -170,6 +170,7 @@ bool Bestiary::load()
 		std::clog << std::endl;
 	}
 
+	loadCategories();
 	std::clog << "> Last registered bestiary monster id: " << lastId << " (next free id: " << (lastId + 1) << ")" << std::endl;
 	return true;
 }
@@ -307,6 +308,276 @@ static std::string getOutfitText(const MonsterType* mType)
 	std::stringstream ss;
 	ss << o.lookType << "," << (int32_t)o.lookHead << "," << (int32_t)o.lookBody << "," << (int32_t)o.lookLegs << ","
 		<< (int32_t)o.lookFeet << "," << (int32_t)o.lookAddons << "," << (o.lookTypeEx ? Item::items[o.lookTypeEx].clientId : 0);
+	return ss.str();
+}
+
+//lower case, everything that is not a letter or a digit becomes a space, with a space at both ends: " giant spider " (whole word matching)
+static std::string normalizeWords(const std::string& text)
+{
+	std::string out = " ";
+	bool space = true;
+	for(std::string::const_iterator it = text.begin(); it != text.end(); ++it)
+	{
+		unsigned char c = (unsigned char)*it;
+		if(isalnum(c))
+		{
+			out += (char)tolower(c);
+			space = false;
+		}
+		else if(!space)
+		{
+			out += ' ';
+			space = true;
+		}
+	}
+
+	if(!space)
+		out += ' ';
+
+	return out;
+}
+
+//reads data/XML/bestiary_categories.xml and gives every monster of the bestiary one category (see the comment of the file)
+void Bestiary::loadCategories()
+{
+	categories.clear();
+	categoryOfId.clear();
+
+	xmlDocPtr doc = xmlParseFile(getFilePath(FILE_TYPE_XML, "bestiary_categories.xml").c_str());
+	if(!doc)
+	{
+		std::clog << "[Warning - Bestiary::loadCategories] Cannot load bestiary_categories.xml." << std::endl;
+		std::clog << getLastXMLError() << std::endl;
+		return;
+	}
+
+	xmlNodePtr root = xmlDocGetRootElement(doc);
+	if(xmlStrcmp(root->name, (const xmlChar*)"bestiaryCategories"))
+	{
+		std::clog << "[Error - Bestiary::loadCategories] Malformed bestiary_categories.xml." << std::endl;
+		xmlFreeDoc(doc);
+		return;
+	}
+
+	std::vector<std::vector<std::string> > keywords; //per category, normalized (" giant spider ")
+	std::map<std::string, std::string> forced; //normalized monster name -> category name
+	std::string strValue;
+	for(xmlNodePtr p = root->children; p; p = p->next)
+	{
+		if(!xmlStrcmp(p->name, (const xmlChar*)"category"))
+		{
+			if(!readXMLString(p, "name", strValue) || strValue.empty())
+				continue;
+
+			categories.push_back(strValue);
+			keywords.push_back(std::vector<std::string>());
+			std::string list;
+			if(readXMLString(p, "keywords", list))
+			{
+				StringVec parts = explodeString(list, ",");
+				for(StringVec::const_iterator it = parts.begin(); it != parts.end(); ++it)
+				{
+					std::string word = normalizeWords(*it);
+					if(word.length() > 2)
+						keywords.back().push_back(word);
+				}
+			}
+		}
+		else if(!xmlStrcmp(p->name, (const xmlChar*)"monster"))
+		{
+			std::string name, category;
+			if(readXMLString(p, "name", name) && readXMLString(p, "category", category))
+				forced[normalizeWords(name)] = category;
+		}
+	}
+
+	xmlFreeDoc(doc);
+
+	//the category of the monsters that match nothing
+	int32_t fallback = -1;
+	for(uint32_t i = 0; i < categories.size(); ++i)
+	{
+		if(asLowerCaseString(categories[i]) == "other")
+			fallback = i;
+	}
+
+	for(BestiaryMap::const_iterator it = monsters.begin(); it != monsters.end(); ++it)
+	{
+		std::string name = normalizeWords(it->second->name);
+		int32_t found = -1;
+		std::map<std::string, std::string>::const_iterator f = forced.find(name);
+		if(f != forced.end())
+		{
+			for(uint32_t i = 0; i < categories.size(); ++i)
+			{
+				if(asLowerCaseString(categories[i]) == asLowerCaseString(f->second))
+					found = i;
+			}
+		}
+
+		for(uint32_t i = 0; found < 0 && i < categories.size(); ++i)
+		{
+			for(std::vector<std::string>::const_iterator k = keywords[i].begin(); k != keywords[i].end(); ++k)
+			{
+				if(name.find(*k) != std::string::npos)
+				{
+					found = i;
+					break;
+				}
+			}
+		}
+
+		if(found < 0)
+			found = fallback;
+
+		if(found >= 0)
+			categoryOfId[it->first] = found;
+	}
+}
+
+int32_t Bestiary::getCategoryIndex(uint32_t bestiaryId) const
+{
+	std::map<uint32_t, uint32_t>::const_iterator it = categoryOfId.find(bestiaryId);
+	return it != categoryOfId.end() ? (int32_t)it->second : -1;
+}
+
+std::string Bestiary::getCategory(uint32_t bestiaryId) const
+{
+	int32_t index = getCategoryIndex(bestiaryId);
+	return index >= 0 ? categories[index] : std::string();
+}
+
+//kills of the player in the monsters of a category (names compared without case)
+uint32_t Bestiary::getCategoryKills(const Player* player, const std::string& category) const
+{
+	int32_t index = -1;
+	for(uint32_t i = 0; i < categories.size(); ++i)
+	{
+		if(asLowerCaseString(categories[i]) == asLowerCaseString(category))
+			index = i;
+	}
+
+	if(index < 0)
+		return 0;
+
+	uint32_t kills = 0;
+	const BestiaryKillMap& all = player->getBestiaryKills();
+	for(BestiaryKillMap::const_iterator it = all.begin(); it != all.end(); ++it)
+	{
+		if(getCategoryIndex(it->first) == index)
+			kills += it->second;
+	}
+
+	return kills;
+}
+
+struct BestiaryByExperience
+{
+	bool operator()(const MonsterType* a, const MonsterType* b) const
+	{
+		if(a->experience != b->experience)
+			return a->experience < b->experience;
+
+		return a->bestiaryId < b->bestiaryId;
+	}
+};
+
+//data of the OTClient bestiary window (extended opcode 107):
+//"overview" -> "O" / "T|discovered|total|points|totalPoints" / "C|category|discovered|total"
+//"category|Name" -> "L|Name" and one line per monster of the category, easiest first:
+//   "id|discovered|name|kills|level|maxLevel|nextKills|outfit" (an undiscovered monster has the name "???" and zeros: only its sprite is shown)
+std::string Bestiary::getClientData(const Player* player, const std::string& request) const
+{
+	const BestiaryKillMap& kills = player->getBestiaryKills();
+	std::stringstream ss;
+	StringVec parts = explodeString(request, "|");
+	if(parts.empty() || parts[0] != "category")
+	{
+		std::vector<uint32_t> total(categories.size(), 0), found(categories.size(), 0);
+		//the sprite of each category card: its strongest discovered monster, or the weakest one when nothing was discovered yet
+		std::vector<const MonsterType*> strongest(categories.size(), (const MonsterType*)NULL), weakest(categories.size(), (const MonsterType*)NULL);
+		uint32_t discovered = 0;
+		for(BestiaryMap::const_iterator it = monsters.begin(); it != monsters.end(); ++it)
+		{
+			int32_t index = getCategoryIndex(it->first);
+			BestiaryKillMap::const_iterator kit = kills.find(it->first);
+			bool known = kit != kills.end() && kit->second > 0;
+			if(known)
+				++discovered;
+
+			if(index >= 0)
+			{
+				++total[index];
+				if(known)
+				{
+					++found[index];
+					if(!strongest[index] || it->second->experience > strongest[index]->experience)
+						strongest[index] = it->second;
+				}
+
+				if(!weakest[index] || it->second->experience < weakest[index]->experience)
+					weakest[index] = it->second;
+			}
+		}
+
+		ss << "O\n" << "T|" << discovered << "|" << monsters.size() << "|" << getPoints(player) << "|" << getTotalPoints() << "\n";
+		for(uint32_t i = 0; i < categories.size(); ++i)
+		{
+			if(total[i])
+			{
+				const MonsterType* sprite = strongest[i] ? strongest[i] : weakest[i];
+				ss << "C|" << categories[i] << "|" << found[i] << "|" << total[i] << "|" << getOutfitText(sprite) << "\n";
+			}
+		}
+
+		return ss.str();
+	}
+
+	std::string wanted = parts.size() > 1 ? asLowerCaseString(parts[1]) : "";
+	std::vector<const MonsterType*> list;
+	std::string title;
+	for(uint32_t i = 0; i < categories.size(); ++i)
+	{
+		if(asLowerCaseString(categories[i]) == wanted)
+			title = categories[i];
+	}
+
+	for(BestiaryMap::const_iterator it = monsters.begin(); it != monsters.end(); ++it)
+	{
+		int32_t index = getCategoryIndex(it->first);
+		if(index >= 0 && categories[index] == title)
+			list.push_back(it->second);
+	}
+
+	std::sort(list.begin(), list.end(), BestiaryByExperience());
+	ss << "L|" << title << "\n";
+	for(std::vector<const MonsterType*>::const_iterator it = list.begin(); it != list.end(); ++it)
+	{
+		const MonsterType* mType = *it;
+		BestiaryKillMap::const_iterator kit = kills.find(mType->bestiaryId);
+		uint32_t killCount = kit != kills.end() ? kit->second : 0;
+		const std::vector<uint32_t>& levels = getKillsPerLevel(mType);
+		uint32_t level = getLevel(mType, killCount);
+		std::stringstream line;
+		line << mType->bestiaryId << "|" << (killCount > 0 ? 1 : 0) << "|";
+		if(killCount > 0)
+		{
+			line << mType->name << "|" << killCount << "|" << level << "|" << levels.size() << "|"
+				<< (level < levels.size() ? levels[level] : 0);
+		}
+		else
+			line << "???|0|0|0|0";
+
+		line << "|" << getOutfitText(mType) << "\n";
+		if(ss.tellp() + (std::streamoff)line.str().length() > 12000)
+		{
+			ss << "TRUNC\n";
+			break;
+		}
+
+		ss << line.str();
+	}
+
 	return ss.str();
 }
 

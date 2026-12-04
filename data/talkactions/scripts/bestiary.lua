@@ -4,7 +4,12 @@
 function onSay(cid, words, param, channel)
 	param = param:gsub("^%s+", ""):gsub("%s+$", "")
 	if(param == "" or param:lower() == "list") then
-		doPlayerSendBestiaryList(cid)
+		if(isPlayerUsingOtclient(cid)) then
+			doPlayerSendExtendedOpcode(cid, 107, getPlayerBestiaryData(cid, "overview")) -- window of the client module game_bestiary
+		else
+			doPlayerSendBestiaryList(cid)
+		end
+
 		return true
 	end
 

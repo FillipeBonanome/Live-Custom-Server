@@ -7,6 +7,7 @@ local OPCODE_BUFFS = 103 -- client module game_buffs
 local OPCODE_RARITY = 104 -- client module game_rarity (the containers are pushed by the server, see ProtocolGame::sendRarityContainer)
 local OPCODE_AUTOLOOT = 105 -- client module game_autoloot
 local OPCODE_REWARDED = 106 -- client module game_rewarded
+local OPCODE_BESTIARY = 107 -- client module game_bestiary (categories and cards)
 
 function onExtendedOpcode(cid, opcode, buffer)
 	if(opcode == OPCODE_DAMAGE_STATS) then
@@ -88,6 +89,9 @@ function onExtendedOpcode(cid, opcode, buffer)
 		if(RewardedMonsters and RewardedMonsters.isEnabled()) then
 			doPlayerSendExtendedOpcode(cid, OPCODE_REWARDED, RewardedMonsters.getClientData())
 		end
+	elseif(opcode == OPCODE_BESTIARY) then
+		-- buffer: "overview" or "category|Name"
+		doPlayerSendExtendedOpcode(cid, OPCODE_BESTIARY, getPlayerBestiaryData(cid, buffer))
 	end
 
 	return true

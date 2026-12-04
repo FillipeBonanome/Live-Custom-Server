@@ -121,4 +121,69 @@
 	<title id="conqueror_tier_4" name="Legion Breaker" namePt="Destruidor de Legiões" type="custom" buff="maxhealth:800;criticalchance:3;experience:2;criticaldamage:5" description="Earn the 5 boss titles of tier 4 (the &quot;Bane of ...&quot; titles)."/>
 	<title id="conqueror_tier_5" name="Hellbreaker" namePt="Quebra-Infernos" type="custom" buff="maxhealth:1200;criticalchance:4;criticaldamage:10;experience:3" description="Earn the 3 boss titles of tier 5 (the &quot;Bane of ...&quot; titles)."/>
 	<title id="conqueror_all" name="Bane of Invasions" namePt="Flagelo das Invasões" type="custom" hidden="1" buff="maxhealth:1500;experience:5;criticalchance:5;criticaldamage:15;cooldownreduction:3" description="Earn all the boss titles."/>
+
+	<!-- Bestiary categories (data/XML/bestiary_categories.xml): kills of every monster of the category, counted from the bestiary of the character -->
+	<title id="category_lycanthrope_1" name="Moonhunter" type="category" category="Lycanthrope" goal="50" buff="dodge:1"/>
+	<title id="category_lycanthrope_2" name="Silverhand" type="category" category="Lycanthrope" goal="200" buff="dodge:2"/>
+	<title id="category_lycanthrope_3" name="Bane of the Beast" type="category" category="Lycanthrope" goal="750" buff="dodge:3"/>
+	<title id="category_undead_1" name="Grave Warden" type="category" category="Undead" goal="100" buff="ampholy:2"/>
+	<title id="category_undead_2" name="Tombbreaker" type="category" category="Undead" goal="500" buff="ampholy:4"/>
+	<title id="category_undead_3" name="Deathless Bane" type="category" category="Undead" goal="2000" buff="ampholy:6"/>
+	<title id="category_demon_1" name="Brimstone Warden" type="category" category="Demon" goal="100" buff="maxhealth:100"/>
+	<title id="category_demon_2" name="Infernal Bane" type="category" category="Demon" goal="500" buff="maxhealth:250"/>
+	<title id="category_demon_3" name="Archfiend's Nemesis" type="category" category="Demon" goal="2000" buff="maxhealth:500"/>
+	<title id="category_dragon_1" name="Wyrmstalker" type="category" category="Dragon" goal="100" buff="ampfire:2"/>
+	<title id="category_dragon_2" name="Scale Breaker" type="category" category="Dragon" goal="500" buff="ampfire:4"/>
+	<title id="category_dragon_3" name="Dragonbane Sovereign" type="category" category="Dragon" goal="2000" buff="ampfire:6"/>
+	<title id="category_slime_1" name="Goo Scrubber" type="category" category="Slime" goal="50" buff="ampearth:2"/>
+	<title id="category_slime_2" name="Ooze Crusher" type="category" category="Slime" goal="200" buff="ampearth:4"/>
+	<title id="category_slime_3" name="Lord of Purity" type="category" category="Slime" goal="750" buff="ampearth:6"/>
+	<title id="category_construct_1" name="Rust Reaper" type="category" category="Construct" goal="100" buff="armor:1"/>
+	<title id="category_construct_2" name="Clockwork Bane" type="category" category="Construct" goal="500" buff="armor:2"/>
+	<title id="category_construct_3" name="Master Dismantler" type="category" category="Construct" goal="2000" buff="armor:4"/>
+	<title id="category_elemental_1" name="Spark Chaser" type="category" category="Elemental" goal="100" buff="ampenergy:2"/>
+	<title id="category_elemental_2" name="Stormbreaker" type="category" category="Elemental" goal="500" buff="ampenergy:4"/>
+	<title id="category_elemental_3" name="Elemental Bane" type="category" category="Elemental" goal="2000" buff="ampenergy:6"/>
+	<title id="category_giant_1" name="Titan Tripper" type="category" category="Giant" goal="100" buff="melee:1"/>
+	<title id="category_giant_2" name="Giantkiller" type="category" category="Giant" goal="500" buff="melee:2"/>
+	<title id="category_giant_3" name="Fall of Titans" type="category" category="Giant" goal="2000" buff="melee:3"/>
+	<title id="category_reptile_1" name="Scale Skinner" type="category" category="Reptile" goal="100" buff="defense:1"/>
+	<title id="category_reptile_2" name="Serpent Bane" type="category" category="Reptile" goal="500" buff="defense:2"/>
+	<title id="category_reptile_3" name="Viper King's Doom" type="category" category="Reptile" goal="2000" buff="defense:3"/>
+	<title id="category_amphibic_1" name="Bog Wader" type="category" category="Amphibic" goal="100" buff="ampdrown:2"/>
+	<title id="category_amphibic_2" name="Swamp Stalker" type="category" category="Amphibic" goal="500" buff="ampdrown:4"/>
+	<title id="category_amphibic_3" name="Marsh Sovereign" type="category" category="Amphibic" goal="2000" buff="ampdrown:6"/>
+	<title id="category_aquatic_1" name="Tide Scout" type="category" category="Aquatic" goal="100" buff="ampice:2"/>
+	<title id="category_aquatic_2" name="Deepwater Hunter" type="category" category="Aquatic" goal="500" buff="ampice:4"/>
+	<title id="category_aquatic_3" name="Bane of the Abyss" type="category" category="Aquatic" goal="2000" buff="ampice:6"/>
+	<title id="category_bird_1" name="Feather Plucker" type="category" category="Bird" goal="100" buff="distance:1"/>
+	<title id="category_bird_2" name="Skyhunter" type="category" category="Bird" goal="500" buff="distance:2"/>
+	<title id="category_bird_3" name="Bane of Wings" type="category" category="Bird" goal="2000" buff="distance:3"/>
+	<title id="category_fey_1" name="Glade Walker" type="category" category="Fey" goal="100" buff="maxmana:50"/>
+	<title id="category_fey_2" name="Fae Breaker" type="category" category="Fey" goal="500" buff="maxmana:120"/>
+	<title id="category_fey_3" name="Bane of the Fey Court" type="category" category="Fey" goal="2000" buff="maxmana:250"/>
+	<title id="category_plant_1" name="Weed Cutter" type="category" category="Plant" goal="50" buff="lifeleech:1"/>
+	<title id="category_plant_2" name="Thorn Breaker" type="category" category="Plant" goal="200" buff="lifeleech:2"/>
+	<title id="category_plant_3" name="Verdant Bane" type="category" category="Plant" goal="750" buff="lifeleech:3"/>
+	<title id="category_magical_1" name="Spell Breaker" type="category" category="Magical" goal="100" buff="magic:1"/>
+	<title id="category_magical_2" name="Arcane Bane" type="category" category="Magical" goal="500" buff="magic:2"/>
+	<title id="category_magical_3" name="Anathema of Mages" type="category" category="Magical" goal="2000" buff="magic:3"/>
+	<title id="category_vermin_1" name="Pest Controller" type="category" category="Vermin" goal="100" buff="loot:1"/>
+	<title id="category_vermin_2" name="Exterminator" type="category" category="Vermin" goal="500" buff="loot:2"/>
+	<title id="category_vermin_3" name="Plague Warden" type="category" category="Vermin" goal="2000" buff="loot:3"/>
+	<title id="category_mammal_1" name="Beast Tracker" type="category" category="Mammal" goal="100" buff="maxhealth:60"/>
+	<title id="category_mammal_2" name="Wild Hunter" type="category" category="Mammal" goal="500" buff="maxhealth:150"/>
+	<title id="category_mammal_3" name="Alpha Predator" type="category" category="Mammal" goal="2000" buff="maxhealth:300"/>
+	<title id="category_humanoid_1" name="Brute Breaker" type="category" category="Humanoid" goal="100" buff="criticalchance:1"/>
+	<title id="category_humanoid_2" name="Warband Bane" type="category" category="Humanoid" goal="500" buff="criticalchance:2"/>
+	<title id="category_humanoid_3" name="Warlord's Nemesis" type="category" category="Humanoid" goal="2000" buff="criticalchance:3"/>
+	<title id="category_human_1" name="Outlaw Hunter" type="category" category="Human" goal="100" buff="experience:1"/>
+	<title id="category_human_2" name="Bounty Master" type="category" category="Human" goal="500" buff="experience:2"/>
+	<title id="category_human_3" name="Scourge of Men" type="category" category="Human" goal="2000" buff="experience:3"/>
+	<title id="category_extra_dimensional_1" name="Rift Watcher" type="category" category="Extra Dimensional" goal="50" buff="cooldownreduction:1"/>
+	<title id="category_extra_dimensional_2" name="Void Walker" type="category" category="Extra Dimensional" goal="200" buff="cooldownreduction:2"/>
+	<title id="category_extra_dimensional_3" name="Dimension Breaker" type="category" category="Extra Dimensional" goal="750" buff="cooldownreduction:3"/>
+	<title id="category_bosses_1" name="Boss Challenger" type="category" category="Bosses" goal="50" buff="criticaldamage:2"/>
+	<title id="category_bosses_2" name="Boss Slayer" type="category" category="Bosses" goal="200" buff="criticaldamage:5"/>
+	<title id="category_bosses_3" name="Legendary Slayer" type="category" category="Bosses" goal="750" buff="criticaldamage:10"/>
 </titles>

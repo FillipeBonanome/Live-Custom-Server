@@ -62,6 +62,15 @@ class Bestiary
 
 		std::string getDescription(const Player* player, const MonsterType* mType) const;
 		std::string getHelp() const;
+
+		//categories (data/XML/bestiary_categories.xml): every monster of the bestiary has one
+		const std::vector<std::string>& getCategories() const {return categories;}
+		int32_t getCategoryIndex(uint32_t bestiaryId) const;
+		std::string getCategory(uint32_t bestiaryId) const;
+		//kills of the player in the monsters of the category
+		uint32_t getCategoryKills(const Player* player, const std::string& category) const;
+		//text for the OTClient window: "overview" or "category|Name"
+		std::string getClientData(const Player* player, const std::string& request) const;
 		//text for the client bestiary window: a summary line and one "name|kills|level|maxLevel|nextKills" line per discovered monster
 		std::string getList(const Player* player) const;
 
@@ -69,11 +78,14 @@ class Bestiary
 		Bestiary(): lastId(0) {}
 
 		std::string getProgress(const MonsterType* mType, uint32_t kills) const;
+		void loadCategories();
 
 		typedef std::map<uint32_t, MonsterType*> BestiaryMap;
 		BestiaryMap monsters;
 
 		std::vector<uint32_t> defaultKillsPerLevel, defaultPointsPerLevel;
+		std::vector<std::string> categories; //in the order of the xml
+		std::map<uint32_t, uint32_t> categoryOfId; //bestiary id -> index in categories
 		std::vector<std::pair<uint64_t, double> > pointsByExperience; //(minimum experience, multiplier), ascending
 		uint32_t lastId;
 };

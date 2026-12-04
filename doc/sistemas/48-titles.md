@@ -174,3 +174,6 @@ Tabela `player_titles (player_id, title_id, unlocked_at, equipped)`, criada pela
 `src/titles.cpp/.h`. Ganchos: `player.cpp` (login, level, skills, look), `creature.cpp` (kills), `iologindata.cpp` (load/save). NPC: `data/npc/scripts/king_johnny.lua` (copia a promoção do `promotion.lua` e acrescenta os títulos).
 
 Títulos de boss: `data/lib/407-boss-titles.lua` + evento `BossTitleKill` (`data/creaturescripts/scripts/boss_title_kill.lua`, registrado no `login.lua` e no `creaturescripts.xml`). Para dar título a um novo boss, crie o título `custom` no XML e acrescente o nome do boss em `BossTitles.bosses`.
+
+## Títulos por categoria do bestiário
+`type="category"` no `titles.xml`: `<title id="category_undead_1" name="Grave Warden" type="category" category="Undead" goal="100" buff="ampholy:2"/>`. Conta as kills **do personagem** (do bestiário) em todos os monstros da categoria (`data/XML/bestiary_categories.xml`). São 3 títulos por categoria (100, 500 e 2000 kills; 50, 200 e 750 nas categorias pequenas: Lycanthrope, Slime, Plant, Extra Dimensional e Bosses), todos na categoria **Bestiary** da janela de títulos do client. Concedidos na hora e no login, como os de kill.

@@ -27,7 +27,8 @@ enum TitleType_t
 	TITLE_LEVEL = 0, //reach a level (the character)
 	TITLE_SKILL, //reach a skill or the magic level (the character)
 	TITLE_KILL, //kills of a monster by the character (bestiary count)
-	TITLE_CUSTOM //given by scripts: doPlayerAddTitle(cid, "id")
+	TITLE_CUSTOM, //given by scripts: doPlayerAddTitle(cid, "id")
+	TITLE_CATEGORY //kills of every monster of a bestiary category (data/XML/bestiary_categories.xml), counted from the bestiary of the character
 };
 
 struct TitleDef
@@ -39,6 +40,7 @@ struct TitleDef
 	skills_t skill; //TITLE_SKILL (SKILL__MAGLEVEL = magic level)
 	uint32_t goal;
 	std::string monster; //TITLE_KILL: monster name
+	std::string category; //TITLE_CATEGORY: bestiary category
 	bool hidden; //only shown after it is unlocked
 	uint32_t bestiaryId; //TITLE_KILL: resolved from the monster
 	std::vector<std::pair<ConditionParam_t, int32_t> > buffs;
