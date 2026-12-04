@@ -31,13 +31,13 @@
   <loot>
     <item id="2148" countmax="49" chance1="100000" chancemax="0"/> --Gold
     <item id="3976" countmax="5" chance1="20000" chancemax="0"/> --Worm
-    <item id="2530" chance="2000"/>
+    <item id="2526" chance="3000"/> --Studded shield
     <item id="1987" chance="100000"> --Bag
       <inside>
         <item id="2398" chance="3333"/>
         <item id="2671" countmax="2" chance1="20000" chancemax="0"/>
         <item id="2376" chance="10000"/>
-		<item id="2463" chance="1200"/>
+		<item id="2463" chance="300"/> --Plate armor
       </inside>
     </item>
 	<item id="2148" countmax="42" chance1="100000"/> <!-- balance: loot by level (gold) -->

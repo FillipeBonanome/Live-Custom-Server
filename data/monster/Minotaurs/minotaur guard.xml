@@ -41,7 +41,6 @@
     <item id="2148" countmax="20" chance1="100000" chancemax="0"/>
     <item id="2666" countmax="3" chance1="70000" chancemax="0"/>
     <item id="2387" chance="5000"/>
-    <item id="2649" chance="10000"/>
     <item id="5878" countmax="2" chance1="37500" chancemax="0"/>
     <item id="1987" chance="100000">
       <inside>
@@ -49,8 +48,8 @@
         <item id="2580" chance="5000"/>
         <item id="2648" chance="5000"/>
         <item id="2458" chance="10000"/>
-        <item id="2465" chance="2500"/>
-        <item id="2513" chance="10000"/>
+        <item id="2465" chance="4000"/> --Brass armor
+        <item id="2530" chance="6000"/> --Copper shield
       </inside>
     </item>
   </loot>

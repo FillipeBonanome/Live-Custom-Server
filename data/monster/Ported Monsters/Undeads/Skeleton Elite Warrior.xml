@@ -50,5 +50,6 @@
 <item id="2152" countmax="11" chance="100000"/><!-- platinum coin (balance) -->
 	<item id="2495" chance="150"/><!-- demon legs (set) -->
 	<item id="2152" countmax="14" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="8889" chance="300"/> --Skullcracker armor
 </loot>
 </monster>

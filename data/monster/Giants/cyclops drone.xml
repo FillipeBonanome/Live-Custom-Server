@@ -49,7 +49,7 @@
     </voices>
     <loot>
       <item id="2148" countmax="24" chance1="100000" chancemax="0"/>
-      <item id="2513" chance="33333"/>
+      <item id="2513" chance="8000"/> --Battle shield
       <item id="2406" chance="1818"/>
       <item id="2381" chance="2000"/>
       <item id="7588" chance="2857"/>
@@ -57,5 +57,8 @@
       <item id="2666" countmax="2" chance1="33333" chancemax="0"/>
       <item id="10573" chance="4500"/> <!-- cyclops toe -->
 	<item id="2152" countmax="1" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="2478" chance="3000"/> --Brass legs
+    <item id="2459" chance="3000"/> --Iron helmet
+    <item id="2483" chance="3000"/> --Scale armor
       </loot>
   </monster>

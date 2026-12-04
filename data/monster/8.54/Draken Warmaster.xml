@@ -49,5 +49,10 @@
 </item>
 	<item id="2537" chance="250"/><!-- amazon shield (set) -->
 	<item id="2152" countmax="2" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="11296" chance="800"/> --Zaoan helmet
+    <item id="11295" chance="1000"/> --Zaoan armor
+    <item id="11299" chance="800"/> --Drakinata
+    <item id="11301" chance="1000"/> --Zaoan sword
+    <item id="11302" chance="800"/> --Drachaku
 </loot>
 </monster>

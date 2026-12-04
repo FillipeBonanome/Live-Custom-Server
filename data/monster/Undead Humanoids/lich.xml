@@ -79,5 +79,6 @@
     </item>
   	<item id="7895" chance="300"/><!-- lightning legs (set) -->
 	<item id="2152" countmax="2" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="8922" chance="500"/> --Wand of voodoo
 </loot>
 </monster>

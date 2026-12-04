@@ -64,12 +64,12 @@
     <item id="5902" chance="1650"/>
  	<item id="1987" chance="100000">
  	<inside>
-    <item id="2386" chance="2000"/>
-    <item id="2649" chance="2500"/>
+    <item id="8926" chance="250"/> --Demonwing axe
+    <item id="2469" chance="400"/> --Dragon scale legs
     <item id="6500" countmax="2" chance="3333"/> --Demonic Essence
     <item id="5944" chance="2500" countmax="1" /> -- soul orb
     <item id="2436" chance="1399" /> -- skull staff
-    <item id="2550" chance="5000" /> -- scythe
+    <item id="8929" chance="300"/> --Stomper
     <item id="7884" chance="100" /> -- scythe
     <item id="7885" chance="100" /> -- scythe
  	</inside>
@@ -77,5 +77,7 @@
 <item id="2152" countmax="33" chance="100000"/><!-- platinum coin (balance) -->
 <item id="8856" chance="200"/>
 	<item id="2152" countmax="12" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="5741" chance="300"/> --Skull helmet
+    <item id="6391" chance="300"/> --Nightmare shield
 </loot>
 </monster>

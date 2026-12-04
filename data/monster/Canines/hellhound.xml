@@ -89,6 +89,9 @@
 	<item id="2494" chance="100"/><!-- demon armor (set) -->
 	<item id="2506" chance="300"/><!-- dragon scale helmet -->
 	<item id="2469" chance="400"/><!-- dragon scale legs -->
-	<item id="2645" chance="1000"/><!-- steel boots -->
+	<item id="9932" chance="300"/> --Firewalker boots
+    <item id="2514" chance="300"/> --Mastermind shield
+    <item id="2390" chance="150"/> --Magic longsword
+    <item id="8931" chance="200"/> --Flame blade
 </loot>
 </monster>

@@ -58,18 +58,18 @@
     <item id="2023" chance="11000"/>
     <item id="7368" countmax="4" chance="1200"/>
     <item id="2174" countmax="1" chance="800"/>
-    <item id="2387" chance="2000"/>
-    <item id="2377" chance="4000"/>
+    <item id="2387" chance="1000"/> --Double axe
+    <item id="2377" chance="1500"/> --Two handed sword
     <item id="2231" countmax="1" chance="7000"/>
     <item id="5930" countmax="1" chance="11250"/>
     <item id="2393" chance="688"/>
     <item id="2454" chance="488"/>
     <item id="1987" chance="100000">
       <inside>
-        <item id="2463" countmax="1" chance="2000"/>
+        <item id="8885" chance="500"/> --Divine plate
         <item id="2553" countmax="1" chance="6000"/>
         <item id="2666" countmax="6" chance="40000"/>
-        <item id="2489" countmax="1" chance="3000"/>
+        <item id="2489" chance="1500"/> --Dark armor
         <item id="2125" chance="300"/>
         <item id="2148" countmax="40" chance="100000"/>
         <item id="2416" countmax="1" chance="15000"/>
@@ -82,5 +82,8 @@
     </item>
     <item id="8853" chance="200"/>
   	<item id="7886" chance="300"/><!-- terra boots (set) -->
+    <item id="2474" chance="300"/> --Winged helmet
+    <item id="12605" chance="200"/> --Shield of corruption
+    <item id="2431" chance="300"/> --Stonecutter axe
 </loot>
 </monster>

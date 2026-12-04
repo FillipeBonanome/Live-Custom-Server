@@ -84,5 +84,7 @@
     <item id="8856" chance="200"/>
     <item id="8858" chance="200"/>
 	<item id="2152" countmax="4" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="7434" chance="300"/> --Royal axe
+    <item id="7390" chance="300"/> --Justice seeker
   </loot>
 </monster>

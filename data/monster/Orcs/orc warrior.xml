@@ -53,5 +53,6 @@
       </inside>
     </item>
 	<item id="2152" countmax="1" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="2468" chance="4000"/> --Studded legs
   </loot>
 </monster>

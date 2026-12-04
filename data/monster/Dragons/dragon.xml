@@ -51,10 +51,10 @@
     <item id="2148" countmax="100" chance1="100000" chancemax="0"/>
     <item id="2455" chance="6666"/>
     <item id="2434" chance="1333"/>
-    <item id="2509" chance="1818"/>
-    <item id="2406" chance="20000"/>
+    <item id="2535" chance="800"/> --Castle shield
+    <item id="2406" chance="5000"/> --Short sword
     <item id="2647" chance="2222"/>
-    <item id="2457" chance="3333"/>
+    <item id="3972" chance="3000"/> --Beholder helmet
     <item id="2387" chance="4000"/>
     <item id="7430" chance="4000"/>
     <item id="2397" chance="5000"/>
@@ -62,7 +62,7 @@
     <item id="5877" countmax="1" chance1="48000" chancemax="0"/>
     <item id="1987" chance="100000">
       <inside>
-	    <item id="2398" chance="90000"/>
+	    <item id="2398" chance="8000"/> --Mace
         <item id="2187" chance="2222" /> -- wand of Inferno
         <item id="2516" chance="300"/>
         <item id="2177" chance="2000"/>
@@ -72,5 +72,7 @@
       </inside>
     </item>
     <item id="8855" chance="200"/>
+    <item id="2486" chance="1500"/> --Noble armor
+    <item id="2645" chance="1500"/> --Steel boots
   </loot>
 </monster>

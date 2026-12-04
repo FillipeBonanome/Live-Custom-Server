@@ -75,5 +75,6 @@
     <item id="2187" chance="910"/> <!-- wand of inferno -->
     <item id="8854" chance="200"/>
   	<item id="7900" chance="250"/><!-- magma monocle (set) -->
+    <item id="8920" chance="300"/> --Wand of starstorm
 </loot>
 </monster>

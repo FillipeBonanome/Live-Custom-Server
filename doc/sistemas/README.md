@@ -53,5 +53,9 @@
 | [49-vocacoes-secretas.md](49-vocacoes-secretas.md) | Planejamento (não implementado) das vocações secretas: Chronomancer, Shaman, Monk, Dragon Knight, Bard, Illusionist e Blood Mage |
 | [50-blood-mage.md](50-blood-mage.md) | Vocação secreta Blood Mage (e promoção Sanguinarch): caster físico que paga com vida, Sangramento, poças de sangue, Saciedade, 11 magias com glifos |
 | [54-dungeons.md](54-dungeons.md) | Dungeons instanciadas com mapa gerado (árvore de salas, templates com marcadores), requisitos para liberar o boss, tiers, grupo/solo |
+| [57-progressao-pernas.md](57-progressao-pernas.md) | Escada de força das pernas (legs) dropadas pelos monstros dos dailys, do leather legs ao golden legs, com chances e o que mudou |
+| [58-progressao-elmos-armaduras.md](58-progressao-elmos-armaduras.md) | Escada de força dos elmos e armaduras dropados pelos monstros dos dailys, por faixa de level, com o que mudou e o que foi mantido |
+| [59-progressao-escudos-botas.md](59-progressao-escudos-botas.md) | Escada de força dos escudos e botas dropados pelos monstros dos dailys, por faixa de level, com o que mudou |
+| [60-progressao-armas.md](60-progressao-armas.md) | Escada de força das armas dropadas pelos monstros dos dailys (corpo a corpo, distância, varinhas e rods), por faixa de level, com o que mudou |
 
 Configurações globais ficam em `config.lua` (modelo em `config.lua.dist`). Mudanças em `config.lua` e no C++ exigem reiniciar/recompilar o servidor; XMLs e scripts Lua podem ser recarregados com os comandos de reload quando disponíveis.

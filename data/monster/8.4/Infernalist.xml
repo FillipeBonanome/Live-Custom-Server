@@ -87,5 +87,8 @@
     </item>
     <item id="8854" chance="200"/>
   	<item id="7894" chance="250"/><!-- magma legs (set) -->
+    <item id="8881" chance="300"/> --Fireborn giant armor
+    <item id="2517" chance="300"/> --Shield of honour
+    <item id="2187" chance="800"/> --Wand of inferno
 </loot>
 </monster>

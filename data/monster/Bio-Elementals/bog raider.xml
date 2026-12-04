@@ -62,7 +62,7 @@
     <item id="8872" chance="1800"/>
     <item id="8912" chance="2100"/>
     <item id="8873" chance="1400"/>
-    <item id="8891" chance="1300"/>
+    <item id="8891" chance="400"/> --Paladin armor
     <item id="8857" chance="200"/>
 	<item id="2152" countmax="3" chance1="100000"/> <!-- balance: loot by level (gold) -->
   </loot>

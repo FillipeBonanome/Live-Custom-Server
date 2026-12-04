@@ -37,7 +37,7 @@
   </immunities>
   <loot>
     <item id="2148" countmax="53" chance1="50000" chancemax="0"/>
-    <item id="2483" chance="10000"/>
+    <item id="2464" chance="8000"/> --Chain armor
     <item id="5918" chance="6666"/>
     <item id="6095" chance="5000"/>
     <item id="5710" chance="2500"/>
@@ -45,7 +45,7 @@
     <item id="5927" chance="100000">
       <inside>
         <item id="5091" chance="1666"/>
-        <item id="2509" chance="4000"/>
+        <item id="2529" chance="4000"/> --Black shield
         <item id="5792" chance="3333"/>
         <item id="2376" chance="6666"/>
         <item id="6126" countmax="2" chance1="22990" chancemax="0"/>
@@ -53,5 +53,6 @@
         <item id="6097" countmax="2" chance1="23300" chancemax="0"/>
       </inside>
     </item>
+    <item id="5462" chance="4000"/> --Pirate boots
   </loot>
 </monster>

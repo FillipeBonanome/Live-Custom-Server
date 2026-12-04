@@ -65,7 +65,7 @@
 			<item id="7452" chance="3250"/> -- Spiked Squelcher
 			<item id="7404" chance="1584"/> -- Assassin Dagger
 			<item id="5944" chance="10950" countmax="1" /> Soul Orb
-			<item id="2434" chance="5000" /> -- Dragon Hammer
+			<item id="8931" chance="300"/> --Flame blade
 			<item id="2466" chance="167" /> -- Golden Armor
 			<item id="2470" chance="83" /> -- Golden Legs
 			<item id="8889" chance="833"/> --Skullcracker armor
@@ -77,7 +77,11 @@
 	<item id="2492" chance="417"/><!-- dragon scale mail -->
 	<item id="2506" chance="400"/><!-- dragon scale helmet -->
 	<item id="2469" chance="400"/><!-- dragon scale legs -->
-	<item id="2645" chance="667"/><!-- steel boots -->
+	<item id="12607" chance="150"/> --Draken boots
 	<!-- balance: nerf (rare drops scaled by level) -->
+    <item id="2496" chance="200"/> --Horned helmet
+    <item id="12606" chance="150"/> --Elite draken helmet
+    <item id="2390" chance="250"/> --Magic longsword
+    <item id="8927" chance="300"/> --Dark trinity mace
 </loot>
 </monster>

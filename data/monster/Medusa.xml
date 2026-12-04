@@ -60,7 +60,7 @@
     <item id="2671" countmax="3" chance="60000"/>
     <item id="7590" countmax="2" chance="60000"/>
     <item id="2476" chance="172"/>
-    <item id="2536" chance="8580"/>
+    <item id="2536" chance="1000"/> --Medusa shield
     <item id="3976" countmax="10" chance1="50000" chancemax="0"/>
     <item id="2004" chance="100000">
       <inside>
@@ -74,5 +74,9 @@
       </inside>
     </item>
 	<!-- balance: nerf (rare drops scaled by level) -->
+    <item id="2506" chance="300"/> --Dragon scale helmet
+    <item id="2415" chance="300"/> --Great axe
+    <item id="7455" chance="300"/> --Mythril axe
+    <item id="8930" chance="300"/> --Emerald sword
   </loot>
 </monster>

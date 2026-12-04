@@ -37,7 +37,7 @@
     <item id="2388" chance="1043"/>
     <item id="2386" chance="783"/>
     <item id="2484" chance="3132"/>
-    <item id="2530" chance="1043"/>
+    <item id="2530" chance="1043"/> --Copper shield
     <item id="2649" chance="1566"/>
     <item id="5880" chance="6106" countmax="2" /> -- iron ore
     <item id="1987" chance="28110">
@@ -46,5 +46,6 @@
       </inside>
     </item>
 	<!-- balance: nerf (rare drops scaled by level) -->
+    <item id="2643" chance="3000"/> --Leather boots
   </loot>
 </monster>

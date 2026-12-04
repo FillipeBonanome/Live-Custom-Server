@@ -58,5 +58,9 @@
   <item id="7885" chance="250"/><!-- unique base -->
   <item id="8856" chance="200"/>
 	<item id="2152" countmax="17" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="5741" chance="300"/> --Skull helmet
+    <item id="8882" chance="300"/> --Earthborn titan armor
+    <item id="2538" chance="400"/> --Eagle shield
+    <item id="7453" chance="300"/> --Executioner
 </loot>
 </monster>

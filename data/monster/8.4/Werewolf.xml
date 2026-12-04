@@ -61,5 +61,6 @@
 		</item>
 		<item id="2499" chance="300"/><!-- amazon helmet (set) -->
 	<item id="2152" countmax="2" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="2645" chance="1000"/> --Steel boots
 </loot>
 </monster>

@@ -54,5 +54,7 @@
       </inside>
     </item>
     <item id="8849" chance="200"/>
+    <item id="2648" chance="3000"/> --Chain legs
+    <item id="2509" chance="3000"/> --Steel shield
   </loot>
 </monster>

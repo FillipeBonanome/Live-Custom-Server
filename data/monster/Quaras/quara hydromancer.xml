@@ -50,16 +50,18 @@
 		<item id="5895" chance="32000" countmax="1" /> -- fish fin
 		<item id="2189" chance="1333" /> -- wand of cosmic energy
 		<item id="2401" chance="2857" /> -- staff
-		<item id="5741" chance="1000" /> -- skull helm
+		<item id="3972" chance="2000"/> --Beholder helmet
 		<item id="2240" chance="10000" /> -- fishremains
-		<item id="2377" chance="3500" /> -- two-handed sword
+		<item id="2377" chance="1500"/> --Two handed sword
 		<item id="1987" chance="100000" > -- bag
 			<inside>
 				<item id="5895" chance="3333" countmax="1" /> -- fish fin
 				<item id="2214" chance="1900" /> -- ring of healing
-				<item id="2476" chance="2000" /> -- knight armor
+				<item id="2486" chance="2000"/> --Noble armor
 			</inside>
 		</item>
 	<item id="2152" countmax="1" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="2535" chance="500"/> --Castle shield
+    <item id="2183" chance="1000"/> --Hailstorm rod
 	</loot>
 </monster>

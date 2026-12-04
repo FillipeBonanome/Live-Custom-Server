@@ -72,7 +72,7 @@
 		<item id="6500" countmax="2" chance="31200"/>	-- demonic essence
 		<item id="6300" chance="2300"/>				-- death ring
 		<item id="5909" countmax="1" chance="4200"/>	-- white piece of cloth
-		<item id="2521" chance="7500"/>			-- dark shield
+		<item id="2522" chance="300"/> --Great shield
 		<item id="1987" chance="100000">
     		<inside>
 				<item id="5022" countmax="4" chance="40000"/>	-- orichalcum pearl
@@ -85,5 +85,10 @@
 		</item>
 		<item id="8852" chance="200"/>
 		<item id="2646" chance="150"/><!-- golden boots (set) -->
+    <item id="2469" chance="300"/> --Dragon scale legs
+    <item id="5741" chance="350"/> --Skull helmet
+    <item id="8932" chance="300"/> --Calamity
+    <item id="8928" chance="300"/> --Obsidian truncheon
+    <item id="8924" chance="300"/> --Hellforged axe
 </loot>
 </monster>

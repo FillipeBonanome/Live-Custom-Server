@@ -25,7 +25,7 @@
   <loot>
     <item id="2148" countmax="27" chance1="100000" chancemax="0"/>
     <item id="2480" chance="1500"/>
-    <item id="2530" chance="2857"/>
+    <item id="2530" chance="2857"/> --Copper shield
     <item id="1987" chance="100000">
       <inside>
         <item id="2666" countmax="1" chance="20000"/>
@@ -36,5 +36,6 @@
         <item id="2412" chance="1000"/>
       </inside>
     </item>
+    <item id="2467" chance="3000"/> --Leather armor
   </loot>
 </monster>

@@ -46,13 +46,13 @@
     <item id="8473" countmax="2" chance="500"/> <!-- ultimate health potion -->
     <item id="2399" countmax="18" chance="500"/> <!-- throwing star -->
     <item id="2430" chance="250"/> <!-- knight axe -->
-    <item id="2419" chance="500"/> <!-- scimitar -->
+    <item id="8930" chance="300"/> --Emerald sword
     <item id="2200" chance="250"/> <!-- protection amulet -->
     <item id="3965" chance="250"/> <!-- hunting spear -->
     <item id="10572" chance="375"/> <!-- broken gladiator shield -->
     <item id="2490" chance="250"/> <!-- dark helmet -->
-    <item id="2463" chance="250"/> <!-- plate armor -->
-    <item id="2647" chance="250"/> <!-- plate legs -->
+    <item id="8889" chance="300"/> --Skullcracker armor
+    <item id="2469" chance="400"/> --Dragon scale legs
     <item id="2377" chance="250"/> <!-- two handed sword -->
     <item id="7591" countmax="2" chance="250"/> <!-- great health potion -->
     <item id="2165" chance="230"/> <!-- stealth ring -->
@@ -62,5 +62,6 @@
 <item id="8853" chance="200"/>
 <item id="8851" chance="200"/>
 	<item id="2471" chance="150"/><!-- golden helmet (set) -->
+    <item id="2523" chance="100"/> --Blessed shield
 </loot>
 </monster>

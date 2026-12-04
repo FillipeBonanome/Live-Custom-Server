@@ -66,6 +66,9 @@
     </item>
 <item id="2152" countmax="1" chance="100000"/><!-- platinum coin (balance) -->
 	<item id="2152" countmax="2" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="2478" chance="3000"/> --Brass legs
+    <item id="2502" chance="2000"/> --Dwarven helmet
+    <item id="2645" chance="2000"/> --Steel boots
 </loot>
 </monster>
 

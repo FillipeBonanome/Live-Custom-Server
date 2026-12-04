@@ -64,7 +64,7 @@
   <loot>
     <item id="2148" countmax="100" chance="70980"/> <!-- gold coin -->
     <item id="2152" countmax="6" chance="80500"/> <!-- platinum coin -->
-    <item id="7368" countmax="5" chance="6640"/> <!-- assassin star -->
+    <item id="7368" chance="1000"/> --Assassin star
     <item id="2124" chance="440"/> <!-- crystal ring -->
     <item id="6500" chance="14925"/> <!-- demonic essence -->
     <item id="9970" chance="2910"/> <!-- small topaz -->

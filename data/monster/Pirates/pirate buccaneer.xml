@@ -57,5 +57,8 @@
       </inside>
     </item>
 	<item id="2152" countmax="4" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="2504" chance="1500"/> --Dwarven legs
+    <item id="2457" chance="3000"/> --Steel helmet
+    <item id="2641" chance="3000"/> --Traper boots
   </loot>
 </monster>

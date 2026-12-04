@@ -67,5 +67,6 @@
 <item id="2152" countmax="2" chance="100000"/><!-- platinum coin (balance) -->
 <item id="8857" chance="200"/>
 	<item id="2152" countmax="2" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="2502" chance="2000"/> --Dwarven helmet
 </loot>
 </monster>

@@ -48,5 +48,6 @@
         <item id="2050" chance="20000"/>
       </inside>
     </item>
+    <item id="2467" chance="5000"/> --Leather armor
   </loot>
 </monster>

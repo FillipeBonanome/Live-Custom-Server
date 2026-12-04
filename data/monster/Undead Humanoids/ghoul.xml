@@ -43,7 +43,7 @@
     <item id="3976" countmax="10" chance1="27023" chancemax="0"/>
     <item id="2148" countmax="30" chance1="100000" chancemax="0"/>
     <item id="2050" chance="10809"/>
-    <item id="2483" chance="5405"/>
+    <item id="2464" chance="5400"/> --Chain armor
     <item id="2473" chance="3602"/>
     <item id="2398" chance="10809"/>
     <item id="5913" countmax="2" chance1="28374" chancemax="0"/>

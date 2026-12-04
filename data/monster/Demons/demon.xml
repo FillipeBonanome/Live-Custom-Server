@@ -95,18 +95,21 @@
 			<item id="2151" countmax="4" chance1="8250" chancemax="0"/>
 			<item id="2462" chance="3200"/> --devil helmet
 			<item id="2171" chance="2200"/> --platinum amulet
-			<item id="2387" chance="32000"/> --double axe
+			<item id="2387" chance="3000"/> --Double axe
 			<item id="2470" chance="35"/> --golden legs
 			<item id="7382" chance="105"/> -- Demonrage Sword
 			<item id="7393" chance="597"/> -- Demon Trophy
 			<item id="2520" chance="53"/> --demon shield
 			<item id="2418" chance="1500"/> --golden sickle
-			<item id="2377" chance="6666"/> --two-handed sword
+			<item id="2377" chance="2000"/> --Two handed sword
 		</inside>
  	</item>
  	<item id="8854" chance="200"/>
  	<item id="8851" chance="200"/>
 	<item id="2493" chance="150"/><!-- demon helmet (set) -->
 	<!-- balance: nerf (rare drops scaled by level) -->
+    <item id="9932" chance="200"/> --Firewalker boots
+    <item id="2390" chance="100"/> --Magic longsword
+    <item id="8931" chance="150"/> --Flame blade
 </loot>
 </monster>

@@ -77,5 +77,7 @@
 		<item id="8850" chance="200"/>
 	<item id="2152" countmax="3" chance1="100000"/> <!-- balance: loot by level (gold) -->
 	<!-- balance: nerf (rare drops scaled by level) -->
+    <item id="8883" chance="300"/> --Windborn colossus armor
+    <item id="2542" chance="250"/> --Tempest shield
 	</loot>
 </monster>

@@ -55,7 +55,7 @@
     <item id="2672" countmax="5" chance1="80000" chancemax="0"/>
     <item id="2033" chance="1818"/>
     <item id="1976" chance="3333"/>
-    <item id="2413" chance="5000"/>
+    <item id="2413" chance="2000"/> --Broadsword
     <item id="2498" chance="444"/>
     <item id="2492" chance="348"/>
     <item id="7378" countmax="2" chance1="2000" chancemax="0"/>
@@ -73,5 +73,7 @@
       </inside>
     </item>
 	<!-- balance: nerf (rare drops scaled by level) -->
+    <item id="11298" chance="1200"/> --Zaoan legs
+    <item id="2645" chance="800"/> --Steel boots
   </loot>
 </monster>

@@ -50,12 +50,12 @@
 		<item id="6558" chance="21832" chancemax="0"/> --Concentrated Demonic Blood
 		<item id="6558" chance="14332" chancemax="0"/> --Concentrated Demonic Blood
 		<item id="6300" chance="3266"/> --Death Ring
-		<item id="2645" chance="1800"/> --Steel boots
+		<item id="2195" chance="500"/> --Boots of haste
 		<item id="9971" chance="4050"/> --Gold ingot
-		<item id="7368" chance1="5500" countmax="2"/> --Assassin star
+		<item id="7368" chance="1000"/> --Assassin star
 		<item id="1987" chance="100000"> --Bag
 			<inside>
-				<item id="2513" chance="9999"/> --Battle Shield
+				<item id="6433" chance="300"/> --Necromancer shield
 				<item id="6500" chance="11250" chancemax="0"/> --Demonic Essence
 				<item id="6500" chance="9832" chancemax="0"/> --D       E
 				<item id="2557" chance="11000"/> --Carpenter Hammer
@@ -68,5 +68,8 @@
 			</inside>
 		</item>
 		<item id="8852" chance="200"/>
+    <item id="2474" chance="300"/> --Winged helmet
+    <item id="8890" chance="400"/> --Robe of the underworld
+    <item id="2408" chance="250"/> --Warlord sword
 	</loot>
 </monster>

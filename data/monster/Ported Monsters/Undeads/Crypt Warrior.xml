@@ -48,5 +48,7 @@
     <item id="6553" chance="150"/> <!-- ruthless axe -->
 <item id="2152" countmax="23" chance="100000"/><!-- platinum coin (balance) -->
 	<item id="2495" chance="150"/><!-- demon legs (set) -->
+    <item id="2474" chance="250"/> --Winged helmet
+    <item id="8889" chance="300"/> --Skullcracker armor
 </loot>
 </monster>

@@ -61,8 +61,8 @@
     <loot> 
       <item id="2672" countmax="3" chance1="9000" chancemax="0"/> -- dragon hams
       <item id="2148" countmax="100" chance1="30000" chancemax="0"/> -- gold coins
-      <item id="2647" chance="2222"/> -- Plate legs
-      <item id="8921" chance="2100"/> -- Wand of Draconia
+      <item id="11298" chance="1500"/> --Zaoan legs
+      <item id="8920" chance="1000"/> --Wand of starstorm
 	  <item id="7411" chance="1444"/> -- ornamented axe
       <item id="2546" countmax="10" chance1="6000" chancemax="0"/> -- Burst Arrow
       <item id="1987" chance="100000">  -- bag
@@ -76,6 +76,8 @@
       <item id="8850" chance="200"/>
     	<item id="2500" chance="250"/><!-- amazon armor (set) -->
 	<item id="2152" countmax="3" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="11296" chance="500"/> --Zaoan helmet
+    <item id="2533" chance="600"/> --Griffin shield
 </loot> 
   </monster>
   

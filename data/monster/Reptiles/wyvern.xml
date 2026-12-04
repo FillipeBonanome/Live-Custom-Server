@@ -64,5 +64,9 @@
 </item>
 <item id="8857" chance="200"/>
 	<item id="2152" countmax="2" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="2457" chance="3000"/> --Steel helmet
+    <item id="2486" chance="1500"/> --Noble armor
+    <item id="2645" chance="1500"/> --Steel boots
+    <item id="2525" chance="1200"/> --Dwarven shield
 </loot>
 </monster>

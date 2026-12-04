@@ -36,7 +36,7 @@
   <loot>
     <item id="3976" countmax="10" chance1="31588" chancemax="0"/>
     <item id="2148" countmax="50" chance1="100000" chancemax="0"/>
-    <item id="2483" chance="12635"/>
+    <item id="2483" chance="8000"/> --Scale armor
     <item id="2417" chance="21058"/>
     <item id="2387" chance="15794"/>
     <item id="2787" countmax="3" chance1="21058" chancemax="0"/>
@@ -51,5 +51,7 @@
       </inside>
     </item>
     <item id="8849" chance="200"/>
+    <item id="2504" chance="2000"/> --Dwarven legs
+    <item id="2645" chance="2000"/> --Steel boots
   </loot>
 </monster>

@@ -44,7 +44,7 @@
     <item id="2376" chance="15000"/>
     <item id="2050" chance="18000"/>
     <item id="5917" chance="916"/>
-    <item id="2464" chance="6666"/>
+    <item id="2483" chance="4000"/> --Scale armor
     <item id="6098" countmax="1" chance1="5000" chancemax="0"/>
     <item id="6095" chance="5000"/>
     <item id="5926" chance="100000">
@@ -57,5 +57,7 @@
       </inside>
     </item>
 	<item id="2148" countmax="90" chance1="100000"/> <!-- balance: loot by level (gold) -->
+    <item id="2478" chance="3000"/> --Brass legs
+    <item id="5462" chance="4000"/> --Pirate boots
   </loot>
 </monster>

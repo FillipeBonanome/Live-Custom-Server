@@ -65,11 +65,14 @@
 <item id="1987" chance="100000"><!-- bag -->
 <inside>
 <item id="6500" countmax="1" chance="1227"/><!-- demonic essence -->
-<item id="11297" chance="1000"/>
-<item id="11298" chance="6834"/>
-<item id="11295" chance="6849"/>
+<item id="9932" chance="300"/> --Firewalker boots
+<item id="2469" chance="500"/> --Dragon scale legs
 </inside>
 </item>
 	<!-- balance: nerf (rare drops scaled by level) -->
+    <item id="2506" chance="300"/> --Dragon scale helmet
+    <item id="2542" chance="300"/> --Tempest shield
+    <item id="8925" chance="250"/> --Solar axe
+    <item id="8927" chance="250"/> --Dark trinity mace
 </loot>
 </monster>
