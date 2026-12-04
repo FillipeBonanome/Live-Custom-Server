@@ -23,6 +23,16 @@ Servidor baseado no The Forgotten Server (3777), já compilado para Windows x64.
 
 As DLLs necessárias já estão na raiz. Não é preciso instalar nada.
 
+## Client (OTClient customizado)
+
+O servidor funciona com o client padrão do Tibia 8.60, mas existe um **client próprio**, baseado no OTClientV8, com janelas dedicadas para os sistemas customizados (atributos, magias, glifos, bestiary, vocações, achievements, títulos, ranking, buffs e estatísticas de dano).
+
+**Download:** https://github.com/FillipeBonanome/otclientv8-live-custom (botão *Code* > *Download ZIP*, ou `git clone https://github.com/FillipeBonanome/otclientv8-live-custom.git`). Descompacte e execute `otclient_dx.exe` (ou `otclient_gl.exe` se o DirectX der problema). No Windows pode ser preciso instalar o [Visual C++ Redistributable](https://aka.ms/vs/16/release/vc_redist.x86.exe).
+
+Na tela de login escolha a opção **ANOTHER** (servidor customizado), informe o IP e a porta do servidor (padrão `7171`) e a versão do protocolo **860**.
+
+Quem usa o client padrão do Tibia continua vendo os mesmos textos (`!attributes`, `!spells`, `!rank`...) em caixas de diálogo; as janelas novas e as estatísticas em tempo real só existem no client próprio. A descrição completa dos módulos está no README do repositório do client.
+
 ## Funcionalidades customizadas
 
 Sistemas adicionados sobre o TFS 3777 (✅ = já implementado). Cada um tem documentação própria em [`doc/sistemas/`](doc/sistemas/README.md); o histórico completo está em [`doc/ALTERACOES.md`](doc/ALTERACOES.md).
