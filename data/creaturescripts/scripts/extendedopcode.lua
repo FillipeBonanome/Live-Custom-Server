@@ -6,6 +6,7 @@ local OPCODE_TITLES = 102 -- client module game_titles (same push when a title u
 local OPCODE_BUFFS = 103 -- client module game_buffs
 local OPCODE_RARITY = 104 -- client module game_rarity (the containers are pushed by the server, see ProtocolGame::sendRarityContainer)
 local OPCODE_AUTOLOOT = 105 -- client module game_autoloot
+local OPCODE_REWARDED = 106 -- client module game_rewarded
 
 function onExtendedOpcode(cid, opcode, buffer)
 	if(opcode == OPCODE_DAMAGE_STATS) then
@@ -83,6 +84,10 @@ function onExtendedOpcode(cid, opcode, buffer)
 		end
 
 		doPlayerSendExtendedOpcode(cid, OPCODE_AUTOLOOT, getPlayerAutolootData(cid))
+	elseif(opcode == OPCODE_REWARDED) then
+		if(RewardedMonsters and RewardedMonsters.isEnabled()) then
+			doPlayerSendExtendedOpcode(cid, OPCODE_REWARDED, RewardedMonsters.getClientData())
+		end
 	end
 
 	return true

@@ -299,6 +299,17 @@ void Bestiary::onKill(Player* player, const MonsterType* mType) const
 		player->sendTextMessage(MSG_STATUS_CONSOLE_ORANGE, getProgress(mType, kills));
 }
 
+//"lookType,head,body,legs,feet,addons,itemClientId": the sprite of the monster for the OTClient (itemClientId is the sprite id of the item
+//when the monster looks like an item, 0 otherwise)
+static std::string getOutfitText(const MonsterType* mType)
+{
+	const Outfit_t& o = mType->outfit;
+	std::stringstream ss;
+	ss << o.lookType << "," << (int32_t)o.lookHead << "," << (int32_t)o.lookBody << "," << (int32_t)o.lookLegs << ","
+		<< (int32_t)o.lookFeet << "," << (int32_t)o.lookAddons << "," << (o.lookTypeEx ? Item::items[o.lookTypeEx].clientId : 0);
+	return ss.str();
+}
+
 std::string Bestiary::getDescription(const Player* player, const MonsterType* mType) const
 {
 	const std::vector<uint32_t>& levels = getKillsPerLevel(mType);
@@ -307,6 +318,9 @@ std::string Bestiary::getDescription(const Player* player, const MonsterType* mT
 
 	std::stringstream ss;
 	ss << "Bestiary - " << mType->name << " (ID " << mType->bestiaryId << ")\n\n";
+	if(player->isUsingOtclient())
+		ss << "Sprite: " << getOutfitText(mType) << "\n";
+
 	ss << "Kills: " << getProgress(mType, kills) << "\n";
 	ss << "Knowledge level: " << level << "/" << maxLevel << "\n";
 	ss << "Experience bonus: +" << bonus << "%\n";
@@ -443,7 +457,7 @@ std::string Bestiary::getList(const Player* player) const
 		uint32_t level = getLevel(mType, kit->second);
 		std::stringstream line;
 		line << mType->name << "|" << kit->second << "|" << level << "|" << levels.size() << "|"
-			<< (level < levels.size() ? levels[level] : 0) << "\n";
+			<< (level < levels.size() ? levels[level] : 0) << "|" << getOutfitText(mType) << "\n";
 		if(body.tellp() + (std::streamoff)line.str().length() < 12000)
 			body << line.str();
 	}

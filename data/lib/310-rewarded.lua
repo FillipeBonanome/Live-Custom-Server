@@ -139,3 +139,32 @@ function RewardedMonsters.getDescription()
 
 	return text
 end
+
+-- text for the OTClient window (extended opcode 106): "REWARDED", then "C|category|bonus|count" and one
+-- "M|category|name|level|lookType|head|body|legs|feet|addons|itemClientId" per creature (the sprite is drawn by the client)
+function RewardedMonsters.getClientData()
+	local lines = {"REWARDED"}
+	for _, category in ipairs(RewardedMonsters.categories) do
+		local list = RewardedMonsters.getList(category)
+		table.insert(lines, "C|" .. category .. "|" .. list.bonus .. "|" .. #list.monsters)
+		for _, monster in ipairs(list.monsters) do
+			local outfit
+			local ok, info = pcall(getMonsterInfo, monster.name)
+			if(ok and type(info) == "table" and type(info.outfit) == "table") then
+				outfit = info.outfit
+			end
+
+			outfit = outfit or {}
+			local itemClientId = 0
+			if((outfit.lookTypeEx or 0) > 0) then
+				local itemInfo = getItemInfo(outfit.lookTypeEx)
+				itemClientId = itemInfo and itemInfo.clientId or 0
+			end
+
+			table.insert(lines, table.concat({"M", category, (tostring(monster.name):gsub("|", " ")), monster.level, outfit.lookType or 0,
+				outfit.lookHead or 0, outfit.lookBody or 0, outfit.lookLegs or 0, outfit.lookFeet or 0, outfit.lookAddons or 0, itemClientId}, "|"))
+		end
+	end
+
+	return table.concat(lines, "\n")
+end
