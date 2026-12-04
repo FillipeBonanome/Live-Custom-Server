@@ -91,6 +91,11 @@ class Achievements
 		//text of "!achievements [page|name]" (empty when the name is not found)
 		std::string getDescription(Player* player, const std::string& param);
 
+		//data of the OTClient achievements window (extended opcode, see data/creaturescripts/scripts/extendedopcode.lua):
+		//request "overview" -> totals, categories, vocation sub categories and the achievements closest to be completed;
+		//request "list|Category|Sub" (Sub may be empty) -> the achievements of that category (hidden locked ones are masked)
+		std::string getClientData(Player* player, const std::string& request);
+
 	private:
 		Achievements() {}
 
@@ -109,6 +114,7 @@ class Achievements
 		};
 
 		bool matchesVocation(const AchievementDef& def, const Player* player) const;
+		uint32_t getCurrent(Player* player, const AchievementDef& def, bool done);
 		AccountData& getData(uint32_t accountId);
 		void write(uint32_t accountId, const std::string& id, const Entry& entry);
 		void complete(Player* player, const AchievementDef* def, Entry& entry);

@@ -33,6 +33,25 @@ local descriptions = {
 	[26] = "Promoted Hydromancer. More regeneration, less loss on death, more Drowning stacks and exclusive spells."
 }
 
+-- ratings (0 to 10) shown as a radar chart in the client window of !vocations. Order: ease of play, single target damage, area damage,
+-- survivability, mobility, support. Judged from the vocation designs (doc/sistemas), the damage simulation of doc/sistemas/53-balanceamento.md
+-- (DPS at level 100 against 1 and 5 enemies) and the mobility/support spells of each class. The promotion uses the rating of its base vocation.
+local ratings = {
+	[1]  = {8, 7, 10, 2, 3, 2},  -- Sorcerer: fire/energy/death burst, the best area damage, very fragile
+	[2]  = {7, 5, 6, 5, 3, 9},   -- Druid: the strongest heals, ice/earth damage in the middle
+	[3]  = {8, 6, 4, 5, 5, 3},   -- Paladin: ranged, depends on the basic attack, kites
+	[4]  = {9, 6, 7, 10, 3, 3},  -- Knight: most health and defense, simple to play
+	[9]  = {6, 3, 5, 6, 3, 10},  -- Cleric: heals and buffs the group, half damage
+	[11] = {4, 6, 4, 6, 3, 4},   -- Necromancer: summons (corpses and souls) to manage, they tank and deal damage
+	[13] = {4, 10, 7, 3, 10, 1}, -- Assassin: highest burst, Shadow Step, dodge and leech, fragile
+	[15] = {6, 7, 8, 7, 6, 1},   -- Berserker: pays with health, life leech, Savage Leap
+	[17] = {4, 8, 8, 3, 6, 3},   -- Archer: enchantments and elemental reactions, Disengage
+	[19] = {5, 5, 6, 9, 2, 5},   -- Geomancer: mage tank with crystals and stuns, slow
+	[21] = {4, 4, 5, 6, 4, 2},   -- Blood Mage: health costs, bleeding and puddles, sustain
+	[23] = {5, 6, 7, 8, 5, 4},   -- Dragon Knight: sword and shield, heals over time, Draconic Charge
+	[25] = {4, 2, 3, 4, 5, 9}    -- Hydromancer: control (push, pull, exhaust), light heals, Current Rush
+}
+
 -- secret vocations: only listed/found for the players whose account unlocked the achievement (the promotion goes with its base)
 local secrets = {
 	[21] = "blood_moon_pact", [22] = "blood_moon_pact",
@@ -65,7 +84,7 @@ local function findVocation(cid, name)
 	return partial
 end
 
--- "Vocation list", then one line per base vocation: id|name|promotedName|premium|current|description|promotedDescription
+-- "Vocation list", then one line per base vocation: id|name|promotedName|premium|current|description|promotedDescription|ratings
 local function sendList(cid)
 	local playerVocation = getPlayerVocation(cid)
 	local lines = {"Vocation list"}
@@ -75,7 +94,8 @@ local function sendList(cid)
 			local promoted = info.promotedVocation ~= id and info.promotedVocation > 0 and getVocationInfo(info.promotedVocation) or nil
 			local current = (playerVocation == id or (promoted and playerVocation == promoted.id)) and 1 or 0
 			table.insert(lines, table.concat({id, info.name, promoted and promoted.name or "", info.needPremium and 1 or 0, current,
-				descriptions[id] or info.description, promoted and (descriptions[promoted.id] or promoted.description) or ""}, "|"))
+				descriptions[id] or info.description, promoted and (descriptions[promoted.id] or promoted.description) or "",
+				table.concat(ratings[id] or {0, 0, 0, 0, 0, 0}, ",")}, "|"))
 		end
 	end
 

@@ -24,6 +24,9 @@
 #include "database.h"
 #include "vocation.h"
 
+//extended opcode of the client achievements window (data/creaturescripts/scripts/extendedopcode.lua)
+#define ACHIEVEMENTS_OPCODE 101
+
 extern Game g_game;
 
 static const uint32_t ACHIEVEMENTS_PER_PAGE = 12;
@@ -332,6 +335,8 @@ void Achievements::complete(Player* player, const AchievementDef* def, Entry& en
 	ss << ".";
 	player->sendTextMessage(MSG_EVENT_ADVANCE, ss.str());
 	g_game.addMagicEffect(player->getPosition(), MAGIC_EFFECT_FIREWORK_YELLOW);
+	if(player->isUsingOtclient())
+		player->sendExtendedOpcode(ACHIEVEMENTS_OPCODE, "U|" + def->name); //the client window refreshes itself
 
 	//rewards are given once per account (the unlock happens only once)
 	std::stringstream reward;
@@ -526,6 +531,190 @@ std::string Achievements::getRanking(Player* player)
 		ss << " (position " << ownPosition << ")";
 
 	ss << "." << std::endl;
+	return ss.str();
+}
+
+//text of the client protocol: no separators or line breaks inside the fields
+static std::string clientField(std::string text)
+{
+	for(std::string::iterator it = text.begin(); it != text.end(); ++it)
+	{
+		if(*it == '|' || *it == '\n' || *it == '\r')
+			*it = ' ';
+	}
+
+	return text;
+}
+
+static std::string capitalizeWords(std::string text)
+{
+	bool start = true;
+	for(std::string::iterator it = text.begin(); it != text.end(); ++it)
+	{
+		if(start && *it >= 'a' && *it <= 'z')
+			*it = *it - 'a' + 'A';
+
+		start = (*it == ' ');
+	}
+
+	return text;
+}
+
+//"Knight", "Blood Mage/Knight"... (empty when the achievement is for every vocation)
+static std::string vocationLabel(const AchievementDef& def)
+{
+	std::string label;
+	for(std::set<std::string>::const_iterator it = def.vocations.begin(); it != def.vocations.end(); ++it)
+		label += (label.empty() ? "" : "/") + capitalizeWords(*it);
+
+	return label;
+}
+
+uint32_t Achievements::getCurrent(Player* player, const AchievementDef& def, bool done)
+{
+	if(done)
+		return def.goal;
+
+	switch(def.type)
+	{
+		case ACHIEVEMENT_LEVEL:
+			return matchesVocation(def, player) ? std::min(player->getLevel(), def.goal) : 0;
+
+		case ACHIEVEMENT_SKILL:
+		{
+			if(!matchesVocation(def, player))
+				return 0;
+
+			uint32_t value = def.skill == SKILL__MAGLEVEL ? player->getBaseMagicLevel() : player->getBaseSkillLevel(def.skill);
+			return std::min(value, def.goal);
+		}
+
+		default:
+			break;
+	}
+
+	return std::min(getProgress(player->getAccount(), def.id), def.goal);
+}
+
+std::string Achievements::getClientData(Player* player, const std::string& request)
+{
+	uint32_t accountId = player->getAccount();
+	StringVec parts = explodeString(request, "|");
+	std::stringstream ss;
+
+	if(parts.empty() || parts[0] != "list")
+	{
+		//overview
+		struct Close {double ratio; const AchievementDef* def; uint32_t current;};
+		std::vector<std::string> categories;
+		std::map<std::string, std::pair<uint32_t, uint32_t> > categoryCount; //unlocked, total
+		std::vector<std::string> subKeys;
+		std::map<std::string, std::pair<uint32_t, uint32_t> > subCount;
+		std::map<std::string, bool> subMine;
+		std::vector<Close> closest;
+		for(AchievementList::const_iterator it = definitions.begin(); it != definitions.end(); ++it)
+		{
+			std::string category = it->category.empty() ? "Other" : it->category;
+			bool done = has(accountId, it->id);
+			if(categoryCount.find(category) == categoryCount.end())
+				categories.push_back(category);
+
+			categoryCount[category].second++;
+			if(done)
+				categoryCount[category].first++;
+
+			std::string sub = vocationLabel(*it);
+			if(!sub.empty())
+			{
+				std::string key = category + '\x01' + sub;
+				if(subCount.find(key) == subCount.end())
+				{
+					subKeys.push_back(key);
+					subMine[key] = matchesVocation(*it, player);
+				}
+
+				subCount[key].second++;
+				if(done)
+					subCount[key].first++;
+			}
+
+			if(!done && !it->hidden && it->goal > 1 && matchesVocation(*it, player))
+			{
+				uint32_t current = getCurrent(player, *it, false);
+				if(current > 0)
+				{
+					Close close = {(double)current / it->goal, &*it, current};
+					closest.push_back(close);
+				}
+			}
+		}
+
+		ss << "O\n" << "T|" << getPoints(accountId) << "|" << getUnlockedCount(accountId) << "|" << definitions.size() << "\n";
+		for(std::vector<std::string>::const_iterator it = categories.begin(); it != categories.end(); ++it)
+			ss << "C|" << clientField(*it) << "|" << categoryCount[*it].first << "|" << categoryCount[*it].second << "\n";
+
+		for(std::vector<std::string>::const_iterator it = subKeys.begin(); it != subKeys.end(); ++it)
+		{
+			size_t separator = it->find('\x01');
+			ss << "S|" << clientField(it->substr(0, separator)) << "|" << clientField(it->substr(separator + 1)) << "|"
+				<< subCount[*it].first << "|" << subCount[*it].second << "|" << (subMine[*it] ? 1 : 0) << "\n";
+		}
+
+		//the 6 pending achievements with the highest completion ratio
+		for(uint32_t n = 0; n < 6 && !closest.empty(); ++n)
+		{
+			uint32_t best = 0;
+			for(uint32_t i = 1; i < closest.size(); ++i)
+			{
+				if(closest[i].ratio > closest[best].ratio)
+					best = i;
+			}
+
+			ss << "N|" << clientField(closest[best].def->name) << "|" << closest[best].current << "|" << closest[best].def->goal << "|"
+				<< closest[best].def->points << "|" << clientField(closest[best].def->category) << "\n";
+			closest.erase(closest.begin() + best);
+		}
+
+		return ss.str();
+	}
+
+	std::string category = parts.size() > 1 ? parts[1] : "", sub = parts.size() > 2 ? parts[2] : "";
+	ss << "L|" << clientField(category) << "|" << clientField(sub) << "\n";
+	for(AchievementList::const_iterator it = definitions.begin(); it != definitions.end(); ++it)
+	{
+		if((it->category.empty() ? "Other" : it->category) != category || (!sub.empty() && vocationLabel(*it) != sub))
+			continue;
+
+		bool done = has(accountId, it->id);
+		bool masked = it->hidden && !done;
+		std::stringstream reward;
+		if(!masked)
+		{
+			if(it->gold)
+				reward << it->gold << " gold  ";
+
+			if(it->exp)
+				reward << it->exp << " exp  ";
+
+			if(it->itemId)
+				reward << (it->itemCount > 1 ? it->itemCount : 1) << "x " << Item::items[it->itemId].name;
+		}
+
+		std::stringstream line;
+		line << (masked ? "???" : clientField(it->name)) << "|" << (masked ? "Hidden achievement." : clientField(it->description)) << "|"
+			<< it->points << "|" << (masked ? 0 : getCurrent(player, *it, done)) << "|" << (masked ? 0 : it->goal) << "|" << (done ? 1 : 0) << "|"
+			<< (masked ? 1 : 0) << "|" << clientField(reward.str()) << "|"
+			<< (done ? clientField(formatDateEx(getData(accountId).entries[it->id].unlockedAt, "%d %b %Y")) : std::string()) << "|"
+			<< (matchesVocation(*it, player) ? 1 : 0) << "\n";
+		if(ss.tellp() + (std::streamoff)line.str().length() > 12000)
+		{
+			ss << "TRUNC\n";
+			break;
+		}
+
+		ss << line.str();
+	}
+
 	return ss.str();
 }
 

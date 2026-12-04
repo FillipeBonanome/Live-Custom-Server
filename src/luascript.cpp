@@ -2223,6 +2223,9 @@ void LuaInterface::registerFunctions()
 	//doPlayerResetDamageStats(cid)
 	lua_register(m_luaState, "doPlayerResetDamageStats", LuaInterface::luaDoPlayerResetDamageStats);
 
+	//getPlayerAchievementData(cid, request) - text for the client achievements window: "overview" or "list|Category|Sub"
+	lua_register(m_luaState, "getPlayerAchievementData", LuaInterface::luaGetPlayerAchievementData);
+
 	//doPlayerSendBestiaryList(cid) - sends the discovered monsters of the player to the client bestiary window
 	lua_register(m_luaState, "doPlayerSendBestiaryList", LuaInterface::luaDoPlayerSendBestiaryList);
 
@@ -9316,6 +9319,23 @@ int32_t LuaInterface::luaGetBestiaryTotalPoints(lua_State* L)
 {
 	//getBestiaryTotalPoints()
 	lua_pushnumber(L, Bestiary::getInstance()->getTotalPoints());
+	return 1;
+}
+
+int32_t LuaInterface::luaGetPlayerAchievementData(lua_State* L)
+{
+	//getPlayerAchievementData(cid, request)
+	std::string request = popString(L);
+
+	ScriptEnviroment* env = getEnv();
+	if(Player* player = env->getPlayerByUID(popNumber(L)))
+		lua_pushstring(L, g_achievements->getClientData(player, request).c_str());
+	else
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+	}
+
 	return 1;
 }
 
