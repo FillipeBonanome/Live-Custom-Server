@@ -39,7 +39,7 @@ Bosses são imunes a empurrar, lentidão e atordoamento (o dano vale). Conta com
 | 338 | Meditation | `exura pug` | 14 | 40 | Cura em 4 s (level/3 + poder × 1,6-2,2). CD 15 s |
 | 331 | Rising Uppercut | `exori gran pug` | 18 | 35 | Adjacente, 1,5-2,0. +1 Combo. CD 6 s |
 | 339 | Flying Step | `exani hur pug` | 20 | 35 | Salta ao lado do alvo (até 5 sqm), sem dano. +1 Combo. CD 10 s |
-| 332 | Palm Wave | `exevo pug` | 22 | 45 | Onda 3 de largura × 2, 1,0-1,5. +1 Combo. CD 6 s |
+| 332 | Palm Wave | `exevo pug` | 22 | 45 | Onda 3 de largura × 2 na frente **e** o 3x3 ao redor (a mesma área do Whirling Kick), 1,0-1,5. +1 Combo. CD 6 s |
 | 333 | Whirling Kick | `exori mas pug` | 28 | 60 | 3x3 ao seu redor, 1,0-1,5. +1 Combo. CD 8 s |
 | 334 | Pressure Point | `exana pug` | 32 | 50 | Adjacente, 0,8-1,2; o monstro recebe +15% de dano físico por 6 s. +1 Combo. CD 14 s |
 | 340 | Inner Focus | `utori pug` | 36 | 80 | +20 fist por 12 s e 2 pontos de Combo. CD 40 s |
