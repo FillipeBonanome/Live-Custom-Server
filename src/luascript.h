@@ -666,6 +666,7 @@ class LuaInterface
 		static int32_t luaDoPlayerSetBalance(lua_State* L);
 		static int32_t luaDoPlayerPopupFYI(lua_State* L);
 		static int32_t luaDoPlayerSendBestiary(lua_State* L);
+		static int32_t luaDoPlayerSendBestiaryList(lua_State* L);
 		static int32_t luaDoPlayerAutoloot(lua_State* L);
 		static int32_t luaDoItemSetRarity(lua_State* L);
 		static int32_t luaDoItemEnchant(lua_State* L);

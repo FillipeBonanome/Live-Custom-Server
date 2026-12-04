@@ -62,6 +62,8 @@ class Bestiary
 
 		std::string getDescription(const Player* player, const MonsterType* mType) const;
 		std::string getHelp() const;
+		//text for the client bestiary window: a summary line and one "name|kills|level|maxLevel|nextKills" line per discovered monster
+		std::string getList(const Player* player) const;
 
 	private:
 		Bestiary(): lastId(0) {}

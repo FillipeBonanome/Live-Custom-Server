@@ -2217,6 +2217,9 @@ void LuaInterface::registerFunctions()
 	//doPlayerSendBestiary(cid, monsterName) - empty name shows the bestiary help; returns false if the monster is unknown
 	lua_register(m_luaState, "doPlayerSendBestiary", LuaInterface::luaDoPlayerSendBestiary);
 
+	//doPlayerSendBestiaryList(cid) - sends the discovered monsters of the player to the client bestiary window
+	lua_register(m_luaState, "doPlayerSendBestiaryList", LuaInterface::luaDoPlayerSendBestiaryList);
+
 	//doPlayerAutoloot(cid, param) - runs a "!autoloot" command (add/remove/list/clear)
 	lua_register(m_luaState, "doPlayerAutoloot", LuaInterface::luaDoPlayerAutoloot);
 
@@ -9051,6 +9054,8 @@ int32_t LuaInterface::luaDoPlayerAutoloot(lua_State* L)
 	return 1;
 }
 
+#define BESTIARY_DIALOG_ITEM_ID 2178
+
 int32_t LuaInterface::luaDoPlayerSendBestiary(lua_State* L)
 {
 	//doPlayerSendBestiary(cid, monsterName)
@@ -9068,7 +9073,8 @@ int32_t LuaInterface::luaDoPlayerSendBestiary(lua_State* L)
 	trimString(name);
 	if(name.empty())
 	{
-		player->sendFYIBox(Bestiary::getInstance()->getHelp());
+		player->setWriteItem(NULL, 0);
+		player->sendTextWindow(BESTIARY_DIALOG_ITEM_ID, Bestiary::getInstance()->getHelp());
 		lua_pushboolean(L, true);
 		return 1;
 	}
@@ -9080,7 +9086,26 @@ int32_t LuaInterface::luaDoPlayerSendBestiary(lua_State* L)
 		return 1;
 	}
 
-	player->sendFYIBox(Bestiary::getInstance()->getDescription(player, mType));
+	player->setWriteItem(NULL, 0);
+	player->sendTextWindow(BESTIARY_DIALOG_ITEM_ID, Bestiary::getInstance()->getDescription(player, mType));
+	lua_pushboolean(L, true);
+	return 1;
+}
+
+int32_t LuaInterface::luaDoPlayerSendBestiaryList(lua_State* L)
+{
+	//doPlayerSendBestiaryList(cid) - sends the list of the discovered monsters as a text dialog (client bestiary window)
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	player->setWriteItem(NULL, 0);
+	player->sendTextWindow(BESTIARY_DIALOG_ITEM_ID, Bestiary::getInstance()->getList(player));
 	lua_pushboolean(L, true);
 	return 1;
 }

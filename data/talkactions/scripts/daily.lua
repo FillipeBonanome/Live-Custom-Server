@@ -9,7 +9,7 @@ function onSay(cid, words, param, channel)
 			return true
 		end
 
-		doPlayerPopupFYI(cid, DailyQuest.getDescription(cid))
+		doShowTextDialog(cid, 2176, DailyQuest.getDescription(cid))
 		return true
 	end
 

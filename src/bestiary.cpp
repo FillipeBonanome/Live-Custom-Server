@@ -388,8 +388,8 @@ std::string Bestiary::getDescription(const Player* player, const MonsterType* mT
 		else
 			footer = "\nYou know everything about this creature.";
 
-		// the client box accepts at most 1018 characters (see ProtocolGame::sendFYIBox): cut the loot list to fit
-		const size_t limit = 1018 - footer.length() - 24; // 24 = room for the "... and N more" line
+		// the text window message holds at most NETWORK_MAX_SIZE (15360) bytes: cut the loot list to fit
+		const size_t limit = 12000 - footer.length() - 24; // 24 = room for the "... and N more" line
 		bool chances = BESTIARY_KNOWS(BESTIARY_REVEAL_FULL);
 		size_t shown = 0;
 		for(BestiaryLoot::const_iterator it = loot.begin(); it != loot.end(); ++it, ++shown)
@@ -423,6 +423,33 @@ std::string Bestiary::getDescription(const Player* player, const MonsterType* mT
 		ss << "\nYou know everything about this creature.";
 
 	#undef BESTIARY_KNOWS
+	return ss.str();
+}
+
+std::string Bestiary::getList(const Player* player) const
+{
+	const BestiaryKillMap& kills = player->getBestiaryKills();
+	std::stringstream body;
+	uint32_t discovered = 0;
+	for(BestiaryMap::const_iterator it = monsters.begin(); it != monsters.end(); ++it)
+	{
+		BestiaryKillMap::const_iterator kit = kills.find(it->first);
+		if(kit == kills.end() || !kit->second)
+			continue;
+
+		++discovered;
+		const MonsterType* mType = it->second;
+		const std::vector<uint32_t>& levels = getKillsPerLevel(mType);
+		uint32_t level = getLevel(mType, kit->second);
+		std::stringstream line;
+		line << mType->name << "|" << kit->second << "|" << level << "|" << levels.size() << "|"
+			<< (level < levels.size() ? levels[level] : 0) << "\n";
+		if(body.tellp() + (std::streamoff)line.str().length() < 12000)
+			body << line.str();
+	}
+
+	std::stringstream ss;
+	ss << "Bestiary list\n" << discovered << "|" << monsters.size() << "|" << getPoints(player) << "|" << getTotalPoints() << "\n" << body.str();
 	return ss.str();
 }
 

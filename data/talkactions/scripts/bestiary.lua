@@ -1,7 +1,18 @@
--- !bestiary <monster name>
--- Without a name, a dialog explaining how the bestiary works is shown.
+-- !bestiary <monster name>: details of a monster (client window game_bestiary)
+-- !bestiary or !bestiary list: the monsters the player has discovered (client window game_bestiary)
+-- !bestiary help: a dialog explaining how the bestiary works
 function onSay(cid, words, param, channel)
 	param = param:gsub("^%s+", ""):gsub("%s+$", "")
+	if(param == "" or param:lower() == "list") then
+		doPlayerSendBestiaryList(cid)
+		return true
+	end
+
+	if(param:lower() == "help") then
+		doPlayerSendBestiary(cid, "")
+		return true
+	end
+
 	if(not doPlayerSendBestiary(cid, param)) then
 		doPlayerSendCancel(cid, "There is no monster called '" .. param .. "' in the bestiary.")
 		return true
