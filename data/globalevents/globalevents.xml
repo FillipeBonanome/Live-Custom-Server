@@ -35,5 +35,7 @@
 <globalevent name="animatedtext" interval="3000" script="texto.lua"/>
 <globalevent name="invasions" interval="5000" event="script" value="invasions.lua"/>
 <globalevent name="dungeons" interval="1000" event="script" value="dungeons.lua"/>
+<globalevent name="weekendevents_start" type="start" event="script" value="weekendevents.lua"/>
+<globalevent name="weekendevents" interval="30000" event="script" value="weekendevents.lua"/>
 <globalevent name="ghostmail" interval="2000" event="script" value="ghostmail.lua"/>
 </globalevents>

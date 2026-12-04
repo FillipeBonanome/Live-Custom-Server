@@ -611,6 +611,13 @@ class Game
 		bool loadExperienceStages();
 		double getExperienceStage(uint32_t level, double divider = 1.);
 
+		//Weekend events (data/lib/413-weekend-events.lua): runtime multipliers set by doSetEventRates, 1.0 = no event
+		struct EventRates
+		{
+			double experience, loot, skill, epic;
+			EventRates(): experience(1.0), loot(1.0), skill(1.0), epic(1.0) {}
+		} eventRates;
+
 		inline StageList::const_iterator getFirstStage() const {return stages.begin();}
 		inline StageList::const_iterator getLastStage() const {return stages.end();}
 		size_t getStagesCount() const {return stages.size();}

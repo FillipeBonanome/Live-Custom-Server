@@ -98,7 +98,7 @@ void MonsterType::reset()
 uint16_t Monsters::getLootRandom(int32_t lootBonus/* = 0*/)
 {
 	//the loot bonus (percent) multiplies the loot rate: a lower roll means a better chance
-	double rate = g_config.getDouble(ConfigManager::RATE_LOOT) * std::max(0., (100. + lootBonus) / 100.);
+	double rate = g_config.getDouble(ConfigManager::RATE_LOOT) * g_game.eventRates.loot * std::max(0., (100. + lootBonus) / 100.);
 	if(rate <= 0)
 		rate = 1;
 

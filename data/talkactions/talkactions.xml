@@ -161,6 +161,8 @@
 	<talkaction log="yes" words="/glyph" access="4" event="script" value="glyphadmin.lua"/>
 	<talkaction words="!invasion" event="script" value="invasion.lua"/>
 	<talkaction words="!dungeon" event="script" value="dungeon.lua"/>
+	<talkaction words="!eventos;!events;!weekend" event="script" value="eventos.lua"/>
+	<talkaction log="yes" words="/weekendevent" access="4" event="script" value="weekendevent.lua"/>
 	<talkaction log="yes" words="/invasion" access="4" event="script" value="invasion.lua"/>
 	<talkaction words="!prey" event="script" value="prey.lua"/>
 	<talkaction words="!tasks" event="script" value="tasks.lua"/>

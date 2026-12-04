@@ -588,6 +588,8 @@ class LuaInterface
 
 		static int32_t luaGetStorage(lua_State* L);
 		static int32_t luaDoSetStorage(lua_State* L);
+		static int32_t luaDoSetEventRates(lua_State* L);
+		static int32_t luaGetEventRates(lua_State* L);
 		static int32_t luaDoPlayerAddOutfit(lua_State* L);
 		static int32_t luaDoPlayerRemoveOutfit(lua_State* L);
 		static int32_t luaDoPlayerAddOutfitId(lua_State* L);

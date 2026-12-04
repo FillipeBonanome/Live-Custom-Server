@@ -33,6 +33,7 @@
 	<event type="statschange" name="AIShield" event="script" value="ai_shield.lua"/>
 	<event type="death" name="AIDeath" event="script" value="ai_death.lua"/>
 	<event type="login" name="InvasionLogin" event="script" value="invasion_login.lua"/>
+	<event type="login" name="WeekendEventLogin" event="script" value="weekendevent_login.lua"/>
 	<event type="kill" name="InvasionKill" event="script" value="invasion_kill.lua"/>
 	<event type="kill" name="BossTitleKill" event="script" value="boss_title_kill.lua"/>
 	<event type="death" name="InvasionDeath" event="script" value="invasion_death.lua"/>

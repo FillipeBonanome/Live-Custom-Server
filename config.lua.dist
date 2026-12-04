@@ -348,6 +348,8 @@
 	-- Invasions
 	-- Waves of monsters that attack a town at the hours set in data/lib/390-invasions.lua. See doc/sistemas/35-invasoes.md.
 	invasionsEnabled = true
+	-- weekendEventsEnabled: rotating Saturday/Sunday bonus (double XP / loot / skills / epic spawns), announced in advance (!eventos). See doc/sistemas/55-eventos-de-fim-de-semana.md.
+	weekendEventsEnabled = true
 
 	-- Rewarded creatures
 	-- Every time the server starts, a percent of the monsters is drawn to give bonus experience and another draw

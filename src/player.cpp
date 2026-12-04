@@ -899,7 +899,7 @@ void Player::addSkillAdvance(skills_t skill, uint32_t count, bool useMultiplier/
 		return;
 
 	if(useMultiplier)
-		count = uint32_t((double)count * rates[skill] * g_config.getDouble(ConfigManager::RATE_SKILL));
+		count = uint32_t((double)count * rates[skill] * g_config.getDouble(ConfigManager::RATE_SKILL) * g_game.eventRates.skill);
 
 	std::stringstream s;
 	while(skills[skill][SKILL_TRIES] + count >= nextReqTries)
@@ -2208,7 +2208,7 @@ void Player::addManaSpent(uint64_t amount, bool useMultiplier/* = true*/)
 		return;
 
 	if(useMultiplier)
-		amount = uint64_t((double)amount * rates[SKILL__MAGLEVEL] * g_config.getDouble(ConfigManager::RATE_MAGIC));
+		amount = uint64_t((double)amount * rates[SKILL__MAGLEVEL] * g_config.getDouble(ConfigManager::RATE_MAGIC) * g_game.eventRates.skill);
 
 	bool advance = false;
 	while(manaSpent + amount >= nextReqMana)
@@ -4392,6 +4392,7 @@ bool Player::rateExperience(double& gainExp, bool fromMonster)
 	if(varBonus[BONUS_EXPERIENCE])
 		gainExp *= std::max(0., (100. + varBonus[BONUS_EXPERIENCE]) / 100.);
 
+	gainExp *= g_game.eventRates.experience;
 	return true;
 }
 

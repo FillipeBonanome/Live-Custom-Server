@@ -1669,6 +1669,12 @@ void LuaInterface::registerFunctions()
 	//doSetStorage(key, value)
 	lua_register(m_luaState, "doSetStorage", LuaInterface::luaDoSetStorage);
 
+	//doSetEventRates(experience, loot, skill, epic)
+	lua_register(m_luaState, "doSetEventRates", LuaInterface::luaDoSetEventRates);
+
+	//getEventRates()
+	lua_register(m_luaState, "getEventRates", LuaInterface::luaGetEventRates);
+
 	//getChannelUsers(channelId)
 	lua_register(m_luaState, "getChannelUsers", LuaInterface::luaGetChannelUsers);
 
@@ -8107,6 +8113,29 @@ int32_t LuaInterface::luaGetStorage(lua_State* L)
 	else
 		lua_pushnumber(L, -1);
 
+	return 1;
+}
+
+int32_t LuaInterface::luaDoSetEventRates(lua_State* L)
+{
+	//doSetEventRates(experience, loot, skill, epic): weekend event multipliers (1 = none), clamped to 0.1 - 10
+	double epic = popFloatNumber(L), skill = popFloatNumber(L), loot = popFloatNumber(L), experience = popFloatNumber(L);
+	g_game.eventRates.experience = std::max(0.1, std::min(10., experience));
+	g_game.eventRates.loot = std::max(0.1, std::min(10., loot));
+	g_game.eventRates.skill = std::max(0.1, std::min(10., skill));
+	g_game.eventRates.epic = std::max(0.1, std::min(10., epic));
+	lua_pushboolean(L, true);
+	return 1;
+}
+
+int32_t LuaInterface::luaGetEventRates(lua_State* L)
+{
+	//getEventRates() -> {experience, loot, skill, epic}
+	lua_newtable(L);
+	setFieldFloat(L, "experience", g_game.eventRates.experience);
+	setFieldFloat(L, "loot", g_game.eventRates.loot);
+	setFieldFloat(L, "skill", g_game.eventRates.skill);
+	setFieldFloat(L, "epic", g_game.eventRates.epic);
 	return 1;
 }
 

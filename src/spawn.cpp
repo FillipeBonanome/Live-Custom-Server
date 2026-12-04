@@ -283,7 +283,7 @@ bool Spawn::spawnMonster(uint32_t spawnId, MonsterType* mType, const Position& p
 		return false;
 
 	//Natural spawns may be born epic: the name is changed here, before the monster is placed on the map
-	int32_t epicChance = g_config.getNumber(ConfigManager::EPIC_MONSTER_CHANCE);
+	int32_t epicChance = (int32_t)std::min(100., g_config.getNumber(ConfigManager::EPIC_MONSTER_CHANCE) * g_game.eventRates.epic);
 	if(epicChance > 0 && Monster::canBeEpic(mType) && random_range(1, 100) <= epicChance)
 		monster->setEpic(Monster::getRandomEpicElement());
 
