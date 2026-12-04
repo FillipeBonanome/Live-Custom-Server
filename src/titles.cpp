@@ -23,6 +23,9 @@
 #include "condition.h"
 #include "tools.h"
 
+//extended opcode of the client titles window (data/creaturescripts/scripts/extendedopcode.lua)
+#define TITLES_OPCODE 102
+
 extern Game g_game;
 extern Monsters g_monsters;
 
@@ -286,6 +289,8 @@ bool Titles::unlock(Player* player, const std::string& id, bool announce/* = tru
 		return false;
 
 	player->addTitle(def->id, time(NULL));
+	if(player->isUsingOtclient())
+		player->sendExtendedOpcode(TITLES_OPCODE, "U|" + def->name); //the client window refreshes itself
 	if(announce)
 	{
 		if(player->isPortuguese())
@@ -464,6 +469,90 @@ std::string Titles::getOwnedText(const Player* player) const
 		ss << "[" << ++number << "] " << (*it)->getName(player->isPortuguese());
 		if(!(*it)->buffText.empty())
 			ss << " (" << (*it)->buffText << ")";
+	}
+
+	return ss.str();
+}
+
+//the client protocol has no separators or line breaks inside the fields
+static std::string titleField(std::string text)
+{
+	for(std::string::iterator it = text.begin(); it != text.end(); ++it)
+	{
+		if(*it == '|' || *it == '\n' || *it == '\r')
+			*it = ' ';
+	}
+
+	return text;
+}
+
+static const char* TITLE_CATEGORIES[] = {"Level", "Skills", "Kills", "Bosses", "Collection"};
+
+static uint32_t titleCategory(const TitleDef& def)
+{
+	switch(def.type)
+	{
+		case TITLE_LEVEL:
+			return 0;
+		case TITLE_SKILL:
+			return 1;
+		case TITLE_KILL:
+			return 2;
+		default:
+			break;
+	}
+
+	return def.id.compare(0, 5, "boss_") == 0 ? 3 : 4;
+}
+
+std::string Titles::getClientData(Player* player, const std::string& request) const
+{
+	StringVec parts = explodeString(request, "|");
+	bool portuguese = player->isPortuguese();
+	std::stringstream ss;
+
+	if(parts.empty() || parts[0] != "list")
+	{
+		uint32_t owned[5] = {0, 0, 0, 0, 0}, total[5] = {0, 0, 0, 0, 0};
+		for(TitleList::const_iterator it = definitions.begin(); it != definitions.end(); ++it)
+		{
+			uint32_t index = titleCategory(*it);
+			++total[index];
+			if(player->hasTitle(it->id))
+				++owned[index];
+		}
+
+		const TitleDef* worn = getTitle(player->getEquippedTitle());
+		ss << "O\n" << "T|" << player->getTitles().size() << "|" << definitions.size() << "|" << (worn ? worn->id : std::string()) << "|"
+			<< (worn ? titleField(worn->getName(portuguese)) : std::string()) << "|" << (worn ? titleField(worn->buffText) : std::string()) << "\n";
+		for(uint32_t i = 0; i < 5; ++i)
+			ss << "C|" << TITLE_CATEGORIES[i] << "|" << owned[i] << "|" << total[i] << "\n";
+
+		return ss.str();
+	}
+
+	std::string category = parts.size() > 1 ? parts[1] : "";
+	ss << "L|" << titleField(category) << "\n";
+	for(TitleList::const_iterator it = definitions.begin(); it != definitions.end(); ++it)
+	{
+		if(category != TITLE_CATEGORIES[titleCategory(*it)])
+			continue;
+
+		bool owned = player->hasTitle(it->id), masked = it->hidden && !owned;
+		uint32_t current = 0, goal = it->goal;
+		if(owned)
+			current = goal;
+		else if(it->type == TITLE_LEVEL)
+			current = std::min(player->getLevel(), goal);
+		else if(it->type == TITLE_SKILL)
+			current = std::min((uint32_t)(it->skill == SKILL__MAGLEVEL ? player->getBaseMagicLevel() : player->getBaseSkillLevel(it->skill)), goal);
+		else if(it->type == TITLE_KILL)
+			current = std::min(player->getBestiaryKills(it->bestiaryId), goal);
+
+		ss << (masked ? "?" : it->id) << "|" << (masked ? "???" : titleField(it->getName(portuguese))) << "|"
+			<< (masked ? "Hidden title." : titleField(getRequirement(*it))) << "|" << (masked ? "" : titleField(it->buffText)) << "|"
+			<< (masked ? 0 : current) << "|" << (masked ? 0 : goal) << "|" << (owned ? 1 : 0) << "|" << (masked ? 1 : 0) << "|"
+			<< (owned && player->getEquippedTitle() == it->id ? 1 : 0) << "\n";
 	}
 
 	return ss.str();

@@ -91,6 +91,9 @@ class Titles
 		std::string getOwnedText(const Player* player) const;
 		//all the titles ("!titles [page]")
 		std::string getListText(const Player* player, const std::string& param) const;
+		//data of the OTClient titles window (extended opcode): "overview" -> totals, worn title and categories;
+		//"list|Category" -> the titles of the category (Level, Skills, Kills, Bosses, Collection); hidden locked ones are masked
+		std::string getClientData(Player* player, const std::string& request) const;
 
 	private:
 		Titles() {}
