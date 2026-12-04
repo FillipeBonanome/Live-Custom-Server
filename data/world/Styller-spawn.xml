@@ -2375,9 +2375,7 @@
 	<spawn centerx="370" centery="33" centerz="7" radius="1">
 		<monster name="Zombie" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="79" centery="34" centerz="7" radius="1">
-		<npc name="Yasir" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
+	<spawn centerx="79" centery="34" centerz="7" radius="1" />
 	<spawn centerx="132" centery="35" centerz="7" radius="1">
 		<npc name="Lysander Lightbinder" x="0" y="0" z="7" spawntime="61" direction="2" />
 	</spawn>
@@ -2549,6 +2547,9 @@
 	</spawn>
 	<spawn centerx="371" centery="53" centerz="7" radius="1">
 		<monster name="Zombie" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="144" centery="54" centerz="7" radius="1">
+		<npc name="Yasir" x="0" y="0" z="7" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="317" centery="54" centerz="7" radius="5">
 		<monster name="Apocalypse" x="0" y="0" z="7" spawntime="60" />
@@ -14312,6 +14313,9 @@
 	<spawn centerx="514" centery="466" centerz="10" radius="1">
 		<monster name="Rotworm" x="0" y="0" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="527" centery="466" centerz="10" radius="1">
+		<npc name="Gideon the Delver" x="0" y="0" z="10" spawntime="60" direction="2" />
+	</spawn>
 	<spawn centerx="801" centery="466" centerz="10" radius="10">
 		<monster name="Cyclops Drone" x="-1" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Cyclops" x="0" y="4" z="10" spawntime="61" direction="2" />
@@ -18425,8 +18429,5 @@
 		<monster name="Undead Dragon" x="3" y="9" z="15" spawntime="20" />
 		<monster name="Juggernaut" x="5" y="9" z="15" spawntime="20" />
 		<monster name="Hand of Cursed Fate" x="-5" y="10" z="15" spawntime="60" />
-	</spawn>
-	<spawn centerx="527" centery="466" centerz="10" radius="1">
-		<npc name="Gideon the Delver" x="0" y="0" z="10" spawntime="60" direction="2" />
 	</spawn>
 </spawns>
