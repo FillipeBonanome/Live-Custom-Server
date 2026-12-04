@@ -1996,8 +1996,9 @@ static std::string getRarityCode(const Item* item)
 }
 
 //"C|containerId|slot=code,slot=code,..." (only the slots that have a rarity; the list is the full state of the container)
-void ProtocolGame::sendRarityContainer(uint8_t cid)
+static void sendRarityContainerNow(uint32_t playerId, uint8_t cid)
 {
+	Player* player = g_game.getPlayerByID(playerId);
 	if(!player || !player->isUsingOtclient())
 		return;
 
@@ -2014,12 +2015,13 @@ void ProtocolGame::sendRarityContainer(uint8_t cid)
 		}
 	}
 
-	sendExtendedOpcode(RARITY_OPCODE, ss.str());
+	player->sendExtendedOpcode(RARITY_OPCODE, ss.str());
 }
 
 //"I|slot=code,..." with the equipment slots (1 to 10)
-void ProtocolGame::sendRarityInventory()
+static void sendRarityInventoryNow(uint32_t playerId)
 {
+	Player* player = g_game.getPlayerByID(playerId);
 	if(!player || !player->isUsingOtclient())
 		return;
 
@@ -2032,7 +2034,21 @@ void ProtocolGame::sendRarityInventory()
 			ss << slot << "=" << code << ",";
 	}
 
-	sendExtendedOpcode(RARITY_OPCODE, ss.str());
+	player->sendExtendedOpcode(RARITY_OPCODE, ss.str());
+}
+
+//The containers and the inventory tell the client about a change BEFORE they finish it (a removed item is still in the list, a replaced
+//one is listed twice). So the state is read in a task of its own, that runs when the change is complete.
+void ProtocolGame::sendRarityContainer(uint8_t cid)
+{
+	if(player && player->isUsingOtclient())
+		Dispatcher::getInstance().addTask(createTask(boost::bind(&sendRarityContainerNow, player->getID(), cid)));
+}
+
+void ProtocolGame::sendRarityInventory()
+{
+	if(player && player->isUsingOtclient())
+		Dispatcher::getInstance().addTask(createTask(boost::bind(&sendRarityInventoryNow, player->getID())));
 }
 
 void ProtocolGame::sendContainer(uint32_t cid, const Container* container, bool hasParent)
