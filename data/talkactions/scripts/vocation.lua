@@ -71,6 +71,9 @@ local secrets = {
 	[31] = "spiritblade_pact", [32] = "spiritblade_pact"
 }
 
+-- the highest vocation id of data/XML/vocations.xml: getVocationInfo warns in the console for an id that does not exist, so raise it when a vocation is added
+local LAST_VOCATION = 32
+
 local function isVisible(cid, id)
 	local achievement = secrets[id]
 	return not achievement or hasPlayerAchievement(cid, achievement)
@@ -79,7 +82,7 @@ end
 local function findVocation(cid, name)
 	name = name:lower()
 	local partial
-	for id = 0, 40 do
+	for id = 0, LAST_VOCATION do
 		local info = getVocationInfo(id)
 		if(info and isVisible(cid, id)) then
 			local vname = info.name:lower()
@@ -101,7 +104,7 @@ end
 local function sendList(cid)
 	local playerVocation = getPlayerVocation(cid)
 	local lines = {"Vocation list"}
-	for id = 1, 40 do
+	for id = 1, LAST_VOCATION do
 		local info = getVocationInfo(id)
 		if(info and info.fromVocation == id) then
 			local rates = table.concat(ratings[id] or {0, 0, 0, 0, 0, 0}, ",")

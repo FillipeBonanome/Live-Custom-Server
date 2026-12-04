@@ -423,7 +423,7 @@ function onSay(cid, words, param, channel)
 
 	name = name:gsub("[,%s]+$", ""):lower()
 	local info
-	for id = 0, 60 do
+	for id = 0, 32 do -- 32 = the highest vocation id of vocations.xml (getVocationInfo warns for ids that do not exist)
 		local v = getVocationInfo(id)
 		if(v and v.name:lower() == name) then
 			info = v
@@ -433,7 +433,7 @@ function onSay(cid, words, param, channel)
 
 	if(not info) then
 		local names = {}
-		for id = 1, 60 do
+		for id = 1, 32 do
 			local v = getVocationInfo(id)
 			if(v and v.name ~= "None") then
 				table.insert(names, v.name)
