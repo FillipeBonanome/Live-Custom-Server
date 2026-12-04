@@ -171,7 +171,7 @@ Sem vínculo, todas as magias causam dano **físico**, sem status e sem bônus (
 
 
 ## Glifos e NPC
-As 15 magias de ataque, cura e buff (todas menos os 4 vínculos e a Dragon Form) têm 2 glifos cada, de propósitos diferentes, que funcionam com qualquer vínculo ou sem ele (entradas `dragonknight/<script>` em `data/lib/403-glyphs.lua`, vocação base 23; a Sovereign usa os mesmos). Comprados com pontos de bestiário no NPC **Vorgath Wyrmbinder** (`data/npc/Vorgath Wyrmbinder.xml`, `data/npc/scripts/glyphmaster_dragonknight.lua`; **ainda sem posição no mapa**, também cadastrado no RME 854 e 860) ou por `!glyphs`. Nível exigido = nível da magia × 4. As magias leem o glifo por `DragonKnight.glyph(cid, "nome do script")`.
+As 15 magias de ataque, cura e buff (todas menos os 4 vínculos e a Dragon Form) têm 2 glifos cada, de propósitos diferentes, que funcionam com qualquer vínculo ou sem ele (entradas `dragonknight/<script>` em `data/lib/403-glyphs.lua`, vocação base 23; a Sovereign usa os mesmos). Comprados com pontos de bestiário no NPC **Vorgath Wyrmbinder** (`data/npc/Vorgath Wyrmbinder.xml`, `data/npc/scripts/glyphmaster_dragonknight.lua`; **ainda sem posição no mapa**, também cadastrado no RME 854 e 860). Nível exigido = nível da magia × 4. As magias leem o glifo por `DragonKnight.glyph(cid, "nome do script")`.
 
 | Magia | Glifo A | Glifo B |
 |---|---|---|

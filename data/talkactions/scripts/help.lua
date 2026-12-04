@@ -77,11 +77,11 @@ local TOPICS = {
 	glyphs = {
 		en = {
 			"GLYPHS: every spell has two glyphs, A and B, and you choose ONE to change the spell. The first glyph of a spell costs bestiary points; switching to the other costs gold, and a lot.",
-			"Each vocation has its own glyph master. !glyphs shows your points and the price of each spell, !glyphs <spell> shows its two glyphs."
+			"Each vocation has its own glyph master (an NPC): speak with him to choose or change a glyph. !spell <name> shows the two glyphs of a spell and which one you use."
 		},
 		pt = {
 			"GLIFOS: toda magia tem dois glifos, A e B, e voce escolhe UM para alterar a magia. O primeiro glifo de uma magia custa pontos de bestiary; trocar para o outro custa ouro, e bastante.",
-			"Cada vocacao tem o seu mestre de glifos. !glyphs mostra os seus pontos e o preco de cada magia, !glyphs <magia> mostra os dois glifos."
+			"Cada vocacao tem o seu mestre de glifos (um NPC): fale com ele para escolher ou trocar um glifo. !spell <nome> mostra os dois glifos de uma magia e qual voce usa."
 		}
 	},
 	buffs = {

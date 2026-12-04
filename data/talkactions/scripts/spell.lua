@@ -133,8 +133,8 @@ local TEXTS = {
 	glyphYours = {en = "Your glyph: ", pt = "Seu glifo: "},
 	glyphNone = {en = "You have no glyph on this spell.", pt = "Voce nao tem glifo nesta magia."},
 	glyphInfo = {
-		en = "Glyphs need level %d. The first one costs %d bestiary points and changing it costs %d gold coins (see !glyphs).",
-		pt = "Glifos pedem level %d. O primeiro custa %d pontos de bestiary e trocar custa %d moedas de ouro (veja !glyphs)."
+		en = "Glyphs need level %d. The first one costs %d bestiary points and changing it costs %d gold coins (speak with the glyph master of your vocation).",
+		pt = "Glifos pedem level %d. O primeiro custa %d pontos de bestiary e trocar custa %d moedas de ouro (fale com o mestre de glifos da sua vocacao)."
 	},
 	noDescription = {
 		en = "(no description written for this spell)",

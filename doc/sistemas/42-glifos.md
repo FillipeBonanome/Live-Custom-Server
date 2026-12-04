@@ -13,11 +13,8 @@ Cada **nível de conhecimento** concluído num monstro (ver [04-bestiary.md](04-
 - Exceção por monstro, no XML: `<monster ... bestiaryPoints="3, 5, 8, 12">` (pontos exatos de cada nível; o último valor vale para os níveis seguintes).
 - Ao subir de nível o jogador vê `(+N bestiary point(s))`; `!bestiary <monstro>` mostra os pontos do monstro.
 
-## Comando
-- `!glyphs`: pontos livres, nível e preço de cada magia e o glifo escolhido.
-- `!glyphs <magia>`: os dois glifos, preço e nível necessário.
-- `!glyphs <magia> a|b`: mostra o preço e pede confirmação.
-- `!glyphs <magia> a|b yes`: escolhe o glifo (pontos na primeira vez, ouro na troca).
+## Como comprar e trocar
+A compra e a troca de glifos são feitas só pelos **NPCs mestres de glifos** (um por vocação). Para consultar os glifos de uma magia e qual você usa, use `!spell <nome>` ou a janela de magias do client (`!spells`).
 
 ## Preços e regras (tudo em `config.lua`)
 | Chave | Efeito |
@@ -47,7 +44,6 @@ glyphs = {
 - `src/bestiary.cpp/.h`, `src/monsters.cpp/.h`, `src/configmanager.cpp/.h`, `src/luascript.cpp/.h`: pontos do bestiário. **Precisa recompilar** (`compilar.bat`).
 - Lua: `getPlayerBestiaryPoints(cid)` e `getBestiaryTotalPoints()`.
 - `data/lib/403-glyphs.lua`: magias, preços, compra/troca (`Glyphs.choose`), textos.
-- `data/talkactions/scripts/glyphs.lua`: o comando `!glyphs`.
 - `data/lib/402-spell-balance.lua`: aplica o multiplicador do glifo.
 
 ## Testes (staff, access 4)
@@ -398,7 +394,7 @@ Mago que escreve os glifos de quem fala com ele (`data/npc/Thalion Glyphweaver.x
 - Só ensina as magias de sorcerer (e atende a staff, para teste). Cada vocação tem o seu mestre (ver acima).
 - Falas: `glyphs`/`basics` (explica o sistema), `points` (pontos livres, ganhos e gastos), `list` (magias, nível exigido e preço em pontos, com `[A]`/`[B]` na que já tem glifo), o nome de uma magia (descreve os dois glifos, preços e o que você tem), depois `A` ou `B` e `yes`/`no`. Também aceita `flame strike a` direto.
 - Compra pelo `Glyphs.choose`: primeira vez em pontos, troca em ouro. As mensagens de erro e as falas estão em inglês e português (`!language`); os nomes dos glifos ficam em inglês e as descrições têm versão em português (`descriptionPt`), escolhida pelo idioma do jogador.
-- O comando `!glyphs` continua existindo para consulta; a compra e a troca podem ser feitas por ele ou pelo NPC.
+- O comando `!glyphs` foi removido: a compra e a troca são feitas só pelo NPC; a consulta é pelo `!spell <nome>`.
 
 **Glifos do geomancer** (vocação 19, as 14 magias: 10 do Geomancer e 4 premium do Colossus; nomes provisórios, desenhados pelo Claude). **Não precisa recompilar.** Cada magia tem dois glifos de **tipos diferentes** (dano alvo único, dano em área, controle, dano ao longo do tempo, debuff, sustain, defesa, utilidade ou buff), nunca dois do mesmo tipo, e funcionam com ou sem gema no slot da flecha. As magias do geomancer **não passam pelo `SpellBalance`**: todo campo do glifo é lido pelo script em `data/spells/scripts/geomancer/`. O Colossus usa os glifos pela vocação base. O NPC mestre é o **Garrik Stonebinder** (160, 44, 8).
 

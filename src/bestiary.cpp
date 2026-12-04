@@ -464,7 +464,7 @@ std::string Bestiary::getHelp() const
 		ss << (i ? ", " : "") << defaultKillsPerLevel[i];
 
 	ss << "\nExperience bonus per completed level: +" << g_config.getDouble(ConfigManager::BESTIARY_EXP_PER_LEVEL) << "%\n\n"
-		<< "Every completed level also gives bestiary points, spent on spell glyphs (!glyphs).\n\n"
+		<< "Every completed level also gives bestiary points, spent on spell glyphs (at the glyph masters).\n\n"
 		<< "Commands:\n"
 		<< "  !bestiary <monster name> - shows what you know about a creature\n"
 		<< "  !trackbestiary on/off - shows your kills progress (e.g. Rotworm [766/1000]) every time you kill a creature";

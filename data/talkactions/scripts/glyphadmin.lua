@@ -63,7 +63,7 @@ function onSay(cid, words, param, channel)
 		say("Glyphs, spent points and bonus points reset.")
 	else
 		say("Glyph test: /glyph points <n> | give <spell> a|b | remove <spell> | push | reset. Free points: " .. Glyphs.freePoints(cid)
-			.. " (earned " .. Glyphs.earnedPoints(cid) .. ", spent " .. Glyphs.spentPoints(cid) .. "). Use !glyphs to see the list.")
+			.. " (earned " .. Glyphs.earnedPoints(cid) .. ", spent " .. Glyphs.spentPoints(cid) .. "). Use !spell <name> to see the glyphs of a spell.")
 	end
 
 	return true

@@ -110,7 +110,7 @@ O `chainLightning` é usado pelo Seismic Slam com gema de energia e pelo Titan's
 | `data/monster/` | As 5 gemas grandes foram removidas dos drops |
 
 ## Glifos
-As 14 magias (10 do Geomancer e 4 do Colossus) têm 2 glifos cada, de **tipos diferentes** (nunca dois de dano alvo único, dois de suporte etc. na mesma magia). Comprados com pontos de bestiário no NPC **Garrik Stonebinder** (160, 44, 8) ou por `!glyphs`; a tabela completa está em [42-glifos.md](42-glifos.md). As magias leem o glifo por `Geomancer.glyph(cid, "nome do script")`. Os níveis exigidos seguem a regra geral (nível da magia × 4).
+As 14 magias (10 do Geomancer e 4 do Colossus) têm 2 glifos cada, de **tipos diferentes** (nunca dois de dano alvo único, dois de suporte etc. na mesma magia). Comprados com pontos de bestiário no NPC **Garrik Stonebinder** (160, 44, 8); a tabela completa está em [42-glifos.md](42-glifos.md). As magias leem o glifo por `Geomancer.glyph(cid, "nome do script")`. Os níveis exigidos seguem a regra geral (nível da magia × 4).
 
 ## Comando de teste
 `/testarea` (acesso 4, `data/talkactions/scripts/testarea.lua`): teleporta o GM/God para a área de testes (451, 40, 7).
