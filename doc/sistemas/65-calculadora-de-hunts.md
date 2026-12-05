@@ -37,6 +37,14 @@ Rodar `build_report.py` de novo depois de mudar monstros, loot, spawns, preços 
 - **Level recomendado da hunt:** média dos levels dos monstros × `n^0,655` (doc 32). A página esconde por padrão as hunts acima do level do jogador.
 - **Hunt:** veja a seção abaixo (agrupamento pelo mapa + `hunts.json`).
 
+## Sprites dos monstros e imagem do mapa
+Com os arquivos do cliente (`Tibia.dat` e `Tibia.spr`, protocolo 8.60) a página mostra o **sprite de cada monstro** (nos cards, na tabela da hunt, na legenda e nas paradas da rota) e o **mapa real da hunt** como fundo do desenho, com a rota por cima.
+- `sprites.py` lê o `.dat`/`.spr` (confere o fim do arquivo) e monta os sprites; o outfit do monstro usa a direção sul, as cores `head/body/legs/feet` do XML (`<look>`) e a paleta de outfits do cliente; monstros com `typeex` (lança-chamas, etc.) usam o sprite do item.
+- `maprender.py` lê os itens de cada tile do `.otbm`, converte o id do servidor para o do cliente (`items.otb`) e desenha o chão e os itens na ordem do cliente (chão, bordas, paredes, itens comuns, itens de cima, com deslocamento e elevação), 16 px por tile. Gera uma imagem por hunt e por andar em `tools/hunt-calc/hunt_maps/`, e a página as carrega ao abrir o card.
+- Onde ficam os arquivos do cliente: variável de ambiente `HUNTCALC_CLIENT`, ou a pasta `tools/hunt-calc/client/`, ou a pasta `Tibia Dat SPR` na área de trabalho (e as pastas de dados do `otclientv8`). Sem eles a página funciona como antes (tiles cinza e bolinhas coloridas).
+- As imagens e os sprites **não vão para o git** (pertencem ao jogo; estão no `.gitignore`). A página precisa ficar ao lado da pasta `hunt_maps/` para mostrar o mapa.
+- A primeira geração leva alguns minutos; depois as imagens ficam em cache (o nome do arquivo depende da área e da data do mapa).
+
 ## Como as hunts são reconhecidas
 1. O `.otbm` é lido (cerca de 10 s na primeira vez, depois vem do cache) e cada tile vira **andável** (tem chão e nenhum item que bloqueia) ou não.
 2. Cada spawn faz uma busca em largura pelos tiles andáveis (8 direções, atravessando escadas e buracos ao andar de cima/baixo). Dois spawns entram na **mesma hunt** se o caminho entre eles for de até `linkDistance` passos (padrão 14). Paredes, água e montanhas separam hunts; corredores e salas ligam.

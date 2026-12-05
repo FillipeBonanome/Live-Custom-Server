@@ -64,6 +64,9 @@ canvas{display:block}
 .dlg th{position:static;cursor:default}
 .tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;display:none;white-space:nowrap}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:8px;color:var(--mute)}
+.ico{width:32px;height:32px;object-fit:contain;flex:none}
+.ico.sm{width:22px;height:22px;vertical-align:middle;margin-right:5px}
+.card .ct .nm{display:flex;gap:8px;align-items:center}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 </style>
 </head>
@@ -217,6 +220,10 @@ function renderA(cls, lvl, pull){
 /* ---------------------------------------------------------------- Hunts tab: cards */
 let shown = 48, cardRows = [];
 function huntTitle(h){ return h.nm || h.top; }
+function icoSrc(i){ const ic = MON[i].ic; return ic ? 'data:image/png;base64,' + ic : ''; }
+function icoTag(i, cls){ const src = icoSrc(i); return src ? `<img class="ico ${cls || ''}" src="${src}" alt="">` : ''; }
+const imgCache = {};
+function getImg(key, src, onload){ let im = imgCache[key]; if (!im){ im = imgCache[key] = new Image(); im.onload = () => { im.ok = true; onload && onload(); }; im.onerror = () => { im.bad = true; }; im.src = src; } return im; }
 function monColor(i){ const h = (i * 137.508) % 360; return `hsl(${h},65%,55%)`; }
 function renderB(cls, lvl){
   const q = $('bq').value.trim().toLowerCase(), z = $('bz').value, mn = +$('bMin').value, unsafe = $('bUnsafe').checked;
@@ -241,7 +248,7 @@ function drawCards(){
   $('cards').innerHTML = part.map(({h, e}) => {
     const top = h.m.slice(0, 3).map(([i, c]) => `${MON[i].n} ×${c}`).join(', ');
     const fl = h.zr[0] === h.zr[1] ? 'andar ' + h.zr[0] : 'andares ' + h.zr[0] + '–' + h.zr[1];
-    return `<div class="card" data-id="${h.id}"><div class="ct"><b>${huntTitle(h)}</b>${h.en.length ? '<span class="tag">TP</span>' : ''}</div>` +
+    return `<div class="card" data-id="${h.id}"><div class="ct"><span class="nm">${icoTag(h.m[0][0])}<b>${huntTitle(h)}</b></span>${h.en.length ? '<span class="tag">TP</span>' : ''}</div>` +
       `<div class="cs">#${h.id} · ${fl} · ${h.sp} spawns · ${pl(e.stops, 'parada', 'paradas')}</div><div class="cm">${top}</div>` +
       `<div class="nums"><div><span>XP/h</span><b>${fmt(e.xp)}</b></div><div><span>Gold/h</span><b>${fmt(e.gold)}</b></div>` +
       `<div><span>Kills/h</span><b>${fmt(e.kills)}</b></div><div><span>Level rec.</span><b class="${e.safe ? '' : 'bad'}">${e.hl.toFixed(0)}</b></div></div>` +
@@ -274,11 +281,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) close
 
 function drawDialog(){
   const {h} = cur, cls = $('cls').value, lvl = Math.max(1, +$('lvl').value || 1), e = evalRoute(cls, lvl, h), rt = h.rt;
-  const monsRows = h.m.map(([i, c, st]) => `<tr><td style="text-align:left"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${monColor(i)};margin-right:5px"></i>${MON[i].n}</td><td>${c}</td><td>${st}s</td><td>${MON[i].lv}</td><td>${fmt(MON[i].xp)}</td><td>${fmt(MON[i].g)}</td></tr>`).join('');
+  const monsRows = h.m.map(([i, c, st]) => `<tr><td style="text-align:left">${icoTag(i, 'sm') || `<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${monColor(i)};margin-right:5px"></i>`}${MON[i].n}</td><td>${c}</td><td>${st}s</td><td>${MON[i].lv}</td><td>${fmt(MON[i].xp)}</td><td>${fmt(MON[i].g)}</td></tr>`).join('');
   const floors = rt.floors.length > 1 ? `<div class="fl">${rt.floors.map(z => `<button class="btn ${z === cur.floor ? 'on' : ''}" data-z="${z}">andar ${z}</button>`).join('')}</div>` : '';
   $('dlg').innerHTML = `<div class="dh"><div><h2>${huntTitle(h)}</h2><div class="sub" style="margin:2px 0 0">#${h.id} · ${h.sp} spawns · ${pl(e.stops, 'parada', 'paradas')}${h.en.length ? ' · entrada: teleport em ' + h.en.map(x => x.join(', ')).join(' · ') : ''}</div></div><button class="btn" id="cl">fechar ✕</button></div>` +
     `<div class="cols"><div>${floors}<div class="cv" id="cv"><canvas id="cnv"></canvas><div class="tip" id="tip"></div></div><div class="lg">` +
-    `<span><i style="background:var(--route)"></i>rota (número = ordem das paradas)</span>` + [...new Set(rt.stops.flatMap(s => s.m.map(x => x[0])))].slice(0, 8).map(i => `<span><i style="background:${monColor(i)}"></i>${MON[i].n}</span>`).join('') + `</div></div>` +
+    `<span><i style="background:var(--route)"></i>rota (número = ordem das paradas)</span>` + [...new Set(rt.stops.flatMap(s => s.m.map(x => x[0])))].slice(0, 8).map(i => `<span>${icoTag(i, 'sm') || `<i style="background:${monColor(i)}"></i>`}${MON[i].n}</span>`).join('') + `</div></div>` +
     `<div><div class="kv"><span>Classe / level</span><span>${cls} ${lvl}</span>` +
     `<span>Volta (ciclo)</span><span>${dur(e.period)}</span><span>· caminhando</span><span>${dur(e.walk)} (${fmt(e.steps)} passos)</span><span>· lutando</span><span>${dur(e.fight)}</span>` +
     `<span>· paradas (2 s cada)</span><span>${dur(e.stops * M.stopOverheadSeconds)}</span><span>· esperando respawn</span><span>${dur(e.idle)}</span>` +
@@ -298,42 +305,59 @@ function drawCanvas(){
   cv.width = rt.w * s; cv.height = rt.h * s;
   const g = cv.getContext('2d'), bits = decodeGrid(h, floor);
   g.fillStyle = cssVar('--void'); g.fillRect(0, 0, cv.width, cv.height);
-  g.fillStyle = cssVar('--tile');
-  for (let y = 0; y < rt.h; y++) for (let x = 0; x < rt.w; x++) if (bits[y * rt.w + x]) g.fillRect(x * s, y * s, s, s);
+  // background: the map image of the hunt (hunt_maps/), or grey tiles when it does not exist
+  const file = rt.img && rt.img[floor];
+  const bg = file ? getImg('map:' + file, 'hunt_maps/' + file, () => { if (cur && cur.h === h && cur.floor === floor) drawCanvas(); }) : null;
+  const hasMap = bg && bg.ok;
+  if (hasMap){ g.imageSmoothingEnabled = s < 16; g.drawImage(bg, 0, 0, rt.w * s, rt.h * s); }
+  else { g.fillStyle = cssVar('--tile'); for (let y = 0; y < rt.h; y++) for (let x = 0; x < rt.w; x++) if (bits[y * rt.w + x]) g.fillRect(x * s, y * s, s, s); }
   const P = (x, y) => [(x - rt.x0 + 0.5) * s, (y - rt.y0 + 0.5) * s];
-  // route
-  g.strokeStyle = cssVar('--route'); g.lineWidth = Math.max(1.5, s / 4); g.lineJoin = 'round'; g.lineCap = 'round'; g.globalAlpha = 0.85;
-  const arrows = [];
+  // route (dark outline first so it reads over the map)
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  const arrows = [], lines = [];
   rt.paths.forEach(segs => segs.forEach(([z, xy]) => {
     if (z !== floor || xy.length < 4) return;
-    g.beginPath();
-    for (let i = 0; i < xy.length; i += 2){ const [px, py] = P(xy[i], xy[i + 1]); i ? g.lineTo(px, py) : g.moveTo(px, py); }
-    g.stroke();
+    lines.push(xy);
     let best = 0, bi = 0;
     for (let i = 0; i + 3 < xy.length; i += 2){ const l = Math.abs(xy[i + 2] - xy[i]) + Math.abs(xy[i + 3] - xy[i + 1]); if (l > best){ best = l; bi = i; } }
     const a = P(xy[bi], xy[bi + 1]), b = P(xy[bi + 2], xy[bi + 3]);
     arrows.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(b[1] - a[1], b[0] - a[0])]);
   }));
-  g.globalAlpha = 1; g.fillStyle = cssVar('--route');
+  for (const [width, color] of [[Math.max(3, s / 2.5) + 2, hasMap ? 'rgba(0,0,0,.75)' : 'rgba(0,0,0,0)'], [Math.max(1.5, s / 3), cssVar('--route')]]){
+    g.strokeStyle = color; g.lineWidth = width; g.globalAlpha = 0.92;
+    for (const xy of lines){ g.beginPath(); for (let i = 0; i < xy.length; i += 2){ const [px, py] = P(xy[i], xy[i + 1]); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); }
+  }
+  g.globalAlpha = 1; g.fillStyle = cssVar('--route'); g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = 1;
   for (const [ax, ay, an] of arrows){
     const r = Math.max(3, s * 0.7); g.save(); g.translate(ax, ay); g.rotate(an);
-    g.beginPath(); g.moveTo(r, 0); g.lineTo(-r * 0.7, -r * 0.6); g.lineTo(-r * 0.7, r * 0.6); g.closePath(); g.fill(); g.restore();
+    g.beginPath(); g.moveTo(r, 0); g.lineTo(-r * 0.7, -r * 0.6); g.lineTo(-r * 0.7, r * 0.6); g.closePath(); g.fill(); g.stroke(); g.restore();
   }
-  // stops
+  // stops: monster sprite (or a coloured dot) with the order number
   const pos = {}; rt.order.forEach((si, k) => pos[si] = k + 1);
   rt.stops.forEach((st, si) => {
     if (st.z !== floor) return;
     const [px, py] = P(st.x, st.y);
     let top = st.m[0]; for (const m of st.m) if (m[1] > top[1]) top = m;
-    g.beginPath(); g.arc(px, py, Math.max(3, s * 0.75), 0, 7); g.fillStyle = top ? monColor(top[0]) : '#888'; g.fill();
-    g.lineWidth = 1; g.strokeStyle = cssVar('--panel'); g.stroke();
-    if (s >= 7){ g.fillStyle = '#111'; g.font = `bold ${Math.min(12, s)}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(pos[si], px, py + 0.5); }
+    const src = top ? icoSrc(top[0]) : '';
+    const im = src ? getImg('ic:' + top[0], src, () => { if (cur && cur.h === h && cur.floor === floor) drawCanvas(); }) : null;
+    const rad = Math.max(3, s * 0.75);
+    if (im && im.ok){
+      const sz = Math.max(16, Math.min(34, s * 2.2)), k = sz / Math.max(im.width, im.height), w = im.width * k, hh = im.height * k;
+      g.imageSmoothingEnabled = true; g.drawImage(im, px - w / 2, py - hh / 2 - s * 0.3, w, hh);
+    } else {
+      g.beginPath(); g.arc(px, py, rad, 0, 7); g.fillStyle = top ? monColor(top[0]) : '#888'; g.fill(); g.lineWidth = 1; g.strokeStyle = cssVar('--panel'); g.stroke();
+    }
+    if (s >= 6){
+      const bx = px + Math.max(5, s * 0.6), by = py + Math.max(5, s * 0.6), br = Math.max(6, Math.min(9, s * 0.7));
+      g.beginPath(); g.arc(bx, by, br, 0, 7); g.fillStyle = '#111'; g.fill(); g.lineWidth = 1; g.strokeStyle = cssVar('--route'); g.stroke();
+      g.fillStyle = '#fff'; g.font = `bold ${Math.min(11, br + 1)}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(pos[si], bx, by + 0.5);
+    }
   });
   const tip = $('tip');
   cv.onmousemove = ev => {
     const r = cv.getBoundingClientRect(), mx = (ev.clientX - r.left) / s + rt.x0 - 0.5, my = (ev.clientY - r.top) / s + rt.y0 - 0.5;
     let hit = null;
-    rt.stops.forEach((st, si) => { if (st.z === floor && Math.abs(st.x - mx) <= 1.3 && Math.abs(st.y - my) <= 1.3) hit = [st, si]; });
+    rt.stops.forEach((st, si) => { if (st.z === floor && Math.abs(st.x - mx) <= 1.6 && Math.abs(st.y - my) <= 1.6) hit = [st, si]; });
     if (!hit){ tip.style.display = 'none'; return; }
     tip.innerHTML = `<b>parada ${pos[hit[1]]}</b> (${hit[0].x}, ${hit[0].y}, ${hit[0].z}) · respawn ${hit[0].r}s<br>` + hit[0].m.map(([i, c]) => `${MON[i].n} ×${c}`).join(', ');
     tip.style.display = 'block'; tip.style.left = Math.min(ev.clientX - r.left + 12, r.width - 200) + 'px'; tip.style.top = (ev.clientY - r.top + 12) + 'px';

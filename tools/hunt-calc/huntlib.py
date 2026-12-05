@@ -126,9 +126,14 @@ def read_monsters():
                     invisible += chance * int(d.get("duration", 0)) / interval        # fraction of the time invisible
                 elif d.get("name") == "healing":
                     heal += chance * (int(d.get("min", 0)) + int(d.get("max", 0))) / 2.0 * 1000.0 / interval   # hp per second
+        lk = root.find("look")
+        look = {}
+        if lk is not None:
+            look = {"type": int(lk.get("type", 0) or 0), "typeex": int(lk.get("typeex", 0) or 0), "head": int(lk.get("head", 0) or 0),
+                    "body": int(lk.get("body", 0) or 0), "legs": int(lk.get("legs", 0) or 0), "feet": int(lk.get("feet", 0) or 0)}
         loot_node = root.find("loot")
         loot = _parse_loot_items(loot_node) if loot_node is not None else []
-        monsters[name.lower()] = {"run_hp": run_hp, "invisible": min(invisible, 1.0), "heal": heal,
+        monsters[name.lower()] = {"look": look, "run_hp": run_hp, "invisible": min(invisible, 1.0), "heal": heal,
             "name": name, "file": rel.replace("\\", "/"), "boss": "boss" in rel.lower(),
             "exp": int(root.get("experience", 0)), "hp": int(hp.get("max", hp.get("now", 0))) if hp is not None else 0,
             "elements": elements, "loot": loot,

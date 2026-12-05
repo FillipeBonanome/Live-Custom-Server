@@ -4,3 +4,5 @@ hunts_suggested.json
 hunt_calc.html
 progressao.html
 *.csv
+hunt_maps/
+client/
