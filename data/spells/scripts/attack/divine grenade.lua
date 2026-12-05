@@ -17,12 +17,17 @@ local function onTarget(cid, target)
 	return true
 end
 
--- setAttackFormula(5, 5, 5.5, 8) scaled by `scale`
+local fervorMult = {} -- caster -> multiplier of the blast in progress (Fervor spent when the grenade was thrown)
+
+-- power of the weapon (skill + attack): damage between level / 5 + power * 1.2 and level / 5 + power * 1.9, scaled by `scale` (negative = damage)
 local function build(scale)
 	local combat = createCombatObject()
 	setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_HOLYDAMAGE)
 	setCombatParam(combat, COMBAT_PARAM_EFFECT, CONST_ME_HOLYAREA)
-	setCombatFormula(combat, COMBAT_FORMULA_LEVELMAGIC, scale, 0, scale, 0, 5, 5, 5.5, 8)
+	Glyphs.setCallback(combat, CALLBACK_PARAM_LEVELMAGICVALUE, function(cid, level, magic)
+		local power, mult = Paladin.power(cid), Paladin.damageMultiplier(cid) * (fervorMult[cid] or 1)
+		return (level / 5 + power * 1.2) * scale * mult, (level / 5 + power * 1.9) * scale * mult
+	end)
 	setCombatArea(combat, createCombatArea(AREA_SQUARE1X1))
 	Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
 	return combat
@@ -31,12 +36,14 @@ end
 local combat = build(-1)
 local twinCombat = build(-(twinConfig.percent or 60) / 100)
 
-local function explode(cid, pos, twin)
+local function explode(cid, pos, twin, mult)
 	if(not isCreature(cid) or getCreatureHealth(cid) <= 0) then
 		return
 	end
 
+	fervorMult[cid] = mult
 	doCombat(cid, twin and twinCombat or combat, positionToVariant(pos))
+	fervorMult[cid] = nil
 end
 
 function onCastSpell(cid, var)
@@ -47,13 +54,15 @@ function onCastSpell(cid, var)
 	end
 
 	pos = {x = pos.x, y = pos.y, z = pos.z}
+	-- finisher: spends all the Fervor, +15% damage per stack (the blasts keep the bonus of the moment of the throw)
+	local mult = Paladin.fervorMultiplier(Paladin.consume(cid), 0.15)
 	doSendDistanceShoot(getCreaturePosition(cid), pos, CONST_ANI_HOLY)
 	doSendMagicEffect(pos, CONST_ME_HOLYDAMAGE)
-	addEvent(explode, FUSE, cid, pos, false)
+	addEvent(explode, FUSE, cid, pos, false, mult)
 
 	local glyph = Glyphs.get(cid, KEY)
 	if(glyph and glyph.twin) then
-		addEvent(explode, FUSE + glyph.twin.delay, cid, pos, true)
+		addEvent(explode, FUSE + glyph.twin.delay, cid, pos, true, mult)
 	end
 
 	return true

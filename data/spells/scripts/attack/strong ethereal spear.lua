@@ -1,9 +1,12 @@
 -- Strong Ethereal Spear: a heavier Ethereal Spear (longer range, longer cooldown, about twice the damage).
+-- Finisher of the Paladin (any weapon): spends the Fervor, +30% damage per stack; +50% against a target with 30% health or less. See data/lib/384-paladin.lua.
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.damage  multiplier of the hit (applied by SpellBalance)
 --   glyph.pierce  = {length}           the spear goes through the target and hits everything on the line, up to `length` sqm
 --   glyph.resist  = {percent, duration} lowers the physical resistance of the monster (before the hit)
 local KEY = "attack/strong ethereal spear"
+
+local fervorMult = {} -- caster -> multiplier of the cast in progress (Fervor spent and execution bonus)
 
 local function build(distance)
 	local combat = createCombatObject()
@@ -14,7 +17,8 @@ local function build(distance)
 	end
 
 	Glyphs.setCallback(combat, CALLBACK_PARAM_SKILLVALUE, function(cid, level, skill, attack, factor)
-		return -(((skill + 25) * 0.6) + (level / 5)), -(((skill + 25) * 1.8) + (level / 5))
+		local power, mult = skill + attack, Paladin.damageMultiplier(cid) * (fervorMult[cid] or 1)
+		return -(power * 0.6 + level / 5) * mult, -(power * 1.8 + level / 5) * mult
 	end)
 	return combat
 end
@@ -22,7 +26,8 @@ end
 local combat = build(true)
 local lineCombat = build(false) -- hits one tile; the shot is drawn once by the script
 
-function onCastSpell(cid, var)
+-- finisher: spends all the Fervor (+30% damage per stack) and deals +50% to a target with 30% health or less
+local function cast(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	if(glyph and glyph.pierce) then
 		local from = getCreaturePosition(cid)
@@ -52,4 +57,17 @@ function onCastSpell(cid, var)
 	end
 
 	return doCombat(cid, combat, var)
+end
+
+function onCastSpell(cid, var)
+	local mult = Paladin.fervorMultiplier(Paladin.consume(cid), 0.3)
+	local target = Glyphs.aimed(var)
+	if(target > 0 and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * 30) then
+		mult = mult * 1.5
+	end
+
+	fervorMult[cid] = mult
+	local ret = cast(cid, var)
+	fervorMult[cid] = nil
+	return ret
 end

@@ -4,7 +4,12 @@ setCombatParam(combat, COMBAT_PARAM_AGGRESSIVE, false)
 
 local condition = createConditionObject(CONDITION_ATTRIBUTES)
 setConditionParam(condition, CONDITION_PARAM_TICKS, 10000)
-setConditionParam(condition, CONDITION_PARAM_SKILL_DISTANCEPERCENT, 150)
+-- every weapon skill (the paladin fights with any weapon) and some critical chance
+setConditionParam(condition, CONDITION_PARAM_SKILL_SWORDPERCENT, 130)
+setConditionParam(condition, CONDITION_PARAM_SKILL_CLUBPERCENT, 130)
+setConditionParam(condition, CONDITION_PARAM_SKILL_AXEPERCENT, 130)
+setConditionParam(condition, CONDITION_PARAM_SKILL_DISTANCEPERCENT, 130)
+setConditionParam(condition, CONDITION_PARAM_CRITICALCHANCE, 10)
 setConditionParam(condition, CONDITION_PARAM_BUFF, true)
 setCombatCondition(combat, condition)
 

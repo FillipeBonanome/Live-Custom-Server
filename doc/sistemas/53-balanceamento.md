@@ -8,7 +8,7 @@
 - **Blood Mage tem sustain alta** (leech) e **não gasta mana**: o buff é menor que o das outras classes que estavam abaixo.
 - **Berserker e Blood Mage pagam só com vida**, sem mana e sem poção de mana: rendem mais por recurso gasto, então o Berserker (que já estava no topo) leva um corte pequeno.
 - **Geomancer é mage tank:** dano claramente abaixo dos outros mages.
-- **Hydromancer, Knight e Paladin ficam como estão** (suporte por desenho; Knight e Paladin dependem de ataque básico, que o gráfico não mede).
+- **Hydromancer e Knight ficam como estão** (o Paladin foi refeito na rodada 4) (suporte por desenho; Knight e Paladin dependem de ataque básico, que o gráfico não mede).
 
 ## Log de mudanças
 
@@ -110,10 +110,26 @@ Continua a menor da lista, por desenho (suporte de controle).
 
 Para ajustar depois, basta mudar os números em `402-spell-balance.lua` (e o `groupcooldown` no `spells.xml`); `/reload spells` ou reiniciar o servidor.
 
+## Rodada 4: Paladin (rework Cruzado, 2026-12-04)
+
+O Paladin foi redesenhado (doc [56-paladin.md](56-paladin.md)): poder pela arma, Fervor e 3 Aspectos. Medido com um simulador novo, `doc/sistemas/53-sim-paladin.lua` (rodar com `lua 53-sim-paladin.lua`): rotação gulosa de 180 s, nível 100 (skill 90, ataque da arma 45), **magias + ataque básico** (o do doc anterior ignorava o básico), com o +30% dos jogadores, 1 e 5 inimigos, sem glifos, críticos nem status.
+
+| # | Classe | Tipo | Mudança | DPS nível 100 (1 / 5 inimigos) | Motivo |
+|---|---|---|---|---|---|
+| 9 | **Paladin** | Rework + ajuste | Dano das magias × 1,1 (`SpellBalance.vocation[3]`; o Royal Paladin usa o da base). **Primeiro valor × 0,85 (240 / 466), subido no mesmo dia** | 87 / 232 → **276 / 569** | Ele ganha 25 pontos de vida+mana por nível (10 + 15; Knight 20, Archer 28, Assassin 27), o que justifica render mais que mages e perto do Knight; ficou ainda abaixo de Archer (333) e Assassin (372), mais frágeis. O Fervor (cada finalizador ganha 2 a 2,5× o dano) já dava 262 / 528 sem ajuste |
+
+Variações simuladas (× 1,1): com **Aspect of Wrath** 301 / 623; **Guardian** (escudo, sem o +10% de magia do Crusader) 253 / 519. Nível 50: 169 / 369. Nível 200 (skill 130, ataque 70): 512 / 961. Com o valor anterior (× 0,85): 240 / 466, Wrath 261 / 510, Guardian 220 / 426. O Wrath rende cerca de 9% mais que Mercy e Vigil, que pagam esse custo pelo sustain.
+
+Também nesta rodada: o **skill tries** do paladino ficou em **1,12 em todas as skills** (fist, club, sword, axe, distance e shielding; `vocations.xml`, ids 3 e 7; era 1,1 nas armas e 1,2 no fist; passou por 1,08 no mesmo dia). Ele treina um pouco mais devagar que o Knight (1,1), mas igual em todas as armas. A simulação usa skill fixo pelo nível, então não muda.
+
+Comparação: Knight 177 / 839 só de magias (mais o básico dele, na casa de 110 de DPS); Sorcerer 232 / 1046; Archer 333 / 864; Cleric 141 / 691. O paladino fica abaixo do Knight em dano total e bem abaixo em área (só Caldera, Grenade e Wrath of Heaven atingem vários alvos), compensado por cura própria, aura e aspectos.
+
+**Limites da medição:** a rotação gulosa gasta cerca de 42 de mana por segundo, o que não se sustenta (o paladino tem ~1400 de mana no nível 100); jogando com a mana real, ele troca finalizadores caros por Radiant Strike e o DPS cai talvez 20 a 25%. Os glifos, os críticos (Sentinel, Wrath) e a Avenging Wrath (+25% de magia por 12 s a cada 60 s, uns 5%) ficam fora. **Nada disso foi medido no servidor.**
+
 ## O que este ajuste não cobre
 - **Status e dano ao longo do tempo** das vocações novas: burn, venom, frost e reações do Archer, status do Dragon Knight, sangramento e leech do Berserker, Blood Mage e Assassin ficam como estavam (não passam por `values`).
 - **Ataque básico:** não entra na simulação. Knight, Paladin e Archer dependem muito dele; por isso Knight e Paladin não foram mexidos.
-- **Paladin e Knight** continuam abaixo da mediana só nas magias (67 e 136): decisão de desenho pendente.
+- **Knight** continua abaixo da mediana só nas magias (136): decisão de desenho pendente. O Paladin foi resolvido na rodada 4.
 - **Berserker (262) e Assassin (286)** continuam acima da mediana do grupo; revisar depois de medir com ataque básico.
 - Contagem do Cleric: `Judgment`, `Pillar of Light` e `Divine Tempest` somam uma constante fixa ao dano (não é piso); o simulador usa isso desde esta rodada.
 

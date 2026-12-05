@@ -1,14 +1,17 @@
+-- Area finisher of the Paladin (any weapon): spends all the Fervor, +20% damage per stack. See data/lib/384-paladin.lua.
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.zone = {chance, ticks, interval, percent}  every tile hit may stay holy: `ticks` hits, one every `interval` ms, that
 --                                                     together deal `percent`% of the damage of the spell
 --   glyph.push = {chance}                            every creature hit is pushed 1 sqm away from the caster (data/lib/404-push.lua)
 local KEY = "attack/divine caldera"
 
--- setAttackFormula(5, 5, 4, 6): damage between level / 5 + magic * 4 and level / 5 + magic * 6
+-- power of the weapon (skill + attack): damage between level / 5 + power * 0.8 and level / 5 + power * 1.3 (times the damage multiplier of the paladin)
 local function formula(cid)
-	local level, magic = getPlayerLevel(cid), getPlayerMagLevel(cid)
-	return level / 5 + magic * 4, level / 5 + magic * 6
+	local level, power, mult = getPlayerLevel(cid), Paladin.power(cid), Paladin.damageMultiplier(cid)
+	return (level / 5 + power * 0.8) * mult, (level / 5 + power * 1.3) * mult
 end
+
+local fervorMult = {} -- caster -> multiplier of the cast in progress (Fervor spent)
 
 local single = createCombatArea(AREA_BEAM1)
 local hitsOfCast = {} -- caster -> creatures hit, filled by the target callback during doCombat
@@ -53,12 +56,16 @@ end
 local combat = createCombatObject()
 setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_HOLYDAMAGE)
 setCombatParam(combat, COMBAT_PARAM_EFFECT, CONST_ME_HOLYAREA)
-setAttackFormula(combat, COMBAT_FORMULA_LEVELMAGIC, 5, 5, 4, 6)
+Glyphs.setCallback(combat, CALLBACK_PARAM_LEVELMAGICVALUE, function(cid, level, magic)
+	local min, max = formula(cid)
+	local mult = fervorMult[cid] or 1
+	return -min * mult, -max * mult
+end)
 setCombatArea(combat, createCombatArea(AREA_CIRCLE3X3))
 Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
 Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETTILE, onTile)
 
-function onCastSpell(cid, var)
+local function cast(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	if(not glyph or not (glyph.push or glyph.zone)) then
 		return doCombat(cid, combat, var)
@@ -87,5 +94,12 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	return ret
+end
+
+function onCastSpell(cid, var)
+	fervorMult[cid] = Paladin.fervorMultiplier(Paladin.consume(cid), 0.2)
+	local ret = cast(cid, var)
+	fervorMult[cid] = nil
 	return ret
 end

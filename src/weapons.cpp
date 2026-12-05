@@ -53,6 +53,42 @@ static void applyOnHitElemental(Player* player, Creature* target, int32_t dealt,
 	}
 }
 
+//Paladin (data/lib/384-paladin.lua): every basic attack that hurts gives 1 Fervor (max 5, storage PALADIN_FERVOR_STORAGE; the time of the last
+//gain is in PALADIN_FERVOR_TIME_STORAGE and the stacks are lost after PALADIN_FERVOR_SECONDS without a hit). The Aspect of Mercy (storage
+//PALADIN_ASPECT_STORAGE = 2) heals the paladin for a part of the damage of every basic attack.
+static const uint32_t PALADIN_FERVOR_STORAGE = 54410, PALADIN_FERVOR_TIME_STORAGE = 54411, PALADIN_ASPECT_STORAGE = 54412;
+static const int32_t PALADIN_FERVOR_MAX = 5, PALADIN_FERVOR_SECONDS = 8, PALADIN_ASPECT_MERCY = 2, PALADIN_MERCY_PERCENT = 4;
+
+static int32_t getPaladinStorage(Player* player, uint32_t key)
+{
+	std::string value;
+	if(!player->getStorage(key, value))
+		return 0;
+
+	return atoi(value.c_str());
+}
+
+static void applyPaladinHit(Player* player, int32_t dealt)
+{
+	if(dealt <= 0 || (player->getVocationId() != 3 && player->getVocationId() != 7))
+		return;
+
+	int32_t now = (int32_t)(OTSYS_TIME() / 1000);
+	int32_t stacks = getPaladinStorage(player, PALADIN_FERVOR_STORAGE);
+	if(now - getPaladinStorage(player, PALADIN_FERVOR_TIME_STORAGE) > PALADIN_FERVOR_SECONDS)
+		stacks = 0;
+
+	stacks = std::min(PALADIN_FERVOR_MAX, stacks + 1);
+	player->setStorage(PALADIN_FERVOR_STORAGE, std::to_string(stacks));
+	player->setStorage(PALADIN_FERVOR_TIME_STORAGE, std::to_string(now));
+
+	if(getPaladinStorage(player, PALADIN_ASPECT_STORAGE) == PALADIN_ASPECT_MERCY && player->getHealth() > 0 && player->getHealth() < player->getMaxHealth())
+	{
+		int32_t heal = std::max(1, (dealt * PALADIN_MERCY_PERCENT) / 100);
+		g_game.combatChangeHealth(COMBAT_HEALING, NULL, player, heal);
+	}
+}
+
 //Archer enchantments (data/lib/376-archer.lua keeps the active one in the storage ARCHER_ENCHANT_STORAGE: 1 fire, 2 poison, 3 ice, 4 energy)
 //give small amounts of the effects of the elemental arrows to the basic attacks made with a bow, without needing the arrow:
 //fire = area, poison = poison condition, ice = paralyze, energy = chain lightning.
@@ -1074,6 +1110,7 @@ void Weapon::doHit(Player* player, Item* item, Creature* target, int32_t damage)
 	dealDamage(player, target, damage, params, getConversion(player, item));
 	int32_t dealt = player->getLastDamageDealt();
 	applyOnHitElemental(player, target, dealt, params.origin);
+	applyPaladinHit(player, dealt);
 	doSplash(player, item, target->getPosition(), target, damage, params);
 	doChainLightning(player, item, target, damage, params);
 	doParalyze(player, item, target);

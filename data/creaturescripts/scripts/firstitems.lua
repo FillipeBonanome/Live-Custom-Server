@@ -29,11 +29,12 @@ firstItems[2] =
 2478,
 2643
 }
+-- Paladin: sword and brass shield (fights with any weapon; the sword + shield start in the Guardian stance, see doc/sistemas/56-paladin.md)
 firstItems[3] =
 {
 2173,
 2511,
-2399,
+2376,
 2124,
 2460,
 2478,
@@ -144,7 +145,6 @@ firstItems[25] =
 2643
 }
 
--- promoted vocations use the list of their base vocation (and unknown ones fall back to none)
 -- Monk: bare hands (fists only, no weapon, no shield)
 firstItems[27] =
 {

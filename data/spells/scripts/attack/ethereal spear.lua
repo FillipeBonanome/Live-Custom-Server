@@ -1,3 +1,4 @@
+-- Builder of the Paladin (any weapon): physical damage = weapon skill + weapon attack, +2 Fervor. See data/lib/384-paladin.lua.
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.pierce  = {length}          the spear goes through the target and hits everything on the line, up to `length` sqm
 --   glyph.execute = {below, damage}   the hit deals `damage` times more against a target with `below`% of its health or less
@@ -11,8 +12,10 @@ local function build(scale, distance)
 		setCombatParam(combat, COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_ETHEREALSPEAR)
 	end
 
+	-- power = skill of the weapon in the hands + its attack (any weapon works)
 	Glyphs.setCallback(combat, CALLBACK_PARAM_SKILLVALUE, function(cid, level, skill, attack, factor)
-		return -(((skill + 25) / 3) + (level / 5)) * scale, -((skill + 25) + (level / 5)) * scale
+		local power, mult = skill + attack, Paladin.damageMultiplier(cid) * scale
+		return -(power * 0.3 + level / 5) * mult, -(power * 0.9 + level / 5) * mult
 	end)
 	return combat
 end
@@ -24,7 +27,7 @@ local combat = build(1, true)
 local executeCombat = build(executeConfig.damage or 1.5, true)
 local lineCombat = build(1, false) -- hits one tile; the shot is drawn once by the script
 
-function onCastSpell(cid, var)
+local function cast(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	if(glyph and glyph.pierce) then
 		local from = getCreaturePosition(cid)
@@ -54,4 +57,14 @@ function onCastSpell(cid, var)
 	end
 
 	return doCombat(cid, combat, var)
+end
+
+-- builder: a hit that hurts gives 2 Fervor (the basic attacks give 1 each)
+function onCastSpell(cid, var)
+	local ret = cast(cid, var)
+	if(ret) then
+		Paladin.gain(cid, 2)
+	end
+
+	return ret
 end

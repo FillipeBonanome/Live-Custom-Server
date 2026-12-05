@@ -1,14 +1,21 @@
+-- Finisher of the Paladin (any weapon): spends all the Fervor, +30% damage per stack. See data/lib/384-paladin.lua.
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.damage  multiplier of every hit (applied by SpellBalance)
 --   glyph.multi   = {hits, interval}: the missile repeats on the same target (or tile) every `interval` ms
 --   glyph.resist  = {percent, duration}: lowers the holy resistance of the monster (before the hit)
 local KEY = "attack/divine missile"
 
+local fervorMult = {} -- caster -> multiplier of the cast in progress (Fervor spent)
+
 local combat = createCombatObject()
 setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_HOLYDAMAGE)
 setCombatParam(combat, COMBAT_PARAM_EFFECT, CONST_ME_HOLYDAMAGE)
 setCombatParam(combat, COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_SMALLHOLY)
-setCombatFormula(combat, COMBAT_FORMULA_LEVELMAGIC, -1, -10, -1, -20, 5, 5, 1.4, 2.1)
+-- power of the weapon (skill + attack), +30% per Fervor stack spent
+Glyphs.setCallback(combat, CALLBACK_PARAM_SKILLVALUE, function(cid, level, skill, attack, factor)
+	local power, mult = skill + attack, Paladin.damageMultiplier(cid) * (fervorMult[cid] or 1)
+	return -(power * 0.6 + level / 5) * mult, -(power * 1.0 + level / 5) * mult
+end)
 
 -- repeated missile: same target, or the tile that was aimed at when there was no target
 local function strike(cid, target, pos, left, interval)
@@ -38,7 +45,7 @@ local function strike(cid, target, pos, left, interval)
 	end
 end
 
-function onCastSpell(cid, var)
+local function cast(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	if(not glyph) then
 		return doCombat(cid, combat, var)
@@ -57,4 +64,9 @@ function onCastSpell(cid, var)
 	end
 
 	return ret
+end
+
+function onCastSpell(cid, var)
+	fervorMult[cid] = Paladin.fervorMultiplier(Paladin.consume(cid), 0.3)
+	return cast(cid, var)
 end
