@@ -62,5 +62,9 @@
 | [62-armas-de-fist.md](62-armas-de-fist.md) | Armas de fist: garras e armas de artes marciais (patas, Holy Claw, Twin Hooks, Claw of the Noxious Spawn, Sais, Drachaku, Dragon Claw) só para a Monk |
 | [63-bard.md](63-bard.md) | Bard e Maestro (vocação secreta 29/30): canções com pulso de dano, Tempo, 17 magias (físico, holy e death), instrumentos como armas, desbloqueio por magic level 50 |
 | [64-spiritblade.md](64-spiritblade.md) | Spiritblade e Soulsworn (vocação secreta 31/32): espada com lâminas espirituais que golpeiam sozinhas, 14 magias, glifos, desbloqueio por sword fighting 60 |
+| [65-calculadora-de-hunts.md](65-calculadora-de-hunts.md) | Calculadora de hunts (tools/hunt-calc): XP e gold por kill e por hora, por monstro e por hunt, para qualquer classe e level; página HTML e linha de comando |
+| [66-hunts-fortes-e-fracas.md](66-hunts-fortes-e-fracas.md) | Análise das hunts mais fortes e mais fracas para o level que exigem (calculadora de hunts), hunts pedidas e spawns com respawn suspeito |
+| [67-curva-de-progressao.md](67-curva-de-progressao.md) | Curva de progressão (horas por level com a melhor hunt segura), XP/h por faixa de level e hunts muito fracas |
+| [68-sala-de-tp-494-374-10.md](68-sala-de-tp-494-374-10.md) | Hunts da sala de teleports em 494, 374, 10: fortes, fracas, progressão só com a sala e ajuste do loot da Stone Boys (Steel Boots do Gargoyle) |
 
 Configurações globais ficam em `config.lua` (modelo em `config.lua.dist`). Mudanças em `config.lua` e no C++ exigem reiniciar/recompilar o servidor; XMLs e scripts Lua podem ser recarregados com os comandos de reload quando disponíveis.

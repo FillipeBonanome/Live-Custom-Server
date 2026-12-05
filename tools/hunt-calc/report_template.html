@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de Hunts</title>
+<style>
+:root{--bg:#f6f5f2;--panel:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#e2e0d8;--accent:#2f6b4f;--warn:#b4531a;--head:#efede6;--tile:#d9d6cb;--void:#f0eee8;--route:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--panel:#1e2024;--ink:#ecebe6;--mute:#9a998f;--line:#2f3136;--accent:#6fc79a;--warn:#e69a64;--head:#26282d;--tile:#3b3e45;--void:#14151a;--route:#fb923c}}
+:root[data-theme="dark"]{--bg:#16171a;--panel:#1e2024;--ink:#ecebe6;--mute:#9a998f;--line:#2f3136;--accent:#6fc79a;--warn:#e69a64;--head:#26282d;--tile:#3b3e45;--void:#14151a;--route:#fb923c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:13px}
+select,input[type=number],input[type=text]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+input[type=number]{width:84px}input[type=text]{width:180px}
+.tabs{display:flex;gap:4px;margin-bottom:10px}
+.tabs button,button.btn{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 14px;color:var(--ink);font:inherit;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--head);position:sticky;top:0;cursor:pointer;font-size:12px;color:var(--mute);user-select:none}
+th.on{color:var(--accent)}
+td.l,th.l{text-align:left}
+.bad{color:var(--warn)}
+.note{color:var(--mute);font-size:12px;margin-top:14px;max-width:900px}
+.note b{color:var(--ink)}
+.count{color:var(--mute);font-size:12px;margin:0 0 8px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--accent)}
+.card .ct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .ct b{font-size:15px}
+.tag{font-size:11px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:0 7px;white-space:nowrap}
+.card .cs,.card .cf{color:var(--mute);font-size:12px}
+.card .cm{font-size:13px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:2px 0}
+.nums div{display:flex;justify-content:space-between;font-size:13px}
+.nums span{color:var(--mute)}
+.more{display:block;margin:14px auto}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:5}
+.ov.on{display:flex}
+.dlg{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:1150px;width:100%;padding:16px 18px}
+.dlg h2{margin:0;font-size:18px}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:16px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.cv{background:var(--void);border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:70vh;position:relative}
+canvas{display:block}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.fl button{padding:3px 10px;font-size:12px}
+.fl button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:13px;margin-bottom:12px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){text-align:right}
+.dlg table{min-width:0;font-size:12px}
+.dlg th{position:static;cursor:default}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;display:none;white-space:nowrap}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:8px;color:var(--mute)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<main>
+<h1>Calculadora de Hunts</h1>
+<p class="sub" id="sub"></p>
+
+<div class="bar">
+  <label>Classe<select id="cls"></select></label>
+  <label>Level<input type="number" id="lvl" value="100" min="1" max="1000"></label>
+  <label title="só vale para a aba Monstros; nas hunts o grupo vem das paradas da rota">Monstros juntos (aba Monstros)<input type="number" id="pull" step="0.5" min="1" max="8"></label>
+  <label class="chk"><input type="checkbox" id="dark"> tema escuro</label>
+</div>
+
+<div class="tabs"><button id="tB" class="on">Hunts</button><button id="tA">Monstros</button></div>
+
+<section id="B">
+  <div class="bar">
+    <label>Nome ou monstro<input type="text" id="bq" placeholder="ex.: dragon lord"></label>
+    <label>Andar (z)<input type="number" id="bz" placeholder="todos"></label>
+    <label title="hunts com nome (sala de TP ou hunts.json) aparecem sempre">Mín. spawns<input type="number" id="bMin" value="6"></label>
+    <label>Ordenar por<select id="bSort">
+      <option value="xp">XP/h</option><option value="gold">Gold/h</option><option value="net">Gold líquido/h</option>
+      <option value="kills">Kills/h</option><option value="hl">Level recomendado</option><option value="sp">Spawns</option><option value="name">Nome</option>
+    </select></label>
+    <label class="chk"><input type="checkbox" id="bUnsafe"> mostrar hunts acima do meu level</label>
+    <label class="chk"><input type="checkbox" id="bTp"> só hunts de sala de TP (teleport)</label>
+  </div>
+  <p class="count" id="bCount"></p>
+  <div class="cards" id="cards"></div>
+  <button class="btn more" id="more" hidden>mostrar mais</button>
+</section>
+
+<section id="A" hidden>
+  <div class="bar">
+    <label>Buscar<input type="text" id="aq" placeholder="nome do monstro"></label>
+    <label>Level mín.<input type="number" id="aMin" value="0"></label>
+    <label>Level máx.<input type="number" id="aMax" value="1000"></label>
+    <label class="chk"><input type="checkbox" id="aBoss"> incluir bosses</label>
+    <label class="chk"><input type="checkbox" id="aAll"> incluir sem spawn no mapa</label>
+  </div>
+  <p class="count" id="aCount"></p>
+  <div class="wrap"><table id="aT"></table></div>
+</section>
+
+<div class="ov" id="ov"><div class="dlg" id="dlg"></div></div>
+
+<p class="note">
+<b>Exato (vem dos arquivos):</b> XP por kill (experiência × rate), chance e quantidade de cada item do loot (com a rate de loot e o sorteio do servidor), valor das moedas.
+<b>Estimado:</b> o valor dos itens usa o <i>melhor preço de venda em NPC</i> (itens sem preço de NPC valem 0); o tempo de combate usa o DPS por classe simulado nos docs e as resistências do monstro.
+<b>Rota:</b> os spawns próximos viram paradas (raio de 4 tiles), a rota é um ciclo fechado ótimo ou quase ótimo andando pelo mapa real (paredes e escadas), a caminhada usa a velocidade do jogador (220 + 2 por level; chão a 150), o tempo de uma volta é caminhada + combate + 2 s por parada, e se a volta é mais curta que o <code>spawntime</code> o jogador espera. Os números por hora vêm daí (85% de aproveitamento). Nenhum desses números foi medido no servidor: use para <b>comparar</b> hunts, e calibre as premissas em <code>model.json</code>.
+Uma "hunt" é um grupo de spawns ligados por caminho andável no mapa, com o nome e os ajustes manuais de <code>hunts.json</code> e as salas de TP.
+</p>
+</main>
+
+<script>
+const D = /*DATA*/null;
+const M = D.model, MON = D.monsters, HUNTS = D.hunts, RATE_HP = D.cfg.rateMonsterHealth;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const dur = s => { s = Math.round(s); return s >= 60 ? Math.floor(s / 60) + 'm' + String(s % 60).padStart(2, '0') + 's' : s + 's'; };
+
+function classDps(cls, level, targets){
+  const c = M.classes[cls], n = Math.max(1, Math.min(targets, M.maxPull));
+  const d1 = c.dps1, d5 = c.dps5;
+  const base = n <= 5 ? d1 + (d5 - d1) * (n - 1) / 4 : d5 + (d5 - d1) / 4 * (n - 5) * M.overPullSlope;
+  return base * Math.pow(Math.max(level, 1) / 100, M.levelExponent);
+}
+function resist(cls, el){
+  const mix = M.classes[cls].elements; let tot = 0, m = 0;
+  for (const k in mix) tot += mix[k];
+  for (const k in mix) m += mix[k] / tot * Math.max(0, 1 - (el[k] || 0) / 100);
+  return Math.max(m, M.minDamageShare);
+}
+function killTime(cls, level, pull, mon){
+  let dps = classDps(cls, level, pull) * resist(cls, mon.el);
+  dps = Math.max(dps - mon.hl, 0.15 * dps);
+  return mon.hp * RATE_HP / Math.max(dps, 1e-9) * mon.kf;
+}
+function monsterHour(cls, level, pull, mon){
+  const t = killTime(cls, level, pull, mon), kills = 3600 * M.efficiency / (t + M.overheadSeconds);
+  return {ttk: t, kills, xp: kills * mon.xp, gold: kills * mon.g};
+}
+function playerSpeed(level){ return 220 + 2 * (Math.max(level, 1) - 1); }
+/* numbers of a hunt from its route (same maths as route.evaluate_route) */
+function evalRoute(cls, level, h){
+  const rt = h.rt; if (!rt) return null;
+  const stepSec = M.groundSpeed / playerSpeed(level), walk = rt.steps * stepSec;
+  let fight = 0, xp = 0, gold = 0, kills = 0, sup = 0, lvlW = 0, pullW = 0;
+  const weighted = rt.stops.map(s => [s.r, s.m.reduce((a, x) => a + x[1], 0)]).sort((a, b) => a[0] - b[0]);
+  let totalC = 0; for (const w of weighted) totalC += w[1];
+  let acc = 0, rRef = 0;
+  for (const [r, w] of weighted){ acc += w; if (acc * 2 >= totalC){ rRef = r; break; } }
+  const rMax = rRef; let nst = 0;
+  for (const s of rt.stops){
+    let c = 0; for (const [mi, cnt] of s.m) c += cnt;
+    if (!c || s.r > 10 * rRef) continue;
+    nst++;
+    const pull = Math.min(c, M.maxPull); let dpsSum = 0, sf = 0;
+    for (const [mi, cnt] of s.m){
+      const m = MON[mi];
+      sf += cnt * killTime(cls, level, pull, m); xp += cnt * m.xp; gold += cnt * m.g; dpsSum += cnt * m.dps; lvlW += cnt * m.lv;
+    }
+    kills += c; pullW += c * pull; fight += sf;
+    sup += pull * (dpsSum / c) * M.hpDamageMitigation * sf * M.goldPerHpHealed;
+  }
+  if (!kills) return null;
+  const lap = walk + fight + nst * M.stopOverheadSeconds, period = Math.max(lap, rMax);
+  const laps = 3600 * M.routeEfficiency / period, avgPull = pullW / kills;
+  const hl = (lvlW / kills) * Math.pow(avgPull, M.huntLevelExponent);
+  return {walk, fight, lap, period, idle: period - lap, limit: rMax > lap ? 'respawn' : (walk > fight ? 'caminhada' : 'combate'),
+    killsLap: kills, kills: kills * laps, xp: xp * laps, gold: gold * laps, sup: sup * laps, net: (gold - sup) * laps,
+    hl, safe: level >= hl, xpLap: xp, goldLap: gold, steps: rt.steps, stops: nst, pull: avgPull};
+}
+
+/* ---------------------------------------------------------------- Monsters tab (option A) */
+function drawTable(el, cols, rows, sort, onSort){
+  let h = '<thead><tr>' + cols.map(c => `<th class="${c.l ? 'l ' : ''}${sort.key === c.k ? 'on' : ''}" data-k="${c.k}">${c.t}${sort.key === c.k ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr></thead><tbody>';
+  for (const r of rows) h += '<tr>' + cols.map(c => `<td class="${c.l ? 'l' : ''}">${c.f(r)}</td>`).join('') + '</tr>';
+  el.innerHTML = h + '</tbody>';
+  el.querySelectorAll('th').forEach(th => th.onclick = () => onSort(th.dataset.k));
+}
+const sA = {key: 'xp', dir: -1};
+function sorterA(k){ if (sA.key === k) sA.dir *= -1; else { sA.key = k; sA.dir = k === 'name' ? 1 : -1; } render(); }
+const colsA = [
+  {k: 'name', t: 'Monstro', l: 1, f: r => r.mon.n + (r.mon.b ? ' <span class="bad">(boss)</span>' : '')},
+  {k: 'lv', t: 'Lvl', f: r => r.mon.lv}, {k: 'xpk', t: 'XP/kill', f: r => fmt(r.mon.xp)}, {k: 'gk', t: 'Gold/kill', f: r => fmt(r.mon.g)},
+  {k: 'ttk', t: 'Tempo (s)', f: r => r.h.ttk.toFixed(1)}, {k: 'kills', t: 'Kills/h', f: r => fmt(r.h.kills)},
+  {k: 'xp', t: 'XP/h', f: r => fmt(r.h.xp)}, {k: 'gold', t: 'Gold/h', f: r => fmt(r.h.gold)},
+  {k: 'np', t: 'Sem preço', f: r => r.mon.np}, {k: 'sp', t: 'Spawns', f: r => r.mon.sp}];
+const valA = {name: r => r.mon.n.toLowerCase(), lv: r => r.mon.lv, xpk: r => r.mon.xp, gk: r => r.mon.g, ttk: r => r.h.ttk,
+  kills: r => r.h.kills, xp: r => r.h.xp, gold: r => r.h.gold, np: r => r.mon.np, sp: r => r.mon.sp};
+function renderA(cls, lvl, pull){
+  const q = $('aq').value.trim().toLowerCase(), mn = +$('aMin').value, mx = +$('aMax').value;
+  let rows = [];
+  for (const mon of MON){
+    if (mon.exp <= 0 && mon.g <= 0) continue;
+    if (mon.lv < mn || mon.lv > mx) continue;
+    if (!$('aBoss').checked && mon.b) continue;
+    if (!$('aAll').checked && !mon.sp) continue;
+    if (q && !mon.n.toLowerCase().includes(q)) continue;
+    rows.push({mon, h: monsterHour(cls, lvl, pull, mon)});
+  }
+  const f = valA[sA.key]; rows.sort((a, b) => (f(a) > f(b) ? 1 : f(a) < f(b) ? -1 : 0) * sA.dir);
+  $('aCount').textContent = `${rows.length} monstros` + (rows.length > 400 ? ' (mostrando 400)' : '');
+  drawTable($('aT'), colsA, rows.slice(0, 400), sA, sorterA);
+}
+
+/* ---------------------------------------------------------------- Hunts tab: cards */
+let shown = 48, cardRows = [];
+function huntTitle(h){ return h.nm || h.top; }
+function monColor(i){ const h = (i * 137.508) % 360; return `hsl(${h},65%,55%)`; }
+function renderB(cls, lvl){
+  const q = $('bq').value.trim().toLowerCase(), z = $('bz').value, mn = +$('bMin').value, unsafe = $('bUnsafe').checked;
+  let rows = [], hidden = 0;
+  for (const h of HUNTS){
+    if ((h.sp < mn && !h.named) || (z !== '' && !(h.zr[0] <= +z && +z <= h.zr[1]))) continue;
+    if (q && !huntTitle(h).toLowerCase().includes(q) && !h.en.some(e => e.join(', ').includes(q)) && !h.m.some(([i]) => MON[i].n.toLowerCase().includes(q))) continue;
+    if ($('bTp').checked && !h.en.length) continue;
+    const e = evalRoute(cls, lvl, h);
+    if (!e) continue;
+    if (!unsafe && !e.safe) { hidden++; continue; }
+    rows.push({h, e});
+  }
+  const key = $('bSort').value, val = {xp: r => r.e.xp, gold: r => r.e.gold, net: r => r.e.net, kills: r => r.e.kills, hl: r => r.e.hl, sp: r => r.h.sp, name: r => huntTitle(r.h).toLowerCase()}[key];
+  rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * (key === 'name' ? 1 : -1));
+  cardRows = rows;
+  $('bCount').textContent = `${rows.length} hunts` + (hidden ? ` · ${hidden} escondidas por exigirem level maior que o seu (marque "mostrar hunts acima do meu level")` : '') + ' · clique num card para ver a rota';
+  drawCards();
+}
+function drawCards(){
+  const part = cardRows.slice(0, shown);
+  $('cards').innerHTML = part.map(({h, e}) => {
+    const top = h.m.slice(0, 3).map(([i, c]) => `${MON[i].n} ×${c}`).join(', ');
+    const fl = h.zr[0] === h.zr[1] ? 'andar ' + h.zr[0] : 'andares ' + h.zr[0] + '–' + h.zr[1];
+    return `<div class="card" data-id="${h.id}"><div class="ct"><b>${huntTitle(h)}</b>${h.en.length ? '<span class="tag">TP</span>' : ''}</div>` +
+      `<div class="cs">#${h.id} · ${fl} · ${h.sp} spawns · ${pl(e.stops, 'parada', 'paradas')}</div><div class="cm">${top}</div>` +
+      `<div class="nums"><div><span>XP/h</span><b>${fmt(e.xp)}</b></div><div><span>Gold/h</span><b>${fmt(e.gold)}</b></div>` +
+      `<div><span>Kills/h</span><b>${fmt(e.kills)}</b></div><div><span>Level rec.</span><b class="${e.safe ? '' : 'bad'}">${e.hl.toFixed(0)}</b></div></div>` +
+      `<div class="cf">volta de ${dur(e.period)} · ${pl(e.steps, 'passo', 'passos')} · limite: ${e.limit}</div></div>`;
+  }).join('');
+  $('cards').querySelectorAll('.card').forEach(c => c.onclick = () => openHunt(+c.dataset.id));
+  $('more').hidden = cardRows.length <= shown;
+}
+$('more').onclick = () => { shown += 48; drawCards(); };
+
+/* ---------------------------------------------------------------- modal with the drawing */
+let cur = null;   // {h, floor}
+const gridCache = {};
+function decodeGrid(h, z){
+  const key = h.id + ':' + z;
+  if (gridCache[key]) return gridCache[key];
+  const bin = atob(h.rt.grid[z]), w = h.rt.w, hh = h.rt.h, bits = new Uint8Array(w * hh);
+  for (let i = 0; i < w * hh; i++) bits[i] = (bin.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1;
+  return gridCache[key] = bits;
+}
+function openHunt(id){
+  const h = HUNTS.find(x => x.id === id); if (!h || !h.rt) return;
+  cur = {h, floor: h.rt.floors.includes(h.z) ? h.z : h.rt.floors[0]};
+  $('ov').classList.add('on'); document.body.style.overflow = 'hidden';
+  drawDialog();
+}
+function closeHunt(){ $('ov').classList.remove('on'); document.body.style.overflow = ''; cur = null; }
+$('ov').onclick = e => { if (e.target === $('ov')) closeHunt(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) closeHunt(); });
+
+function drawDialog(){
+  const {h} = cur, cls = $('cls').value, lvl = Math.max(1, +$('lvl').value || 1), e = evalRoute(cls, lvl, h), rt = h.rt;
+  const monsRows = h.m.map(([i, c, st]) => `<tr><td style="text-align:left"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${monColor(i)};margin-right:5px"></i>${MON[i].n}</td><td>${c}</td><td>${st}s</td><td>${MON[i].lv}</td><td>${fmt(MON[i].xp)}</td><td>${fmt(MON[i].g)}</td></tr>`).join('');
+  const floors = rt.floors.length > 1 ? `<div class="fl">${rt.floors.map(z => `<button class="btn ${z === cur.floor ? 'on' : ''}" data-z="${z}">andar ${z}</button>`).join('')}</div>` : '';
+  $('dlg').innerHTML = `<div class="dh"><div><h2>${huntTitle(h)}</h2><div class="sub" style="margin:2px 0 0">#${h.id} · ${h.sp} spawns · ${pl(e.stops, 'parada', 'paradas')}${h.en.length ? ' · entrada: teleport em ' + h.en.map(x => x.join(', ')).join(' · ') : ''}</div></div><button class="btn" id="cl">fechar ✕</button></div>` +
+    `<div class="cols"><div>${floors}<div class="cv" id="cv"><canvas id="cnv"></canvas><div class="tip" id="tip"></div></div><div class="lg">` +
+    `<span><i style="background:var(--route)"></i>rota (número = ordem das paradas)</span>` + [...new Set(rt.stops.flatMap(s => s.m.map(x => x[0])))].slice(0, 8).map(i => `<span><i style="background:${monColor(i)}"></i>${MON[i].n}</span>`).join('') + `</div></div>` +
+    `<div><div class="kv"><span>Classe / level</span><span>${cls} ${lvl}</span>` +
+    `<span>Volta (ciclo)</span><span>${dur(e.period)}</span><span>· caminhando</span><span>${dur(e.walk)} (${fmt(e.steps)} passos)</span><span>· lutando</span><span>${dur(e.fight)}</span>` +
+    `<span>· paradas (2 s cada)</span><span>${dur(e.stops * M.stopOverheadSeconds)}</span><span>· esperando respawn</span><span>${dur(e.idle)}</span>` +
+    `<span>Kills por volta</span><span>${fmt(e.killsLap)}</span><span>Limite</span><span>${e.limit}</span>` +
+    `<span>XP/h</span><span><b>${fmt(e.xp)}</b></span><span>Gold/h</span><span><b>${fmt(e.gold)}</b></span><span>Supplies/h (est.)</span><span>${fmt(e.sup)}</span><span>Líquido/h</span><span><b>${fmt(e.net)}</b></span>` +
+    `<span>Kills/h</span><span>${fmt(e.kills)}</span><span>Level recomendado</span><span class="${e.safe ? '' : 'bad'}">${e.hl.toFixed(0)}</span></div>` +
+    `<table><tr><th class="l">Monstro</th><th>Qtd</th><th>Respawn</th><th>Lvl</th><th>XP/kill</th><th>Gold/kill</th></tr>${monsRows}</table>` +
+    (rt.unreached ? `<p class="count">${rt.unreached} spawns não alcançados a pé ficaram fora da rota.</p>` : '') + `</div></div>`;
+  $('cl').onclick = closeHunt;
+  $('dlg').querySelectorAll('.fl button').forEach(b => b.onclick = () => { cur.floor = +b.dataset.z; drawDialog(); });
+  drawCanvas();
+}
+function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function drawCanvas(){
+  const {h, floor} = cur, rt = h.rt, cv = $('cnv'), box = $('cv');
+  const s = Math.max(3, Math.min(16, Math.floor((box.clientWidth - 4) / rt.w), Math.floor(560 / rt.h)));
+  cv.width = rt.w * s; cv.height = rt.h * s;
+  const g = cv.getContext('2d'), bits = decodeGrid(h, floor);
+  g.fillStyle = cssVar('--void'); g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = cssVar('--tile');
+  for (let y = 0; y < rt.h; y++) for (let x = 0; x < rt.w; x++) if (bits[y * rt.w + x]) g.fillRect(x * s, y * s, s, s);
+  const P = (x, y) => [(x - rt.x0 + 0.5) * s, (y - rt.y0 + 0.5) * s];
+  // route
+  g.strokeStyle = cssVar('--route'); g.lineWidth = Math.max(1.5, s / 4); g.lineJoin = 'round'; g.lineCap = 'round'; g.globalAlpha = 0.85;
+  const arrows = [];
+  rt.paths.forEach(segs => segs.forEach(([z, xy]) => {
+    if (z !== floor || xy.length < 4) return;
+    g.beginPath();
+    for (let i = 0; i < xy.length; i += 2){ const [px, py] = P(xy[i], xy[i + 1]); i ? g.lineTo(px, py) : g.moveTo(px, py); }
+    g.stroke();
+    let best = 0, bi = 0;
+    for (let i = 0; i + 3 < xy.length; i += 2){ const l = Math.abs(xy[i + 2] - xy[i]) + Math.abs(xy[i + 3] - xy[i + 1]); if (l > best){ best = l; bi = i; } }
+    const a = P(xy[bi], xy[bi + 1]), b = P(xy[bi + 2], xy[bi + 3]);
+    arrows.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(b[1] - a[1], b[0] - a[0])]);
+  }));
+  g.globalAlpha = 1; g.fillStyle = cssVar('--route');
+  for (const [ax, ay, an] of arrows){
+    const r = Math.max(3, s * 0.7); g.save(); g.translate(ax, ay); g.rotate(an);
+    g.beginPath(); g.moveTo(r, 0); g.lineTo(-r * 0.7, -r * 0.6); g.lineTo(-r * 0.7, r * 0.6); g.closePath(); g.fill(); g.restore();
+  }
+  // stops
+  const pos = {}; rt.order.forEach((si, k) => pos[si] = k + 1);
+  rt.stops.forEach((st, si) => {
+    if (st.z !== floor) return;
+    const [px, py] = P(st.x, st.y);
+    let top = st.m[0]; for (const m of st.m) if (m[1] > top[1]) top = m;
+    g.beginPath(); g.arc(px, py, Math.max(3, s * 0.75), 0, 7); g.fillStyle = top ? monColor(top[0]) : '#888'; g.fill();
+    g.lineWidth = 1; g.strokeStyle = cssVar('--panel'); g.stroke();
+    if (s >= 7){ g.fillStyle = '#111'; g.font = `bold ${Math.min(12, s)}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(pos[si], px, py + 0.5); }
+  });
+  const tip = $('tip');
+  cv.onmousemove = ev => {
+    const r = cv.getBoundingClientRect(), mx = (ev.clientX - r.left) / s + rt.x0 - 0.5, my = (ev.clientY - r.top) / s + rt.y0 - 0.5;
+    let hit = null;
+    rt.stops.forEach((st, si) => { if (st.z === floor && Math.abs(st.x - mx) <= 1.3 && Math.abs(st.y - my) <= 1.3) hit = [st, si]; });
+    if (!hit){ tip.style.display = 'none'; return; }
+    tip.innerHTML = `<b>parada ${pos[hit[1]]}</b> (${hit[0].x}, ${hit[0].y}, ${hit[0].z}) · respawn ${hit[0].r}s<br>` + hit[0].m.map(([i, c]) => `${MON[i].n} ×${c}`).join(', ');
+    tip.style.display = 'block'; tip.style.left = Math.min(ev.clientX - r.left + 12, r.width - 200) + 'px'; tip.style.top = (ev.clientY - r.top + 12) + 'px';
+  };
+  cv.onmouseleave = () => tip.style.display = 'none';
+}
+
+/* ---------------------------------------------------------------- init */
+function render(){
+  const cls = $('cls').value, lvl = Math.max(1, +$('lvl').value || 1), pull = Math.max(1, +$('pull').value || M.defaultPull);
+  renderA(cls, lvl, pull); renderB(cls, lvl);
+  if (cur) drawDialog();
+}
+for (const c of Object.keys(M.classes)) $('cls').add(new Option(c, c));
+$('pull').value = M.defaultPull;
+$('sub').textContent = `Rates do servidor: XP ×${D.cfg.rateExperience}, loot ×${D.cfg.rateLoot} · ${MON.length} monstros · ${HUNTS.length} hunts · gerado em ${D.built}`;
+for (const id of ['cls', 'lvl', 'pull', 'aq', 'aMin', 'aMax', 'aBoss', 'aAll', 'bq', 'bz', 'bMin', 'bUnsafe', 'bTp', 'bSort']) $(id).addEventListener('input', () => { shown = 48; render(); });
+$('tA').onclick = () => { $('A').hidden = false; $('B').hidden = true; $('tA').classList.add('on'); $('tB').classList.remove('on'); };
+$('tB').onclick = () => { $('B').hidden = false; $('A').hidden = true; $('tB').classList.add('on'); $('tA').classList.remove('on'); };
+$('dark').onchange = e => { document.documentElement.dataset.theme = e.target.checked ? 'dark' : 'light'; if (cur) drawCanvas(); };
+$('dark').checked = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+render();
+window.__calc = {classDps, resist, killTime, monsterHour, evalRoute, openHunt};
+</script>
+</body>
+</html>

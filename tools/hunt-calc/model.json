@@ -1,0 +1,144 @@
+{
+  "_comment": "Assumptions of the hunt calculator. dps1/dps5 = sustained DPS at level 100 against 1 / 5 enemies (doc/sistemas/53-balanceamento.md and the vocation docs; simulated, not measured on the server). elements = damage mix of the class, used with the monster resistances.",
+  "levelExponent": 1.0,
+  "maxPull": 8,
+  "overPullSlope": 0.5,
+  "defaultPull": 4,
+  "overheadSeconds": 3.0,
+  "efficiency": 0.8,
+  "supplyFactor": 0.7,
+  "hpDamageMitigation": 0.5,
+  "goldPerHpHealed": 0.12,
+  "huntLevelExponent": 0.655,
+  "classes": {
+    "Knight": {
+      "dps1": 287,
+      "dps5": 949,
+      "elements": {
+        "physical": 1
+      }
+    },
+    "Paladin": {
+      "dps1": 276,
+      "dps5": 569,
+      "elements": {
+        "physical": 0.5,
+        "holy": 0.5
+      }
+    },
+    "Sorcerer": {
+      "dps1": 232,
+      "dps5": 1046,
+      "elements": {
+        "fire": 0.4,
+        "energy": 0.3,
+        "ice": 0.15,
+        "death": 0.15
+      }
+    },
+    "Druid": {
+      "dps1": 170,
+      "dps5": 851,
+      "elements": {
+        "ice": 0.5,
+        "earth": 0.5
+      }
+    },
+    "Cleric": {
+      "dps1": 141,
+      "dps5": 691,
+      "elements": {
+        "holy": 1
+      }
+    },
+    "Necromancer": {
+      "dps1": 177,
+      "dps5": 884,
+      "elements": {
+        "death": 1
+      }
+    },
+    "Assassin": {
+      "dps1": 372,
+      "dps5": 921,
+      "elements": {
+        "physical": 1
+      }
+    },
+    "Berserker": {
+      "dps1": 335,
+      "dps5": 1102,
+      "elements": {
+        "physical": 1
+      }
+    },
+    "Archer": {
+      "dps1": 283,
+      "dps5": 734,
+      "elements": {
+        "physical": 1
+      }
+    },
+    "Geomancer": {
+      "dps1": 212,
+      "dps5": 655,
+      "elements": {
+        "earth": 0.7,
+        "physical": 0.3
+      }
+    },
+    "Blood Mage": {
+      "dps1": 119,
+      "dps5": 535,
+      "elements": {
+        "death": 0.6,
+        "physical": 0.4
+      }
+    },
+    "Hydromancer": {
+      "dps1": 103,
+      "dps5": 423,
+      "elements": {
+        "drown": 1
+      }
+    },
+    "Dragon Knight": {
+      "dps1": 191,
+      "dps5": 615,
+      "elements": {
+        "fire": 0.5,
+        "physical": 0.5
+      }
+    },
+    "Monk": {
+      "dps1": 207,
+      "dps5": 580,
+      "elements": {
+        "physical": 0.7,
+        "holy": 0.3
+      }
+    },
+    "Bard": {
+      "dps1": 158,
+      "dps5": 594,
+      "elements": {
+        "energy": 0.5,
+        "physical": 0.5
+      }
+    },
+    "Spiritblade": {
+      "dps1": 235,
+      "dps5": 552,
+      "elements": {
+        "holy": 0.5,
+        "death": 0.5
+      }
+    }
+  },
+  "groundSpeed": 150,
+  "stopOverheadSeconds": 2.0,
+  "routeEfficiency": 0.85,
+  "runOnHealthK": 2.0,
+  "invisibleMax": 0.6,
+  "minDamageShare": 0.2
+}

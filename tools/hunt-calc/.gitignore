@@ -1,0 +1,6 @@
+.cache/
+__pycache__/
+hunts_suggested.json
+hunt_calc.html
+progressao.html
+*.csv

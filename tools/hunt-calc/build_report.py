@@ -1,0 +1,53 @@
+"""Builds hunt_calc.html: one self-contained page (data embedded) with the monster table (A) and the hunt analyser (B).
+Class, level and pull are changed live in the page; the maths is a JS port of huntlib.py (checked by test_port.py).
+
+  python build_report.py            -> tools/hunt-calc/hunt_calc.html
+"""
+import json
+import sys
+from pathlib import Path
+
+import huntlib as H
+import huntmap as HM
+import route as RT
+
+TEMPLATE = Path(__file__).with_name("report_template.html")
+
+
+def build_payload():
+    model = H.load_model()
+    cfg, stages, monsters, prices = H.build_data()
+    spawns = H.read_spawns(cfg)
+    spawn_count = {}
+    for s in spawns:
+        spawn_count[s["name"].lower()] = spawn_count.get(s["name"].lower(), 0) + 1
+    keys = sorted(monsters)
+    index = {k: i for i, k in enumerate(keys)}
+    mons = []
+    for k in keys:
+        m = monsters[k]
+        mons.append({"n": m["name"], "lv": m["level"], "hp": m["hp"], "exp": m["exp"], "xp": round(m["xp_kill"], 4),
+                     "g": round(m["gold_kill"], 4), "gc": round(m["coins_kill"], 4), "dps": m["dps"], "el": m["elements"], "kf": round(H.time_factor(model, m), 7), "hl": round(m["heal"], 6),
+                     "b": int(m["boss"]), "sp": spawn_count.get(k, 0), "np": len(m["unpriced"]),
+                     "loot": m["top_loot"][:4], "unp": [u[0] for u in m["unpriced"][:6]]})
+    hunts = []
+    built = HM.build_hunts(spawns, monsters, cfg, min_spawns=4)
+    routes = RT.routes_for(built, HM.load_map(cfg), index)
+    for h, rt in zip(built, routes):
+        hunts.append({"rt": rt, "top": h["top"], "id": h["id"], "nm": h["custom"] or h.get("place", ""), "named": 1 if h["custom"] else 0, "zr": list(h["zrange"]), "en": [list(e[:3]) for e in h.get("entrances", [])][:3], "z": h["z"], "c": h["center"][:2], "bb": h["bbox"], "sp": h["spawns"],
+                      "m": [[index[m["mon"]["name"].lower()], m["count"], round(m["spawntime"])] for m in h["monsters"]]})
+    return {"model": model, "cfg": {"rateExperience": cfg["rateExperience"], "rateLoot": cfg["rateLoot"],
+                                    "rateMonsterHealth": cfg["rateMonsterHealth"]},
+            "monsters": mons, "hunts": hunts, "built": __import__("datetime").datetime.now().strftime("%d/%m/%Y %H:%M")}
+
+
+def main():
+    payload = build_payload()
+    html = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/null", json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
+    out = Path(__file__).with_name("hunt_calc.html")
+    out.write_text(html, encoding="utf-8")
+    print(f"{out}  ({out.stat().st_size // 1024} KB, {len(payload['monsters'])} monsters, {len(payload['hunts'])} hunts)")
+
+
+if __name__ == "__main__":
+    main()

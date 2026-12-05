@@ -1,0 +1,8 @@
+{
+ "_help": "Manual adjustments of the automatic hunts. Coordinates are x, y, z of any spawn of the hunt (the nearest group within 12 tiles is used). Entries without a name are ignored.",
+ "linkDistance": 14,
+ "maxSpawns": 120,
+ "maxSpan": 130,
+ "hunts": [],
+ "exclude": []
+}
