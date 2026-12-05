@@ -975,8 +975,8 @@ bool IOLoginData::savePlayer(Player* player, bool preSave/* = true*/, bool shall
 	query_insert.setQuery("INSERT INTO `player_spells` (`player_id`, `name`) VALUES ");
 	for(LearnedInstantSpellList::const_iterator it = player->learnedInstantSpellList.begin(); it != player->learnedInstantSpellList.end(); ++it)
 	{
-		sprintf(buffer, "%d, %s", player->getGUID(), db->escapeString(*it).c_str());
-		if(!query_insert.addRow(buffer))
+		std::string rowStr = std::to_string(player->getGUID()) + ", " + db->escapeString(*it);
+		if(!query_insert.addRow(rowStr))
 			return false;
 	}
 
@@ -1038,8 +1038,8 @@ bool IOLoginData::savePlayer(Player* player, bool preSave/* = true*/, bool shall
 	query_insert.setQuery("INSERT INTO `player_storage` (`player_id`, `key`, `value`) VALUES ");
 	for(StorageMap::const_iterator cit = player->getStorageBegin(); cit != player->getStorageEnd(); ++cit)
 	{
-		sprintf(buffer, "%u, %u, %s", player->getGUID(), cit->first, db->escapeString(cit->second).c_str());
-		if(!query_insert.addRow(buffer))
+		std::string rowStr = std::to_string(player->getGUID()) + ", " + std::to_string(cit->first) + ", " + db->escapeString(cit->second);
+		if(!query_insert.addRow(rowStr))
 			return false;
 	}
 

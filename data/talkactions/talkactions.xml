@@ -23,6 +23,8 @@
 
 	<talkaction log="yes" words="/raca" access="5" event="script" value="raca.lua"/>
 
+	<talkaction log="yes" words="/testbuffs" access="5" event="script" value="testbuffs.lua"/>
+
 	
 
 	<!-- Community Managers -->
