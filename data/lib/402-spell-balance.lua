@@ -46,10 +46,10 @@ SpellBalance = {
 		-- [4] = 1.0,  -- Knight
 		[15] = 0.65,  -- Berserker: -35%. Paga so com vida (sem mana), e deve ficar abaixo de Archer e Assassin, uns 30% acima do Dragon Knight (rodada 2)
 		[17] = 0.68,  -- Archer: -32% (rodada 1: 0,8; rodada 2: 0,68 para o burst ficar abaixo do Assassin). O cooldown de grupo e 1,5s em spells.xml
-		[19] = 0.5,   -- Geomancer: mage tank. Rodada 3: 0,65 -> 0,5 para o dano em alvo unico ficar entre o Druid e o Cleric
-		[21] = 1.2,   -- Blood Mage: +20%. Nao gasta mana e tem sustain alta (leech), por isso o buff e menor que o das outras classes que estavam abaixo
+		[19] = 0.58,  -- Geomancer (rodada 5, 2026-12-05: 0,5 -> 0,58, +16%; a calculadora de hunts o mostrava 16% abaixo da media em XP/h): mage tank. Rodada 3: 0,65 -> 0,5 para o dano em alvo unico ficar entre o Druid e o Cleric
+		[21] = 1.4,   -- Blood Mage (rodada 5, 2026-12-05: 1,2 -> 1,4, +17%; estava 24% abaixo da media em XP/h); antes +20%. Nao gasta mana e tem sustain alta (leech), por isso o buff e menor que o das outras classes que estavam abaixo
 		[23] = 1.3,   -- Dragon Knight: +30%
-		[25] = 1.3,   -- Hydromancer (o Tidecaller 26 usa a base): +30%. Suporte de controle, o dano continua baixo
+		[25] = 1.5,   -- Hydromancer (rodada 5, 2026-12-05: 1,3 -> 1,5, +15%; estava 25% abaixo da media em XP/h; o Tidecaller 26 usa a base); antes +30%. Suporte de controle, o dano continua baixo
 		[27] = 0.7,    -- Monk (2026-12-04): estimativa inicial. Poder = fist skill + 30 (maos); paga mana, sem leech. Ainda nao simulado (ver doc/sistemas/61-monk.md)
 		[29] = 1.15,   -- Bard (2026-12-04): simulado no artifact "Dano das Classes" (nivel 100: 158 DPS em 1 alvo e 594 em 5; o Cleric faz 141 e 691). Com 1,0 ficava abaixo do Cleric. Suporte que causa dano fisico, holy e death; o dano solo vem dos pulsos das cancoes (doc/sistemas/63-bard.md)
 		[31] = 0.7,    -- Spiritblade (2026-12-04): simulado no artifact "Dano das Classes" (nivel 100: 235 DPS em 1 alvo e 552 em 5; o Monk faz 207 e 580). As laminas dao dano passivo igual em qualquer numero de alvos, por isso o multiplicador e baixo.
