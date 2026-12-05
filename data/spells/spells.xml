@@ -1172,7 +1172,7 @@
 		<vocation id="13"/>
 		<vocation id="14"/>
 	</instant>
-	<instant name="Umbral Sweep" spellid="255" group="attack" cooldown="5000" groupcooldown="1000" words="exori mas umbra" lvl="44" mana="100" prem="0" direction="1" needweapon="1" needlearn="0" event="script" value="assassin/umbral sweep.lua">
+	<instant name="Umbral Sweep" spellid="255" group="attack" cooldown="5000" groupcooldown="1000" words="exori mas umbra" lvl="44" mana="100" prem="0" needweapon="1" needlearn="0" event="script" value="assassin/umbral sweep.lua">
 		<vocation id="13"/>
 		<vocation id="14"/>
 	</instant>
