@@ -34,7 +34,7 @@ def build_payload():
         m = monsters[k]
         mons.append({"n": m["name"], "lv": m["level"], "hp": m["hp"], "exp": m["exp"], "xp": round(m["xp_kill"], 4),
                      "g": round(m["gold_kill"], 4), "gc": round(m["coins_kill"], 4), "dps": m["dps"], "el": m["elements"], "kf": round(H.time_factor(model, m), 7), "hl": round(m["heal"], 6),
-                     "ic": icons.get(k, ""), "b": int(m["boss"]), "sp": spawn_count.get(k, 0), "np": len(m["unpriced"]),
+                     "ad": {e: round(v, 2) for e, v in m["attack_dps"].items()}, "ic": icons.get(k, ""), "b": int(m["boss"]), "sp": spawn_count.get(k, 0), "np": len(m["unpriced"]),
                      "loot": m["top_loot"][:4], "unp": [u[0] for u in m["unpriced"][:6]]})
     hunts = []
     built = HM.build_hunts(spawns, monsters, cfg, min_spawns=4)

@@ -67,6 +67,18 @@ canvas{display:block}
 .ico{width:32px;height:32px;object-fit:contain;flex:none}
 .ico.sm{width:22px;height:22px;vertical-align:middle;margin-right:5px}
 .card .ct .nm{display:flex;gap:8px;align-items:center}
+.el{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.el h3{font-size:14px;margin:0 0 8px}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:860px){.eg{grid-template-columns:1fr}}
+.sb{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
+.sb span{display:block;height:100%}
+.er{display:grid;grid-template-columns:104px 1fr 54px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.er .tr{position:relative;height:12px;background:var(--head);border-radius:4px;overflow:hidden}
+.er .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.er .tr b{position:absolute;top:-1px;bottom:-1px;width:1px;background:var(--ink);opacity:.55}
+.er span.v{text-align:right;color:var(--mute)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 </style>
 </head>
@@ -293,10 +305,36 @@ function drawDialog(){
     `<span>XP/h</span><span><b>${fmt(e.xp)}</b></span><span>Gold/h</span><span><b>${fmt(e.gold)}</b></span><span>Supplies/h (est.)</span><span>${fmt(e.sup)}</span><span>Líquido/h</span><span><b>${fmt(e.net)}</b></span>` +
     `<span>Kills/h</span><span>${fmt(e.kills)}</span><span>Level recomendado</span><span class="${e.safe ? '' : 'bad'}">${e.hl.toFixed(0)}</span></div>` +
     `<table><tr><th class="l">Monstro</th><th>Qtd</th><th>Respawn</th><th>Lvl</th><th>XP/kill</th><th>Gold/kill</th></tr>${monsRows}</table>` +
-    (rt.unreached ? `<p class="count">${rt.unreached} spawns não alcançados a pé ficaram fora da rota.</p>` : '') + `</div></div>`;
+    (rt.unreached ? `<p class="count">${rt.unreached} spawns não alcançados a pé ficaram fora da rota.</p>` : '') + `</div></div>` + elemSection(h, cls);
   $('cl').onclick = closeHunt;
   $('dlg').querySelectorAll('.fl button').forEach(b => b.onclick = () => { cur.floor = +b.dataset.z; drawDialog(); });
   drawCanvas();
+}
+
+/* ---------------------------------------------------------------- elemental damage of a hunt */
+const ELEM = [['physical', 'Físico', '#9ca3af'], ['fire', 'Fogo', '#f97316'], ['energy', 'Energia', '#a855f7'], ['earth', 'Terra', '#84cc16'], ['ice', 'Gelo', '#38bdf8'],
+  ['death', 'Morte', '#6b7280'], ['holy', 'Sagrado', '#facc15'], ['drown', 'Afogamento', '#3b82f6'], ['lifedrain', 'Dreno de vida', '#ec4899'], ['manadrain', 'Dreno de mana', '#06b6d4']];
+function elemSection(h, cls){
+  // damage the hunt does to the player: attacks of the monsters weighted by how many there are
+  const out = {}; let tot = 0, cnt = 0;
+  for (const [i, c] of h.m){ cnt += c; for (const e in MON[i].ad){ out[e] = (out[e] || 0) + c * MON[i].ad[e]; tot += c * MON[i].ad[e]; } }
+  const given = ELEM.filter(([k]) => out[k] > 0).sort((a, b) => out[b[0]] - out[a[0]]);
+  const bar = tot ? '<div class="sb">' + given.map(([k, n, col]) => `<span style="width:${out[k] / tot * 100}%;background:${col}" title="${n}: ${(out[k] / tot * 100).toFixed(1)}%"></span>`).join('') + '</div>' : '';
+  const list = given.map(([k, n, col]) => `<div class="er"><span><i class="sw" style="background:${col}"></i>${n}</span><span></span><span class="v">${(out[k] / tot * 100).toFixed(1)}%</span></div>`).join('');
+  // damage the hunt receives: how much of each element goes through the resistances of its monsters (weighted by life)
+  const eff = {}; let hp = 0;
+  for (const [i, c] of h.m) hp += c * MON[i].hp;
+  for (const [k] of ELEM.slice(0, 8)){ let v = 0; for (const [i, c] of h.m) v += c * MON[i].hp * Math.max(0, 1 - (MON[i].el[k] || 0) / 100); eff[k] = hp ? v / hp : 1; }
+  const mix = M.classes[cls].elements; let mt = 0, me = 0; for (const k in mix){ mt += mix[k]; me += mix[k] * eff[k]; }
+  const classEff = Math.max(me / mt, M.minDamageShare);
+  const rows = ELEM.slice(0, 8).map(([k, n, col]) => {
+    const v = eff[k], color = v >= 0.99 ? '#22c55e' : v >= 0.5 ? '#f59e0b' : '#ef4444', w = Math.min(v, 1.5) / 1.5 * 100;
+    const mark = mix[k] ? ` <small title="elemento usado pela sua classe">★</small>` : '';
+    return `<div class="er"><span><i class="sw" style="background:${col}"></i>${n}${mark}</span><span class="tr"><i style="width:${w}%;background:${color}"></i><b style="left:${100 / 1.5}%"></b></span><span class="v">${Math.round(v * 100)}%</span></div>`;
+  }).join('');
+  const dpsAvg = cnt ? tot / cnt : 0;
+  return `<div class="el"><div class="eg"><div><h3>Dano que a hunt causa (aos jogadores)</h3>${tot ? bar + list + `<div class="count" style="margin-top:6px">dano médio por monstro: ${dpsAvg.toFixed(0)}/s, pelos ataques dos XMLs (um alvo; áreas e campos não entram)</div>` : '<div class="count">sem ataques com dano nos XMLs</div>'}</div>` +
+    `<div><h3>Dano que a hunt recebe (eficácia de cada elemento)</h3>${rows}<div class="count" style="margin-top:6px">100% = dano cheio, 0% = imune; ★ = elementos da classe ${cls}. Com a mistura dela a classe causa <b>${Math.round(classEff * 100)}%</b> do dano bruto nesta hunt.</div></div></div></div>`;
 }
 function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 function drawCanvas(){

@@ -14,6 +14,10 @@ ROOT = Path(__file__).resolve().parents[2]          # server root
 HERE = Path(__file__).resolve().parent
 
 MAX_LOOTCHANCE = 100000
+# monster attack name -> damage type (fields have no damage in the xml and are ignored; poison is earth damage)
+ATTACK_ELEMENT = {"melee": "physical", "physical": "physical", "fire": "fire", "firecondition": "fire", "fireball": "fire", "energy": "energy",
+                  "energycondition": "energy", "earth": "earth", "poison": "earth", "poisoncondition": "earth", "ice": "ice", "death": "death",
+                  "holy": "holy", "drown": "drown", "drowncondition": "drown", "lifedrain": "lifedrain", "manadrain": "manadrain"}
 COIN_VALUES = {2148: 1, 2152: 100, 2160: 10000}      # gold / platinum / crystal coin ("worth" in items.xml)
 
 
@@ -126,6 +130,27 @@ def read_monsters():
                     invisible += chance * int(d.get("duration", 0)) / interval        # fraction of the time invisible
                 elif d.get("name") == "healing":
                     heal += chance * (int(d.get("min", 0)) + int(d.get("max", 0))) / 2.0 * 1000.0 / interval   # hp per second
+        attack_dps = {}
+        atk = root.find("attacks")
+        if atk is not None:
+            for at in atk.findall("attack"):
+                nm = at.get("name", "").lower()
+                elem = ATTACK_ELEMENT.get(nm)
+                if not elem:
+                    continue
+                try:
+                    interval = max(1, int(at.get("interval", 2000)))
+                    chance = int(at.get("chance", 100)) / 100.0
+                    if at.get("min") is not None or at.get("max") is not None:
+                        avg = (abs(int(at.get("min", 0))) + abs(int(at.get("max", 0)))) / 2.0
+                    elif nm == "melee":
+                        skill, attack = int(at.get("skill", 0)), int(at.get("attack", 0))
+                        avg = math.ceil(skill * attack * 0.05 + attack * 0.5) / 2.0
+                    else:
+                        continue
+                except ValueError:
+                    continue
+                attack_dps[elem] = attack_dps.get(elem, 0.0) + avg * chance * 1000.0 / interval
         lk = root.find("look")
         look = {}
         if lk is not None:
@@ -133,7 +158,7 @@ def read_monsters():
                     "body": int(lk.get("body", 0) or 0), "legs": int(lk.get("legs", 0) or 0), "feet": int(lk.get("feet", 0) or 0)}
         loot_node = root.find("loot")
         loot = _parse_loot_items(loot_node) if loot_node is not None else []
-        monsters[name.lower()] = {"look": look, "run_hp": run_hp, "invisible": min(invisible, 1.0), "heal": heal,
+        monsters[name.lower()] = {"attack_dps": attack_dps, "look": look, "run_hp": run_hp, "invisible": min(invisible, 1.0), "heal": heal,
             "name": name, "file": rel.replace("\\", "/"), "boss": "boss" in rel.lower(),
             "exp": int(root.get("experience", 0)), "hp": int(hp.get("max", hp.get("now", 0))) if hp is not None else 0,
             "elements": elements, "loot": loot,

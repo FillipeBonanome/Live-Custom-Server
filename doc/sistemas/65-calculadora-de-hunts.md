@@ -45,6 +45,11 @@ Com os arquivos do cliente (`Tibia.dat` e `Tibia.spr`, protocolo 8.60) a página
 - As imagens e os sprites **não vão para o git** (pertencem ao jogo; estão no `.gitignore`). A página precisa ficar ao lado da pasta `hunt_maps/` para mostrar o mapa.
 - A primeira geração leva alguns minutos; depois as imagens ficam em cache (o nome do arquivo depende da área e da data do mapa).
 
+## Dano elemental da hunt
+No modal de cada hunt (abaixo do mapa) há dois gráficos:
+- **Dano que a hunt causa (aos jogadores):** divisão por elemento do dano dos ataques dos monstros da hunt, ponderada pela quantidade de cada monstro. Vem dos `<attack>` dos XMLs (`melee` e `physical` = físico, `poison` e `poisoncondition` = terra, `fire`, `energy`, `ice`, `death`, `holy`, `drown`, `lifedrain` e `manadrain`; `melee` sem min/max usa a conta do servidor, `ceil(skill × attack × 0,05 + attack × 0,5)` de dano máximo), com média de min/max × chance × 1000 ÷ intervalo. Bate com os DPS do `302-monsterlevels.lua` (razão 1,00 na maioria dos monstros). Ataques de área e campos (`firefield` etc., sem dano no XML) e scripts não entram.
+- **Dano que a hunt recebe (eficácia de cada elemento):** quanto de cada elemento passa pelas resistências e imunidades dos monstros, ponderado pela vida (100% = dano cheio, 0% = imune, acima de 100% = fraqueza). Os elementos da classe escolhida aparecem com ★, e a nota mostra quanto do dano bruto a mistura dela causa naquela hunt (com o piso `minDamageShare`).
+
 ## Como as hunts são reconhecidas
 1. O `.otbm` é lido (cerca de 10 s na primeira vez, depois vem do cache) e cada tile vira **andável** (tem chão e nenhum item que bloqueia) ou não.
 2. Cada spawn faz uma busca em largura pelos tiles andáveis (8 direções, atravessando escadas e buracos ao andar de cima/baixo). Dois spawns entram na **mesma hunt** se o caminho entre eles for de até `linkDistance` passos (padrão 14). Paredes, água e montanhas separam hunts; corredores e salas ligam.
