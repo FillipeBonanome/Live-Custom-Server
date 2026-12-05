@@ -7,7 +7,7 @@
 | Tier | Rank | Pontos para liberar | Pontos por task | Tasks |
 |---|---|---|---|---|
 | 1 | Rookie Hunter | 0 | 5 | rotworm, dwarf, minotaur, elf scout |
-| 2 | Apprentice Hunter | 20 | 8 | tortoise, sibang, lizard templar, cyclops |
+| 2 | Apprentice Hunter | 20 | 8 | tortoise, sibang, cyclops |
 | 3 | Adept Hunter | 60 | 12 | pirate cutthroat, blue djinn, giant spider, bog raider |
 | 4 | Veteran Hunter | 120 | 16 | quara mantassin, mutated bat, vampire bride |
 | 5 | Elite Hunter | 220 | 22 | dragon, hydra, dragon lord, frost dragon |
@@ -20,6 +20,8 @@
 - A cada criatura morta o jogador recebe uma mensagem **azul** com o progresso (`Task: 12/100 Rotworms killed.`). Ao completar, a mensagem avisa para voltar ao NPC. Summons de jogadores não contam.
 - No NPC: `status` mostra o progresso; `reward` (ou `task`) entrega a recompensa de uma task concluída. Se o item não couber na mochila, a task continua concluída e dá para tentar de novo.
 - O progresso fica em storages do jogador (54000 = task, 54001 = kills, 54002 = concluída, 54003 = task points), então sobrevive a relog e restart. Ao logar o jogador vê o estado da task.
+
+- **Old Garrick:** `lizard sentinel` (tier 1, 150 kills, 3.000 gold) e `lizard templar` (tier 1, 150 kills, 11.000 de experiência) são tasks exclusivas dele, e os dois também entram nas dailys (`allowedMonsters` em `300-dailyquests.lua`).
 
 ## Onde mexer
 - `data/lib/340-tasks.lua`: `Tasks.tiers` (pontos para liberar, pontos por task e rank) e `Tasks.list` (tier, kills e recompensa de cada task). Para criar uma nova: adicione em `Tasks.list` (com o `tier`) **e** no final de `Tasks.order` (a posição é o id salvo; nunca reordene).

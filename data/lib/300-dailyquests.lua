@@ -23,7 +23,7 @@ DailyQuest = {
 		"crypt warrior", "cyclops", "cyclops drone", "cyclops smith", "damaged worker golem", "dark torturer", "dawnfire asura",
 		"defiler", "demon", "destroyer", "dragon", "dragon lord", "draken warmaster", "dwarf", "dwarf guard", "dwarf soldier",
 		"frost dragon", "gargoyle", "ghastly dragon", "ghoul", "giant spider", "grim reaper", "hellhound", "hellspawn", "hero",
-		"hydra", "infernalist", "juggernaut", "lich", "lizard high guard", "lizard legionnaire", "massive earth elemental",
+		"hydra", "infernalist", "juggernaut", "lich", "lizard high guard", "lizard legionnaire", "lizard sentinel", "lizard templar", "massive earth elemental",
 		"massive energy elemental", "massive fire elemental", "medusa", "midnight asura", "minotaur", "minotaur archer",
 		"minotaur guard", "mummy", "mutated human", "orc", "orc spearman", "orc warrior", "pirate buccaneer", "pirate cutthroat",
 		"pirate marauder", "quara hydromancer", "quara pincher", "quara predator", "renegade knight", "rotworm", "sea serpent", "skeleton", "skeleton elite warrior", "tortoise",
