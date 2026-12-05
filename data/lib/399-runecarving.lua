@@ -178,13 +178,13 @@ RuneCarving.ranks = {
 
 -- item = id of the item to deliver, respect = reward, text = what the NPC says
 RuneCarving.missions = {
-	{item = 5878, count = 30, respect = 10, text = "My boots are worn thin from walking on cold stone. Bring me {30 minotaur leathers} and I shall mend them."},
-	{item = 5881, count = 30, respect = 10, text = "A good carving tool needs a scaled grip. Bring me {30 lizard scales} from the swamps."},
-	{item = 5897, count = 40, respect = 10, text = "The winter is coming and the forge is cold. Bring me {40 wolf paws}, I will make charms of them."},
+	{item = 5878, count = 30, respect = 15, text = "My boots are worn thin from walking on cold stone. Bring me {30 minotaur leathers} and I shall mend them."},
+	{item = 5897, count = 40, respect = 15, text = "The winter is coming and the forge is cold. Bring me {40 wolf paws}, I will make charms of them."},
 
-	{item = 5879, count = 25, respect = 15, text = "A rune must be bound with silk that never breaks. Bring me {25 giant spider silks}."},
-	{item = 5898, count = 20, respect = 15, text = "I need eyes that see what stone hides. Bring me {20 beholder eyes}."},
-	{item = 5882, count = 10, respect = 20, text = "Dragonfire tempers the best chisels. Bring me {10 red dragon scales}."},
+	{item = 5879, count = 25, respect = 10, text = "A rune must be bound with silk that never breaks. Bring me {25 giant spider silks}."},
+	{item = 5898, count = 20, respect = 10, text = "I need eyes that see what stone hides. Bring me {20 beholder eyes}."},
+	{item = 5877, count = 20, respect = 15, text = "A good carving tool needs a tough grip. Bring me {20 green dragon leathers}."},
+	{item = 5882, count = 10, respect = 15, text = "Dragonfire tempers the best chisels. Bring me {10 red dragon scales}."},
 	{item = 5911, count = 15, respect = 20, text = "My banner burnt in the last fire. Bring me {15 red pieces of cloth}."},
 
 	{item = 5954, count = 10, respect = 30, text = "Now the real work. The old powers hide in demon bone. Bring me {10 demon horns}."},

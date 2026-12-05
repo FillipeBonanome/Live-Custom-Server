@@ -34,7 +34,7 @@ Durnok faz as runas Uncommon para qualquer um. Os tiers seguintes são liberados
 | Forge Companion | 100 | Epic |
 | Heart of the Mountain | 250 | Legendary |
 
-Itens pedidos (todos já existem nas hunts): minotaur leather, lizard scale, wolf paw (rank 2); giant spider silk, beholder eye, red dragon scale, red piece of cloth (rank 3); demon horn, demonic essence, perfect behemoth fang, Morgaroth's heart, soul orb (rank 4). Quantidades e respeito de cada uma em `RuneCarving.missions`.
+Itens pedidos (todos já existem nas hunts): minotaur leather, wolf paw (rank 2); giant spider silk, beholder eye, green dragon leather, red dragon scale, red piece of cloth (rank 3); demon horn, demonic essence, perfect behemoth fang, Morgaroth's heart, soul orb (rank 4). Quantidades e respeito de cada uma em `RuneCarving.missions`.
 
 ## Arquivos
 - `data/lib/399-runecarving.lua`: preços (`tiers`), gemas (`materials`), receitas (`recipes`), descrições das runas (`descriptions`, mantenha em sincronia com `enchantments.xml`), ranks (`ranks`) e missões (`missions`). O progresso fica nos storages 56000 (respeito) e 56001+ (missão entregue). Nunca reordene as missões; acrescente no fim.

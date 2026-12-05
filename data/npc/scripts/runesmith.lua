@@ -226,10 +226,10 @@ local TEXTS = {
 -- the missions of lib/399-runecarving.lua, by position (the english text is in the lib). Item names are not translated
 local MISSIONS_PT = {
 	"Minhas botas estao gastas de andar na pedra fria. Traga-me {30 minotaur leathers} e as consertarei.",
-	"Uma boa ferramenta de esculpir precisa de um cabo escamado. Traga-me {30 lizard scales} dos pantanos.",
 	"O inverno esta chegando e a forja esta fria. Traga-me {40 wolf paws}, farei amuletos com elas.",
 	"Uma runa deve ser atada com seda que nunca rompe. Traga-me {25 giant spider silks}.",
 	"Preciso de olhos que vejam o que a pedra esconde. Traga-me {20 beholder eyes}.",
+	"Uma boa ferramenta de esculpir precisa de um cabo resistente. Traga-me {20 green dragon leathers}.",
 	"O fogo de dragao tempera os melhores cinzeis. Traga-me {10 red dragon scales}.",
 	"Meu estandarte queimou no ultimo incendio. Traga-me {15 red pieces of cloth}.",
 	"Agora o trabalho de verdade. Os poderes antigos se escondem no osso de demonio. Traga-me {10 demon horns}.",
