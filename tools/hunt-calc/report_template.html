@@ -79,6 +79,12 @@ canvas{display:block}
 .er .tr b{position:absolute;top:-1px;bottom:-1px;width:1px;background:var(--ink);opacity:.55}
 .er span.v{text-align:right;color:var(--mute)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.cr{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center;margin:8px 0}
+@media (max-width:760px){.cr{grid-template-columns:1fr}}
+.cr .sb{margin:0}.cr small{color:var(--mute);display:block;font-size:11px;margin-bottom:2px}
+.cl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin-bottom:10px;color:var(--mute)}
+.sg{cursor:default}.sg .ex{display:none;margin-top:6px}.sg.open .ex{display:block}.sg{cursor:pointer}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 </style>
 </head>
@@ -91,10 +97,11 @@ canvas{display:block}
   <label>Classe<select id="cls"></select></label>
   <label>Level<input type="number" id="lvl" value="100" min="1" max="1000"></label>
   <label title="só vale para a aba Monstros; nas hunts o grupo vem das paradas da rota">Monstros juntos (aba Monstros)<input type="number" id="pull" step="0.5" min="1" max="8"></label>
+  <label title="como o dano de cada classe se divide por elemento nos cálculos (aba Classes)">Elementos das classes<select id="mix"><option value="model">modelo (estimado)</option><option value="spells">magias (levantamento)</option></select></label>
   <label class="chk"><input type="checkbox" id="dark"> tema escuro</label>
 </div>
 
-<div class="tabs"><button id="tB" class="on">Hunts</button><button id="tA">Monstros</button></div>
+<div class="tabs"><button id="tB" class="on">Hunts</button><button id="tA">Monstros</button><button id="tC">Classes</button><button id="tS">Sugestões</button></div>
 
 <section id="B">
   <div class="bar">
@@ -125,6 +132,19 @@ canvas{display:block}
   <div class="wrap"><table id="aT"></table></div>
 </section>
 
+<section id="C" hidden>
+  <p class="count" id="cNote"></p>
+  <div class="box" id="cBox"></div>
+</section>
+
+<section id="S" hidden>
+  <div class="box"><b class="t">Hunts por faixa de level recomendado</b><canvas id="cov" style="width:100%;height:240px"></canvas><div id="covTxt" class="note"></div></div>
+  <h2 style="font-size:16px;margin:16px 0 4px">Hunts sugeridas (sem bosses)</h2>
+  <p class="note" id="sNote"></p>
+  <div class="cards" id="sCards"></div>
+  <div id="sMissing" class="note"></div>
+</section>
+
 <div class="ov" id="ov"><div class="dlg" id="dlg"></div></div>
 
 <p class="note">
@@ -149,8 +169,10 @@ function classDps(cls, level, targets){
   const base = n <= 5 ? d1 + (d5 - d1) * (n - 1) / 4 : d5 + (d5 - d1) / 4 * (n - 5) * M.overPullSlope;
   return base * Math.pow(Math.max(level, 1) / 100, M.levelExponent);
 }
+let useSpells = false;
+function mixOf(cls){ return useSpells ? D.extras.elements[cls].census : M.classes[cls].elements; }
 function resist(cls, el){
-  const mix = M.classes[cls].elements; let tot = 0, m = 0;
+  const mix = mixOf(cls); let tot = 0, m = 0;
   for (const k in mix) tot += mix[k];
   for (const k in mix) m += mix[k] / tot * Math.max(0, 1 - (el[k] || 0) / 100);
   return Math.max(m, M.minDamageShare);
@@ -325,7 +347,7 @@ function elemSection(h, cls){
   const eff = {}; let hp = 0;
   for (const [i, c] of h.m) hp += c * MON[i].hp;
   for (const [k] of ELEM.slice(0, 8)){ let v = 0; for (const [i, c] of h.m) v += c * MON[i].hp * Math.max(0, 1 - (MON[i].el[k] || 0) / 100); eff[k] = hp ? v / hp : 1; }
-  const mix = M.classes[cls].elements; let mt = 0, me = 0; for (const k in mix){ mt += mix[k]; me += mix[k] * eff[k]; }
+  const mix = mixOf(cls); let mt = 0, me = 0; for (const k in mix){ mt += mix[k]; me += mix[k] * eff[k]; }
   const classEff = Math.max(me / mt, M.minDamageShare);
   const rows = ELEM.slice(0, 8).map(([k, n, col]) => {
     const v = eff[k], color = v >= 0.99 ? '#22c55e' : v >= 0.5 ? '#f59e0b' : '#ef4444', w = Math.min(v, 1.5) / 1.5 * 100;
@@ -403,6 +425,65 @@ function drawCanvas(){
   cv.onmouseleave = () => tip.style.display = 'none';
 }
 
+
+/* ---------------------------------------------------------------- Classes tab */
+function mixBar(mix, label){
+  const E = ELEM.slice(0, 8); let tot = 0; for (const [k] of E) tot += mix[k] || 0;
+  tot = tot || 1;
+  const bar = '<div class="sb">' + E.filter(([k]) => mix[k] > 0).map(([k, n, col]) => `<span style="width:${mix[k] / tot * 100}%;background:${col}" title="${n}: ${(mix[k] / tot * 100).toFixed(0)}%"></span>`).join('') + '</div>';
+  const top = E.filter(([k]) => mix[k] > 0).sort((a, b) => mix[b[0]] - mix[a[0]]).slice(0, 4).map(([k, n]) => `${n} ${(mix[k] / tot * 100).toFixed(0)}%`).join(' · ');
+  return `<div><small>${label}</small>${bar}<small>${top || '—'}</small></div>`;
+}
+function renderC(){
+  $('cNote').textContent = 'Dano de cada classe por elemento: à esquerda, o que o levantamento das magias do servidor indica (cada magia de dano conta uma vez para os elementos que o script usa, mais as referências das libs das classes novas); à direita, a mistura que o modelo usa hoje (escolhida por mim). Não pesa quanto dano cada magia causa. Use o seletor "Elementos das classes" no topo para trocar a mistura usada nos cálculos.';
+  const legend = '<div class="cl">' + ELEM.slice(0, 8).map(([k, n, col]) => `<span><i class="sw" style="background:${col}"></i>${n}</span>`).join('') + '</div>';
+  let html = legend;
+  for (const c of Object.keys(M.classes)){
+    const sp = D.extras.elements[c], mod = M.classes[c].elements;
+    let mt = 0; for (const k in mod) mt += mod[k];
+    const modN = {}; for (const k in mod) modN[k] = mod[k] / mt;
+    let diff = 0; for (const [k] of ELEM.slice(0, 8)) diff += Math.abs((sp.census[k] || 0) - (modN[k] || 0));
+    html += `<div class="cr"><div><b>${c}</b>${diff > 0.6 ? ' <span class="bad" title="a mistura do modelo difere bastante do levantamento">⚠</span>' : ''}<br><small>${sp.spells} magias · ${sp.refs} refs.</small></div>` +
+      mixBar(sp.census, 'levantamento das magias') + mixBar(modN, 'usado no modelo') + '</div>';
+  }
+  $('cBox').innerHTML = html;
+}
+
+/* ---------------------------------------------------------------- Suggestions tab */
+function bandOf(level){ return D.extras.bands.find(b => level >= b.lo && level < b.hi); }
+function renderS(){
+  const X = D.extras, cv = $('cov'), dpr = devicePixelRatio || 1, W = cv.clientWidth || 900, H2 = 240;
+  cv.width = W * dpr; cv.height = H2 * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const bands = X.bands.filter(b => b.lo < 400), L = 38, R = 8, T = 18, B = 34, mx = Math.max(...bands.map(b => Math.max(b.n, X.ref_density * (b.hi - b.lo) / 10))) * 1.1;
+  const bw = (W - L - R) / bands.length;
+  g.font = '11px system-ui'; g.fillStyle = cssVar('--mute'); g.strokeStyle = cssVar('--line');
+  for (let k = 0; k <= 4; k++){ const v = mx * k / 4, y = T + (H2 - T - B) * (1 - k / 4); g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke(); g.textAlign = 'right'; g.fillText(Math.round(v), L - 5, y + 4); }
+  bands.forEach((b, i) => {
+    const exp = X.ref_density * (b.hi - b.lo) / 10, x = L + i * bw, h = (H2 - T - B) * b.n / mx, low = b.n < 0.6 * exp;
+    g.fillStyle = low ? cssVar('--warn') : cssVar('--accent'); g.fillRect(x + 3, H2 - B - h, bw - 6, h);
+    g.fillStyle = cssVar('--ink'); g.textAlign = 'center'; g.fillText(b.n, x + bw / 2, H2 - B - h - 4);
+    g.strokeStyle = cssVar('--ink'); g.globalAlpha = .5; g.setLineDash([3, 3]); const ye = H2 - B - (H2 - T - B) * exp / mx; g.beginPath(); g.moveTo(x + 2, ye); g.lineTo(x + bw - 2, ye); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+    g.fillStyle = cssVar('--mute'); g.fillText(b.lo + '-' + b.hi, x + bw / 2, H2 - B + 14);
+  });
+  g.fillStyle = cssVar('--mute'); g.textAlign = 'left'; g.fillText('barra = hunts na faixa · tracejado = quantidade de referência (mediana das faixas 30-140) · vermelho = menos de 60% dela', L, 11);
+  $('covTxt').innerHTML = '<b>Faixas com poucas hunts:</b><ul style="margin:6px 0 0 18px">' + X.gaps.sort((a, b) => a.ratio - b.ratio).map(b => `<li><b>${b.lo}–${b.hi}</b>: ${b.n} hunts (referência ~${b.expected}, ${Math.round(b.ratio * 100)}% da densidade normal)</li>`).join('') + '</ul>';
+  $('sNote').textContent = `Para cada faixa com poucas hunts, o gerador procura monstros que não sejam bosses (fora de pastas de boss, arena, quest, sem IA de boss do servidor e sem os nomes conhecidos), com o level certo para o nível alvo, XP e gold por kill dentro da tendência dos monstros do mapa, sem resistir demais às classes nem fugir/ficar invisível, preferindo os que ainda não têm spawn. Cada sugestão é 28 + 14 spawns (ou 40 de um só), respawn de 60 s. O XP/h é estimado sem rota e calibrado (×${X.cal.toFixed(2)}) pelo que a rota dá nas hunts existentes; o índice compara com a tendência do mapa (1,0 = normal para o level). Clique num card para ver o dano elemental.`;
+  const cls = $('cls').value;
+  $('sCards').innerHTML = X.suggestions.map((sg, n) => {
+    const b = bandOf(sg.rec), fresh = sg.monsters.filter(m => !m.spawns_now).map(m => m.name);
+    const names = sg.monsters.map(m => `${icoTag(m.i)}<b>${m.name}</b> ×${m.count} <span style="color:var(--mute)">(lvl ${m.level})</span>`).join('<br>');
+    return `<div class="card sg" data-n="${n}"><div class="ct"><b>Level recomendado ~${sg.rec}</b><span class="tag">novo</span></div>` +
+      `<div class="cs">alvo ${sg.target} · pull ${sg.pull} · ${sg.monsters.reduce((a, m) => a + m.count, 0)} spawns · respawn ${sg.respawn} s</div><div class="cm">${names}</div>` +
+      `<div class="nums"><div><span>XP/h</span><b>${fmt(sg.xp_h)}</b></div><div><span>Gold/h</span><b>${fmt(sg.gold_h)}</b></div><div><span>Índice XP</span><b>${sg.idx_xp.toFixed(2)}</b></div><div><span>Índice gold</span><b>${sg.idx_gold.toFixed(2)}</b></div></div>` +
+      `<div class="cf">${b ? `faixa ${b.lo}–${b.hi}: ${b.n} hunts hoje` : ''}${fresh.length ? ' · ainda sem spawn no mapa: ' + fresh.join(', ') : ''}</div><div class="ex"></div></div>`;
+  }).join('');
+  $('sCards').querySelectorAll('.sg').forEach(el => el.onclick = () => {
+    el.classList.toggle('open'); const sg = X.suggestions[+el.dataset.n];
+    if (el.classList.contains('open')) el.querySelector('.ex').innerHTML = elemSection({m: sg.monsters.map(m => [m.i, m.count, sg.respawn])}, cls);
+  });
+  $('sMissing').innerHTML = X.missing.length ? `<b>Sem monstros adequados:</b> para os alvos de level ${X.missing.join(', ')} não há, entre os monstros existentes que não são bosses, nenhum com o level e a recompensa certos (as hunts de level alto dependem de monstros que já existem em muitos spawns). Para essas faixas seria preciso <b>criar monstros novos</b> (ou aumentar o pull), e não só espalhar spawns.` : '';
+}
+
 /* ---------------------------------------------------------------- init */
 function render(){
   const cls = $('cls').value, lvl = Math.max(1, +$('lvl').value || 1), pull = Math.max(1, +$('pull').value || M.defaultPull);
@@ -413,8 +494,9 @@ for (const c of Object.keys(M.classes)) $('cls').add(new Option(c, c));
 $('pull').value = M.defaultPull;
 $('sub').textContent = `Rates do servidor: XP ×${D.cfg.rateExperience}, loot ×${D.cfg.rateLoot} · ${MON.length} monstros · ${HUNTS.length} hunts · gerado em ${D.built}`;
 for (const id of ['cls', 'lvl', 'pull', 'aq', 'aMin', 'aMax', 'aBoss', 'aAll', 'bq', 'bz', 'bMin', 'bUnsafe', 'bTp', 'bSort']) $(id).addEventListener('input', () => { shown = 48; render(); });
-$('tA').onclick = () => { $('A').hidden = false; $('B').hidden = true; $('tA').classList.add('on'); $('tB').classList.remove('on'); };
-$('tB').onclick = () => { $('B').hidden = false; $('A').hidden = true; $('tB').classList.add('on'); $('tA').classList.remove('on'); };
+const TABS = {tB: 'B', tA: 'A', tC: 'C', tS: 'S'};
+for (const t in TABS) $(t).onclick = () => { for (const u in TABS){ $(TABS[u]).hidden = u !== t; $(u).classList.toggle('on', u === t); } if (t === 'tS') renderS(); if (t === 'tC') renderC(); };
+$('mix').addEventListener('input', () => { useSpells = $('mix').value === 'spells'; render(); });
 $('dark').onchange = e => { document.documentElement.dataset.theme = e.target.checked ? 'dark' : 'light'; if (cur) drawCanvas(); };
 $('dark').checked = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
 render();

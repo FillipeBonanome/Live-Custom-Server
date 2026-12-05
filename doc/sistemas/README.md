@@ -67,5 +67,6 @@
 | [67-curva-de-progressao.md](67-curva-de-progressao.md) | Curva de progressão (horas por level com a melhor hunt segura), XP/h por faixa de level e hunts muito fracas |
 | [68-sala-de-tp-494-374-10.md](68-sala-de-tp-494-374-10.md) | Hunts da sala de teleports em 494, 374, 10: fortes, fracas, progressão só com a sala e ajuste do loot da Stone Boys (Steel Boots do Gargoyle) |
 | [69-balanceamento-de-classes.md](69-balanceamento-de-classes.md) | Quanto DPS cada classe precisa ganhar (ou perder) para chegar à média de XP/h e gold/h, com o multiplicador sugerido do SpellBalance |
+| [70-cobertura-sugestoes-e-elementos.md](70-cobertura-sugestoes-e-elementos.md) | Faixas de level com poucas hunts, sugestões de hunts novas sem bosses (aba Sugestões) e dano por elemento de cada classe (aba Classes) |
 
 Configurações globais ficam em `config.lua` (modelo em `config.lua.dist`). Mudanças em `config.lua` e no C++ exigem reiniciar/recompilar o servidor; XMLs e scripts Lua podem ser recarregados com os comandos de reload quando disponíveis.

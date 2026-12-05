@@ -25,6 +25,21 @@ def exp_for_level(lv):
     return (50 * lv ** 3 - 150 * lv ** 2 + 400 * lv) / 3
 
 
+def select_hunts(model, cfg, mons, built, routes, min_spawns=8):
+    """hunts used by the analyses: with a route, enough spawns, no test area and not mostly bosses; each gets its recommended level"""
+    out = []
+    for h, rt in zip(built, routes):
+        if not rt or h["spawns"] < min_spawns or "area de test" in h.get("place", "").lower():
+            continue
+        if sum(m["count"] for m in h["monsters"] if m["mon"]["boss"]) * 4 > h["spawns"]:
+            continue
+        base = RT.evaluate_route(model, cfg, "Knight", 100, rt, mons)
+        if not base or base["xp_lap"] <= 0:
+            continue
+        out.append({"h": h, "rt": rt, "rec": base["hunt_level"]})
+    return out
+
+
 def load_hunts(min_spawns=8):
     model = H.load_model()
     cfg, stages, monsters, prices = H.build_data()
@@ -35,17 +50,7 @@ def load_hunts(min_spawns=8):
     idx = {k: i for i, k in enumerate(keys)}
     mons = {i: monsters[k] for k, i in idx.items()}
     routes = RT.routes_for(hunts, gmap, idx)
-    out = []
-    for h, rt in zip(hunts, routes):
-        if not rt or h["spawns"] < min_spawns or "area de test" in h.get("place", "").lower():
-            continue
-        if sum(m["count"] for m in h["monsters"] if m["mon"]["boss"]) * 4 > h["spawns"]:
-            continue
-        base = RT.evaluate_route(model, cfg, "Knight", 100, rt, mons)
-        if not base or base["xp_lap"] <= 0:
-            continue
-        out.append({"h": h, "rt": rt, "rec": base["hunt_level"]})
-    return model, cfg, mons, out
+    return model, cfg, mons, select_hunts(model, cfg, mons, hunts, routes, min_spawns)
 
 
 def interp(levels, values, x):

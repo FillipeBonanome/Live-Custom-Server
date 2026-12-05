@@ -11,6 +11,7 @@ import huntlib as H
 import huntmap as HM
 import route as RT
 import maprender as MR
+import page_extras as PE
 
 TEMPLATE = Path(__file__).with_name("report_template.html")
 
@@ -48,7 +49,8 @@ def build_payload():
             rt["img"] = im
         hunts.append({"rt": rt, "top": h["top"], "id": h["id"], "nm": h["custom"] or h.get("place", ""), "named": 1 if h["custom"] else 0, "zr": list(h["zrange"]), "en": [list(e[:3]) for e in h.get("entrances", [])][:3], "z": h["z"], "c": h["center"][:2], "bb": h["bbox"], "sp": h["spawns"],
                       "m": [[index[m["mon"]["name"].lower()], m["count"], round(m["spawntime"])] for m in h["monsters"]]})
-    return {"model": model, "cfg": {"rateExperience": cfg["rateExperience"], "rateLoot": cfg["rateLoot"],
+    extras = PE.compute(model, cfg, monsters, spawns, built, routes, index)
+    return {"extras": extras, "model": model, "cfg": {"rateExperience": cfg["rateExperience"], "rateLoot": cfg["rateLoot"],
                                     "rateMonsterHealth": cfg["rateMonsterHealth"]},
             "monsters": mons, "hunts": hunts, "built": __import__("datetime").datetime.now().strftime("%d/%m/%Y %H:%M")}
 
