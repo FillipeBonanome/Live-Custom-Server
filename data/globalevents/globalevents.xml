@@ -20,6 +20,7 @@
 <globalevent name="rewardedmonsters" type="start" event="script" value="rewardedmonsters.lua"/>
 
 <globalevent name="dailyquest" interval="60000" event="script" value="dailyquest.lua"/>
+<globalevent name="trainstamina" interval="60000" event="script" value="trainstamina.lua"/>
 <globalevent name="berserker" interval="1000" event="script" value="berserker.lua"/>
 <globalevent name="archer" interval="1000" event="script" value="archer.lua"/>
 	<globalevent name="dragonknight" interval="1000" event="script" value="dragonknight.lua"/>
