@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster monsterId="222" name="Lizard Legionnaire" nameDescription="a lizard legionnaire" race="blood" experience="1100" speed="220" manacost="0">
+<monster monsterId="222" name="Lizard Legionnaire" nameDescription="a lizard legionnaire" race="blood" experience="1100" speed="240" manacost="0">
 <health now="1400" max="1400"/>
 <look type="338" corpse="11267"/>
 <targetchange interval="5000" chance="8"/>
@@ -15,11 +15,10 @@
 <flag canpushcreatures="0"/>
 <flag targetdistance="1"/>
 <flag staticattack="90"/>
-<flag runonhealth="150"/>
 </flags>
 <attacks>
-<attack name="melee" interval="2000" skill="55" attack="40"/>
-<attack name="physical" interval="2000" chance="12" range="7" min="-0" max="-310">
+<attack name="melee" interval="2000" skill="55" attack="56"/>
+<attack name="physical" interval="2000" chance="12" range="7" min="-0" max="-434">
 <attribute key="shootEffect" value="spear"/>
 </attack>
 </attacks>
@@ -27,9 +26,6 @@
 		<defense name="healing" interval="1000" chance="18" min="200" max="400">
 			<attribute key="areaEffect" value="blueshimmer"/>
 		</defense>
-<defense name="invisible" interval="5000" chance="20" duration="5000">
-<attribute key="areaEffect" value="redshimmer"/>
-</defense>
 	</defenses>
 <elements>
 <element firePercent="45"/>

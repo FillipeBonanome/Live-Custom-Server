@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster monsterId="220" name="Lizard Dragon Priest" nameDescription="a lizard dragon priest" race="blood" experience="1200" speed="320" manacost="0">
+<monster monsterId="220" name="Lizard Dragon Priest" nameDescription="a lizard dragon priest" race="blood" experience="1200" speed="350" manacost="0">
 <health now="1450" max="1450"/>
 <look type="339" corpse="11271"/>
 <targetchange interval="5000" chance="8"/>
@@ -18,8 +18,8 @@
 <flag runonhealth="50"/>
 </flags>
 <attacks>
-	<attack name="melee" interval="2000" skill="40" attack="60"/>
-<attack name="fire" interval="3000" chance="12" length="8" spread="3" min="-125" max="-190">
+	<attack name="melee" interval="2000" skill="40" attack="84"/>
+<attack name="fire" interval="3000" chance="12" length="8" spread="3" min="-175" max="-266">
 <attribute key="areaEffect" value="firearea"/>
 </attack>
 </attacks>
