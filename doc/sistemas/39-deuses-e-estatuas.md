@@ -29,7 +29,7 @@ Os valores ficam no topo de `data/lib/400-gods.lua` (`Gods.resistance`, `lifeLee
 
 ## Como as estátuas são colocadas
 - **Em jogo (staff, access 4):** `/godstatue <deus>` cria a estátua no tile à sua frente (ex.: `/godstatue pyranor`); `/godstatue remove` tira a da frente; `/godstatue list` lista os deuses. A estátua é salva na tabela `god_statues` (criada sozinha pelo Lua) e recriada quando o servidor abre.
-- **No editor de mapa:** qualquer item de estátua com o action id do deus (tabela acima) funciona. Os itens usados pelo `/godstatue` são 1449 (Pyranor), 7446 (Skadrin), 1444 (Voltarion e Kharzul), 4861 (Verdantha), 1448 (Solanis), 1452 (Morvaine), 5671 (Nerezza), 1478 (Haemora), 1443 (Orrelith) e 1445 (Azuriel); mude em `Gods.list`.
+- **No editor de mapa:** qualquer item de estátua com o action id do deus (tabela acima) funciona. Os itens usados pelo `/godstatue` são 1449 (Pyranor), 10365 (Skadrin), 1444 (Voltarion e Kharzul), 8422 (Verdantha), 1448 (Solanis), 1452 (Morvaine), 5671 (Nerezza), 1478 (Haemora), 1443 (Orrelith) e 1445 (Azuriel); mude em `Gods.list`.
 - A estátua colocada por comando ganha a descrição "It is a statue of <Deus>, <título>. Use it to receive a blessing." (estátuas do editor de mapa não têm essa descrição, a menos que o item tenha `description` no mapa).
 
 ## Como funciona por dentro

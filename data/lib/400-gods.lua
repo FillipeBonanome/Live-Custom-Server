@@ -32,11 +32,11 @@ Gods = {
 Gods.list = {
 	{key = "pyranor", name = "Pyranor", title = "the Ember Forger", domain = "fire", kind = "resist", combat = COMBAT_FIREDAMAGE, params = {[CONDITION_PARAM_ABSORB_FIRE] = "resistance"}, item = 1449,
 		effect = CONST_ME_FIREAREA, speech = "The forge never dies, mortal. Carry my fire."},
-	{key = "skadrin", name = "Skadrin", title = "the Winter Queen", domain = "ice", kind = "resist", combat = COMBAT_ICEDAMAGE, params = {[CONDITION_PARAM_ABSORB_ICE] = "resistance"}, item = 7446,
+	{key = "skadrin", name = "Skadrin", title = "the Winter Queen", domain = "ice", kind = "resist", combat = COMBAT_ICEDAMAGE, params = {[CONDITION_PARAM_ABSORB_ICE] = "resistance"}, item = 10365,
 		effect = CONST_ME_ICEAREA, speech = "Winter does not hate you. It simply endures. Endure with me."},
 	{key = "voltarion", name = "Voltarion", title = "the Storm Lord", domain = "energy", kind = "resist", combat = COMBAT_ENERGYDAMAGE, params = {[CONDITION_PARAM_ABSORB_ENERGY] = "resistance"}, item = 1444,
 		effect = CONST_ME_ENERGYAREA, speech = "Let the thunder speak through your bones!"},
-	{key = "verdantha", name = "Verdantha", title = "the Root Mother", domain = "earth", kind = "resist", combat = COMBAT_EARTHDAMAGE, params = {[CONDITION_PARAM_ABSORB_EARTH] = "resistance"}, item = 4861,
+	{key = "verdantha", name = "Verdantha", title = "the Root Mother", domain = "earth", kind = "resist", combat = COMBAT_EARTHDAMAGE, params = {[CONDITION_PARAM_ABSORB_EARTH] = "resistance"}, item = 8422,
 		effect = CONST_ME_POISONAREA, speech = "Every poison is a medicine, child. Learn which is which."},
 	{key = "solanis", name = "Solanis", title = "the First Light", domain = "holy", kind = "resist", combat = COMBAT_HOLYDAMAGE, params = {[CONDITION_PARAM_ABSORB_HOLY] = "resistance"}, item = 1448,
 		effect = CONST_ME_HOLYAREA, speech = "Where I shine, no shadow keeps its secrets."},
