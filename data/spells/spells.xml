@@ -683,7 +683,7 @@
 		<vocation id="13"/>
 		<vocation id="14"/>
 	</instant>
-	<instant name="Shadow Sprint" spellid="270" group="support" cooldown="8000" groupcooldown="1000" words="utani umbra" lvl="22" mana="60" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="assassin/shadow sprint.lua">
+	<instant name="Shadow Sprint" spellid="270" group="support" cooldown="2000" groupcooldown="1000" words="utani umbra" lvl="22" mana="60" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="assassin/shadow sprint.lua">
 		<vocation id="13"/>
 		<vocation id="14"/>
 	</instant>

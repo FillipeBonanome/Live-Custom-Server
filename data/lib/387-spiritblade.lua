@@ -201,7 +201,7 @@ end
 
 -- the strike of one blade (a sword flies from you to the target)
 function Spiritblade.strike(cid, target, mult)
-	if(not isCreature(cid) or not isCreature(target) or getCreatureHealth(target) <= 0) then
+	if(not isCreature(cid) or not isCreature(target) or getCreatureHealth(target) <= 0 or getTilePzInfo(getCreaturePosition(target))) then
 		return false
 	end
 
@@ -235,7 +235,7 @@ end
 function Spiritblade.bladeTarget(cid)
 	local pos = getCreaturePosition(cid)
 	local target = getCreatureTarget(cid)
-	if(target and target ~= 0 and Archer.valid(cid, target)) then
+	if(target and target ~= 0 and Archer.valid(cid, target) and not getTilePzInfo(getCreaturePosition(target))) then
 		local tpos = getCreaturePosition(target)
 		if(tpos.z == pos.z and getDistanceBetween(pos, tpos) <= Spiritblade.range + 1) then
 			return target
@@ -245,7 +245,7 @@ function Spiritblade.bladeTarget(cid)
 	local best, bestDistance
 	for _, tid in ipairs(Spiritblade.enemies(cid, pos, Spiritblade.range)) do
 		local d = getDistanceBetween(pos, getCreaturePosition(tid))
-		if(not bestDistance or d < bestDistance) then
+		if(not getTilePzInfo(getCreaturePosition(tid)) and (not bestDistance or d < bestDistance)) then
 			best, bestDistance = tid, d
 		end
 	end
@@ -302,7 +302,10 @@ function Spiritblade.tick(cid)
 	end
 
 	-- auto attack: every blade strikes every `strikeSeconds` (twice as fast while surging)
-	if(st.blades > 0) then
+	if(getTilePzInfo(getCreaturePosition(cid))) then
+		-- the passive does not work inside a protection zone
+		st.acc = 0
+	elseif(st.blades > 0) then
 		local rate = (t < st.surgeUntil) and st.surgeRate or 1
 		st.acc = (st.acc or 0) + st.blades * rate / Spiritblade.strikeSeconds
 		local strikes = math.floor(st.acc)
@@ -312,7 +315,7 @@ function Spiritblade.tick(cid)
 			if(target) then
 				for i = 1, math.min(strikes, 12) do
 					addEvent(function(c, tid)
-						if(isCreature(c) and isCreature(tid)) then
+						if(isCreature(c) and isCreature(tid) and not getTilePzInfo(getCreaturePosition(c))) then
 							Spiritblade.strike(c, tid, 1)
 						end
 					end, (i - 1) * 100, cid, target)
