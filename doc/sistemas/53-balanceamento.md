@@ -98,6 +98,17 @@ Pedido do usuário: aumentar o dano do Hydromancer em 30%.
 
 Continua a menor da lista, por desenho (suporte de controle).
 
+## Rodada 5: Hydromancer, Blood Mage e Geomancer (2026-12-05)
+A calculadora de hunts (doc 65, análise no doc 69) mostrou as três classes com XP/h e gold/h bem abaixo da média das 16 classes (índice de XP: Blood Mage 0,76, Hydromancer 0,75, Geomancer 0,84; chegar ao level 400 levaria 165 h, 155 h e 131 h contra 86 a 93 h das mais fortes). O ajuste é **moderado**, cerca de +15% de dano nas magias, bem abaixo do que levaria cada uma à média (+52%, +59% e +33%):
+
+| Classe | `SpellBalance.vocation` | Antes | Depois |
+|---|---|---|---|
+| Hydromancer (25) | `[25]` | 1,3 | **1,5** (+15%) |
+| Blood Mage (21) | `[21]` | 1,2 | **1,4** (+17%) |
+| Geomancer (19) | `[19]` | 0,5 | **0,58** (+16%) |
+
+Valem só para o dano das magias (as curas não mudam). O efeito esperado no XP/h está no doc 69. Aplicar com `/reload spells` ou reiniciando; nada disso foi medido no servidor.
+
 ## Onde está cada ajuste
 | Arquivo | O que mudou |
 |---|---|

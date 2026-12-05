@@ -80,24 +80,24 @@
       }
     },
     "Geomancer": {
-      "dps1": 212,
-      "dps5": 655,
+      "dps1": 246,
+      "dps5": 760,
       "elements": {
         "earth": 0.7,
         "physical": 0.3
       }
     },
     "Blood Mage": {
-      "dps1": 119,
-      "dps5": 535,
+      "dps1": 139,
+      "dps5": 624,
       "elements": {
         "death": 0.6,
         "physical": 0.4
       }
     },
     "Hydromancer": {
-      "dps1": 103,
-      "dps5": 423,
+      "dps1": 119,
+      "dps5": 488,
       "elements": {
         "drown": 1
       }
