@@ -2548,8 +2548,8 @@
 	<spawn centerx="371" centery="53" centerz="7" radius="1">
 		<monster name="Zombie" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="144" centery="54" centerz="7" radius="1">
-		<npc name="Yasir" x="0" y="0" z="7" spawntime="61" direction="2" />
+	<spawn centerx="145" centery="54" centerz="7" radius="1">
+		<npc name="Yasir" x="-1" y="0" z="7" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="317" centery="54" centerz="7" radius="5">
 		<monster name="Apocalypse" x="0" y="0" z="7" spawntime="60" />
