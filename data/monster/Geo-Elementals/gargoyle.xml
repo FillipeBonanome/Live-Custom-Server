@@ -66,6 +66,6 @@
       </inside>
     </item>
 	<!-- balance: nerf (rare drops scaled by level) -->
-    <item id="2645" chance="3000"/> --Steel boots
+    <item id="2645" chance="100"/> --Steel boots (was 3000, balance: Stone Boys hunt paid 6x the normal gold for its level)
   </loot>
 </monster>
