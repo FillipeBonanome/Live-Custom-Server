@@ -900,7 +900,7 @@
 		<vocation id="0"/>
 		<vocation id="29"/>
 	</wand>
-	<wand id="2071" level="22" mana="5" type="physical" event="function" value="default"> <!-- Lyre -->
+	<wand id="2071" level="1" mana="2" type="physical" event="function" value="default"> <!-- Lyre (starter) -->
 		<vocation id="0"/>
 		<vocation id="29"/>
 	</wand>

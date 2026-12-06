@@ -155,12 +155,12 @@ firstItems[27] =
 2643
 }
 
--- Bard: wooden flute (an instrument is a wand for him)
+-- Bard: lyre (an instrument is a wand for him)
 firstItems[29] =
 {
 2173,
 2511,
-2374,
+2071,
 2124,
 2460,
 2478,

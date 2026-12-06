@@ -24,7 +24,6 @@
 <globalevent name="berserker" interval="1000" event="script" value="berserker.lua"/>
 <globalevent name="archer" interval="1000" event="script" value="archer.lua"/>
 	<globalevent name="paladin" interval="1000" event="script" value="paladin.lua"/>
-	<globalevent name="bard" interval="1000" event="script" value="bard.lua"/>
 	<globalevent name="spiritblade" interval="1000" event="script" value="spiritblade.lua"/>
 	<globalevent name="dragonknight" interval="1000" event="script" value="dragonknight.lua"/>
 

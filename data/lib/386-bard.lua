@@ -317,6 +317,7 @@ function Bard.toggle(cid, key)
 	end
 
 	Bard.state[cid] = st
+	Bard.startLoop(cid)
 	showSongs(cid)
 	doSendMagicEffect(getCreaturePosition(cid), Bard.songDefs[key].effect)
 	doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, Bard.songDefs[key].name .. " started.")
@@ -371,6 +372,10 @@ end
 local function pulse(cid, key, power)
 	local def = Bard.songDefs[key]
 	local pos = getCreaturePosition(cid)
+	if(Attacks.inProtectionZone(pos)) then
+		return -- no pulses, and no debuffs, from inside a protection zone
+	end
+
 	for _, tid in ipairs(Bard.enemies(cid, pos, Bard.radius(cid))) do
 		Bard.hit(cid, tid, PULSE[1] * def.pulse, PULSE[2] * def.pulse, def.combat, {mult = power, effect = def.effect})
 		if(key == "chant" and isCreature(tid)) then
@@ -402,12 +407,14 @@ function Bard.tick(cid)
 
 	-- mana
 	local cost = Bard.drain + ((#st.songs >= 2) and Bard.secondDrain or 0)
+
 	if(getCreatureMana(cid) < cost) then
 		Bard.stop(cid, "Your songs fade: you are out of mana.")
 		return
 	end
 
 	doPlayerAddMana(cid, -cost)
+	doPlayerAddSpentMana(cid, cost) -- the mana spent on the songs counts as magic level tries
 
 	st.count = st.count + 1
 	Bard.setTempo(cid, Bard.tempo(cid) + 1)
@@ -416,6 +423,7 @@ function Bard.tick(cid)
 	local recipients = Bard.allies(cid)
 	local solo = (#recipients <= 1) and Bard.soloMult or 1
 	local doPulse = (st.count % Bard.pulseEvery == 0)
+
 	for index, key in ipairs(st.songs) do
 		local slotPower = (index == 2) and Bard.secondPower or 1
 		for _, tid in ipairs(recipients) do
@@ -428,6 +436,33 @@ function Bard.tick(cid)
 			pulse(cid, key, slotPower * boost)
 		end
 	end
+end
+
+-- The state of the songs lives in the Lua state of the spells, and a globalevent runs in another Lua state (it never sees Bard.state).
+-- So the once-a-second loop is an addEvent chain started by the spell itself.
+Bard.loops = Bard.loops or {}
+
+function Bard.loop(cid)
+	if(not Bard.state[cid]) then
+		Bard.loops[cid] = nil
+		return
+	end
+
+	Bard.tick(cid)
+	if(Bard.state[cid]) then
+		addEvent(Bard.loop, 1000, cid)
+	else
+		Bard.loops[cid] = nil
+	end
+end
+
+function Bard.startLoop(cid)
+	if(Bard.loops[cid]) then
+		return
+	end
+
+	Bard.loops[cid] = true
+	addEvent(Bard.loop, 1000, cid)
 end
 
 function Bard.clear(cid)
