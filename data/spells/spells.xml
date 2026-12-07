@@ -1608,3 +1608,126 @@
 		<vocation id="32"/>
 	</instant>
 </spells>
+	<!-- Geomancer (19) and Colossus (20), second batch: ids 375 to 380 -->
+	<instant name="Pebble Orbit" spellid="375" group="support" cooldown="24000" groupcooldown="2000" words="utevo parvus petra" lvl="10" mana="30" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="geomancer/pebble orbit.lua">
+		<vocation id="19"/>
+		<vocation id="20"/>
+	</instant>
+	<instant name="Entomb" spellid="376" group="special" cooldown="18000" groupcooldown="2000" words="exeta lapis" lvl="32" mana="90" prem="0" range="4" needtarget="1" blockwalls="1" needlearn="0" event="script" value="geomancer/entomb.lua">
+		<vocation id="19"/>
+		<vocation id="20"/>
+	</instant>
+	<instant name="Gravity Pull" spellid="377" group="special" cooldown="14000" groupcooldown="2000" words="exeta mas terra" lvl="28" mana="90" prem="0" selftarget="1" needlearn="0" event="script" value="geomancer/gravity pull.lua">
+		<vocation id="19"/>
+		<vocation id="20"/>
+	</instant>
+	<instant name="Boulder Throw" spellid="378" group="attack" cooldown="8000" groupcooldown="1000" words="exori magna petra" lvl="36" mana="80" prem="0" range="5" needtarget="1" blockwalls="1" needweapon="1" needlearn="0" event="script" value="geomancer/boulder throw.lua">
+		<vocation id="19"/>
+		<vocation id="20"/>
+	</instant>
+	<instant name="Rock Barrage" spellid="379" group="attack" cooldown="7000" groupcooldown="1000" words="exevo mas petra" lvl="44" mana="110" prem="0" range="5" needtarget="1" blockwalls="1" needweapon="1" needlearn="0" event="script" value="geomancer/rock barrage.lua">
+		<vocation id="19"/>
+		<vocation id="20"/>
+	</instant>
+	<instant name="Stone Golem" spellid="380" group="support" cooldown="30000" groupcooldown="2000" words="utevo res petra" lvl="50" mana="300" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="geomancer/stone golem.lua">
+		<vocation id="19"/>
+		<vocation id="20"/>
+	</instant>
+
+	<!-- Hunter (vocations 33/34): doc/sistemas/72-hunter.md -->
+	<instant name="Swift Shot" spellid="382" group="attack" cooldown="2000" groupcooldown="1500" words="exori vena" lvl="8" mana="10" prem="0" range="9" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="hunter/swift shot.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Mark Prey" spellid="383" group="attack" cooldown="8000" groupcooldown="1500" words="utevo nota" lvl="10" mana="25" prem="0" range="9" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="hunter/mark prey.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Snare Trap" spellid="384" group="support" cooldown="6000" groupcooldown="1000" words="exeta laqueus" lvl="12" mana="30" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/snare trap.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Tame" spellid="385" group="attack" cooldown="3000" groupcooldown="1500" words="exeta domus" lvl="12" mana="60" prem="0" range="8" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="hunter/tame.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Call Pet" spellid="386" group="support" cooldown="3000" groupcooldown="1000" words="utevo bestia" lvl="12" mana="30" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/call pet.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Pet Attack" spellid="387" group="support" cooldown="2000" groupcooldown="1000" words="exeta impetus" lvl="12" mana="10" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/pet attack.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Pet Heel" spellid="388" group="support" cooldown="2000" groupcooldown="1000" words="utani sequi" lvl="12" mana="5" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/pet heel.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Eagle Eye" spellid="389" group="support" cooldown="30000" groupcooldown="1000" words="utito aquila" lvl="14" mana="50" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/eagle eye.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Spike Trap" spellid="390" group="support" cooldown="6000" groupcooldown="1000" words="exeta spina" lvl="16" mana="40" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/spike trap.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Pet Skill 1" spellid="391" group="support" cooldown="6000" groupcooldown="1000" words="exori bestia" lvl="16" mana="40" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/pet skill 1.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Pet Heal" spellid="392" group="support" cooldown="10000" groupcooldown="1000" words="exura bestia" lvl="20" mana="60" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/pet heal.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Impaling Shot" spellid="393" group="attack" cooldown="8000" groupcooldown="1500" words="exori venabulum" lvl="20" mana="70" prem="0" range="12" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="hunter/impaling shot.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Frost Trap" spellid="394" group="support" cooldown="8000" groupcooldown="1000" words="exeta glacies" lvl="24" mana="60" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/frost trap.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Hail of Bolts" spellid="395" group="attack" cooldown="9000" groupcooldown="1500" words="exevo mas venabulum" lvl="26" mana="110" prem="0" range="8" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="hunter/hail of bolts.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Pet Skill 2" spellid="396" group="support" cooldown="10000" groupcooldown="1000" words="exori mas bestia" lvl="28" mana="80" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/pet skill 2.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Fire Trap" spellid="397" group="support" cooldown="10000" groupcooldown="1000" words="exeta ignis" lvl="30" mana="80" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/fire trap.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Poison Trap" spellid="398" group="support" cooldown="10000" groupcooldown="1000" words="exeta venenum" lvl="34" mana="90" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/poison trap.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Pack Tactics" spellid="399" group="support" cooldown="30000" groupcooldown="1000" words="utamo grex" lvl="36" mana="100" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/pack tactics.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Shock Trap" spellid="400" group="support" cooldown="10000" groupcooldown="1000" words="exeta fulgur" lvl="38" mana="100" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/shock trap.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Kill Shot" spellid="401" group="attack" cooldown="12000" groupcooldown="1500" words="exori occido" lvl="40" mana="130" prem="0" range="9" needtarget="1" blockwalls="1" needweapon="0" needlearn="0" event="script" value="hunter/kill shot.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Lure Trap" spellid="402" group="support" cooldown="15000" groupcooldown="1000" words="exeta esca" lvl="42" mana="80" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/lure trap.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Pet Skill 3" spellid="403" group="support" cooldown="20000" groupcooldown="1000" words="exevo mas bestia" lvl="45" mana="150" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/pet skill 3.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Wild Bond" spellid="404" group="support" cooldown="40000" groupcooldown="1000" words="utito vinculum" lvl="48" mana="150" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/wild bond.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Blast Trap" spellid="405" group="support" cooldown="20000" groupcooldown="1000" words="exeta bomba" lvl="50" mana="180" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/blast trap.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>

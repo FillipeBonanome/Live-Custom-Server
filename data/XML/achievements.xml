@@ -170,4 +170,6 @@
 	<achievement id="bard_pact" name="Song of the Arcane" type="skill" skill="magic" goal="50" points="15" hidden="1" category="Secret" description="Reach magic level 50 and learn that magic can also be sung."/>
 	<!-- Secret vocation (hidden): unlocks the Spiritblade for the whole account (vocations.xml, secret="spiritblade_pact"). Requirement: reach sword fighting 60 with any character of the account (any vocation). -->
 	<achievement id="spiritblade_pact" name="Blade of the Spirit" type="skill" skill="sword" goal="60" points="15" hidden="1" category="Secret" description="Reach sword fighting 60 and learn that a sword remembers every hand that held it."/>
+	<!-- Secret vocation (hidden): unlocks the Hunter for the whole account (vocations.xml, secret="hunter_pact"). Requirement: reach distance fighting 50 with any character of the account (any vocation). -->
+	<achievement id="hunter_pact" name="Call of the Wild" type="skill" skill="distance" goal="50" points="15" hidden="1" category="Secret" description="Reach distance fighting 50 and learn that the best trap is the one the prey never sees."/>
 </achievements>

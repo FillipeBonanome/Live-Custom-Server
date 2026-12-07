@@ -179,6 +179,9 @@ firstItems[31] =
 2643
 }
 
+-- Hunter: the same as the archer (bow and arrows)
+firstItems[33] = firstItems[17]
+
 -- promoted vocations use the list of their base vocation (and unknown ones fall back to none)
 local function getFirstItems(cid)
 local voc = getPlayerVocation(cid)

@@ -18584,3 +18584,6 @@
 		<monster name="Hand of Cursed Fate" x="-5" y="10" z="15" spawntime="60" />
 	</spawn>
 </spawns>
+	<spawn centerx="157" centery="47" centerz="7" radius="1">
+		<npc name="Huntsman Rorik" x="0" y="0" z="7" spawntime="60" />
+	</spawn>

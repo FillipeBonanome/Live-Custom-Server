@@ -190,4 +190,15 @@
 		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0"/>
 		<skill fist="4.0" club="4.0" sword="1.1" axe="4.0" distance="4.0" shielding="1.5" fishing="1.1" experience="1.0"/>
 	</vocation>
+	<!-- Hunter (secret): traps, marks and one tamed pet. See doc/sistemas/72-hunter.md -->
+	<vocation id="33" name="Hunter" secret="hunter_pact" description="a hunter" needpremium="0" gaincap="18" gainhp="9" gainmana="18" gainhpticks="2" gainhpamount="4" gainmanaticks="2" gainmanaamount="6" manamultiplier="1.4" attackspeed="2000" soulmax="100" gainsoulticks="120" fromvoc="33">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="0.9" magDefense="1.0" armor="0.9"/>
+		<skill fist="1.5" club="4.0" sword="4.0" axe="4.0" distance="1.1" shielding="2.0" fishing="1.1" experience="1.0"/>
+	</vocation>
+
+	<!-- Wildmaster: promotion of the Hunter (premium), also uses all the Hunter spells; 6 traps and 2 marks -->
+	<vocation id="34" name="Wildmaster" needpremium="1" description="a wildmaster" gaincap="18" gainhp="9" gainmana="18" gainhpticks="2" gainhpamount="7" gainmanaticks="2" gainmanaamount="10" manamultiplier="1.4" attackspeed="2000" soulmax="200" gainsoulticks="15" fromvoc="33" lessloss="30">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0" magHealingDamage="1.0" defense="0.9" magDefense="1.0" armor="0.9"/>
+		<skill fist="1.5" club="4.0" sword="4.0" axe="4.0" distance="1.1" shielding="2.0" fishing="1.1" experience="1.0"/>
+	</vocation>
 </vocations>

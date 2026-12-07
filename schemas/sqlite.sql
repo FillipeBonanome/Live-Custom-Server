@@ -326,6 +326,20 @@ CREATE TABLE "player_daily_quests" (
 	FOREIGN KEY ("player_id") REFERENCES "players" ("id")
 );
 
+-- Hunter pets (doc/sistemas/72-hunter.md)
+CREATE TABLE "player_pets" (
+	"id" INTEGER PRIMARY KEY AUTOINCREMENT,
+	"player_id" INTEGER NOT NULL,
+	"monster" VARCHAR(64) NOT NULL,
+	"level" INTEGER NOT NULL DEFAULT 1,
+	"experience" BIGINT NOT NULL DEFAULT 0,
+	"active" INTEGER NOT NULL DEFAULT 0,
+	"revive" INTEGER NOT NULL DEFAULT 0,
+	"created" INTEGER NOT NULL DEFAULT 0,
+	FOREIGN KEY ("player_id") REFERENCES "players" ("id")
+);
+CREATE INDEX "player_pets_player" ON "player_pets" ("player_id");
+
 CREATE TABLE "account_achievements" (
 	"account_id" INTEGER NOT NULL,
 	"achievement" VARCHAR(64) NOT NULL,

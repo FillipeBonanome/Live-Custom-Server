@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Huntsman Rorik" script="data/npc/scripts/rorik.lua" walkinterval="0" floorchange="0">
+	<health now="1000" max="1000"/>
+	<look type="129" head="78" body="114" legs="95" feet="115"/>
+	<parameters>
+		<parameter key="message_greet" value="Well met, |PLAYERNAME|. I am Huntsman Rorik, keeper of the {pets}. Ask me about the {hunter}, the {traps}, the {mark}, the {pet}, the {spells}, the {glyph}s or how to {unlock} the path."/>
+		<parameter key="message_farewell" value="Good hunting, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="The prey does not wait, and neither do I. Come back when you are ready."/>
+	</parameters>
+</npc>

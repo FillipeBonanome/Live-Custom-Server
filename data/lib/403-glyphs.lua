@@ -23,7 +23,7 @@
 -- The ORDER of Glyphs.spells defines the storage of each spell (glyphStorageBase + position): never reorder, add at the end.
 
 Glyphs = {
-	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight, 25 = hydromancer, 27 = monk, 29 = bard, 31 = spiritblade (promotions follow)
+	vocations = {1, 3, 2, 4, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33} -- base vocations (data/XML/vocations.xml) that have glyphs: 1 = sorcerer, 3 = paladin, 2 = druid, 4 = knight, 9 = cleric, 11 = necromancer, 13 = assassin, 15 = berserker, 17 = archer, 19 = geomancer, 21 = blood mage, 23 = dragon knight, 25 = hydromancer, 27 = monk, 29 = bard, 31 = spiritblade, 33 = hunter (promotions follow)
 }
 
 -- name, key (script in data/spells/scripts, no extension), level (lvl in spells.xml), the glyphs and vocation (base vocation that
@@ -2211,7 +2211,176 @@ Glyphs.spells = {
 		B = {name = "Mending Shatter", description = "You are healed 3% of your maximum health for each blade spent.",
 			descriptionPt = "Voce e curado em 3% da vida maxima por lamina gasta.",
 			mend = {percent = 3}}
-	}}
+	}},
+	-- --- Hunter (vocation 33; the Wildmaster uses them too). Call Pet, Pet: Attack and Pet: Heel have no glyphs. Spell scripts: data/spells/scripts/hunter/* ---
+	{name = "Swift Shot", key = "hunter/swift shot", level = 8, vocation = 33, glyphs = {
+		A = {name = "Twin Shot", description = "A second shot 0.25 s later for 50% of the damage.",
+			descriptionPt = "Um segundo tiro 0,25 s depois com 50% do dano.",
+			twin = {mult = 0.5}},
+		B = {name = "Marking Shot", description = "The shot marks a prey that is not marked yet, for 8 seconds.",
+			descriptionPt = "O tiro marca uma presa que ainda nao esta marcada, por 8 segundos.",
+			mark = {seconds = 8}}
+	}},
+	{name = "Mark Prey", key = "hunter/mark prey", level = 10, vocation = 33, glyphs = {
+		A = {name = "Lingering Mark", description = "The mark lasts 25 seconds instead of 15.",
+			descriptionPt = "A marca dura 25 segundos em vez de 15.",
+			long = {seconds = 25}},
+		B = {name = "Deep Mark", description = "The prey takes 15% more damage instead of 10%.",
+			descriptionPt = "A presa recebe 15% a mais de dano em vez de 10%.",
+			deep = {percent = 15}}
+	}},
+	{name = "Snare Trap", key = "hunter/snare trap", level = 12, vocation = 33, glyphs = {
+		A = {name = "Wide Net", description = "The net snares every monster within 1 sqm of the trap.",
+			descriptionPt = "A rede prende todo monstro a ate 1 sqm da armadilha.",
+			wide = {radius = 1}},
+		B = {name = "Barbed Net", description = "The monster also bleeds for 60% of the hit over 4 seconds.",
+			descriptionPt = "O monstro tambem sangra por 60% do golpe ao longo de 4 segundos.",
+			barbs = {percent = 60}}
+	}},
+	{name = "Tame", key = "hunter/tame", level = 12, vocation = 33, glyphs = {
+		A = {name = "Patient Hand", description = "+15 points of chance to tame.",
+			descriptionPt = "+15 pontos de chance de domar.",
+			patient = {chance = 15}},
+		B = {name = "Calming Voice", description = "+25 points of chance to tame.",
+			descriptionPt = "+25 pontos de chance de domar.",
+			patient = {chance = 25}}
+	}},
+	{name = "Eagle Eye", key = "hunter/eagle eye", level = 14, vocation = 33, glyphs = {
+		A = {name = "Far Sight", description = "+4 sqm of reach instead of +2.",
+			descriptionPt = "+4 sqm de alcance em vez de +2.",
+			far = {range = 4}},
+		B = {name = "Keen Eye", description = "+15% critical chance instead of 8%.",
+			descriptionPt = "+15% de chance de critico em vez de 8%.",
+			keen = {critical = 15}}
+	}},
+	{name = "Spike Trap", key = "hunter/spike trap", level = 16, vocation = 33, glyphs = {
+		A = {name = "Deep Spikes", description = "The hit deals 30% more damage.",
+			descriptionPt = "O golpe causa 30% a mais de dano.",
+			deep = {damage = 1.3}},
+		B = {name = "Venom Spikes", description = "The monster also takes poison for 60% of the hit over 5 seconds.",
+			descriptionPt = "O monstro tambem recebe veneno de 60% do golpe ao longo de 5 segundos.",
+			venom = {percent = 60}}
+	}},
+	{name = "Pet Skill 1", key = "hunter/pet skill 1", level = 16, vocation = 33, glyphs = {
+		A = {name = "Empowered Ability", description = "The ability is 25% stronger.",
+			descriptionPt = "A habilidade e 25% mais forte.",
+			power = {mult = 1.25}},
+		B = {name = "Bonded Strike", description = "You recover 25% of the damage the ability does.",
+			descriptionPt = "Voce recupera 25% do dano que a habilidade causa.",
+			leech = {percent = 25}}
+	}},
+	{name = "Pet Heal", key = "hunter/pet heal", level = 20, vocation = 33, glyphs = {
+		A = {name = "Greater Heal", description = "Heals 90% of the maximum health of the pet instead of 60%.",
+			descriptionPt = "Cura 90% da vida maxima do pet em vez de 60%.",
+			great = {percent = 90}},
+		B = {name = "Shared Heal", description = "You are healed 15% of the maximum health of the pet too.",
+			descriptionPt = "Voce tambem e curado em 15% da vida maxima do pet.",
+			share = {percent = 15}}
+	}},
+	{name = "Impaling Shot", key = "hunter/impaling shot", level = 20, vocation = 33, glyphs = {
+		A = {name = "Long Impale", description = "The line is 8 sqm long instead of 6.",
+			descriptionPt = "A linha tem 8 sqm em vez de 6.",
+			long = {length = 8}},
+		B = {name = "Deep Impale", description = "The shot deals 25% more damage.",
+			descriptionPt = "O tiro causa 25% a mais de dano.",
+			deep = {damage = 1.25}}
+	}},
+	{name = "Frost Trap", key = "hunter/frost trap", level = 24, vocation = 33, glyphs = {
+		A = {name = "Deep Frost", description = "The frost covers 2 sqm instead of 1.",
+			descriptionPt = "O gelo cobre 2 sqm em vez de 1.",
+			deep = {radius = 2}},
+		B = {name = "Brittle Frost", description = "The monsters take 15% more damage for 8 seconds.",
+			descriptionPt = "Os monstros recebem 15% a mais de dano por 8 segundos.",
+			brittle = {percent = 15}}
+	}},
+	{name = "Hail of Bolts", key = "hunter/hail of bolts", level = 26, vocation = 33, glyphs = {
+		A = {name = "Wide Hail", description = "The area is 3 sqm instead of 2.",
+			descriptionPt = "A area e de 3 sqm em vez de 2.",
+			wide = {radius = 3}},
+		B = {name = "Barrage", description = "Three waves, 0.4 seconds apart, each for 50% of the damage.",
+			descriptionPt = "Tres ondas, com 0,4 segundo de intervalo, cada uma com 50% do dano.",
+			barrage = {hits = 3, mult = 0.5}}
+	}},
+	{name = "Pet Skill 2", key = "hunter/pet skill 2", level = 28, vocation = 33, glyphs = {
+		A = {name = "Empowered Ability", description = "The ability is 25% stronger.",
+			descriptionPt = "A habilidade e 25% mais forte.",
+			power = {mult = 1.25}},
+		B = {name = "Echo", description = "The ability is repeated 1.5 seconds later for 50% of the strength.",
+			descriptionPt = "A habilidade se repete 1,5 segundo depois com 50% da forca.",
+			echo = {mult = 0.5}}
+	}},
+	{name = "Fire Trap", key = "hunter/fire trap", level = 30, vocation = 33, glyphs = {
+		A = {name = "Wide Blaze", description = "The fire covers 2 sqm instead of 1.",
+			descriptionPt = "O fogo cobre 2 sqm em vez de 1.",
+			wide = {radius = 2}},
+		B = {name = "Long Blaze", description = "The ground burns for 7 seconds instead of 4.",
+			descriptionPt = "O chao queima por 7 segundos em vez de 4.",
+			long = {pulses = 7}}
+	}},
+	{name = "Poison Trap", key = "hunter/poison trap", level = 34, vocation = 33, glyphs = {
+		A = {name = "Thick Cloud", description = "The cloud covers 2 sqm instead of 1.",
+			descriptionPt = "A nuvem cobre 2 sqm em vez de 1.",
+			thick = {radius = 2}},
+		B = {name = "Corrosive Cloud", description = "The monsters take 12% more damage for 8 seconds.",
+			descriptionPt = "Os monstros recebem 12% a mais de dano por 8 segundos.",
+			corrosive = {percent = 12}}
+	}},
+	{name = "Pack Tactics", key = "hunter/pack tactics", level = 36, vocation = 33, glyphs = {
+		A = {name = "Long Pact", description = "Lasts 12 seconds instead of 8.",
+			descriptionPt = "Dura 12 segundos em vez de 8.",
+			long = {ms = 12000}},
+		B = {name = "Deep Pact", description = "30% less damage instead of 20%.",
+			descriptionPt = "30% menos dano em vez de 20%.",
+			deep = {percent = 30}}
+	}},
+	{name = "Shock Trap", key = "hunter/shock trap", level = 38, vocation = 33, glyphs = {
+		A = {name = "Static Web", description = "The paralysis lasts 2.5 seconds instead of 1.5.",
+			descriptionPt = "A paralisia dura 2,5 segundos em vez de 1,5.",
+			web = {ms = 2500}},
+		B = {name = "Forked Shock", description = "The discharge jumps to 4 enemies instead of 2.",
+			descriptionPt = "A descarga salta para 4 inimigos em vez de 2.",
+			forked = {jumps = 4}}
+	}},
+	{name = "Kill Shot", key = "hunter/kill shot", level = 40, vocation = 33, glyphs = {
+		A = {name = "Execution", description = "The damage doubles below 45% of the health instead of 30%.",
+			descriptionPt = "O dano dobra abaixo de 45% da vida em vez de 30%.",
+			execute = {threshold = 45}},
+		B = {name = "Bounty", description = "If the shot kills, you recover 15% of your maximum mana.",
+			descriptionPt = "Se o tiro matar, voce recupera 15% da sua mana maxima.",
+			bounty = {percent = 15}}
+	}},
+	{name = "Lure Trap", key = "hunter/lure trap", level = 42, vocation = 33, glyphs = {
+		A = {name = "Far Lure", description = "The lure reaches 7 sqm instead of 5.",
+			descriptionPt = "O chamariz alcanca 7 sqm em vez de 5.",
+			long = {radius = 7}},
+		B = {name = "Armored Lure", description = "Your pet takes 30% less damage for 6 seconds.",
+			descriptionPt = "Seu pet recebe 30% menos dano por 6 segundos.",
+			armor = {percent = 30}}
+	}},
+	{name = "Pet Skill 3", key = "hunter/pet skill 3", level = 45, vocation = 33, glyphs = {
+		A = {name = "Empowered Ability", description = "The ability is 25% stronger.",
+			descriptionPt = "A habilidade e 25% mais forte.",
+			power = {mult = 1.25}},
+		B = {name = "Echo", description = "The ability is repeated 1.5 seconds later for 50% of the strength.",
+			descriptionPt = "A habilidade se repete 1,5 segundo depois com 50% da forca.",
+			echo = {mult = 0.5}}
+	}},
+	{name = "Wild Bond", key = "hunter/wild bond", level = 48, vocation = 33, glyphs = {
+		A = {name = "Long Bond", description = "Lasts 12 seconds instead of 8.",
+			descriptionPt = "Dura 12 segundos em vez de 8.",
+			long = {ms = 12000}},
+		B = {name = "Savage Bond", description = "+10% critical chance for you while it lasts.",
+			descriptionPt = "+10% de chance de critico para voce enquanto durar.",
+			savage = {critical = 10}}
+	}},
+	{name = "Blast Trap", key = "hunter/blast trap", level = 50, vocation = 33, glyphs = {
+		A = {name = "Big Blast", description = "The explosion covers 3 sqm instead of 2.",
+			descriptionPt = "A explosao cobre 3 sqm em vez de 2.",
+			big = {radius = 3}},
+		B = {name = "Chain Reaction", description = "The traps it sets off also deal 60% more damage.",
+			descriptionPt = "As armadilhas que ela detona tambem causam 60% a mais de dano.",
+			chain = {damage = 0.6}}
+	}},
 }
 
 local byName, byKey = {}, {}

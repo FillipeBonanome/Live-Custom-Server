@@ -36,7 +36,9 @@ local descriptions = {
 	[29] = "Secret vocation. A support of songs that also hurts. Plays one song at a time (buffs the party, pulses damage on the enemies and builds Tempo that makes his verses stronger), with physical, holy and death verses, light heals and an instrument as a wand.",
 	[30] = "Promoted Bard. More regeneration, less loss on death, two songs at once, a wider radius, more Tempo and exclusive spells.",
 	[31] = "Secret vocation. A swordsman who fights beside spirit blades: floating swords that strike on their own every 2 seconds. His spells command the blades (volley, lance, dance, shatter) and he can bless them with holy damage. Physical and holy.",
-	[32] = "Promoted Spiritblade. More regeneration, less loss on death, 5 blades instead of 3 and exclusive spells."
+	[32] = "Promoted Spiritblade. More regeneration, less loss on death, 5 blades instead of 3 and exclusive spells.",
+	[33] = "Secret vocation. A hunter of traps and one tamed pet. Lays traps that spring on monsters (snare, spike, frost, fire, poison, shock, lure, blast), marks a prey for extra damage and Focus, and tames a weakened monster that grows with him and uses abilities on command. Bows, crossbows and spears.",
+	[34] = "Promoted Hunter. More regeneration, less loss on death, 6 traps instead of 4, two marks at once and exclusive spells."
 }
 
 -- ratings (0 to 10) shown as a radar chart in the client window of !vocations. Order: ease of play, single target damage, area damage,
@@ -58,7 +60,8 @@ local ratings = {
 	[25] = {4, 2, 3, 4, 5, 9},   -- Hydromancer: control (push, pull, exhaust), light heals, Current Rush
 	[27] = {5, 7, 6, 6, 7, 2},   -- Monk: combos and stances (rhythm), Flying Step, medium defense
 	[29] = {6, 5, 7, 3, 3, 9},   -- Bard: songs (aura on/off) and Tempo, physical/holy/death damage from pulses, party buffs
-	[31] = {6, 7, 6, 6, 5, 3}    -- Spiritblade: sword plus blades that strike on their own, Blade Volley/Dance/Shatter
+	[31] = {6, 7, 6, 6, 5, 3},   -- Spiritblade: sword plus blades that strike on their own, Blade Volley/Dance/Shatter
+	[33] = {4, 6, 7, 6, 7, 5}    -- Hunter: traps, marks and a tamed pet (needs preparation, strong in controlled fights)
 }
 
 -- secret vocations: only listed/found for the players whose account unlocked the achievement (the promotion goes with its base)
@@ -68,11 +71,22 @@ local secrets = {
 	[25] = "sea_serpent_pact", [26] = "sea_serpent_pact",
 	[27] = "monk_pact", [28] = "monk_pact",
 	[29] = "bard_pact", [30] = "bard_pact",
-	[31] = "spiritblade_pact", [32] = "spiritblade_pact"
+	[31] = "spiritblade_pact", [32] = "spiritblade_pact",
+	[33] = "hunter_pact", [34] = "hunter_pact"
 }
 
 -- the highest vocation id of data/XML/vocations.xml: getVocationInfo warns in the console for an id that does not exist, so raise it when a vocation is added
-local LAST_VOCATION = 32
+local LAST_VOCATION = 34
+
+-- how to unlock each secret vocation, sent as the last field of a locked line (keep in sync with data/XML/achievements.xml). No "|" here.
+local unlockHints = {
+	[21] = "Reach level 50 with a Necromancer and with a Berserker (any characters of this account).",
+	[23] = "Reach level 50 with a Knight that has slain 100 Dragons.",
+	[25] = "Slay 250 Sea Serpents (any character of this account).",
+	[27] = "Reach fist fighting 50 with any character of this account.",
+	[29] = "Reach magic level 50 with any character of this account.",
+	[31] = "Reach sword fighting 60 with any character of this account."
+}
 
 local function isVisible(cid, id)
 	local achievement = secrets[id]

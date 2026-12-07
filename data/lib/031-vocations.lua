@@ -62,6 +62,10 @@ function isSpiritblade(cid)
 	return isInArray({31, 32}, getPlayerVocation(cid))
 end
 
+function isHunter(cid)
+	return isInArray({33, 34}, getPlayerVocation(cid))
+end
+
 function isRookie(cid)
 	return isInArray({0}, getPlayerVocation(cid))
 end

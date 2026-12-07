@@ -14,6 +14,7 @@ DROP TABLE IF EXISTS `player_items`;
 DROP TABLE IF EXISTS `player_namelocks`;
 DROP TABLE IF EXISTS `player_skills`;
 DROP TABLE IF EXISTS `player_prey`;
+DROP TABLE IF EXISTS `player_pets`;
 DROP TABLE IF EXISTS `player_daily_quests`;
 DROP TABLE IF EXISTS `player_autoloot_filters`;
 DROP TABLE IF EXISTS `player_autoloot`;
@@ -230,6 +231,22 @@ CREATE TABLE `player_daily_quests`
 	`kills` INT NOT NULL DEFAULT 0,
 	`reward` BIGINT NOT NULL DEFAULT 0,
 	UNIQUE (`player_id`, `category`),
+	FOREIGN KEY (`player_id`) REFERENCES `players`(`id`) ON DELETE CASCADE
+) ENGINE = InnoDB;
+
+-- Hunter pets (doc/sistemas/72-hunter.md): one row per tamed monster; `active` = 1 is the pet in use, `revive` = unix time it recovers
+CREATE TABLE `player_pets`
+(
+	`id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+	`player_id` INT NOT NULL,
+	`monster` VARCHAR(64) NOT NULL,
+	`level` INT NOT NULL DEFAULT 1,
+	`experience` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+	`active` TINYINT NOT NULL DEFAULT 0,
+	`revive` INT UNSIGNED NOT NULL DEFAULT 0,
+	`created` INT UNSIGNED NOT NULL DEFAULT 0,
+	PRIMARY KEY (`id`),
+	KEY `player_id` (`player_id`),
 	FOREIGN KEY (`player_id`) REFERENCES `players`(`id`) ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
