@@ -502,6 +502,7 @@ class LuaInterface
 		static int32_t luaGetCreatureLookDirection(lua_State* L);
 		static int32_t luaGetPlayerSkillLevel(lua_State* L);
 		static int32_t luaGetPlayerAttackSpeed(lua_State* L);
+		static int32_t luaGetPlayerBasicAttackDamage(lua_State* L);
 		static int32_t luaGetPlayerAttack(lua_State* L);
 		static int32_t luaGetPlayerDefense(lua_State* L);
 		static int32_t luaGetPlayerArmor(lua_State* L);

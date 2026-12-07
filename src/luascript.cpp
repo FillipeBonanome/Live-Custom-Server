@@ -41,6 +41,7 @@
 #include "talkaction.h"
 #include "spells.h"
 #include "combat.h"
+#include "weapons.h"
 #include "condition.h"
 
 #include "baseevents.h"
@@ -67,6 +68,7 @@ extern Monsters g_monsters;
 extern Chat g_chat;
 extern ConfigManager g_config;
 extern Spells* g_spells;
+extern Weapons* g_weapons;
 extern TalkActions* g_talkActions;
 
 enum
@@ -1495,6 +1497,9 @@ void LuaInterface::registerFunctions()
 
 	//getPlayerAttackSpeed(cid)
 	lua_register(m_luaState, "getPlayerAttackSpeed", LuaInterface::luaGetPlayerAttackSpeed);
+
+	//getPlayerBasicAttackDamage(cid)
+	lua_register(m_luaState, "getPlayerBasicAttackDamage", LuaInterface::luaGetPlayerBasicAttackDamage);
 
 	//getPlayerAttack(cid) / getPlayerDefense(cid) / getPlayerArmor(cid)
 	lua_register(m_luaState, "getPlayerAttack", LuaInterface::luaGetPlayerAttack);
@@ -4729,6 +4734,64 @@ int32_t LuaInterface::luaGetPlayerAttackSpeed(lua_State* L)
 		lua_pushboolean(L, false);
 	}
 
+	return 1;
+}
+
+int32_t LuaInterface::luaGetPlayerBasicAttackDamage(lua_State* L)
+{
+	//getPlayerBasicAttackDamage(cid) -> {min = , max = } of one hit of the basic attack (same formulas as Weapon::getWeaponDamage / useFist)
+	ScriptEnviroment* env = getEnv();
+	Player* player = env->getPlayerByUID(popNumber(L));
+	if(!player)
+	{
+		errorEx(getError(LUA_ERROR_PLAYER_NOT_FOUND));
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	int32_t minDamage = 0, maxDamage = 0;
+	Item* item = player->getWeapon(false);
+	const Weapon* weapon = item ? g_weapons->getWeapon(item) : NULL;
+	if(weapon && item->getWeaponType() == WEAPON_WAND)
+	{
+		//same formula as WeaponWand::getWeaponDamage (not called: it makes the critical effect)
+		double value = Weapons::getMaxWeaponDamage(player->getLevel(), player->getMagicLevel() + 10, item->getAttack(), player->getAttackFactor());
+		Vocation* vocation = player->getVocation();
+		if(vocation && vocation->getMultiplier(MULTIPLIER_WAND) != 1.0)
+			value *= vocation->getMultiplier(MULTIPLIER_WAND);
+
+		maxDamage = (int32_t)std::floor(value);
+	}
+	else if(weapon)
+	{
+		maxDamage = -weapon->getWeaponDamage(player, NULL, item, true);
+		//distance weapons have a minimum of 20% of the level against monsters (WeaponDistance::getWeaponDamage)
+		if(item->getWeaponType() == WEAPON_DIST || item->getWeaponType() == WEAPON_AMMO)
+			minDamage = (int32_t)std::ceil(player->getLevel() * 0.2);
+	}
+	else
+	{
+		//fists (Weapon::useFist)
+		double value = Weapons::getMaxWeaponDamage(player->getLevel(), player->getSkill(SKILL_FIST, SKILL_LEVEL),
+			g_config.getNumber(ConfigManager::FIST_BASE_ATTACK), player->getAttackFactor());
+		Vocation* vocation = player->getVocation();
+		if(vocation && vocation->getMultiplier(MULTIPLIER_MELEE) != 1.0)
+			value *= vocation->getMultiplier(MULTIPLIER_MELEE);
+
+		maxDamage = (int32_t)std::floor(value);
+	}
+
+	//base damage bonus (+X%) of the items/conditions (Weapon::doHit)
+	int32_t baseDamage = player->getVarBonus(BONUS_BASE_DAMAGE);
+	if(baseDamage > 0)
+	{
+		minDamage = (int32_t)(((int64_t)minDamage * (100 + baseDamage)) / 100);
+		maxDamage = (int32_t)(((int64_t)maxDamage * (100 + baseDamage)) / 100);
+	}
+
+	lua_newtable(L);
+	setField(L, "min", minDamage);
+	setField(L, "max", maxDamage);
 	return 1;
 }
 

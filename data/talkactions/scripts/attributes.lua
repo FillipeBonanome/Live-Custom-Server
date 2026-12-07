@@ -57,6 +57,10 @@ function onSay(cid, words, param, channel)
 	add("Defense: " .. getPlayerDefense(cid))
 	add("Armor: " .. getPlayerArmor(cid))
 	add("Attack Speed: " .. getPlayerAttackSpeed(cid) .. " ms")
+	local basic = getPlayerBasicAttackDamage(cid)
+	if(basic) then
+		add("Basic Attack Damage: " .. basic.min .. "-" .. basic.max)
+	end
 	add("")
 	add("[Skills]")
 	add("Magic Level: " .. getPlayerMagLevel(cid))
