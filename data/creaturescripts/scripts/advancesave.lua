@@ -9,7 +9,7 @@ function onAdvance(cid, skill, oldLevel, newLevel)
 	end
 
 	if(config.savePlayersOnAdvance) then
-		doPlayerSave(cid, true)
+		doPlayerSave(cid)
 	end
 
 	return true

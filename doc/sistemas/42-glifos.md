@@ -243,6 +243,12 @@ Uma tabela por vocação. As promoções (Hierophant, Lich, Nightblade, Warlord,
 | Titan's Resonance | `utamo gran terra` | **Storm of Stone**: o raio atinge 4 inimigos (antes 2) com 50% do dano do golpe (antes 35%) | **Healing Stone**: 10% menos dano de todo elemento e cada raio cura 2% da vida máxima |
 | Tectonic Fury | `exevo gran terra` | **Cataclysm**: +30% de dano e 2 random walks por anel (antes 1) | **Gravity Fury**: toda criatura atingida fica 40% mais lenta por 4s |
 | Stone Aura | `utevo petra` | **Lean Stone**: a aura custa 35% menos mana por segundo | **Crushing Stone**: a área não cresce mais a cada stack; cada stack além do primeiro faz a aura causar 35% a mais de dano |
+| Pebble Orbit | `utevo parvus petra` | **Twin Pebbles**: duas pedrinhas giram em vez de uma | **Heavy Pebble**: cada golpe causa 60% a mais e deixa o inimigo 30% mais lento por 1,5s |
+| Gravity Pull | `exeta mas terra` | **Binding Pull**: o monstro puxado fica atordoado 1,5s ao chegar | **Crushing Pull**: a puxada causa 120% a mais de dano |
+| Entomb | `exeta lapis` | **Deep Tomb**: o monstro fica preso 8s (antes 5s) | **Collapsing Tomb**: ao fim a tumba desaba e causa P × 1,5 a 2,1 |
+| Boulder Throw | `exori magna petra` | **Heavy Boulder**: +35% de dano | **Shattering Boulder**: o monstro perde 15% de resistência a todo elemento por 8s |
+| Rock Barrage | `exevo mas petra` | **Wide Barrage**: área 5x5, cada golpe com 80% do dano | **Dazing Barrage**: todo inimigo atingido fica atordoado 1,5s |
+| Stone Golem | `utevo res petra` | **Bulwark Golem**: o golem tem 60% a mais de vida | **Quaking Golem**: o golpe do golem causa 80% a mais e também atinge os inimigos ao lado do alvo |
 
 ### Blood Mage (11 magias)
 

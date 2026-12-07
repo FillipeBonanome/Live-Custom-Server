@@ -114,6 +114,11 @@ Archer.buffs = {
 			[CONDITION_PARAM_ONHIT_ICE] = 25, [CONDITION_PARAM_ONHIT_ENERGY] = 25
 		}
 	},
+	windrunner = {
+		name = "Windrunner", category = "Windrunner", subId = 8707, duration = 20000,
+		description = "Strong haste and +10 fist skill (attack speed).",
+		params = {[CONDITION_PARAM_SKILL_FIST] = 10}, silent = true
+	},
 	falcon = {
 		name = "Spirit Falcon", category = "Spirit Falcon", subId = 8706, duration = 15000,
 		description = "A falcon strikes your target with the active enchantment every 1.5s.", params = {}, silent = true

@@ -432,7 +432,9 @@ Item* Player::getWeapon(bool ignoreAmmo)
 				}
 			}
 		}
-		else if(g_weapons->getWeapon(item))
+		//launchers (bow, crossbow) are not registered as weapons (only the ammunition is): with ignoreAmmo they are the
+		//source of the power of the basic attack, so they are returned even without an entry in weapons.xml
+		else if((ignoreAmmo && item->getAmmoType() != AMMO_NONE) || g_weapons->getWeapon(item))
 		{
 			shootRange = item->getShootRange();
 			return item;

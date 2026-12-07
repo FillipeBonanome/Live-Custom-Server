@@ -85,7 +85,8 @@ local unlockHints = {
 	[25] = "Slay 250 Sea Serpents (any character of this account).",
 	[27] = "Reach fist fighting 50 with any character of this account.",
 	[29] = "Reach magic level 50 with any character of this account.",
-	[31] = "Reach sword fighting 60 with any character of this account."
+	[31] = "Reach sword fighting 60 with any character of this account.",
+	[33] = "Reach distance fighting 50 with any character of this account."
 }
 
 local function isVisible(cid, id)
@@ -113,11 +114,12 @@ local function findVocation(cid, name)
 	return partial
 end
 
--- "Vocation list", then one line per base vocation: id|name|promotedName|premium|current|description|promotedDescription|ratings|locked
--- A secret vocation that the account did not unlock is sent as "????" with only the ratings (0 to 10), nothing else leaks.
+-- "Vocation list", then one line per base vocation: id|name|promotedName|premium|current|description|promotedDescription|ratings|locked (always 9 fields: the client breaks with more)
+-- A secret vocation that the account did not unlock is sent as "????" with the ratings (0 to 10) and, as its description, how to unlock it.
 local function sendList(cid)
 	local playerVocation = getPlayerVocation(cid)
 	local lines = {"Vocation list"}
+	local hints = {}
 	for id = 1, LAST_VOCATION do
 		local info = getVocationInfo(id)
 		if(info and info.fromVocation == id) then
@@ -129,12 +131,19 @@ local function sendList(cid)
 					descriptions[id] or info.description, promoted and (descriptions[promoted.id] or promoted.description) or "",
 					rates, 0}, "|"))
 			else
-				table.insert(lines, table.concat({id, "????", "", 0, 0, "", "", rates, 1}, "|"))
+				-- same 9 fields as before (an extra field breaks the client): the hint goes in the description, empty for a locked one until now
+				table.insert(lines, table.concat({id, "????", "", 0, 0, unlockHints[id] or "", "", rates, 1}, "|"))
+				table.insert(hints, "Secret vocation: " .. unlockHints[id])
 			end
 		end
 	end
 
 	doShowTextDialog(cid, 2161, table.concat(lines, "\n"))
+
+	-- also in the console, in case the client window does not show the description of a locked vocation
+	for _, hint in ipairs(hints) do
+		doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_ORANGE, hint)
+	end
 end
 
 function onSay(cid, words, param, channel)

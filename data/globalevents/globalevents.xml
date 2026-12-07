@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <globalevents>
 	
-<globalevent name="save" interval="2000000" event="script" value="save.lua"/>
+<globalevent name="save" interval="600000" event="script" value="save.lua"/>
 	
 <globalevent name="clean" interval="9950000" event="script" value="clean.lua"/>
 

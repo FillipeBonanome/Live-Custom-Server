@@ -41,6 +41,7 @@ Bosses são imunes a lentidão e a exaustão do Bard (o dano vale).
 | 352 | Choir of Light | `exevo san son` | 34 | 70 | Estrofe: holy ao redor (2 sqm), 1,0-1,5 |
 | 353 | Dissonant Chant | `utana son` | 36 | 30 | Canção |
 | 354 | Quickstep | `utani hur son` | 38 | 60 | Haste de 4 s em você e na party |
+| 374 | Grand Verse | `exura gran son` | 40 | 90 | Cura forte em aliado (5 sqm) ou em você, 4,5-5,5 (perto do exura gran), cooldown 1 s; os mesmos 2 glifos do Soothing Verse |
 | 355 | Funeral March | `exevo mort son` | 42 | 90 | Estrofe: death ao redor (2 sqm), 1,0-1,5, lentidão 20% por 3 s |
 | 356 | Silencing Chord | `exana mort son` | 46 | 80 | Jogador: bloqueia attack e special por 4 s; monstro: lentidão 50% |
 | 357 | Encore | `utevo son` | 50 | 40 | Repete a última Estrofe de alvo único (até 20 s antes) com 60% do efeito |

@@ -1,6 +1,6 @@
 # Hunter (vocação secreta 33/34)
 
-> **Status: implementada (vocação, desbloqueio, 26 magias, 8 armadilhas, pets no banco, 548 espécies, NPC Rorik, 42 glifos); falta testar no servidor.** Só a sintaxe Lua e o XML foram checados, e as libs e magias foram rodadas num harness com mocks (python + lupa): tiros, marca, armadilhas, captura, pet, habilidades de todos os arquétipos, XP, banco, NPC e os 42 glifos executam sem erro. O balanceamento é uma estimativa (`SpellBalance.vocation[33] = 0.9`), não simulada. O NPC foi colocado em 157,47,7 (ao lado do Brannoc, no Styller-spawn.xml) sem conferir se o tile é andável: ajustar no RME.
+> **Status: implementada (vocação, desbloqueio, 26 magias, 8 armadilhas, pets no banco, 548 espécies, NPC Rorik, 42 glifos); falta testar no servidor.** Só a sintaxe Lua e o XML foram checados, e as libs e magias foram rodadas num harness com mocks (python + lupa): tiros, marca, armadilhas, captura, pet, habilidades de todos os arquétipos, XP, banco, NPC e os 42 glifos executam sem erro. O balanceamento é uma estimativa (`SpellBalance.vocation[33] = 0.9`), não simulada. O NPC está em 149,55,6 (Styller-spawn.xml), posição escolhida pelo usuário.
 
 ## Resumo
 Caçador de **armadilhas, marca e um pet**. Ganha as lutas preparando o terreno: armadilhas que disparam quando um monstro pisa, uma **Marca** que faz a presa levar mais dano (e dá **Foco** para os tiros fortes) e **um pet** domado que cresce e usa habilidades por comando.
@@ -109,7 +109,6 @@ O Hunter tem duas curas próprias (só em si mesmo), mais fracas que a do Archer
 
 ## Pendências
 - Testar no servidor (nenhuma linha rodou no jogo). Pontos mais prováveis de dar problema: `doMonsterSetName` nos pets, `doCreateMonster` dos "<Nome> Pet" e o loop do spell.
-- Conferir o NPC (157,47,7) no RME.
 - Balanceamento: simular o Hunter (tiros + armadilhas + pet) no artifact "Dano das Classes".
 - Arena de teste (doc 71): criar o personagem "Hunter PVP" (a definição já está em `414-pvp-test.lua`).
 - Se uma espécie nova for adicionada ao `monsters.xml`, rodar o gerador de novo.

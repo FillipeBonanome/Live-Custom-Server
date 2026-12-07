@@ -2083,6 +2083,14 @@ Glyphs.spells = {
 			descriptionPt = "Quando voce cura um aliado, tambem cura a si mesmo em 50%.",
 			shared = {self = 0.5}}
 	}},
+	{name = "Grand Verse", key = "bard/grand verse", level = 40, vocation = 29, glyphs = {
+		A = {name = "Lifeline Grand Verse", description = "+30% healing on a target below 50% health.",
+			descriptionPt = "+30% de cura em um alvo abaixo de 50% de vida.",
+			lifeline = {percent = 50, heal = 1.3}},
+		B = {name = "Shared Grand Verse", description = "When you heal an ally, you also heal yourself for 50% of it.",
+			descriptionPt = "Quando voce cura um aliado, tambem cura a si mesmo em 50%.",
+			shared = {self = 0.5}}
+	}},
 	{name = "Rally", key = "bard/rally", level = 30, vocation = 29, glyphs = {
 		A = {name = "Long Rally", description = "The shield lasts 8 seconds instead of 4.",
 			descriptionPt = "O escudo dura 8 segundos em vez de 4.",
@@ -2211,6 +2219,67 @@ Glyphs.spells = {
 		B = {name = "Mending Shatter", description = "You are healed 3% of your maximum health for each blade spent.",
 			descriptionPt = "Voce e curado em 3% da vida maxima por lamina gasta.",
 			mend = {percent = 3}}
+	}},
+	-- Geomancer, second batch (ids 375 to 380)
+	{name = "Pebble Orbit", key = "geomancer/pebble orbit", level = 10, vocation = 19, glyphs = {
+		-- area: more pebbles
+		A = {name = "Twin Pebbles", description = "Two pebbles circle you instead of one.",
+			descriptionPt = "Duas pedrinhas giram ao seu redor em vez de uma.",
+			twin = {pebbles = 2}},
+		-- control: damage and slow
+		B = {name = "Heavy Pebble", description = "Each hit deals 60% more damage and slows the enemy by 30% for 1.5 seconds.",
+			descriptionPt = "Cada golpe causa 60% a mais de dano e deixa o inimigo 30% mais lento por 1,5 segundo.",
+			heavy = {damage = 1.6, slow = 0.3}}
+	}},
+	{name = "Gravity Pull", key = "geomancer/gravity pull", level = 28, vocation = 19, glyphs = {
+		-- control: stun
+		A = {name = "Binding Pull", description = "Every monster pulled is stunned for 1.5 seconds when it arrives.",
+			descriptionPt = "Todo monstro puxado fica atordoado por 1,5 segundo ao chegar.",
+			bind = {ms = 1500}},
+		-- damage
+		B = {name = "Crushing Pull", description = "The pull deals 120% more damage.",
+			descriptionPt = "A puxada causa 120% a mais de dano.",
+			crush = {damage = 2.2}}
+	}},
+	{name = "Entomb", key = "geomancer/entomb", level = 32, vocation = 19, glyphs = {
+		-- utility: duration
+		A = {name = "Deep Tomb", description = "The monster stays locked for 8 seconds instead of 5.",
+			descriptionPt = "O monstro fica preso por 8 segundos em vez de 5.",
+			deep = {duration = 8000}},
+		-- damage: collapse
+		B = {name = "Collapsing Tomb", description = "When the time ends the tomb collapses on the monster, dealing power x 1.5 to 2.1.",
+			descriptionPt = "Quando o tempo acaba a tumba desaba sobre o monstro e causa poder x 1,5 a 2,1.",
+			crush = {damage = 1.5}}
+	}},
+	{name = "Boulder Throw", key = "geomancer/boulder throw", level = 36, vocation = 19, glyphs = {
+		-- single target damage
+		A = {name = "Heavy Boulder", description = "The boulder deals 35% more damage.",
+			descriptionPt = "A pedra causa 35% a mais de dano.",
+			heavy = {damage = 1.35}},
+		-- debuff
+		B = {name = "Shattering Boulder", description = "The monster loses 15% resistance to every element for 8 seconds.",
+			descriptionPt = "O monstro perde 15% de resistencia a todos os elementos por 8 segundos.",
+			shatter = {percent = 15, duration = 8000}}
+	}},
+	{name = "Rock Barrage", key = "geomancer/rock barrage", level = 44, vocation = 19, glyphs = {
+		-- area
+		A = {name = "Wide Barrage", description = "The rocks fall on a 5x5 area, each hit dealing 80% of the normal damage.",
+			descriptionPt = "As pedras caem numa area 5x5 e cada golpe causa 80% do dano normal.",
+			wide = {radius = 2, damage = 0.8}},
+		-- control: stun
+		B = {name = "Dazing Barrage", description = "Every enemy hit is stunned for 1.5 seconds.",
+			descriptionPt = "Todo inimigo atingido fica atordoado por 1,5 segundo.",
+			daze = {ms = 1500}}
+	}},
+	{name = "Stone Golem", key = "geomancer/stone golem", level = 50, vocation = 19, glyphs = {
+		-- tank: health
+		A = {name = "Bulwark Golem", description = "The golem has 60% more health.",
+			descriptionPt = "O golem tem 60% a mais de vida.",
+			bulwark = {vitality = 1.6}},
+		-- damage: area slam
+		B = {name = "Quaking Golem", description = "The slam of the golem deals 80% more damage and also hits the enemies next to the target.",
+			descriptionPt = "O golpe do golem causa 80% a mais de dano e tambem atinge os inimigos ao lado do alvo.",
+			quake = {damage = 1.8}}
 	}},
 	-- --- Hunter (vocation 33; the Wildmaster uses them too). Call Pet, Pet: Attack and Pet: Heel have no glyphs. Spell scripts: data/spells/scripts/hunter/* ---
 	{name = "Swift Shot", key = "hunter/swift shot", level = 8, vocation = 33, glyphs = {

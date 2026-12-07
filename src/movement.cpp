@@ -606,6 +606,17 @@ uint32_t MoveEvents::onCreatureMove(Creature* actor, Creature* creature, const T
 	return ret;
 }
 
+static bool hasItemBonuses(const ItemType& it)
+{
+	for(int32_t b = BONUS_FIRST; b <= BONUS_LAST; ++b)
+	{
+		if(it.abilities.bonus[b])
+			return true;
+	}
+
+	return false;
+}
+
 bool MoveEvents::onPlayerEquip(Player* player, Item* item, slots_t slot, bool isCheck)
 {
 	//unique items can have their own required level (data/XML/uniques.xml, "level")
@@ -618,8 +629,9 @@ bool MoveEvents::onPlayerEquip(Player* player, Item* item, slots_t slot, bool is
 	if(MoveEvent* moveEvent = getEvent(item, MOVE_EVENT_EQUIP, slot))
 		return moveEvent->fireEquip(player, item, slot, isCheck);
 
-	//no movement event: use the restrictions (level, magic level, premium, vocations) set in items.xml
-	if(Item::items[item->getID()].equipRestriction)
+	//no movement event: use the restrictions (level, magic level, premium, vocations) set in items.xml.
+	//Items with custom bonuses (on hit, base damage...) also go through it, otherwise their bonuses would never be applied
+	if(Item::items[item->getID()].equipRestriction || hasItemBonuses(Item::items[item->getID()]))
 		return MoveEvent::EquipItem(NULL, player, item, slot, isCheck);
 
 	return true;
@@ -630,7 +642,7 @@ bool MoveEvents::onPlayerDeEquip(Player* player, Item* item, slots_t slot, bool 
 	if(MoveEvent* moveEvent = getEvent(item, MOVE_EVENT_DE_EQUIP, slot))
 		return moveEvent->fireEquip(player, item, slot, isRemoval);
 
-	if(Item::items[item->getID()].equipRestriction)
+	if(Item::items[item->getID()].equipRestriction || hasItemBonuses(Item::items[item->getID()]))
 		return MoveEvent::DeEquipItem(NULL, player, item, slot, isRemoval);
 
 	return true;

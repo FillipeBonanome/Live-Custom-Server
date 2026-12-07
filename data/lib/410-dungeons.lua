@@ -51,7 +51,7 @@ Dungeons = {
 
 	-- global storage (shared by all the states) and the creature storage that marks the monsters of an instance
 	-- (value = (slot + 1) * 10 + kind; kind 1 = normal, 2 = elite, 3 = boss)
-	storage = {inbox = 56800, active = 56801, status = 56810, creature = 56830, cooldown = 56850, daily = 56870, dailyDay = 56871},
+	storage = {inbox = 56800, active = 56801, status = 56810, creature = 56830, cooldown = 56850, daily = 56870, dailyDay = 56871, returnX = 56872, returnY = 56873, returnZ = 56874},
 
 	-- how many dungeons a player can enter per day (the god char has no limit). The day changes at midnight of the server.
 	dailyLimit = 6,
@@ -548,8 +548,28 @@ local function templePosition(cid)
 	return getPlayerMasterPos(cid)
 end
 
+-- where the player stood when the dungeon was started (player storages, so it survives a relog); falls back to the temple
+function Dungeons.saveReturn(cid)
+	local pos = getCreaturePosition(cid)
+	doPlayerSetStorageValue(cid, S.returnX, pos.x)
+	doPlayerSetStorageValue(cid, S.returnY, pos.y)
+	doPlayerSetStorageValue(cid, S.returnZ, pos.z)
+end
+
+local function returnPosition(cid)
+	local x, y, z = getPlayerStorageValue(cid, S.returnX), getPlayerStorageValue(cid, S.returnY), getPlayerStorageValue(cid, S.returnZ)
+	if(x and x > 0 and y > 0 and z >= 0) then
+		local pos = {x = x, y = y, z = z}
+		if(not Dungeons.slotAt(pos)) then
+			return pos
+		end
+	end
+
+	return templePosition(cid)
+end
+
 function Dungeons.sendToTemple(cid)
-	doTeleportThing(cid, templePosition(cid))
+	doTeleportThing(cid, returnPosition(cid))
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_TELEPORT)
 end
 
@@ -1017,6 +1037,7 @@ function Dungeons.start(def, tier, tierKey, ids)
 	end
 
 	for _, cid in ipairs(members) do
+		Dungeons.saveReturn(cid)
 		Dungeons.teleportIn(inst, cid)
 		if(not Dungeons.isGod(cid)) then
 			Dungeons.addDailyUse(cid)

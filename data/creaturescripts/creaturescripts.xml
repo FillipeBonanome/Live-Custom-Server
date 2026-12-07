@@ -53,6 +53,10 @@
 	<event type="death" name="NecroAbomination" event="script" value="necroabomination.lua"/>
 	<event type="statschange" name="NecroSpikes" event="script" value="necrospikes.lua"/>
 
+	<!-- Arena de teste de vocações (doc 71): conta 2/2, personagens "<Vocação> PVP" -->
+	<event type="login" name="PvpTestLogin" event="script" value="pvp_test.lua"/>
+	<event type="preparedeath" name="PvpTestDeath" event="script" value="pvp_test.lua"/>
+
 	<event type="PrepareDeath" name="pvparena" script="pvparena.lua"/>
 	<event type="attack" name="attackguild" script="attackguild.lua"/>
 	<event type="death" name="incendio" script="incendioMonster.lua"/> <event type="death" name="Azerus" script="azerus.lua"/><event type="think" name="AntiTrap" event="script" value="antitrap.lua"/></creaturescripts>

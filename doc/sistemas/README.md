@@ -68,7 +68,8 @@
 | [68-sala-de-tp-494-374-10.md](68-sala-de-tp-494-374-10.md) | Hunts da sala de teleports em 494, 374, 10: fortes, fracas, progressão só com a sala e ajuste do loot da Stone Boys (Steel Boots do Gargoyle) |
 | [69-balanceamento-de-classes.md](69-balanceamento-de-classes.md) | Quanto DPS cada classe precisa ganhar (ou perder) para chegar à média de XP/h e gold/h, com o multiplicador sugerido do SpellBalance |
 | [70-cobertura-sugestoes-e-elementos.md](70-cobertura-sugestoes-e-elementos.md) | Faixas de level com poucas hunts, sugestões de hunts novas sem bosses (aba Sugestões) e dano por elemento de cada classe (aba Classes) |
+| [71-arena-teste-vocacoes.md](71-arena-teste-vocacoes.md) | Conta 2/2 com um personagem "<Vocação> PVP" por vocação base (level 100, set de level 40, 100 poções, não morre e nunca é gravado) para testar as vocações |
 | [72-hunter.md](72-hunter.md) | Hunter e Wildmaster (vocação secreta 33/34): 8 armadilhas, Marca da Presa e Foco, 1 pet domado com Tame (tabela `player_pets`, 548 espécies, 8 arquétipos), NPC Rorik, 24 magias, 42 glifos, desbloqueio por distance 50 |
-
 | [73-balanceamento-ranged.md](73-balanceamento-ranged.md) | Rebalanceamento das armas de distância (arcos, bestas, spears) e da munição pela escada de level do melee; uniques de arco corrigidos |
+
 Configurações globais ficam em `config.lua` (modelo em `config.lua.dist`). Mudanças em `config.lua` e no C++ exigem reiniciar/recompilar o servidor; XMLs e scripts Lua podem ser recarregados com os comandos de reload quando disponíveis.

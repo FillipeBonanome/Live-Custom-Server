@@ -12396,6 +12396,12 @@
         <attribute key="range" value="5" />
         <attribute key="breakChance" value="2" />
         <attribute key="ammoAction" value="moveback" />
+        <attribute key="pierce" value="70,30,3" />
+        <attribute key="onhitelementalenergy" value="6" />
+        <attribute key="criticalChance" value="4" />
+        <attribute key="criticalDamage" value="14" />
+        <attribute key="armorPierce" value="18" />
+        <attribute key="skillDist" value="4" />
     </item>
     <item id="7368" article="an" name="assassin star" plural="assassin stars">
         <attribute key="weight" value="200" />
@@ -13166,11 +13172,11 @@
     </item>
     <item id="7588" article="a" name="strong health potion">
         <attribute key="weight" value="200" />
-        <attribute key="description" value="This potion can only be consumed by paladins and knights of level 50 or higher." />
+        <attribute key="description" value="This potion can only be consumed by paladins, archers and knights of level 50 or higher." />
     </item>
     <item id="7589" article="a" name="strong mana potion">
         <attribute key="weight" value="200" />
-        <attribute key="description" value="This potion can only be consumed by sorcerers, druids and paladins of level 50 or higher." />
+        <attribute key="description" value="This potion can only be consumed by sorcerers, druids, paladins and archers of level 50 or higher." />
     </item>
     <item id="7590" article="a" name="great mana potion">
         <attribute key="weight" value="220" />
@@ -15520,7 +15526,7 @@
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="7" />
         <attribute key="hitChance" value="5" />
-        <attribute key="attack" value="45" />
+        <attribute key="attack" value="51" />
         <attribute key="onHitElementalFire" value="8" />
     </item>
     <item id="8855" article="a" name="composite hornbow">
@@ -15530,7 +15536,7 @@
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
         <attribute key="hitChance" value="2" />
-        <attribute key="attack" value="51" />
+        <attribute key="attack" value="45" />
         <attribute key="area" value="1" />
     </item>
     <item id="8856" article="a" name="yol's bow">
@@ -15539,7 +15545,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="7" />
-        <attribute key="attack" value="43" />
+        <attribute key="attack" value="47" />
         <attribute key="hitChance" value="7" />
         <attribute key="onHitElementalEarth" value="8" />
         <attribute key="poison" value="15,25,5" />
@@ -15550,7 +15556,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
-        <attribute key="attack" value="47" />
+        <attribute key="attack" value="43" />
         <attribute key="hitChance" value="3" />
         <attribute key="root" value="5,500" />
     </item>

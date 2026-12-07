@@ -80,6 +80,20 @@ Premium e exclusivas da vocação 20. Nenhum golpe atinge quem está em PZ, part
 
 O raio do Titan's Resonance está em `Geomancer.titanChain` e roda dentro de `Geomancer.hit` (opção `noChain` desliga). É a primeira magia que usa o `Attacks.chainLightning`.
 
+## Segunda leva (ids 375 a 380, Geomancer e Colossus)
+Veio de um feedback de jogador: faltavam uma pedra rodando, um golpe forte de alvo único, um de área 3x3, uma magia de prender, uma de puxar e um golem. Todas `needlearn="0"`, sem premium. Nenhuma atinge quem está em PZ, party ou summons de amigos.
+
+| Magia | Palavras | Lvl | Mana | Cd | Efeito |
+|---|---|---|---|---|---|
+| Pebble Orbit | `utevo parvus petra` | 10 | 30 | 24s | Uma pedrinha gira nos 8 tiles em volta (um passo a cada 0,25s) por 20s e fere quem estiver no tile em que ela passa, P × 0.15 a 0.22. Buff `Pebble Orbit` no `!buffs`; recastar reinicia |
+| Gravity Pull | `exeta mas terra` | 28 | 90 | 14s | Puxa todo monstro em raio 5 até 4 tiles para perto (`Hydromancer.pull`, 150ms por tile, chefes não são movidos) e causa P × 0.25 a 0.4 |
+| Entomb | `exeta lapis` | 32 | 90 | 18s | **Só monstros que não sejam chefes** (alcance 4): `CONDITION_ROOT` (não anda) + `CONDITION_PACIFIED` (não ataca) por 5s e large crystals nos tiles livres em volta pelo mesmo tempo. **Sem imunidade**: o monstro continua tomando dano |
+| Boulder Throw | `exori magna petra` | 36 | 80 | 8s | Pedra enorme em 1 alvo (alcance 5), P × 2.0 a 2.8 |
+| Rock Barrage | `exevo mas petra` | 44 | 110 | 7s | Chuva de pedras 3x3 centrada no alvo (alcance 5), P × 0.9 a 1.3 em cada inimigo |
+| Stone Golem | `utevo res petra` | 50 | 300 | 30s | Invoca o **Stone Golem** (monstro 780, `data/monster/Geomancer Summons/stone golem.xml`) por 60s, **um por vez** (recastar troca o golem). Vida = 800 + 15 × nível + 25 × P. Provoca (challenge) os monstros em 3 tiles a cada 3s e bate a cada 2s com P do dono × 0.5 a 0.8 (`golem slam.lua`) |
+
+Glifos de cada uma: ver [42-glifos.md](42-glifos.md). Os glifos entraram **no fim** de `Glyphs.spells` (posições 225 a 230), como manda a regra de nunca reordenar. Nada disso precisa recompilar: reinicie o servidor.
+
 ## Biblioteca de tipos de ataque (`data/lib/377-attacks.lua`)
 Define **onde e quando** acertar; o que o golpe faz fica num callback da magia, então qualquer vocação pode usar.
 
@@ -116,4 +130,4 @@ As 14 magias (10 do Geomancer e 4 do Colossus) têm 2 glifos cada, de **tipos di
 `/testarea` (acesso 4, `data/talkactions/scripts/testarea.lua`): teleporta o GM/God para a área de testes (451, 40, 7).
 
 ## Ainda não implementado
-Restrição de potions e as ideias Boulder Throw e Rock Barrage (ataques à distância para o Geomancer base). Nada disso precisa recompilar: reinicie o servidor (vocações, magias e armas são lidos na inicialização).
+Restrição de potions. Ideia aberta: uma versão do golem exclusiva do Colossus (Titan Golem). Nada disso precisa recompilar: reinicie o servidor (vocações, magias e armas são lidos na inicialização).

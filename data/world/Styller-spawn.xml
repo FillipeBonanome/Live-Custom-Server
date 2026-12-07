@@ -6610,6 +6610,154 @@
 	<spawn centerx="430" centery="2430" centerz="7" radius="1">
 		<monster name="Cyclops" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="9988" centery="9984" centerz="7" radius="6">
+		<monster name="Undead Dragon" x="1" y="3" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="3" y="5" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="4" y="5" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="6" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10026" centery="9984" centerz="7" radius="6">
+		<monster name="Undead Dragon" x="4" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10013" centery="9985" centerz="7" radius="6">
+		<monster name="Death Blob" x="-6" y="5" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="1" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10034" centery="9985" centerz="7" radius="6" />
+	<spawn centerx="10004" centery="9986" centerz="7" radius="6" />
+	<spawn centerx="9995" centery="9987" centerz="7" radius="6">
+		<monster name="Undead Dragon" x="-1" y="4" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10020" centery="9991" centerz="7" radius="6">
+		<monster name="Bonebeast" x="-5" y="1" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="-1" y="1" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="-4" y="4" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="1" y="5" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="5" y="5" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="-1" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10027" centery="9991" centerz="7" radius="6">
+		<monster name="Ghastly Dragon" x="2" y="1" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="5" y="2" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10011" centery="9992" centerz="7" radius="6">
+		<monster name="Death Blob" x="-6" y="5" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="-6" y="6" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="-2" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10034" centery="9992" centerz="7" radius="6">
+		<monster name="Death Blob" x="-4" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="9985" centery="9993" centerz="7" radius="6">
+		<monster name="Death Blob" x="0" y="3" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="5" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10002" centery="9993" centerz="7" radius="6" />
+	<spawn centerx="9992" centery="9994" centerz="7" radius="6">
+		<monster name="Ghastly Dragon" x="0" y="2" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="2" y="2" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="0" y="3" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="1" y="3" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="-4" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10018" centery="9998" centerz="7" radius="6">
+		<monster name="Ghastly Dragon" x="-6" y="4" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10025" centery="9998" centerz="7" radius="6">
+		<monster name="Bonebeast" x="1" y="3" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10009" centery="9999" centerz="7" radius="6">
+		<monster name="Bonebeast" x="-3" y="3" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="2" y="3" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="-6" y="5" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10032" centery="9999" centerz="7" radius="6">
+		<monster name="Undead Dragon" x="-1" y="6" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="0" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="9985" centery="10000" centerz="7" radius="6" />
+	<spawn centerx="9999" centery="10000" centerz="7" radius="6">
+		<monster name="Death Blob" x="-6" y="2" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="-1" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="9992" centery="10001" centerz="7" radius="6" />
+	<spawn centerx="10006" centery="10006" centerz="7" radius="6">
+		<monster name="Bonebeast" x="-6" y="3" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="-3" y="4" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="0" y="4" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="-6" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10015" centery="10006" centerz="7" radius="6">
+		<monster name="Ghastly Dragon" x="2" y="4" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="4" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10027" centery="10006" centerz="7" radius="6">
+		<monster name="Bonebeast" x="5" y="1" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="2" y="2" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="4" y="3" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="-4" y="4" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="-4" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10035" centery="10006" centerz="7" radius="6" />
+	<spawn centerx="9999" centery="10007" centerz="7" radius="6" />
+	<spawn centerx="9987" centery="10008" centerz="7" radius="6">
+		<monster name="Bonebeast" x="5" y="5" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10006" centery="10013" centerz="7" radius="6">
+		<monster name="Undead Dragon" x="-5" y="1" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10013" centery="10013" centerz="7" radius="6">
+		<monster name="Death Blob" x="3" y="4" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="4" y="5" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10020" centery="10013" centerz="7" radius="6" />
+	<spawn centerx="10027" centery="10013" centerz="7" radius="6">
+		<monster name="Death Blob" x="0" y="1" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="2" y="3" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="3" y="5" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="4" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10034" centery="10013" centerz="7" radius="6">
+		<monster name="Bonebeast" x="4" y="2" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="1" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="9994" centery="10014" centerz="7" radius="6">
+		<monster name="Death Blob" x="-4" y="4" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="1" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="9983" centery="10015" centerz="7" radius="6">
+		<monster name="Bonebeast" x="3" y="2" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10001" centery="10020" centerz="7" radius="6">
+		<monster name="Ghastly Dragon" x="-1" y="2" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="6" y="3" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10011" centery="10020" centerz="7" radius="6">
+		<monster name="Ghastly Dragon" x="3" y="0" z="7" spawntime="61" direction="2" />
+		<monster name="Bonebeast" x="1" y="2" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10018" centery="10020" centerz="7" radius="6" />
+	<spawn centerx="10025" centery="10020" centerz="7" radius="6">
+		<monster name="Bonebeast" x="1" y="1" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="3" y="2" z="7" spawntime="61" direction="2" />
+		<monster name="Ghastly Dragon" x="4" y="5" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10032" centery="10020" centerz="7" radius="6">
+		<monster name="Undead Dragon" x="6" y="0" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="3" y="5" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="10039" centery="10020" centerz="7" radius="6" />
+	<spawn centerx="9990" centery="10021" centerz="7" radius="6">
+		<monster name="Death Blob" x="-4" y="5" z="7" spawntime="61" direction="2" />
+		<monster name="Death Blob" x="2" y="5" z="7" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="-1" y="6" z="7" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="9983" centery="10024" centerz="7" radius="6" />
+	<spawn centerx="10006" centery="10027" centerz="7" radius="6" />
+	<spawn centerx="10024" centery="10027" centerz="7" radius="6" />
+	<spawn centerx="10031" centery="10027" centerz="7" radius="6" />
+	<spawn centerx="10038" centery="10027" centerz="7" radius="6" />
+	<spawn centerx="9990" centery="10028" centerz="7" radius="6" />
 	<spawn centerx="691" centery="16" centerz="8" radius="5">
 		<monster name="Tortoise" x="-4" y="0" z="8" spawntime="60" />
 		<monster name="Tortoise" x="3" y="1" z="8" spawntime="60" />
@@ -11044,18 +11192,18 @@
 		<monster name="Dark Torturer" x="-3" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="Dark Torturer" x="-2" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="Dark Torturer" x="-1" y="-7" z="9" spawntime="61" direction="2" />
-		<monster name="Destroyer" x="1" y="-7" z="9" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="1" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="Destroyer" x="2" y="-7" z="9" spawntime="61" direction="2" />
-		<monster name="Destroyer" x="3" y="-7" z="9" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="3" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="medusa" x="5" y="-7" z="9" spawntime="61" direction="2" />
-		<monster name="medusa" x="6" y="-7" z="9" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="6" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="medusa" x="7" y="-7" z="9" spawntime="61" direction="2" />
-		<monster name="Ghastly Dragon" x="9" y="-7" z="9" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="9" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="Ghastly Dragon" x="10" y="-7" z="9" spawntime="61" direction="2" />
-		<monster name="Ghastly Dragon" x="11" y="-7" z="9" spawntime="61" direction="2" />
-		<monster name="Blightwalker" x="13" y="-7" z="9" spawntime="61" direction="2" />
+		<monster name="Undead Dragon" x="11" y="-7" z="9" spawntime="61" direction="2" />
+		<monster name="Defiler" x="13" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="Blightwalker" x="14" y="-7" z="9" spawntime="61" direction="2" />
-		<monster name="Blightwalker" x="15" y="-7" z="9" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="15" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="Demon" x="17" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="Demon" x="18" y="-7" z="9" spawntime="61" direction="2" />
 		<monster name="Demon" x="19" y="-7" z="9" spawntime="61" direction="2" />
@@ -12445,6 +12593,26 @@
 		<monster name="Quara Pincher" x="-6" y="5" z="10" spawntime="61" direction="2" />
 		<monster name="Quara Hydromancer" x="-5" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1187" centery="308" centerz="10" radius="5">
+		<monster name="Hydra" x="2" y="-2" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1199" centery="308" centerz="10" radius="10">
+		<monster name="medusa" x="1" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-2" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="1" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-5" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="2" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-2" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="2" y="8" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1214" centery="308" centerz="10" radius="7">
+		<monster name="medusa" x="1" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="1" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-4" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-2" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="4" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="3" y="7" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="855" centery="311" centerz="10" radius="8">
 		<monster name="Wyrm" x="8" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
@@ -12510,6 +12678,35 @@
 	<spawn centerx="1143" centery="312" centerz="10" radius="6">
 		<monster name="Quara Pincher" x="1" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Quara Pincher" x="3" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1233" centery="312" centerz="10" radius="12">
+		<monster name="Hydra" x="-2" y="-11" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="-5" y="-10" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="0" y="-9" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="7" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="5" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="2" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-5" y="7" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="3" y="11" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1257" centery="312" centerz="10" radius="11">
+		<monster name="Serpent Spawn" x="4" y="-11" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="-3" y="-10" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="3" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="6" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-5" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="4" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="3" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="7" y="7" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1277" centery="312" centerz="10" radius="8">
+		<monster name="medusa" x="3" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="4" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="6" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-1" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-3" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-2" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="0" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1086" centery="313" centerz="10" radius="6">
 		<monster name="Quara Predator" x="-5" y="5" z="10" spawntime="61" direction="2" />
@@ -12666,6 +12863,9 @@
 		<monster name="Wyrm" x="2" y="0" z="10" spawntime="61" direction="2" />
 		<monster name="Wyrm" x="0" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1258" centery="329" centerz="10" radius="1">
+		<monster name="medusa" x="0" y="0" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="877" centery="330" centerz="10" radius="8">
 		<monster name="Wyrm" x="5" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Wyrm" x="3" y="5" z="10" spawntime="61" direction="2" />
@@ -12735,6 +12935,15 @@
 	<spawn centerx="1137" centery="333" centerz="10" radius="6">
 		<monster name="Quara Predator" x="3" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1201" centery="333" centerz="10" radius="11">
+		<monster name="Serpent Spawn" x="9" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-5" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-9" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="7" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="6" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="0" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-6" y="4" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="1079" centery="334" centerz="10" radius="6" />
 	<spawn centerx="1104" centery="334" centerz="10" radius="6">
 		<monster name="Quara Pincher" x="0" y="4" z="10" spawntime="61" direction="2" />
@@ -12756,6 +12965,9 @@
 		<monster name="Worker Golem" x="8" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="War Golem" x="8" y="8" z="10" spawntime="61" direction="2" />
 		<monster name="War Golem" x="1" y="9" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1256" centery="336" centerz="10" radius="1">
+		<monster name="medusa" x="0" y="0" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="780" centery="337" centerz="10" radius="7">
 		<monster name="Dragon" x="-2" y="-3" z="10" spawntime="61" direction="2" />
@@ -12831,6 +13043,14 @@
 	<spawn centerx="1162" centery="339" centerz="10" radius="6">
 		<monster name="Quara Hydromancer" x="1" y="1" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1270" centery="339" centerz="10" radius="7">
+		<monster name="Serpent Spawn" x="-7" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="0" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="0" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="5" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-3" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-7" y="4" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="332" centery="340" centerz="10" radius="8">
 		<monster name="Pirate Buccaneer" x="0" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
@@ -12885,6 +13105,22 @@
 	<spawn centerx="1100" centery="342" centerz="10" radius="6" />
 	<spawn centerx="1118" centery="342" centerz="10" radius="6">
 		<monster name="Quara Hydromancer" x="2" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1229" centery="342" centerz="10" radius="10">
+		<monster name="Serpent Spawn" x="-2" y="-10" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="10" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="2" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="3" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-4" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="3" y="8" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="8" y="10" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1245" centery="342" centerz="10" radius="9">
+		<monster name="medusa" x="1" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="0" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="1" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="2" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="856" centery="344" centerz="10" radius="8">
 		<monster name="Wyrm" x="4" y="5" z="10" spawntime="61" direction="2" />
@@ -12960,6 +13196,9 @@
 	</spawn>
 	<spawn centerx="1151" centery="348" centerz="10" radius="6">
 		<monster name="Quara Hydromancer" x="6" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1257" centery="348" centerz="10" radius="1">
+		<monster name="medusa" x="0" y="0" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="323" centery="349" centerz="10" radius="8">
 		<monster name="Pirate Marauder" x="6" y="5" z="10" spawntime="61" direction="2" />
@@ -13199,6 +13438,22 @@
 	<spawn centerx="1143" centery="361" centerz="10" radius="6">
 		<monster name="Quara Hydromancer" x="-2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1192" centery="361" centerz="10" radius="13">
+		<monster name="medusa" x="10" y="-11" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="-5" y="-8" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-3" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="2" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-1" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="5" y="7" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1213" centery="361" centerz="10" radius="10">
+		<monster name="medusa" x="-1" y="-9" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="4" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="0" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-4" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="0" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="2" y="8" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="856" centery="362" centerz="10" radius="8">
 		<monster name="Wyrm" x="6" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
@@ -13216,6 +13471,21 @@
 		<monster name="Quara Hydromancer" x="1" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Quara Predator" x="-5" y="6" z="10" spawntime="61" direction="2" />
 		<monster name="Quara Hydromancer" x="6" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1261" centery="363" centerz="10" radius="8">
+		<monster name="Serpent Spawn" x="-1" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-5" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="3" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="4" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="2" y="4" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1277" centery="363" centerz="10" radius="11">
+		<monster name="Hydra" x="0" y="-10" z="10" spawntime="61" direction="2" />
+		<monster name="Hydra" x="2" y="-8" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="0" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="0" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-1" y="7" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="2" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="767" centery="364" centerz="10" radius="7">
 		<monster name="Dragon" x="0" y="-1" z="10" spawntime="61" direction="2" />
@@ -13262,6 +13532,16 @@
 		<monster name="Wyrm" x="1" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="929" centery="366" centerz="10" radius="8" />
+	<spawn centerx="1238" centery="366" centerz="10" radius="12">
+		<monster name="medusa" x="-11" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="2" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="8" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-12" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="-7" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="12" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Serpent Spawn" x="7" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="medusa" x="-2" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="324" centery="367" centerz="10" radius="8">
 		<monster name="Pirate Marauder" x="4" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Pirate Cutthroat" x="-6" y="5" z="10" spawntime="61" direction="2" />
@@ -13440,6 +13720,20 @@
 		<monster name="Dragon Lord" x="-1" y="8" z="10" spawntime="61" direction="2" />
 		<monster name="Dragon Lord" x="-8" y="9" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1185" centery="382" centerz="10" radius="6" />
+	<spawn centerx="1196" centery="382" centerz="10" radius="6">
+		<monster name="Bog Raider" x="2" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="-1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="1" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="4" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="1" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="-3" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="6" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1217" centery="382" centerz="10" radius="6">
+		<monster name="Blightwalker" x="5" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="4" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="301" centery="383" centerz="10" radius="8" />
 	<spawn centerx="556" centery="383" centerz="10" radius="16">
 		<monster name="Vile Grandmaster" x="-1" y="-15" z="10" spawntime="61" direction="2" />
@@ -13460,8 +13754,18 @@
 		<monster name="Hero" x="11" y="12" z="10" spawntime="61" direction="2" />
 		<monster name="Hero" x="1" y="13" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1224" centery="383" centerz="10" radius="6" />
 	<spawn centerx="754" centery="384" centerz="10" radius="16">
 		<monster name="Dragon Lord" x="-12" y="13" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1203" centery="384" centerz="10" radius="6">
+		<monster name="Defiler" x="6" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="-3" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="1" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1210" centery="385" centerz="10" radius="6" />
+	<spawn centerx="1234" centery="385" centerz="10" radius="6">
+		<monster name="Defiler" x="-4" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1107" centery="388" centerz="10" radius="10">
 		<monster name="Amazon" x="-1" y="-3" z="10" spawntime="61" direction="2" />
@@ -13490,14 +13794,39 @@
 		<monster name="Vampire" x="-5" y="3" z="10" spawntime="31" direction="2" />
 		<monster name="Vampire" x="-1" y="3" z="10" spawntime="31" direction="2" />
 	</spawn>
+	<spawn centerx="1186" centery="389" centerz="10" radius="6">
+		<monster name="Blightwalker" x="6" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="6" y="2" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1193" centery="389" centerz="10" radius="6">
+		<monster name="Bog Raider" x="3" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="633" centery="390" centerz="10" radius="7">
 		<monster name="Vampire" x="-3" y="-3" z="10" spawntime="31" direction="2" />
 		<monster name="Vampire" x="2" y="0" z="10" spawntime="31" direction="2" />
 		<monster name="Vampire" x="1" y="3" z="10" spawntime="31" direction="2" />
 	</spawn>
+	<spawn centerx="1217" centery="390" centerz="10" radius="6">
+		<monster name="Bog Raider" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="2" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="2" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="2" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="4" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1224" centery="390" centerz="10" radius="6">
+		<monster name="Blightwalker" x="2" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1200" centery="391" centerz="10" radius="6" />
 	<spawn centerx="863" centery="392" centerz="10" radius="8">
 		<monster name="Giant Spider" x="2" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Giant Spider" x="-8" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1207" centery="392" centerz="10" radius="6">
+		<monster name="Blightwalker" x="2" y="0" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1231" centery="392" centerz="10" radius="6">
+		<monster name="Defiler" x="-4" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="846" centery="393" centerz="10" radius="8">
 		<monster name="Giant Spider" x="2" y="3" z="10" spawntime="61" direction="2" />
@@ -13601,6 +13930,14 @@
 		<monster name="Valkyrie" x="1" y="5" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-1" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1186" centery="396" centerz="10" radius="6">
+		<monster name="Blightwalker" x="5" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="6" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1193" centery="396" centerz="10" radius="6">
+		<monster name="Bog Raider" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="3" y="4" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="1129" centery="397" centerz="10" radius="7">
 		<monster name="Valkyrie" x="1" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-2" y="-2" z="10" spawntime="61" direction="2" />
@@ -13626,6 +13963,16 @@
 		<monster name="Valkyrie" x="1" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="-2" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1214" centery="397" centerz="10" radius="6">
+		<monster name="Defiler" x="5" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="5" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="5" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1221" centery="397" centerz="10" radius="6">
+		<monster name="Bog Raider" x="6" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="0" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="771" centery="398" centerz="10" radius="16">
 		<monster name="Dragon Lord" x="12" y="6" z="10" spawntime="61" direction="2" />
 		<monster name="Dragon Lord" x="-16" y="11" z="10" spawntime="61" direction="2" />
@@ -13637,6 +13984,19 @@
 	</spawn>
 	<spawn centerx="805" centery="398" centerz="10" radius="16">
 		<monster name="Dragon Lord" x="5" y="12" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1200" centery="398" centerz="10" radius="6" />
+	<spawn centerx="1207" centery="399" centerz="10" radius="6">
+		<monster name="Blightwalker" x="1" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1228" centery="399" centerz="10" radius="6">
+		<monster name="Blightwalker" x="6" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="6" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="6" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="0" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1235" centery="399" centerz="10" radius="6">
+		<monster name="Blightwalker" x="1" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="743" centery="401" centerz="10" radius="16">
 		<monster name="Dragon Lord" x="8" y="2" z="10" spawntime="61" direction="2" />
@@ -13703,6 +14063,29 @@
 	<spawn centerx="829" centery="403" centerz="10" radius="8">
 		<monster name="Giant Spider" x="1" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1181" centery="403" centerz="10" radius="6">
+		<monster name="Defiler" x="4" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="4" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="5" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="4" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="2" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="5" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1188" centery="403" centerz="10" radius="6" />
+	<spawn centerx="1214" centery="404" centerz="10" radius="6">
+		<monster name="Bog Raider" x="4" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="3" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1221" centery="404" centerz="10" radius="6" />
+	<spawn centerx="1195" centery="405" centerz="10" radius="6">
+		<monster name="Bog Raider" x="2" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="1" y="2" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1204" centery="406" centerz="10" radius="6" />
+	<spawn centerx="1228" centery="406" centerz="10" radius="6">
+		<monster name="Bog Raider" x="5" y="2" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1235" centery="406" centerz="10" radius="6" />
 	<spawn centerx="922" centery="408" centerz="10" radius="6">
 		<monster name="Orc Spearman" x="5" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Orc" x="1" y="-3" z="10" spawntime="61" direction="2" />
@@ -13735,6 +14118,7 @@
 		<monster name="Orc Spearman" x="-3" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Orc" x="2" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1182" centery="410" centerz="10" radius="6" />
 	<spawn centerx="838" centery="411" centerz="10" radius="8">
 		<monster name="Giant Spider" x="-8" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Giant Spider" x="2" y="1" z="10" spawntime="61" direction="2" />
@@ -13742,11 +14126,31 @@
 	<spawn centerx="873" centery="411" centerz="10" radius="8">
 		<monster name="Giant Spider" x="3" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1211" centery="411" centerz="10" radius="6">
+		<monster name="Bog Raider" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="6" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1219" centery="411" centerz="10" radius="6">
+		<monster name="Defiler" x="2" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="-1" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="-1" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="829" centery="412" centerz="10" radius="8" />
 	<spawn centerx="1061" centery="412" centerz="10" radius="7">
 		<monster name="Dawnfire Asura" x="-4" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Hellspawn" x="-5" y="0" z="10" spawntime="61" direction="2" />
 		<monster name="Midnight Asura" x="-2" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1192" centery="412" centerz="10" radius="6" />
+	<spawn centerx="1227" centery="413" centerz="10" radius="6">
+		<monster name="Bog Raider" x="5" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="3" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="4" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="1" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="-2" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1234" centery="413" centerz="10" radius="6">
+		<monster name="Blightwalker" x="1" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="612" centery="414" centerz="10" radius="7">
 		<monster name="Vampire" x="-2" y="-1" z="10" spawntime="31" direction="2" />
@@ -13755,6 +14159,7 @@
 	<spawn centerx="904" centery="414" centerz="10" radius="1">
 		<monster name="Orc" x="0" y="0" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1204" centery="414" centerz="10" radius="6" />
 	<spawn centerx="760" centery="415" centerz="10" radius="16">
 		<monster name="Dragon Lord" x="10" y="6" z="10" spawntime="61" direction="2" />
 		<monster name="Dragon Lord" x="12" y="14" z="10" spawntime="61" direction="2" />
@@ -13776,6 +14181,9 @@
 		<monster name="Rotworm" x="-1" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="-2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1182" centery="417" centerz="10" radius="6">
+		<monster name="Blightwalker" x="2" y="1" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="1009" centery="418" centerz="10" radius="7">
 		<monster name="Dawnfire Asura" x="-3" y="-4" z="10" spawntime="61" direction="2" />
 		<monster name="Dawnfire Asura" x="3" y="-3" z="10" spawntime="61" direction="2" />
@@ -13796,12 +14204,25 @@
 		<monster name="Amazon" x="-6" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="4" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1211" centery="418" centerz="10" radius="6">
+		<monster name="Defiler" x="-2" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1218" centery="418" centerz="10" radius="6">
+		<monster name="Bog Raider" x="0" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="847" centery="419" centerz="10" radius="8">
 		<monster name="Giant Spider" x="2" y="7" z="10" spawntime="61" direction="2" />
 		<monster name="Giant Spider" x="7" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="856" centery="419" centerz="10" radius="8" />
 	<spawn centerx="882" centery="419" centerz="10" radius="8" />
+	<spawn centerx="1189" centery="419" centerz="10" radius="6">
+		<monster name="Defiler" x="2" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="5" y="1" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1197" centery="419" centerz="10" radius="6">
+		<monster name="Blightwalker" x="5" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="711" centery="420" centerz="10" radius="12">
 		<monster name="Ancient Scarab" x="-8" y="-6" z="10" spawntime="61" direction="2" />
 		<monster name="Ancient Scarab" x="-4" y="-5" z="10" spawntime="61" direction="2" />
@@ -13821,6 +14242,15 @@
 		<monster name="Amazon" x="-2" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="1" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="5" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1225" centery="420" centerz="10" radius="6">
+		<monster name="Blightwalker" x="6" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="-6" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1232" centery="420" centerz="10" radius="6">
+		<monster name="Blightwalker" x="2" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="0" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="5" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="665" centery="421" centerz="10" radius="12">
 		<monster name="Ancient Scarab" x="6" y="-9" z="10" spawntime="61" direction="2" />
@@ -13856,12 +14286,16 @@
 		<monster name="Amazon" x="7" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Valkyrie" x="1" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1204" centery="421" centerz="10" radius="6">
+		<monster name="Defiler" x="0" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="686" centery="423" centerz="10" radius="12">
 		<monster name="Ancient Scarab" x="0" y="-8" z="10" spawntime="61" direction="2" />
 		<monster name="Ancient Scarab" x="8" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Ancient Scarab" x="-2" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Ancient Scarab" x="0" y="9" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1181" centery="424" centerz="10" radius="6" />
 	<spawn centerx="964" centery="425" centerz="10" radius="7">
 		<monster name="Orc" x="0" y="-7" z="10" spawntime="61" direction="2" />
 		<monster name="Orc" x="-4" y="-4" z="10" spawntime="61" direction="2" />
@@ -13873,6 +14307,10 @@
 		<monster name="Orc" x="1" y="3" z="10" spawntime="61" direction="2" />
 		<monster name="Orc" x="1" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1211" centery="425" centerz="10" radius="6">
+		<monster name="Blightwalker" x="-6" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1218" centery="425" centerz="10" radius="6" />
 	<spawn centerx="508" centery="426" centerz="10" radius="5">
 		<monster name="Carrion Worm" x="3" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="1" y="-1" z="10" spawntime="61" direction="2" />
@@ -13893,6 +14331,14 @@
 		<monster name="Midnight Asura" x="0" y="15" z="10" spawntime="61" direction="2" />
 		<monster name="Dawnfire Asura" x="6" y="16" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1191" centery="426" centerz="10" radius="6" />
+	<spawn centerx="1228" centery="427" centerz="10" radius="6">
+		<monster name="Bog Raider" x="-1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="0" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="2" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="4" y="4" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1235" centery="427" centerz="10" radius="6" />
 	<spawn centerx="522" centery="428" centerz="10" radius="5">
 		<monster name="Rotworm" x="-2" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="0" y="2" z="10" spawntime="61" direction="2" />
@@ -13921,6 +14367,14 @@
 		<monster name="Midnight Asura" x="2" y="8" z="10" spawntime="61" direction="2" />
 		<monster name="Dawnfire Asura" x="-8" y="9" z="10" spawntime="61" direction="2" />
 		<monster name="Hellspawn" x="-7" y="9" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1199" centery="428" centerz="10" radius="6">
+		<monster name="Defiler" x="2" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="4" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="1" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="2" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="2" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="5" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="482" centery="429" centerz="10" radius="5">
 		<monster name="Carrion Worm" x="2" y="-4" z="10" spawntime="61" direction="2" />
@@ -13963,6 +14417,12 @@
 		<monster name="Dragon Lord" x="10" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="808" centery="432" centerz="10" radius="16" />
+	<spawn centerx="1206" centery="432" centerz="10" radius="6">
+		<monster name="Bog Raider" x="-6" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="0" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="-6" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="-3" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="501" centery="433" centerz="10" radius="5">
 		<monster name="Rotworm" x="0" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Carrion Worm" x="2" y="2" z="10" spawntime="61" direction="2" />
@@ -13970,6 +14430,10 @@
 	</spawn>
 	<spawn centerx="838" centery="433" centerz="10" radius="8">
 		<monster name="Giant Spider" x="7" y="8" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1187" centery="433" centerz="10" radius="6">
+		<monster name="Defiler" x="4" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="1" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="904" centery="434" centerz="10" radius="8">
 		<monster name="Orc Warrior" x="0" y="-8" z="10" spawntime="61" direction="2" />
@@ -14000,6 +14464,18 @@
 		<monster name="Midnight Asura" x="-2" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Dawnfire Asura" x="2" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Midnight Asura" x="-5" y="0" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1226" centery="434" centerz="10" radius="6">
+		<monster name="Defiler" x="5" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="6" y="4" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1233" centery="434" centerz="10" radius="6" />
+	<spawn centerx="1194" centery="435" centerz="10" radius="6" />
+	<spawn centerx="1213" centery="435" centerz="10" radius="6">
+		<monster name="Defiler" x="3" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="4" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Defiler" x="-1" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="-1" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="532" centery="437" centerz="10" radius="5">
 		<monster name="Rotworm" x="-1" y="-3" z="10" spawntime="61" direction="2" />
@@ -14054,6 +14530,7 @@
 		<monster name="Amazon" x="-7" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Amazon" x="2" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1201" centery="439" centerz="10" radius="6" />
 	<spawn centerx="521" centery="441" centerz="10" radius="5">
 		<monster name="Rotworm" x="-5" y="-1" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="3" y="-1" z="10" spawntime="61" direction="2" />
@@ -14071,6 +14548,15 @@
 		<monster name="Midnight Asura" x="-7" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Hellspawn" x="2" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1220" centery="441" centerz="10" radius="6">
+		<monster name="Bog Raider" x="5" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Bog Raider" x="-3" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1227" centery="441" centerz="10" radius="6">
+		<monster name="Bog Raider" x="3" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Blightwalker" x="6" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1234" centery="441" centerz="10" radius="6" />
 	<spawn centerx="475" centery="442" centerz="10" radius="5">
 		<monster name="Carrion Worm" x="0" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="-1" y="3" z="10" spawntime="61" direction="2" />
@@ -14079,6 +14565,8 @@
 	<spawn centerx="832" centery="442" centerz="10" radius="8">
 		<monster name="Giant Spider" x="3" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1192" centery="442" centerz="10" radius="6" />
+	<spawn centerx="1208" centery="442" centerz="10" radius="6" />
 	<spawn centerx="492" centery="443" centerz="10" radius="5">
 		<monster name="Rotworm" x="3" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Rotworm" x="-3" y="1" z="10" spawntime="61" direction="2" />
@@ -14122,6 +14610,7 @@
 	</spawn>
 	<spawn centerx="854" centery="446" centerz="10" radius="8" />
 	<spawn centerx="863" centery="446" centerz="10" radius="8" />
+	<spawn centerx="1199" centery="446" centerz="10" radius="6" />
 	<spawn centerx="670" centery="447" centerz="10" radius="12">
 		<monster name="Frost Dragon" x="0" y="10" z="10" spawntime="61" direction="2" />
 		<monster name="Frost Dragon" x="10" y="10" z="10" spawntime="61" direction="2" />
@@ -14412,6 +14901,34 @@
 		<monster name="Hydra" x="6" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="945" centery="468" centerz="10" radius="6" />
+	<spawn centerx="1189" centery="468" centerz="10" radius="5">
+		<monster name="Skeleton Elite Warrior" x="1" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="3" y="-1" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1203" centery="468" centerz="10" radius="8">
+		<monster name="Skeleton Elite Warrior" x="4" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="2" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="0" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="3" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-3" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-1" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="5" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-8" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="6" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-3" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1221" centery="468" centerz="10" radius="10">
+		<monster name="Undead Elite Gladiator" x="2" y="-10" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="0" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="3" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="2" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="3" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-5" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="0" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-2" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-7" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-1" y="7" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="812" centery="469" centerz="10" radius="10">
 		<monster name="Cyclops" x="1" y="1" z="10" spawntime="61" direction="2" />
 	</spawn>
@@ -14446,6 +14963,37 @@
 		<monster name="Hydra" x="4" y="0" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="973" centery="471" centerz="10" radius="6" />
+	<spawn centerx="1241" centery="471" centerz="10" radius="10">
+		<monster name="Skeleton Elite Warrior" x="-5" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="3" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-1" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-4" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="5" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="0" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="1" y="8" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1257" centery="471" centerz="10" radius="13">
+		<monster name="Undead Elite Gladiator" x="1" y="-12" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="0" y="-10" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="10" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-2" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-1" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-2" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="0" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="13" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-2" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="11" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="2" y="9" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1274" centery="471" centerz="10" radius="10">
+		<monster name="Skeleton Elite Warrior" x="-1" y="-8" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="1" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="2" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-1" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="0" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="1" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="1" y="9" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="135" centery="472" centerz="10" radius="1">
 		<monster name="Magicthrower" x="1" y="1" z="10" spawntime="60" />
 	</spawn>
@@ -14727,6 +15275,15 @@
 		<monster name="Hydra" x="4" y="1" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1033" centery="490" centerz="10" radius="8" />
+	<spawn centerx="1218" centery="490" centerz="10" radius="7">
+		<monster name="Undead Elite Gladiator" x="-2" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-1" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="6" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-1" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="4" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="2" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-2" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="726" centery="491" centerz="10" radius="7">
 		<monster name="Wyvern" x="0" y="4" z="10" spawntime="61" direction="2" />
 	</spawn>
@@ -14756,6 +15313,17 @@
 		<monster name="Lizard Templar" x="1" y="2" z="10" spawntime="61" direction="2" />
 		<monster name="Lizard Templar" x="8" y="5" z="10" spawntime="61" direction="2" />
 		<monster name="Lizard Templar" x="-8" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1194" centery="491" centerz="10" radius="9">
+		<monster name="Undead Elite Gladiator" x="-2" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="9" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="2" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-9" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="6" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-6" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="5" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="7" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-3" y="6" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="861" centery="492" centerz="10" radius="10" />
 	<spawn centerx="955" centery="492" centerz="10" radius="6">
@@ -14789,8 +15357,26 @@
 	<spawn centerx="1153" centery="493" centerz="10" radius="8">
 		<monster name="Lizard Templar" x="6" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1273" centery="493" centerz="10" radius="7">
+		<monster name="Undead Elite Gladiator" x="-4" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="2" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="4" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-2" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="4" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="1089" centery="494" centerz="10" radius="8" />
 	<spawn centerx="1143" centery="494" centerz="10" radius="8" />
+	<spawn centerx="1247" centery="494" centerz="10" radius="11">
+		<monster name="Skeleton Elite Warrior" x="4" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="9" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-3" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="10" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-3" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="1" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-2" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-11" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-2" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="577" centery="495" centerz="10" radius="11">
 		<monster name="Mummy" x="-6" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Ghoul" x="0" y="-1" z="10" spawntime="61" direction="2" />
@@ -14981,6 +15567,20 @@
 		<monster name="Lizard High Guard" x="0" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1107" centery="509" centerz="10" radius="8" />
+	<spawn centerx="1212" centery="509" centerz="10" radius="9">
+		<monster name="Undead Elite Gladiator" x="-4" y="-9" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="3" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-2" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="2" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="9" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-4" y="7" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1224" centery="509" centerz="10" radius="9">
+		<monster name="Crypt Warrior" x="0" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-2" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-2" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="0" y="7" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="931" centery="510" centerz="10" radius="6" />
 	<spawn centerx="1008" centery="510" centerz="10" radius="8">
 		<monster name="Lizard High Guard" x="8" y="3" z="10" spawntime="61" direction="2" />
@@ -14994,11 +15594,38 @@
 		<monster name="Lizard High Guard" x="-3" y="5" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1116" centery="510" centerz="10" radius="8" />
+	<spawn centerx="1194" centery="510" centerz="10" radius="7">
+		<monster name="Skeleton Elite Warrior" x="3" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="3" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="6" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-3" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="5" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-1" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-5" y="4" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1273" centery="510" centerz="10" radius="7">
+		<monster name="Crypt Warrior" x="-2" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="-1" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="1" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="4" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="3" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-7" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="2" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="912" centery="511" centerz="10" radius="6" />
 	<spawn centerx="1125" centery="511" centerz="10" radius="8">
 		<monster name="Lizard Sentinel" x="3" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="1148" centery="511" centerz="10" radius="8" />
+	<spawn centerx="1247" centery="511" centerz="10" radius="13">
+		<monster name="Crypt Warrior" x="-4" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="-2" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="-9" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="9" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Skeleton Elite Warrior" x="6" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Undead Elite Gladiator" x="3" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Crypt Warrior" x="1" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="924" centery="512" centerz="10" radius="6" />
 	<spawn centerx="1017" centery="512" centerz="10" radius="8" />
 	<spawn centerx="1081" centery="512" centerz="10" radius="8" />
@@ -15191,6 +15818,12 @@
 	<spawn centerx="1064" centery="534" centerz="10" radius="8">
 		<monster name="Gargoyle" x="1" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1115" centery="534" centerz="10" radius="6">
+		<monster name="Nightmare" x="-4" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="0" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-1" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="2" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="824" centery="535" centerz="10" radius="10" />
 	<spawn centerx="721" centery="536" centerz="10" radius="6" />
 	<spawn centerx="741" centery="536" centerz="10" radius="6" />
@@ -15209,6 +15842,18 @@
 	<spawn centerx="776" centery="537" centerz="10" radius="6">
 		<monster name="Skeleton" x="-2" y="4" z="10" spawntime="61" direction="2" />
 		<monster name="Ghoul" x="-4" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1158" centery="537" centerz="10" radius="11">
+		<monster name="Nightmare" x="-3" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-4" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-11" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-4" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-1" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-3" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="3" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="11" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="11" y="7" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-1" y="8" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="703" centery="538" centerz="10" radius="12">
 		<monster name="Sea Serpent" x="-4" y="9" z="10" spawntime="61" direction="2" />
@@ -15265,6 +15910,29 @@
 		<monster name="Werewolf" x="9" y="-3" z="10" spawntime="61" direction="2" />
 		<monster name="Werewolf" x="9" y="1" z="10" spawntime="61" direction="2" />
 		<monster name="Werewolf" x="1" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1084" centery="540" centerz="10" radius="7">
+		<monster name="Nightmare" x="0" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="2" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-2" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="2" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="3" y="0" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1097" centery="540" centerz="10" radius="8">
+		<monster name="Destroyer" x="-3" y="-7" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="5" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="5" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-4" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="3" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-1" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1134" centery="540" centerz="10" radius="9">
+		<monster name="Nightmare" x="-2" y="-8" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="3" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-1" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="3" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="3" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="1" y="7" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="445" centery="541" centerz="10" radius="1">
 		<monster name="Quara Predator Scout" x="1" y="1" z="10" spawntime="20" />
@@ -15382,6 +16050,14 @@
 		<monster name="Werewolf" x="0" y="-2" z="10" spawntime="61" direction="2" />
 		<monster name="Werewolf" x="2" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
+	<spawn centerx="1115" centery="546" centerz="10" radius="7">
+		<monster name="Nightmare" x="-3" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="1" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="3" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="6" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="3" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="3" y="2" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="534" centery="548" centerz="10" radius="1">
 		<monster name="Hellfire Fighter" x="1" y="-1" z="10" spawntime="60" />
 		<monster name="Fire Elemental" x="-1" y="0" z="10" spawntime="60" />
@@ -15478,6 +16154,26 @@
 	<spawn centerx="747" centery="557" centerz="10" radius="6" />
 	<spawn centerx="754" centery="557" centerz="10" radius="6" />
 	<spawn centerx="761" centery="557" centerz="10" radius="6" />
+	<spawn centerx="1146" centery="557" centerz="10" radius="6">
+		<monster name="Nightmare" x="-3" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-3" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="0" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-3" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="3" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1157" centery="557" centerz="10" radius="7">
+		<monster name="Destroyer" x="2" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="1" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1169" centery="557" centerz="10" radius="6">
+		<monster name="Nightmare" x="6" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="4" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-3" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="1" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="3" y="2" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="672" centery="558" centerz="10" radius="12" />
 	<spawn centerx="725" centery="558" centerz="10" radius="6" />
 	<spawn centerx="768" centery="558" centerz="10" radius="6" />
@@ -15526,6 +16222,33 @@
 	</spawn>
 	<spawn centerx="1066" centery="561" centerz="10" radius="8">
 		<monster name="Stone Golem" x="-1" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1124" centery="561" centerz="10" radius="9">
+		<monster name="Nightmare" x="6" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-8" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-2" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-9" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-1" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="7" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="8" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-7" y="3" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1087" centery="562" centerz="10" radius="9">
+		<monster name="Destroyer" x="4" y="-9" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="5" y="-9" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="2" y="-8" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="2" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-4" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-1" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="6" y="8" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1101" centery="562" centerz="10" radius="8">
+		<monster name="Nightmare" x="-3" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="3" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-1" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="2" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="0" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-4" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="732" centery="564" centerz="10" radius="6">
 		<monster name="Skeleton" x="-1" y="4" z="10" spawntime="61" direction="2" />
@@ -15723,6 +16446,22 @@
 		<monster name="Skeleton" x="4" y="3" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="780" centery="580" centerz="10" radius="6" />
+	<spawn centerx="1150" centery="580" centerz="10" radius="10">
+		<monster name="Destroyer" x="0" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="1" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-3" y="-3" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="1" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-1" y="5" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1167" centery="580" centerz="10" radius="7">
+		<monster name="Nightmare" x="-2" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="6" y="-6" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="2" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="2" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="0" y="3" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="0" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-5" y="7" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="642" centery="581" centerz="10" radius="9">
 		<monster name="Mutated Human" x="5" y="-5" z="10" spawntime="61" direction="2" />
 		<monster name="Mutated Human" x="-5" y="-4" z="10" spawntime="61" direction="2" />
@@ -15737,6 +16476,22 @@
 	</spawn>
 	<spawn centerx="991" centery="581" centerz="10" radius="8" />
 	<spawn centerx="1000" centery="581" centerz="10" radius="8" />
+	<spawn centerx="1117" centery="581" centerz="10" radius="8">
+		<monster name="Nightmare" x="-5" y="-5" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="2" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-5" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-8" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-4" y="2" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-1" y="2" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1134" centery="581" centerz="10" radius="9">
+		<monster name="Destroyer" x="-1" y="-4" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="4" y="1" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="-4" y="4" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-3" y="5" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-2" y="6" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="2" y="8" z="10" spawntime="61" direction="2" />
+	</spawn>
 	<spawn centerx="560" centery="582" centerz="10" radius="6" />
 	<spawn centerx="587" centery="582" centerz="10" radius="6" />
 	<spawn centerx="615" centery="582" centerz="10" radius="7">
@@ -15760,6 +16515,13 @@
 	</spawn>
 	<spawn centerx="720" centery="583" centerz="10" radius="6">
 		<monster name="Ghoul" x="3" y="6" z="10" spawntime="61" direction="2" />
+	</spawn>
+	<spawn centerx="1093" centery="583" centerz="10" radius="8">
+		<monster name="Destroyer" x="-3" y="-2" z="10" spawntime="61" direction="2" />
+		<monster name="Destroyer" x="2" y="-1" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="-3" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="6" y="0" z="10" spawntime="61" direction="2" />
+		<monster name="Nightmare" x="4" y="2" z="10" spawntime="61" direction="2" />
 	</spawn>
 	<spawn centerx="528" centery="584" centerz="10" radius="6">
 		<monster name="Tortoise" x="5" y="0" z="10" spawntime="61" direction="2" />
@@ -18583,7 +19345,7 @@
 		<monster name="Juggernaut" x="5" y="9" z="15" spawntime="20" />
 		<monster name="Hand of Cursed Fate" x="-5" y="10" z="15" spawntime="60" />
 	</spawn>
-</spawns>
-	<spawn centerx="157" centery="47" centerz="7" radius="1">
-		<npc name="Huntsman Rorik" x="0" y="0" z="7" spawntime="60" />
+	<spawn centerx="149" centery="55" centerz="6" radius="1">
+		<npc name="Huntsman Rorik" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
+</spawns>

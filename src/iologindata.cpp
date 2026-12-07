@@ -1038,6 +1038,10 @@ bool IOLoginData::savePlayer(Player* player, bool preSave/* = true*/, bool shall
 	query_insert.setQuery("INSERT INTO `player_storage` (`player_id`, `key`, `value`) VALUES ");
 	for(StorageMap::const_iterator cit = player->getStorageBegin(); cit != player->getStorageEnd(); ++cit)
 	{
+		// 52400 = list of active buffs (data/lib/370-buffs.lua): temporary, shared between Lua states, never persisted
+		if(cit->first == 52400)
+			continue;
+
 		std::string rowStr = std::to_string(player->getGUID()) + ", " + std::to_string(cit->first) + ", " + db->escapeString(cit->second);
 		if(!query_insert.addRow(rowStr))
 			return false;
