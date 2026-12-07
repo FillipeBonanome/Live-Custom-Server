@@ -3,7 +3,8 @@
 -- A hunter of TRAPS, MARKS and a PET. He prepares the ground (traps that trigger when a monster steps on them), marks the prey (+10% damage taken from
 -- everybody, and Focus for the next big shot) and fights beside ONE tamed monster (data/lib/389-hunter-pets.lua).
 --   * Power = distance skill + attack of the distance weapon in the hands (Archer.power). Any distance weapon: bow, crossbow, spear, throwing weapon.
---   * TRAPS: up to 4 (Wildmaster 6) in the ground, armed after 1 s, last 60 s, trigger when a MONSTER steps on them (never players or summons).
+--   * TRAPS: each spell throws 2 at random free tiles around you (3 sqm, never walls or protection zones); up to 4 in the ground (Wildmaster 6), armed after 1 s,
+--     they last 10 s and trigger when a MONSTER steps on them (never players or summons).
 --   * MARK: the prey takes 10% more damage of every element for 15 s (a negative resistance, so the pet and the party also profit). One mark at a time
 --     (Wildmaster 2). Hitting a marked prey builds FOCUS (max 5): the big shots spend it for +10% damage each. When the prey dies you recover mana.
 -- The state lives in the Lua state of the SPELLS (a globalevent runs in another Lua state and never sees it): the half second loop that springs the
@@ -20,8 +21,10 @@
 Hunter = {
 	baseTraps = 4,
 	promotedTraps = 6,
-	trapSeconds = 60,
+	trapSeconds = 10,
 	armSeconds = 1,
+	trapRadius = 3, -- the traps fall at random tiles within this many sqm of the caster
+	trapsPerCast = 2,
 	markSeconds = 15,
 	baseMarks = 1,
 	promotedMarks = 2,
@@ -328,23 +331,28 @@ local function trapAt(pos)
 	return nil
 end
 
--- where the trap goes: 2 sqm in front of the hunter, or 1 sqm if the far tile is not free; the own tile as the last resort
-function Hunter.trapPosition(cid)
-	local from = getCreaturePosition(cid)
-	local v = Archer.vector(getCreatureLookDirection(cid))
-	local candidates = {
-		{x = from.x + v[1] * 2, y = from.y + v[2] * 2, z = from.z},
-		{x = from.x + v[1], y = from.y + v[2], z = from.z},
-		{x = from.x, y = from.y, z = from.z}
-	}
-
-	for _, pos in ipairs(candidates) do
-		if(not trapAt(pos) and Attacks.tileOpen(cid, pos, true) and isSightClear(from, pos, true)) then
-			return pos
+-- where the traps go: `count` different random tiles within Hunter.trapRadius of the caster that exist, are walkable (no walls), are not a protection zone,
+-- are in sight of the caster and do not have a trap yet. Returns a list (shorter than `count`, even empty, when there is no room)
+function Hunter.trapPositions(cid, count)
+	local from, radius = getCreaturePosition(cid), Hunter.trapRadius
+	local free = {}
+	for dx = -radius, radius do
+		for dy = -radius, radius do
+			if(dx ~= 0 or dy ~= 0) then
+				local pos = {x = from.x + dx, y = from.y + dy, z = from.z}
+				if(not trapAt(pos) and Attacks.tileOpen(cid, pos, true) and isSightClear(from, pos, true)) then
+					table.insert(free, pos)
+				end
+			end
 		end
 	end
 
-	return nil
+	local list = {}
+	while(#list < count and #free > 0) do
+		table.insert(list, table.remove(free, math.random(#free)))
+	end
+
+	return list
 end
 
 local TRAP_EFFECT = {
@@ -378,6 +386,27 @@ function Hunter.placeTrap(cid, kind, pos, glyph)
 	doSendMagicEffect(pos, CONST_ME_TELEPORT)
 	Hunter.ensureLoop(cid)
 	return trap
+end
+
+local TRAP_ANI = {
+	snare = CONST_ANI_SMALLSTONE, spike = CONST_ANI_THROWINGKNIFE, frost = CONST_ANI_SMALLICE, fire = CONST_ANI_FIRE, poison = CONST_ANI_POISON,
+	shock = CONST_ANI_ENERGY, lure = CONST_ANI_GREENSTAR, blast = CONST_ANI_EXPLOSION
+}
+
+-- the spell of a trap: throws Hunter.trapsPerCast traps (with the distance animation of their kind) to random tiles around the caster
+function Hunter.placeTraps(cid, kind, glyph)
+	local positions = Hunter.trapPositions(cid, Hunter.trapsPerCast)
+	if(#positions == 0) then
+		return Hunter.cancel(cid, "There is no room for a trap here.")
+	end
+
+	local from = getCreaturePosition(cid)
+	for _, pos in ipairs(positions) do
+		doSendDistanceShoot(from, pos, TRAP_ANI[kind] or CONST_ANI_SMALLSTONE)
+		Hunter.placeTrap(cid, kind, pos, glyph)
+	end
+
+	return true
 end
 
 -- the traps that spring: Hunter.springs[kind] = function(owner, trap, victim) (defined in data/spells/scripts/hunter/traps.lua... see Hunter.defineTrap)
@@ -494,10 +523,9 @@ function Hunter.loop(cid)
 	else
 		local st = Hunter.state(cid)
 		st.tick = st.tick + 1
-		local slow = (st.tick % 4 == 0)
 		checkTraps(cid)
-		checkMarks(cid, slow)
-		if(slow) then
+		checkMarks(cid, st.tick % 4 == 0)
+		if(st.tick % 2 == 0) then -- the armed traps flash every second
 			showTraps(cid)
 		end
 

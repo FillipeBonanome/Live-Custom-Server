@@ -1731,3 +1731,12 @@
 		<vocation id="33"/>
 		<vocation id="34"/>
 	</instant>
+	<instant name="Field Dressing" spellid="406" group="healing" cooldown="1000" groupcooldown="1000" words="exura vena" lvl="9" mana="35" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/field dressing.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+	<instant name="Healing Salve" spellid="407" group="healing" cooldown="1000" groupcooldown="1000" words="exura gran vena" lvl="28" mana="90" prem="0" aggressive="0" selftarget="1" needlearn="0" event="script" value="hunter/healing salve.lua">
+		<vocation id="33"/>
+		<vocation id="34"/>
+	</instant>
+</spells>

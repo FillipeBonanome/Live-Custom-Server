@@ -1,6 +1,6 @@
 # Hunter (vocação secreta 33/34)
 
-> **Status: implementada (vocação, desbloqueio, 24 magias, 8 armadilhas, pets no banco, 548 espécies, NPC Rorik, 42 glifos); falta testar no servidor.** Só a sintaxe Lua e o XML foram checados, e as libs e magias foram rodadas num harness com mocks (python + lupa): tiros, marca, armadilhas, captura, pet, habilidades de todos os arquétipos, XP, banco, NPC e os 42 glifos executam sem erro. O balanceamento é uma estimativa (`SpellBalance.vocation[33] = 0.9`), não simulada. O NPC foi colocado em 157,47,7 (ao lado do Brannoc, no Styller-spawn.xml) sem conferir se o tile é andável: ajustar no RME.
+> **Status: implementada (vocação, desbloqueio, 26 magias, 8 armadilhas, pets no banco, 548 espécies, NPC Rorik, 42 glifos); falta testar no servidor.** Só a sintaxe Lua e o XML foram checados, e as libs e magias foram rodadas num harness com mocks (python + lupa): tiros, marca, armadilhas, captura, pet, habilidades de todos os arquétipos, XP, banco, NPC e os 42 glifos executam sem erro. O balanceamento é uma estimativa (`SpellBalance.vocation[33] = 0.9`), não simulada. O NPC foi colocado em 157,47,7 (ao lado do Brannoc, no Styller-spawn.xml) sem conferir se o tile é andável: ajustar no RME.
 
 ## Resumo
 Caçador de **armadilhas, marca e um pet**. Ganha as lutas preparando o terreno: armadilhas que disparam quando um monstro pisa, uma **Marca** que faz a presa levar mais dano (e dá **Foco** para os tiros fortes) e **um pet** domado que cresce e usa habilidades por comando.
@@ -13,8 +13,8 @@ Caçador de **armadilhas, marca e um pet**. Ganha as lutas preparando o terreno:
 ## Mecânicas
 
 ### Armadilhas
-- Colocada **2 sqm à frente** (1 sqm se o tile longe não estiver livre, ou no seu tile). Arma em **1 s**, dura **60 s**, dispara quando um **monstro** pisa (não dispara em jogadores nem em summons de amigos).
-- Limite: **4** (Wildmaster **6**); passou do limite, a mais antiga some. Dá para ver o efeito da armadilha armada a cada 2 s (visível para todos).
+- Cada magia joga **2 armadilhas** em tiles **aleatórios** a até 3 sqm de você (nunca parede nem protection zone, e com linha de visão), com a animação de projétil do tipo da armadilha. Arma em **1 s**, dura **10 s**, dispara quando um **monstro** pisa (não dispara em jogadores nem em summons de amigos).
+- Limite: **4** (Wildmaster **6**); passou do limite, a mais antiga some. A armadilha armada pisca a cada 1 s (visível para todos).
 - Cada armadilha é uma magia que só a coloca; o efeito está em `data/lib/389-hunter-traps.lua` (`Hunter.defineTrap`).
 
 | Armadilha | Lvl | Efeito |
@@ -67,7 +67,8 @@ O estado (marcas, foco, armadilhas, pet) fica no Lua dos **spells** (outro estad
 ## NPC Huntsman Rorik
 Explica a vocação e o desbloqueio, é o **mestre dos glifos** e o **guardião dos pets**: `pets` (lista numerada), número (escolhe), `activate` (torna ativo), `release` (solta, com confirmação) e `revive` (acorda um pet desmaiado por ouro). Trocar o ativo ou soltar o ativo exige o pet **fora de campo** (Call Pet). Só Hunter/Wildmaster (e staff) usam os pets.
 
-## Magias (ids 382-405, sem `needlearn`)
+## Magias (ids 382-407, sem `needlearn`)
+O Hunter tem duas curas próprias (só em si mesmo), mais fracas que a do Archer (2,0-2,8) de propósito.
 | Id | Magia | Palavras | Lvl | Mana | Efeito |
 |---|---|---|---|---|---|
 | 382 | Swift Shot | `exori vena` | 8 | 10 | tiro em 1 alvo (7 sqm), 0,9-1,3; gera Foco na presa marcada |
@@ -94,6 +95,8 @@ Explica a vocação e o desbloqueio, é o **mestre dos glifos** e o **guardião 
 | 403 | Pet Skill 3 | `exevo mas bestia` | 45 | 150 | habilidade 3 do pet |
 | 404 | Wild Bond | `utito vinculum` | 48 | 150 | +20% de dano e haste para você e o pet, 8 s |
 | 405 | Blast Trap | `exeta bomba` | 50 | 180 | armadilha |
+| 406 | Field Dressing | `exura vena` | 9 | 35 | cura você: level/5 + poder × 0,9-1,3, CD 1 s |
+| 407 | Healing Salve | `exura gran vena` | 28 | 90 | cura você: level/5 + poder × 1,6-2,2, CD 1 s |
 
 ## Glifos
 42 glifos (A/B) em 21 magias (todas, menos Call Pet, Pet Attack e Pet Heel), chaves `hunter/<magia>` em `data/lib/403-glyphs.lua`. Exemplos: Swift Shot (tiro gêmeo / marca), Mark Prey (mais longa / mais forte), armadilhas (área, duração, veneno, sangramento, saltos...), habilidades do pet (+25% de força / eco / vampirismo), Kill Shot (execução em 45% / mana ao matar).

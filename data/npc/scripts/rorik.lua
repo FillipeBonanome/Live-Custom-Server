@@ -64,8 +64,8 @@ local TEXTS = {
 		pt = "O Cacador nao atira mais rapido que a presa: ele pensa antes dela. Ele arma {armadilhas}, poe uma {marca} em uma criatura e luta ao lado de UM {animal} domado. Arcos, bestas e lancas. Pergunte tambem pelas {magias} e pela {promocao}."
 	},
 	traps = {
-		en = "A trap goes 2 sqm in front of you, arms in a second, lasts a minute and springs when a MONSTER steps on it. Snare, Spike, Frost, Fire, Poison, Shock, Lure and Blast. You keep 4 at a time; the oldest one gives way.",
-		pt = "Uma armadilha vai 2 sqm a sua frente, arma em um segundo, dura um minuto e dispara quando um MONSTRO pisa nela. Snare, Spike, Frost, Fire, Poison, Shock, Lure e Blast. Voce mantem 4 por vez; a mais velha da lugar."
+		en = "Each trap spell throws 2 traps to random free tiles around you. They arm in a second, last 10 seconds and spring when a MONSTER steps on them. Snare, Spike, Frost, Fire, Poison, Shock, Lure and Blast. You keep 4 at a time; the oldest one gives way. Field Dressing and Healing Salve patch you up.",
+		pt = "Cada magia de armadilha joga 2 armadilhas em tiles livres aleatorios ao seu redor. Elas armam em um segundo, duram 10 segundos e disparam quando um MONSTRO pisa nelas. Snare, Spike, Frost, Fire, Poison, Shock, Lure e Blast. Voce mantem 4 por vez; a mais velha da lugar. Field Dressing e Healing Salve curam voce."
 	},
 	mark = {
 		en = "Mark Prey makes one creature take 10% more damage from everybody for 15 seconds. Hitting a marked prey builds Focus (up to 5): your big shots, Impaling Shot, Hail of Bolts and Kill Shot, spend it for 10% more damage each. When the prey dies you recover mana.",
@@ -80,8 +80,8 @@ local TEXTS = {
 		pt = "Tame funciona em um monstro abaixo de 30% da vida: a chance e de 30% ali e sobe a 100% perto da morte. Nao vale para bosses, nem summons, nem monstro mais forte que o seu nivel. O primeiro pet vira o seu ativo; para os outros venha falar comigo."
 	},
 	spells = {
-		en = "Shots: Swift Shot, Mark Prey, Impaling Shot, Hail of Bolts, Kill Shot, Eagle Eye. Traps: Snare, Spike, Frost, Fire, Poison, Shock, Lure and Blast. Pet: Tame, Call Pet, Pet Attack, Pet Heel, Pet Skill 1, 2 and 3, Pet Heal, Pack Tactics and Wild Bond.",
-		pt = "Tiros: Swift Shot, Mark Prey, Impaling Shot, Hail of Bolts, Kill Shot, Eagle Eye. Armadilhas: Snare, Spike, Frost, Fire, Poison, Shock, Lure e Blast. Pet: Tame, Call Pet, Pet Attack, Pet Heel, Pet Skill 1, 2 e 3, Pet Heal, Pack Tactics e Wild Bond."
+		en = "Shots: Swift Shot, Mark Prey, Impaling Shot, Hail of Bolts, Kill Shot, Eagle Eye. Heals: Field Dressing and Healing Salve. Traps: Snare, Spike, Frost, Fire, Poison, Shock, Lure and Blast. Pet: Tame, Call Pet, Pet Attack, Pet Heel, Pet Skill 1, 2 and 3, Pet Heal, Pack Tactics and Wild Bond.",
+		pt = "Tiros: Swift Shot, Mark Prey, Impaling Shot, Hail of Bolts, Kill Shot, Eagle Eye. Curas: Field Dressing e Healing Salve. Armadilhas: Snare, Spike, Frost, Fire, Poison, Shock, Lure e Blast. Pet: Tame, Call Pet, Pet Attack, Pet Heel, Pet Skill 1, 2 e 3, Pet Heal, Pack Tactics e Wild Bond."
 	},
 	promotion = {
 		en = "With premium the Hunter becomes a Wildmaster: 6 traps instead of 4 and 2 marks at once. He uses every spell of the Hunter.",
