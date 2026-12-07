@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Stone Golem. Temporary summon of the Geomancer (spell Stone Golem, data/spells/scripts/geomancer/stone golem.lua): the health is set by the spell,
      the slam uses the power of the owner (golem slam.lua) and the spell removes it after 60s. -->
-<monster monsterId="780" name="Stone Golem" nameDescription="a stone golem" race="venom" experience="0" speed="170" manacost="0">
+<monster monsterId="780" name="Geomancer Golem" nameDescription="a geomancer golem" race="venom" experience="0" speed="170" manacost="0">
   <health now="2000" max="2000"/>
   <look type="67" corpse="6020"/>
   <targetchange interval="2000" chance="0"/>

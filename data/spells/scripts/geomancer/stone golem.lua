@@ -3,7 +3,7 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.bulwark = {vitality}      tank: the golem has `vitality` times the health
 --   glyph.quake   = {damage}        damage: the slam of the golem is `damage` times bigger and hits the enemies around the target
-local config = {monster = "Stone Golem", duration = 60000, hp = {800, 15, 25}, taunt = 3000, tauntRadius = 3}
+local config = {monster = "Geomancer Golem", duration = 60000, hp = {800, 15, 25}, taunt = 3000, tauntRadius = 3}
 
 local function expire(id)
 	if(isCreature(id) and getCreatureHealth(id) > 0) then

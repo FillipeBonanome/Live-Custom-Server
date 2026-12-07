@@ -549,7 +549,7 @@
 	<monster name="Necro Bone Abomination" file="necro summons/necro bone abomination.xml"/>
 	<monster name="Necro Bone Soldier" file="necro summons/necro bone soldier.xml"/>
 	<!-- Geomancer summons -->
-	<monster name="Stone Golem" file="Geomancer Summons/stone golem.xml"/>
+	<monster name="Geomancer Golem" file="Geomancer Summons/stone golem.xml"/>
 	<monster name="Assassin Clone" file="assassin summons/assassin clone.xml"/>
 	<monster name="Skeleton Warrior" file="skeletons/skeleton warrior.xml"/>
 	<monster name="Undead Dragon" file="skeletons/undead dragon.xml"/>
