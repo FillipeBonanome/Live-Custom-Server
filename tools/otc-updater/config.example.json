@@ -1,0 +1,13 @@
+{
+  "source": "C:/caminho/para/otclientv8",
+  "public_url": "http://SEU_IP_OU_DOMINIO:8080",
+  "api_path": "/api/updater",
+  "bind": "0.0.0.0",
+  "port": 8080,
+  "include": ["data", "modules", "layouts", "mods", "init.lua"],
+  "exclude_ext": [".log", ".bak", ".tmp"],
+  "binaries": {
+    "WGL": "otclient_gl.exe",
+    "EGL": "otclient_dx.exe"
+  }
+}
