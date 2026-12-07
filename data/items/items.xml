@@ -3104,7 +3104,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="shootType" value="spear" />
         <attribute key="range" value="5" />
-        <attribute key="breakChance" value="0" />
+        <attribute key="breakChance" value="4" />
         <attribute key="ammoAction" value="moveback" />
         <attribute key="pierce" value="40,15,1" />
     </item>
@@ -3199,7 +3199,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="shootType" value="throwingstar" />
         <attribute key="range" value="5" />
-        <attribute key="breakChance" value="0" />
+        <attribute key="breakChance" value="9" />
         <attribute key="ammoAction" value="moveback" />
         <attribute key="criticalChance" value="3" />
         <attribute key="criticalDamage" value="8" />
@@ -3657,7 +3657,7 @@
         <attribute key="slotType" value="two-handed" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
-        <attribute key="attack" value="21" />
+        <attribute key="attack" value="26" />
         <attribute key="dodge" value="1" />
     </item>
     <item id="2457" article="a" name="steel helmet">
@@ -4381,7 +4381,7 @@
         <attribute key="weaponType" value="ammunition" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="shootType" value="burstarrow" />
-        <attribute key="onhitelementalphysical" value="7" />
+        <attribute key="onhitelementalphysical" value="3" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="2547" article="a" name="power bolt" plural="power bolts">
@@ -4393,8 +4393,8 @@
         <attribute key="shootType" value="powerbolt" />
         <attribute key="armorPierce" value="20" />
         <attribute key="knockback" value="25,2" />
-        <attribute key="onhitelementalenergy" value="15" />
-        <attribute key="onhitelementalice" value="15" />
+        <attribute key="onhitelementalenergy" value="3" />
+        <attribute key="onhitelementalice" value="2" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="2548" article="a" name="pitch fork">
@@ -9303,7 +9303,7 @@
         <attribute key="slotType" value="two-handed" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="6" />
-        <attribute key="attack" value="30" />
+        <attribute key="attack" value="32" />
     </item>
     <item id="5804" article="a" name="nose ring">
         <attribute key="weight" value="50" />
@@ -11454,8 +11454,8 @@
         <attribute key="armorPierce" value="30" />
         <attribute key="stun" value="15,1500" />
         <attribute key="knockback" value="15,1" />
-        <attribute key="onhitelementalfire" value="20" />
-        <attribute key="onhitelementaldeath" value="20" />
+        <attribute key="onhitelementalfire" value="3" />
+        <attribute key="onhitelementaldeath" value="3" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="6530" article="a" name="pair of old worn soft boots">
@@ -12351,6 +12351,7 @@
         <attribute key="shootType" value="piercingbolt" />
         <attribute key="armorPierce" value="10" />
         <attribute key="pierce" value="60,30,2" />
+        <attribute key="onhitelementalphysical" value="3" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="7364" article="a" name="sniper arrow" plural="sniper arrows">
@@ -12362,7 +12363,7 @@
         <attribute key="shootType" value="sniperarrow" />
         <attribute key="armorPierce" value="15" />
         <attribute key="ammoSave" value="10" />
-        <attribute key="onhitelementalphysical" value="15" />
+        <attribute key="onhitelementalphysical" value="5" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="7365" article="an" name="onyx arrow" plural="onyx arrows">
@@ -12375,7 +12376,7 @@
         <attribute key="armorPierce" value="25" />
         <attribute key="ammoSave" value="15" />
         <attribute key="pierce" value="50,25,2" />
-        <attribute key="onhitelementalphysical" value="35" />
+        <attribute key="onhitelementalphysical" value="10" />
         <attribute key="ammoAction" value="removecount" />
     </item>
     <item id="7366" article="a" name="viper star" plural="viper stars">
@@ -12389,7 +12390,7 @@
 	</item>
     <item id="7367" article="an" name="enchanted spear" plural="enchanted spears">
         <attribute key="weight" value="2000" />
-        <attribute key="attack" value="38" />
+        <attribute key="attack" value="42" />
         <attribute key="weaponType" value="distance" />
         <attribute key="shootType" value="enchantedspear" />
         <attribute key="range" value="5" />
@@ -12402,7 +12403,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="shootType" value="redstar" />
         <attribute key="range" value="4" />
-        <attribute key="breakChance" value="0" />
+        <attribute key="breakChance" value="34" />
         <attribute key="ammoAction" value="moveback" />
         <attribute key="criticalChance" value="5" />
         <attribute key="armorPierce" value="20" />
@@ -12427,7 +12428,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="shootType" value="royalspear" />
         <attribute key="range" value="5" />
-        <attribute key="breakChance" value="2" />
+        <attribute key="breakChance" value="3" />
         <attribute key="ammoAction" value="moveback" />
         <attribute key="pierce" value="60,25,2" />
         <attribute key="criticalDamage" value="12" />
@@ -12899,7 +12900,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
-        <attribute key="attack" value="21" />
+        <attribute key="attack" value="29" />
         <attribute key="hitChance" value="5" />
         <attribute key="multishot" value="1,5" />
         <attribute key="criticalChance" value="3" />
@@ -15465,7 +15466,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="5" />
-        <attribute key="attack" value="30" />
+        <attribute key="attack" value="46" />
         <attribute key="hitChance" value="1" />
         <attribute key="armorPierce" value="10" />
         <attribute key="ammoSave" value="10" />
@@ -15476,7 +15477,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="3" />
-        <attribute key="attack" value="38" />
+        <attribute key="attack" value="44" />
         <attribute key="multishot" value="3,40" />
     </item>
     <item id="8851" article="a" name="royal crossbow">
@@ -15486,7 +15487,7 @@
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="6" />
         <attribute key="hitChance" value="3" />
-        <attribute key="attack" value="35" />
+        <attribute key="attack" value="56" />
         <attribute key="criticalChance" value="12" />
         <attribute key="criticalDamage" value="15" />
     </item>
@@ -15497,7 +15498,7 @@
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="6" />
         <attribute key="hitChance" value="-20" />
-        <attribute key="attack" value="50" />
+        <attribute key="attack" value="54" />
         <attribute key="onHitElementalDeath" value="8" />
         <attribute key="curse" value="15,25,5" />
         <attribute key="pierce" value="60,25,2" />
@@ -15508,7 +15509,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="bolt" />
         <attribute key="range" value="5" />
-        <attribute key="attack" value="34" />
+        <attribute key="attack" value="53" />
         <attribute key="absorbPercentPhysical" value="8" />
         <attribute key="armorPierce" value="25" />
     </item>
@@ -15519,7 +15520,7 @@
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="7" />
         <attribute key="hitChance" value="5" />
-        <attribute key="attack" value="24" />
+        <attribute key="attack" value="45" />
         <attribute key="onHitElementalFire" value="8" />
     </item>
     <item id="8855" article="a" name="composite hornbow">
@@ -15529,7 +15530,7 @@
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
         <attribute key="hitChance" value="2" />
-        <attribute key="attack" value="24" />
+        <attribute key="attack" value="51" />
         <attribute key="area" value="1" />
     </item>
     <item id="8856" article="a" name="yol's bow">
@@ -15538,7 +15539,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="7" />
-        <attribute key="attack" value="21" />
+        <attribute key="attack" value="43" />
         <attribute key="hitChance" value="7" />
         <attribute key="onHitElementalEarth" value="8" />
         <attribute key="poison" value="15,25,5" />
@@ -15549,7 +15550,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="6" />
-        <attribute key="attack" value="21" />
+        <attribute key="attack" value="47" />
         <attribute key="hitChance" value="3" />
         <attribute key="root" value="5,500" />
     </item>
@@ -15559,7 +15560,7 @@
         <attribute key="weaponType" value="distance" />
         <attribute key="ammoType" value="arrow" />
         <attribute key="range" value="4" />
-        <attribute key="attack" value="28" />
+        <attribute key="attack" value="49" />
         <attribute key="onHitElementalIce" value="8" />
         <attribute key="paralyze" value="25,15,2000" />
     </item>

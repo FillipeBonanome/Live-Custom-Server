@@ -70,4 +70,5 @@
 | [70-cobertura-sugestoes-e-elementos.md](70-cobertura-sugestoes-e-elementos.md) | Faixas de level com poucas hunts, sugestões de hunts novas sem bosses (aba Sugestões) e dano por elemento de cada classe (aba Classes) |
 | [72-hunter.md](72-hunter.md) | Hunter e Wildmaster (vocação secreta 33/34): 8 armadilhas, Marca da Presa e Foco, 1 pet domado com Tame (tabela `player_pets`, 548 espécies, 8 arquétipos), NPC Rorik, 24 magias, 42 glifos, desbloqueio por distance 50 |
 
+| [73-balanceamento-ranged.md](73-balanceamento-ranged.md) | Rebalanceamento das armas de distância (arcos, bestas, spears) e da munição pela escada de level do melee; uniques de arco corrigidos |
 Configurações globais ficam em `config.lua` (modelo em `config.lua.dist`). Mudanças em `config.lua` e no C++ exigem reiniciar/recompilar o servidor; XMLs e scripts Lua podem ser recarregados com os comandos de reload quando disponíveis.
