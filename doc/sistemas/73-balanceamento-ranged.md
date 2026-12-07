@@ -51,6 +51,11 @@ Melee de 2 mãos por level (2H): 32 (lvl 20), 40 (30), 43 (40), 45 (50), 47 (60)
 | infernal bolt | 70 | fogo 20 + morte 20 | fogo 3 + morte 3 |
 Armor pierce, pierce, stun, knockback, `ammoSave` e conversão elemental não mudaram. As flechas elementais continuam 0%.
 
+### Preços e ammoSave (2026-12-07)
+- `ammoSave`: power bolt 0 → 10%, infernal bolt 0 → 15% (sniper 10, onyx 15).
+- Preço de loja (Tyoric): burst arrow 40 → 25, infernal bolt 60 → 45. Perac (e XML82Example) igualado ao Tyoric: power bolt 200 → 40, burst arrow 56 → 25.
+- Custo efetivo por tiro: burst 25, power 36, infernal ~38, sniper 27, onyx 51; arrow 2 e bolt 3 seguem sendo a melhor relação dano/gp.
+
 ## Uniques (uniques.xml)
 Entre o bow/crossbow básico e o Silkweaver/Modified Crossbow, uniques com `attack` e `level` próprios (dropam de monstros que já soltam a arma-base; `chance` = % dos drops que viram unique).
 

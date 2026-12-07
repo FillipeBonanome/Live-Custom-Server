@@ -5,6 +5,6 @@
 	<parameters>
 		<parameter key="module_shop" value="1"/>
 		<parameter key="shop_sellable" value="crossbow,2455,150;bow,2456,130"/>
-		<parameter key="shop_buyable" value="bow,2456,200;crossbow,2455,360;arrow,2544,2;bolt,2543,3;poison arrow,2545,18;burst arrow,2546,40;power bolt,2547,40;infernal bolt,6529,60;piercing bolt,7363,25;sniper arrow,7364,30;onyx arrow,7365,60;flash arrow,7838,35;shiver arrow,7839,35;flaming arrow,7840,35;earth arrow,7850,35;small stone,1294,5"/>
+		<parameter key="shop_buyable" value="bow,2456,200;crossbow,2455,360;arrow,2544,2;bolt,2543,3;poison arrow,2545,18;burst arrow,2546,25;power bolt,2547,40;infernal bolt,6529,45;piercing bolt,7363,25;sniper arrow,7364,30;onyx arrow,7365,60;flash arrow,7838,35;shiver arrow,7839,35;flaming arrow,7840,35;earth arrow,7850,35;small stone,1294,5"/>
 	</parameters>
 </npc>

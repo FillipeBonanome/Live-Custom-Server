@@ -4392,6 +4392,7 @@
         <attribute key="ammoType" value="bolt" />
         <attribute key="shootType" value="powerbolt" />
         <attribute key="armorPierce" value="20" />
+        <attribute key="ammoSave" value="10" />
         <attribute key="knockback" value="25,2" />
         <attribute key="onhitelementalenergy" value="3" />
         <attribute key="onhitelementalice" value="2" />
@@ -11452,6 +11453,7 @@
         <attribute key="ammoType" value="bolt" />
         <attribute key="shootType" value="infernalbolt" />
         <attribute key="armorPierce" value="30" />
+        <attribute key="ammoSave" value="15" />
         <attribute key="stun" value="15,1500" />
         <attribute key="knockback" value="15,1" />
         <attribute key="onhitelementalfire" value="3" />
