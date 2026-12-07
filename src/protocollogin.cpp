@@ -39,6 +39,21 @@ extern std::list<std::pair<uint32_t, uint32_t> > serverIps;
 uint32_t ProtocolLogin::protocolLoginCount = 0;
 #endif
 
+//PvP test account (account group 7 "PvP Test", doc 71): no Account Manager, so nobody can change its password or create characters
+static bool isPvpTestAccount(uint32_t accountId)
+{
+	Database* db = Database::getInstance();
+	DBQuery query;
+	query << "SELECT `id` FROM `accounts` WHERE `id` = " << accountId << " AND `group_id` = 7 LIMIT 1";
+
+	DBResult* result;
+	if(!(result = db->storeQuery(query.str())))
+		return false;
+
+	result->free();
+	return true;
+}
+
 void ProtocolLogin::deleteProtocolTask()
 {
 #ifdef __DEBUG_NET_DETAIL__
@@ -211,7 +226,7 @@ bool ProtocolLogin::parseFirstPacket(NetworkMessage& msg)
 		output->put<char>(0x64);
 		if(castAccount)
 			output->put<char>(Player::castAutoList.size());
-	    else if(g_config.getBool(ConfigManager::ACCOUNT_MANAGER) && id != 1)
+	    else if(g_config.getBool(ConfigManager::ACCOUNT_MANAGER) && id != 1 && !isPvpTestAccount(id))
 		{
 			output->put<char>(account.charList.size() + 1);
 			output->putString("Account Manager");

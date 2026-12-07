@@ -46,6 +46,28 @@ SKILLS = {
     27: dict(ml=30, fist=95, shield=50),                   # Monk
     29: dict(ml=90, fist=25, shield=35),                   # Bard
     31: dict(ml=30, fist=60, sword=85, shield=70),         # Spiritblade
+    33: dict(ml=20, fist=55, distance=95, shield=40),      # Hunter (como o Archer)
+}
+# raça (índice em RACES de data/lib/200-races.lua), looktype (precisa estar nos outfits da raça) e cores (head, body, legs, feet)
+# Human=1 Orc=2 Dwarf=3 Undead=4 Elf=5 Minotaur=6 Goblin=7 Lizard=8 Djinn=9 Quara=10 Elemental=11 Ape=12
+LOOKS = {
+    1: (9, 51, (94, 77, 87, 94)),        # Sorcerer: Djinn
+    2: (5, 62, (78, 79, 85, 114)),       # Druid: Elf
+    3: (1, 129, (95, 79, 114, 76)),      # Paladin: Human
+    4: (6, 23, (79, 114, 94, 97)),       # Knight: Minotaur
+    9: (3, 66, (0, 19, 85, 76)),         # Cleric: Dwarf
+    11: (4, 9, (0, 38, 0, 77)),          # Necromancer: Undead
+    13: (7, 61, (114, 0, 95, 0)),        # Assassin: Goblin
+    15: (2, 5, (94, 94, 79, 76)),        # Berserker: Orc
+    17: (5, 63, (78, 38, 79, 114)),      # Archer: Elf
+    19: (8, 113, (78, 114, 76, 79)),     # Geomancer: Lizard
+    21: (4, 68, (94, 94, 0, 94)),        # Blood Mage: Undead
+    23: (8, 334, (94, 76, 114, 79)),     # Dragon Knight: Lizard
+    25: (10, 20, (86, 87, 85, 86)),      # Hydromancer: Quara
+    27: (12, 116, (115, 114, 76, 79)),   # Monk: Ape
+    29: (1, 130, (79, 94, 19, 114)),     # Bard: Human
+    31: (11, 11, (86, 9, 86, 9)),        # Spiritblade: Elemental
+    33: (7, 296, (78, 79, 78, 114)),     # Hunter: Goblin
 }
 SKILL_ORDER = ["fist", "club", "sword", "axe", "distance", "shield", "fishing"]
 
@@ -79,7 +101,13 @@ def main(dry):
     voc_xml = vocations()
     # as vocações base jogáveis = as chaves de SKILLS; confere com o set da lib Lua
     lib = (ROOT / "data" / "lib" / "414-pvp-test.lua").read_text(encoding="utf-8")
-    lib_ids = {int(x) for x in re.findall(r"^\t\[(\d+)\] = \{name", lib, re.M)}
+    races = (ROOT / "data" / "lib" / "200-races.lua").read_text(encoding="utf-8")
+    for base_id, (race_index, looktype, _) in LOOKS.items():
+        names = re.findall(r"^\t\{name = \"(\w+)\"", races, re.M)
+        block = re.search(r"\{name = \"%s\".*?outfits = \{([^}]*)\}" % names[race_index - 1], races, re.S).group(1)
+        assert looktype in [int(x) for x in block.split(",")], "outfit %d não é da raça %s" % (looktype, names[race_index - 1])
+    assert set(LOOKS) == set(SKILLS)
+    lib_ids ={int(x) for x in re.findall(r"^\t\[(\d+)\] = \{name", lib, re.M)}
     assert lib_ids == set(SKILLS), "vocações diferentes entre o script e data/lib/414-pvp-test.lua: %s" % (lib_ids ^ set(SKILLS))
 
     rows = []
@@ -100,10 +128,11 @@ def main(dry):
     row = cur.execute("SELECT id FROM accounts WHERE name = ?", (ACCOUNT,)).fetchone()
     if row:
         account_id = row[0]
-        cur.execute("UPDATE accounts SET password = ?, premdays = 65535 WHERE id = ?", (PASSWORD, account_id))
+        cur.execute("UPDATE accounts SET password = ?, premdays = 65535, group_id = 7 WHERE id = ?", (PASSWORD, account_id))
     else:
+        # group_id 7 = "PvP Test": multi-login liberado (customFlags de groups.xml) e sem criação de char no account manager
         cur.execute("INSERT INTO accounts (name, password, premdays, lastday, email, `key`, blocked, warnings, group_id) "
-                    "VALUES (?, ?, 65535, 0, '', '0', 0, 0, 1)", (ACCOUNT, PASSWORD))
+                    "VALUES (?, ?, 65535, 0, '', '0', 0, 0, 7)", (ACCOUNT, PASSWORD))
         account_id = cur.lastrowid
     print("conta %s (id %d)" % (ACCOUNT, account_id))
 
@@ -117,21 +146,22 @@ def main(dry):
 
     for base_id, name, hp, mana, cap, soul, index in rows:
         s = SKILLS[base_id]
+        race_index, looktype, colors = LOOKS[base_id]
         cur.execute(
             "INSERT INTO players (name, world_id, group_id, account_id, level, vocation, health, healthmax, experience, "
             "lookbody, lookfeet, lookhead, looklegs, looktype, lookaddons, maglevel, mana, manamax, manaspent, soul, town_id, "
             "posx, posy, posz, conditions, cap, sex, lastlogin, lastip, save, skull, skulltime, rank_id, guildnick, lastlogout, "
             "blessings, balance, stamina, direction, promotion, deleted, description) "
-            "VALUES (?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 128, 0, ?, ?, ?, 0, ?, ?, ?, ?, ?, x'', ?, 1, 0, 0, 0, 0, 0, 0, '', 0, "
+            "VALUES (?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, 0, ?, ?, ?, ?, ?, x'', ?, 1, 0, 0, 0, 0, 0, 0, '', 0, "
             "0, 0, 151200000, 2, 1, 0, 'Test character: nothing is saved.')",
             (name, GROUP_ID, account_id, LEVEL, base_id, hp, hp, experience(LEVEL),
-             (index * 7 + 3) % 133, (index * 7 + 3) % 133, (index * 13 + 20) % 133, (index * 5 + 40) % 133,
+             colors[1], colors[3], colors[0], colors[2], looktype,
              s["ml"], mana, mana, soul, TOWN, POS[0], POS[1], POS[2], cap))
         pid = cur.lastrowid
         values = [s.get(k, 10) for k in SKILL_ORDER]
         for skill_id, value in enumerate(values):
             cur.execute("INSERT OR REPLACE INTO player_skills (player_id, skillid, value, count) VALUES (?, ?, ?, 0)", (pid, skill_id, value))
-        for key, value in ((PVP_STORAGE, 1), (RACE_STORAGE, HUMAN_INDEX), (30001, 1), (52210, 2), (52211, 12)):
+        for key, value in ((PVP_STORAGE, 1), (RACE_STORAGE, race_index), (30001, 1), (52210, 2), (52211, 12)):
             cur.execute("INSERT INTO player_storage (player_id, `key`, value) VALUES (?, ?, ?)", (pid, key, str(value)))
         print("criado %s (id %d)" % (name, pid))
     con.commit()

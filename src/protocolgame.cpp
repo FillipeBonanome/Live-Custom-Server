@@ -88,6 +88,21 @@ void ProtocolGame::deleteProtocolTask()
 	Protocol::deleteProtocolTask();
 }
 
+//PvP test account (account group 7 "PvP Test", doc 71): no Account Manager, so nobody can change its password or create characters
+static bool isPvpTestAccount(uint32_t accountId)
+{
+	Database* db = Database::getInstance();
+	DBQuery query;
+	query << "SELECT `id` FROM `accounts` WHERE `id` = " << accountId << " AND `group_id` = 7 LIMIT 1";
+
+	DBResult* result;
+	if(!(result = db->storeQuery(query.str())))
+		return false;
+
+	result->free();
+	return true;
+}
+
 bool ProtocolGame::login(const std::string& name, uint32_t id, const std::string&,
 	OperatingSystem_t operatingSystem, uint16_t version, bool gamemaster, bool castAccount)
 {
@@ -152,6 +167,12 @@ bool ProtocolGame::login(const std::string& name, uint32_t id, const std::string
 		}
 		else if(player->getName() == "Account Manager" && g_config.getBool(ConfigManager::ACCOUNT_MANAGER))
 		{
+			if(isPvpTestAccount(id))
+			{
+				disconnectClient(0x14, "This account has no Account Manager.");
+				return false;
+			}
+
 			if(id != 1)
 			{
 				player->accountManager = MANAGER_ACCOUNT;

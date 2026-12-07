@@ -24,15 +24,15 @@ local SPELLBOOK = 2175 -- defesa 14
 PvpTest.vocations = {
 	[1] = {name = "Sorcerer", set = caster, right = 2187, left = SPELLBOOK, potion = 7590}, -- wand of inferno
 	[2] = {name = "Druid", set = caster, right = 8912, left = SPELLBOOK, potion = 7590}, -- springsprout rod
-	[3] = {name = "Paladin", set = heavy, right = 2407, left = CASTLE_SHIELD, potion = 8472}, -- bright sword
+	[3] = {name = "Paladin", set = heavy, right = 2407, left = CASTLE_SHIELD, ammo = {7365, 100}, extra = {{8857, 1}, {7365, 100}}, potion = 8472}, -- bright sword; na backpack: silkweaver bow + 100 onyx arrows (mais 100 no slot da flecha)
 	[4] = {name = "Knight", set = heavy, right = 2451, left = CASTLE_SHIELD, potion = 7591}, -- djinn blade
-	[9] = {name = "Cleric", set = caster, right = 8920, left = SPELLBOOK, potion = 7620}, -- wand of starstorm
-	[11] = {name = "Necromancer", set = caster, right = 8922, left = SPELLBOOK, potion = 7620}, -- wand of voodoo
+	[9] = {name = "Cleric", set = caster, right = 8920, left = SPELLBOOK, potion = 7590}, -- wand of starstorm
+	[11] = {name = "Necromancer", set = caster, right = 8922, left = SPELLBOOK, potion = 7590}, -- wand of voodoo
 	[13] = {name = "Assassin", set = heavy, right = 7404, left = 7404, potion = 8472}, -- 2 assassin daggers (dual wield)
 	[15] = {name = "Berserker", set = heavy, right = 7380, left = CASTLE_SHIELD, potion = 7591}, -- headchopper (2 mãos) + escudo
-	[17] = {name = "Archer", set = heavy, right = 8857, ammo = {7365, 100}, extra = {{7365, 100}}, potion = 8472}, -- silkweaver bow + 200 onyx arrows
+	[17] = {name = "Archer", set = heavy, right = 8857, ammo = {7365, 100}, extra = {{7365, 100}, {7838, 100}, {7839, 100}, {7840, 100}, {7850, 100}}, potion = 8472}, -- silkweaver bow + 200 onyx arrows + 100 de cada flecha elemental (flash, shiver, flaming, earth)
 	[19] = {name = "Geomancer", set = heavy, right = 2445, left = CASTLE_SHIELD, ammo = {2156, 1}, potion = 7618}, -- crystal mace + red gem (slot da flecha)
-	[21] = {name = "Blood Mage", set = caster, right = 7378, left = SPELLBOOK, potion = 7618}, -- royal spear
+	[21] = {name = "Blood Mage", set = caster, right = 8922, left = SPELLBOOK, potion = 7618}, -- wand of voodoo
 	[23] = {name = "Dragon Knight", set = heavy, right = 2392, left = CASTLE_SHIELD, potion = 7588}, -- fire sword
 	[25] = {name = "Hydromancer", set = caster, right = 2183, left = SPELLBOOK, potion = 7590}, -- hailstorm rod
 	[27] = {name = "Monk", set = heavy, right = 10309, potion = 8472}, -- claw of the noxious spawn (fist), sem escudo
@@ -56,7 +56,23 @@ function PvpTest.getDefinition(cid)
 	return info and PvpTest.vocations[info.fromVocation]
 end
 
+-- área da arena: o personagem nasce (login e "morte") num tile livre sorteado dentro dela
+PvpTest.arena = {from = {x = 423, y = 21, z = 7}, to = {x = 455, y = 33, z = 7}}
+
+PvpTest.dying = {} -- [cid] = true enquanto o personagem derrotado espera o logout
+PvpTest.startPositions = {} -- [cid] = posição sorteada no login, para onde o personagem volta ao "morrer"
+
 function PvpTest.getRespawn(cid)
+	local a = PvpTest.arena
+	if(a) then
+		for i = 1, 50 do
+			local pos = {x = math.random(a.from.x, a.to.x), y = math.random(a.from.y, a.to.y), z = a.from.z}
+			if(type(getTileInfo(pos)) == "table" and doTileQueryAdd(cid, pos, 0, false) == RETURNVALUE_NOERROR) then
+				return pos
+			end
+		end
+	end
+
 	return PvpTest.respawn or getTownTemplePosition(getPlayerTown(cid))
 end
 

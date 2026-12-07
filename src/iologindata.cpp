@@ -1659,6 +1659,20 @@ bool IOLoginData::createCharacter(uint32_t accountId, std::string characterName,
 	if(playerExists(characterName))
 		return false;
 
+	//the PvP test account (account group 7 "PvP Test", doc 71) cannot get new characters from the account manager
+	{
+		Database* testDb = Database::getInstance();
+		DBQuery testQuery;
+		testQuery << "SELECT `id` FROM `accounts` WHERE `id` = " << accountId << " AND `group_id` = 7 LIMIT 1";
+
+		DBResult* testResult;
+		if((testResult = testDb->storeQuery(testQuery.str())))
+		{
+			testResult->free();
+			return false;
+		}
+	}
+
 	Vocation* vocation = Vocations::getInstance()->getVocation(vocationId);
 	//secret vocations only exist for the accounts that unlocked their achievement
 	if(vocation && vocation->isSecret() && !g_achievements->has(accountId, vocation->getSecretAchievement()))

@@ -687,7 +687,8 @@ class Player : public Creature, public Cylinder
 		void setChaseMode(chaseMode_t mode);
 		fightMode_t getFightMode() const {return fightMode;}
 		void setFightMode(fightMode_t mode) {fightMode = mode;}
-		secureMode_t getSecureMode() const {return secureMode;}
+		//PvP test characters (group 7, doc 71) always fight with the secure mode off, so they can attack unmarked players
+		secureMode_t getSecureMode() const {return groupId == 7 ? SECUREMODE_OFF : secureMode;}
 		void setSecureMode(secureMode_t mode) {secureMode = mode;}
 
 		//combat functions

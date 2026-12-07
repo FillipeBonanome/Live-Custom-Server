@@ -6,12 +6,16 @@ function onLogin(cid)
 		return true
 	end
 
+	PvpTest.dying[cid] = nil
 	registerCreatureEvent(cid, "PvpTestDeath")
 	PvpTest.giveSet(cid)
 	doCreatureAddHealth(cid, getCreatureMaxHealth(cid) - getCreatureHealth(cid))
 	doCreatureAddMana(cid, getCreatureMaxMana(cid) - getCreatureMana(cid))
-	doTeleportThing(cid, PvpTest.getRespawn(cid))
-	doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_ORANGE, "[PvP Test] This character is for testing the vocation: nothing you do here is saved, and you cannot die (you go back to the temple).")
+	-- o tile sorteado no login é a posição inicial do personagem: é para onde ele volta quando "morre"
+	local start = PvpTest.getRespawn(cid)
+	PvpTest.startPositions[cid] = start
+	doTeleportThing(cid, start)
+	doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_ORANGE, "[PvP Test] This character is for testing the vocation: nothing you do here is saved, and when you die you are logged out (log in again to continue).")
 	return true
 end
 
@@ -21,14 +25,18 @@ function onPrepareDeath(cid, deathList)
 		return true
 	end
 
-	doCreatureAddHealth(cid, getCreatureMaxHealth(cid) - getCreatureHealth(cid))
-	doCreatureAddMana(cid, getCreatureMaxMana(cid) - getCreatureMana(cid))
+	-- com 0 de vida a cura é recusada (combatChangeHealth) e a morte é checada a cada tick: o personagem fica preso em 0 hp.
+	-- Por isso ele é deslogado (nada é salvo, volta cheio no próximo login). `dying` evita repetir tudo nos ticks seguintes.
+	if(PvpTest.dying[cid]) then
+		return false
+	end
+	PvpTest.dying[cid] = true
+
 	doRemoveConditions(cid, false)
 	doPlayerSetPzLocked(cid, false)
 	doCreatureSetSkullType(cid, 0)
-
 	local from = getCreaturePosition(cid)
-	local to = PvpTest.getRespawn(cid)
+	local to = PvpTest.startPositions[cid] or PvpTest.getRespawn(cid)
 	doTeleportThing(cid, to)
 	doSendMagicEffect(from, CONST_ME_POFF)
 	doSendMagicEffect(to, CONST_ME_TELEPORT)
@@ -39,6 +47,7 @@ function onPrepareDeath(cid, deathList)
 		end
 	end
 
-	doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "[PvP Test] You were defeated and went back to the temple.")
+	doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "[PvP Test] You were defeated and are being logged out. Log in again to continue testing.")
+	doRemoveCreature(cid) -- kick forçado: deslogar tira o personagem do estado de 0 hp
 	return false
 end
