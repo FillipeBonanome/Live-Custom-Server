@@ -53,7 +53,7 @@ SpellBalance = {
 		[27] = 0.7,    -- Monk (2026-12-04): estimativa inicial. Poder = fist skill + 30 (maos); paga mana, sem leech. Ainda nao simulado (ver doc/sistemas/61-monk.md)
 		[29] = 1.15,   -- Bard (2026-12-04): simulado no artifact "Dano das Classes" (nivel 100: 158 DPS em 1 alvo e 594 em 5; o Cleric faz 141 e 691). Com 1,0 ficava abaixo do Cleric. Suporte que causa dano fisico, holy e death; o dano solo vem dos pulsos das cancoes (doc/sistemas/63-bard.md)
 		[31] = 0.7,    -- Spiritblade (2026-12-04): simulado no artifact "Dano das Classes" (nivel 100: 235 DPS em 1 alvo e 552 em 5; o Monk faz 207 e 580). As laminas dao dano passivo igual em qualquer numero de alvos, por isso o multiplicador e baixo.
-		[33] = 0.9,    -- Hunter (2026-12-06): estimativa inicial, ainda nao simulada. O dano vem de tres fontes (tiros, armadilhas e o pet), por isso o multiplicador e menor que o do Archer (doc/sistemas/72-hunter.md)
+		[33] = 0.42,   -- Hunter (2026-12-06): simulado no artifact "Dano das Classes" (nivel 100: 295 DPS em 1 alvo e 764 em 5; o Archer faz 283 e 734). O dano vem de tres fontes (tiros, armadilhas e o pet), por isso o multiplicador e baixo; as armadilhas valem x0,7 (Hunter.trapDamage) e as Pet Skills x0,75 (HunterPets.abilityScale). doc/sistemas/72-hunter.md
 	},
 
 	-- por magia, SO no dano (a cura da mesma magia nao muda). Ex.: damageSpells["attack/holy ray"] = 0.5

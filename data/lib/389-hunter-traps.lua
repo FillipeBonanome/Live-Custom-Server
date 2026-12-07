@@ -4,6 +4,13 @@
 --   fields:  area = radius, damage = multiplier, ...  (see each trap)
 -- Damage = power factors, like every spell (Hunter.values). All the traps hit only creatures Archer.valid allows (no friends, no summons of friends, no PZ).
 
+-- every trap hit is scaled by Hunter.trapDamage (data/lib/388-hunter.lua): the traps are free damage on top of the shots and the pet
+local function trapHit(owner, target, fmin, fmax, o)
+	o = o or {}
+	o.mult = (o.mult or 1) * Hunter.trapDamage
+	return Hunter.hit(owner, target, fmin, fmax, o)
+end
+
 local function glyphOf(trap, field)
 	return trap.glyph and trap.glyph[field] or nil
 end
@@ -31,7 +38,7 @@ Hunter.defineTrap("snare", function(owner, trap, victim)
 	local wide, barbs = glyphOf(trap, "wide"), glyphOf(trap, "barbs")
 	local targets = wide and victims(owner, trap, wide.radius) or {victim}
 	for _, tid in ipairs(targets) do
-		local ok, avg = Hunter.hit(owner, tid, 0.5, 0.8, {effect = CONST_ME_GREEN_RINGS})
+		local ok, avg = trapHit(owner, tid, 0.5, 0.8, {effect = CONST_ME_GREEN_RINGS})
 		Hunter.slow(owner, tid, 0.95, 3000)
 		if(ok and barbs and isCreature(tid)) then
 			Glyphs.bleed(owner, tid, math.floor(avg * barbs.percent / 100), 4, 1000)
@@ -42,7 +49,7 @@ end)
 -- Spike: a big physical hit and bleeding. Glyphs: deep = {damage}, venom = {percent}
 Hunter.defineTrap("spike", function(owner, trap, victim)
 	local deep, venom = glyphOf(trap, "deep"), glyphOf(trap, "venom")
-	local ok, avg = Hunter.hit(owner, victim, 1.6, 2.4, {mult = deep and deep.damage or 1, effect = CONST_ME_DRAWBLOOD})
+	local ok, avg = trapHit(owner, victim, 1.6, 2.4, {mult = deep and deep.damage or 1, effect = CONST_ME_DRAWBLOOD})
 	if(ok and isCreature(victim)) then
 		Glyphs.bleed(owner, victim, math.floor(avg * 0.5), 5, 1000)
 		if(venom) then
@@ -55,7 +62,7 @@ end)
 Hunter.defineTrap("frost", function(owner, trap, victim)
 	local deep, brittle = glyphOf(trap, "deep"), glyphOf(trap, "brittle")
 	for _, tid in ipairs(victims(owner, trap, deep and deep.radius or 1)) do
-		Hunter.hit(owner, tid, 1.0, 1.5, {combat = COMBAT_ICEDAMAGE, effect = CONST_ME_ICEATTACK})
+		trapHit(owner, tid, 1.0, 1.5, {combat = COMBAT_ICEDAMAGE, effect = CONST_ME_ICEATTACK})
 		if(isCreature(tid)) then
 			Hunter.slow(owner, tid, 0.5, 5000)
 			if(brittle) then
@@ -71,7 +78,7 @@ local function firePulse(owner, pos, radius, left)
 		return
 	end
 
-	Hunter.area(owner, pos, radius, 0.6, 0.9, {combat = COMBAT_FIREDAMAGE, effect = CONST_ME_HITBYFIRE})
+	Hunter.area(owner, pos, radius, 0.6, 0.9, {combat = COMBAT_FIREDAMAGE, effect = CONST_ME_HITBYFIRE, mult = Hunter.trapDamage})
 	for dx = -radius, radius do
 		for dy = -radius, radius do
 			doSendMagicEffect({x = pos.x + dx, y = pos.y + dy, z = pos.z}, CONST_ME_FIREAREA)
@@ -90,7 +97,7 @@ end)
 Hunter.defineTrap("poison", function(owner, trap, victim)
 	local thick, corrosive = glyphOf(trap, "thick"), glyphOf(trap, "corrosive")
 	for _, tid in ipairs(victims(owner, trap, thick and thick.radius or 1)) do
-		local ok, avg = Hunter.hit(owner, tid, 0.5, 0.8, {combat = COMBAT_EARTHDAMAGE, effect = CONST_ME_POISONAREA})
+		local ok, avg = trapHit(owner, tid, 0.5, 0.8, {combat = COMBAT_EARTHDAMAGE, effect = CONST_ME_POISONAREA})
 		if(ok and isCreature(tid)) then
 			Glyphs.poison(owner, tid, math.floor(avg * 1.5), 6, 1000)
 			if(corrosive) then
@@ -103,7 +110,7 @@ end)
 -- Shock: energy hit, paralysis of 1.5 s and the discharge jumps to 2 more enemies within 3 sqm (60%). Glyphs: web = {ms}, forked = {jumps}
 Hunter.defineTrap("shock", function(owner, trap, victim)
 	local web, forked = glyphOf(trap, "web"), glyphOf(trap, "forked")
-	Hunter.hit(owner, victim, 1.4, 2.0, {combat = COMBAT_ENERGYDAMAGE, effect = CONST_ME_ENERGYHIT})
+	trapHit(owner, victim, 1.4, 2.0, {combat = COMBAT_ENERGYDAMAGE, effect = CONST_ME_ENERGYHIT})
 	if(isCreature(victim)) then
 		Hunter.slow(owner, victim, 0.9, web and web.ms or 1500)
 	end
@@ -125,7 +132,7 @@ Hunter.defineTrap("shock", function(owner, trap, victim)
 
 		hit[next] = true
 		doSendDistanceShoot(from, getCreaturePosition(next), CONST_ANI_ENERGY)
-		Hunter.hit(owner, next, 1.4, 2.0, {combat = COMBAT_ENERGYDAMAGE, mult = 0.6, effect = CONST_ME_ENERGYHIT})
+		trapHit(owner, next, 1.4, 2.0, {combat = COMBAT_ENERGYDAMAGE, mult = 0.6, effect = CONST_ME_ENERGYHIT})
 		from = isCreature(next) and getCreaturePosition(next) or from
 	end
 end)
@@ -149,7 +156,7 @@ end)
 Hunter.defineTrap("blast", function(owner, trap, victim)
 	local big, chain = glyphOf(trap, "big"), glyphOf(trap, "chain")
 	for _, tid in ipairs(victims(owner, trap, big and big.radius or 2)) do
-		Hunter.hit(owner, tid, 2.8, 4.0, {combat = COMBAT_FIREDAMAGE, effect = CONST_ME_EXPLOSIONHIT})
+		trapHit(owner, tid, 2.8, 4.0, {combat = COMBAT_FIREDAMAGE, effect = CONST_ME_EXPLOSIONHIT})
 	end
 
 	doSendMagicEffect(trap.pos, CONST_ME_EXPLOSIONAREA)
@@ -159,7 +166,7 @@ Hunter.defineTrap("blast", function(owner, trap, victim)
 			if(near) then
 				Hunter.spring(other, near)
 				if(chain) then
-					Hunter.hit(owner, near, 0.8, 1.2, {combat = COMBAT_FIREDAMAGE, mult = chain.damage, effect = CONST_ME_EXPLOSIONHIT})
+					trapHit(owner, near, 0.8, 1.2, {combat = COMBAT_FIREDAMAGE, mult = chain.damage, effect = CONST_ME_EXPLOSIONHIT})
 				end
 			end
 		end

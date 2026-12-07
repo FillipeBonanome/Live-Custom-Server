@@ -39,7 +39,7 @@ Caçador de **armadilhas, marca e um pet**. Ganha as lutas preparando o terreno:
 - **Tame**: em monstro abaixo de **30% da vida**; chance 30% a 30% de vida, subindo até 100% perto de 0%. Não vale para boss, summon nem monstro de **level maior que o seu** (`MonsterLevels`). O primeiro pet vira o ativo.
 - **Banco**: tabela `player_pets` (`id`, `player_id`, `monster`, `level`, `experience`, `active`, `revive`, `created`), criada sozinha no primeiro uso (`HunterPets.createTables`) e também em `schemas/mysql.sql` e `sqlite.sql`. Nome e habilidades vêm do Lua (nada em storage de jogador).
 - **O pet é uma versão do monstro com só o ataque básico** (`data/monster/Hunter Pets/<nome>.xml`, "<Nome> Pet"), gerada por `tools/hunter-pets/generate_pets.py`: vida, visual, velocidade e resistências do original, sem loot, sem experiência, sem magias. O ataque básico é um script (`hunter/pet bite.lua`), então **todo o dano do pet vem do dono** (level, poder e nível do pet).
-  - Mordida (2 s): `(level/5 + poder×0,30 + nível do pet×1,5) × (0,8 + nível do monstro/150, máx. 1,4) × balanceamento`, ±15%, no elemento do arquétipo.
+  - Mordida (2 s): `(level/5 + poder×0,22 + nível do pet×1,0) × (0,8 + nível do monstro/150, máx. 1,4) × balanceamento`, ±15%, no elemento do arquétipo.
   - Vida: `vida do monstro × (0,6 + 0,04×nível) + 20×nível`.
   - Dá para trocar a lista de espécies rodando o script de novo (reescreve `data/lib/389-hunter-species.lua` e o bloco "HUNTER PETS" do `monsters.xml`). Hoje: 548 espécies (bosses, vida ≥ 20000 e monstros sem experiência ficam fora).
 - **Nível 1 a 50**, nunca acima do nível do dono. Ganha **30% da experiência** do monstro que morre enquanto o pet o ataca (até 6 s depois da última mordida). XP do nível L para L+1 = `20 × L²`. O XP vai para o banco ao subir de nível, a cada 30 s se mudou, ao sumir o pet e quando o dono sai.
@@ -56,7 +56,7 @@ Caçador de **armadilhas, marca e um pet**. Ganha as lutas preparando o terreno:
 | Holy | Healing Light (cura você e o pet) | Blinding Light | Sacred Ward |
 | Winged | Swoop | Gale | Dive |
 
-  O dano da habilidade é seu: `poder × fatores × (0,8 + 0,012 × nível do pet)`.
+  O dano da habilidade é seu: `poder × fatores × (0,8 + 0,012 × nível do pet) × 0,75` (`HunterPets.abilityScale`).
 - **Morte**: o pet que cai **desmaia por 5 min** (`revive`) ou até o NPC reviver por ouro (150 de gold × nível do pet). Se o **dono** morre, o pet some e também desmaia.
 - **Call Pet**: invoca o pet ativo; se está longe vem para o seu lado; se está colado, é mandado embora (e salvo). O pet também volta sozinho se ficar a mais de 12 sqm ou em outro andar (dungeons). O pet **não volta sozinho no login**: use Call Pet.
 - **Pet: Attack / Pet: Heel**: ataca a presa marcada, o seu alvo ou o inimigo mais próximo / fica passivo (sem mordida).
@@ -107,8 +107,16 @@ O Hunter tem duas curas próprias (só em si mesmo), mais fracas que a do Archer
 - Pets: `data/monster/Hunter Pets/` (548 arquivos, **gerados**) e o bloco "HUNTER PETS" no fim de `data/monster/monsters.xml`; gerador `tools/hunter-pets/generate_pets.py`.
 - Registro: `vocations.xml`, `achievements.xml`, `031-vocations.lua` (`isHunter`), `firstitems.lua`, `potions.lua`, `402-spell-balance.lua`, `404-spell-info.lua`, `403-glyphs.lua`, `vocation.lua` (!vocations), `414-pvp-test.lua`, `schemas/*.sql`.
 
+## Balanceamento (2026-12-06)
+Simulado no artifact "Dano das Classes" (https://claude.ai/artifact/QmCdYdt1wpUXtUS9B1ryUp), com a rotação gulosa de 180 s e mana infinita das outras classes. Entram os tiros, as armadilhas (2 por lançamento, 75% disparam), as Pet Skills, a mordida do pet (pet no nível 50 ou no do dono) e a Marca (+10%; uma marca, duas no Wildmaster). O Foco entra como +25% nos tiros fortes. Ficam de fora a execução do Kill Shot, lentidões e prisões, a Lure Trap, as curas, o Pack Tactics e o Wild Bond.
+
+- Primeira estimativa (`SpellBalance.vocation[33] = 0,9`, sem outros ajustes): **810 de DPS em 1 alvo e 2142 em 5 no nível 100**, quase o triplo do Archer (283 e 734), porque o Hunter lança magias de três grupos ao mesmo tempo (ataque, armadilhas e pet).
+- Ajustes: `SpellBalance.vocation[33] = 0,42`, dano das armadilhas ×0,7 (`Hunter.trapDamage`), Pet Skills ×0,75 (`HunterPets.abilityScale`) e mordida do pet 0,22 × poder + 1,0 por nível do pet (era 0,30 e 1,5).
+- Resultado no nível 100: **295 / 580 / 764 de DPS em 1 / 3 / 5 alvos** (Archer 283 / 530 / 734, Sorcerer 232 / 696 / 1046, Assassin 372 / 622 / 921). Nível 60: 202 em 1 alvo e 515 em 5. Nível 150: 398 e 1041. Nível 250: 451 e 1183. Mana: cerca de 100 por segundo (Archer 92, Sorcerer 108).
+- É o teto de uma rotação perfeita. No jogo as armadilhas dependem de o monstro pisar nelas e o pet depende de estar vivo e perto, então o valor real fica abaixo.
+
 ## Pendências
 - Testar no servidor (nenhuma linha rodou no jogo). Pontos mais prováveis de dar problema: `doMonsterSetName` nos pets, `doCreateMonster` dos "<Nome> Pet" e o loop do spell.
-- Balanceamento: simular o Hunter (tiros + armadilhas + pet) no artifact "Dano das Classes".
+- Rever o balanceamento depois de testar no servidor (principalmente quanto das armadilhas dispara de fato).
 - Arena de teste (doc 71): criar o personagem "Hunter PVP" (a definição já está em `414-pvp-test.lua`).
 - Se uma espécie nova for adicionada ao `monsters.xml`, rodar o gerador de novo.

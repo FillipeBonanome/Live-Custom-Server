@@ -25,6 +25,7 @@ Hunter = {
 	armSeconds = 1,
 	trapRadius = 3, -- the traps fall at random tiles within this many sqm of the caster
 	trapsPerCast = 2,
+	trapDamage = 0.7, -- the damage of every trap hit (balance round of 2026-12-06)
 	markSeconds = 15,
 	baseMarks = 1,
 	promotedMarks = 2,

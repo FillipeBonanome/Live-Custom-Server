@@ -22,6 +22,7 @@ HunterPets.xpShare = 0.30
 HunterPets.faintSeconds = 300
 HunterPets.saveSeconds = 30
 HunterPets.reviveGold = 150 -- per pet level
+HunterPets.abilityScale = 0.75 -- strength of the Pet Skills (balance round of 2026-12-06)
 HunterPets.live = {} -- owner -> {row, species, cid, dirty, lastSave, engaged, passive}
 
 local function now()
@@ -476,7 +477,7 @@ function HunterPets.bite(owner, petCid, target)
 	end
 
 	local arche = HunterPets.archetype(live.species)
-	local base = getPlayerLevel(owner) / 5 + Hunter.power(owner) * 0.30 + live.row.level * 1.5
+	local base = getPlayerLevel(owner) / 5 + Hunter.power(owner) * 0.22 + live.row.level * 1.0
 	base = base * speciesMultiplier(live.species) * ownerBalance(owner)
 	local min, max = math.floor(base * 0.85), math.floor(base * 1.15)
 	-- the experience of the monster is read BEFORE the hit (the creature is gone if the bite kills it)
@@ -586,7 +587,7 @@ function HunterPets.cast(owner, index, opts)
 		return cancel(owner, "Your pet learns " .. def.name .. " at level " .. HunterPets.abilityLevel(index) .. ".")
 	end
 
-	local power = (0.8 + live.row.level * 0.012) * (opts.mult or 1)
+	local power = (0.8 + live.row.level * 0.012) * HunterPets.abilityScale * (opts.mult or 1)
 	local ppos = getCreaturePosition(pet)
 	local target = enemyTarget(owner, pet)
 
