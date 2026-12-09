@@ -16,7 +16,7 @@ def compute(model, cfg, monsters, spawns, built, routes, index):
     table = P.xp_table(model, cfg, mons_idx, hunts, classes)
     per_band, opts = S.coverage(model, cfg, mons_idx, hunts, table, P.GRID)
     gap_list, ref = S.gaps(per_band)
-    sug, (cal, missing) = S.suggest(model, cfg, monsters, sc, hunts, [e["rt"] for e in hunts], mons_idx)
+    sug, (cal, missing) = S.suggest(model, cfg, monsters, sc, hunts, [e["rt"] for e in hunts], mons_idx, S.targets_from_gaps(gap_list))
     for s in sug:
         for m in s["monsters"]:
             m["i"] = index[m["key"]]

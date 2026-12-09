@@ -16,8 +16,9 @@ import route as RT
 
 BANDS = [(1, 10), (10, 20), (20, 30), (30, 40), (40, 50), (50, 60), (60, 70), (70, 80), (80, 90), (90, 100), (100, 120), (120, 140), (140, 160),
          (160, 180), (180, 200), (200, 225), (225, 250), (250, 300), (300, 350), (350, 400), (400, 500)]
-# hunts per band that look healthy: the median of the 30-180 range is about one hunt per 2 levels
+# fallback targets (hunt levels) when the caller gives none; page_extras derives them from the gaps of the current map (targets_from_gaps)
 TARGETS = [8, 12, 17, 22, 27, 188, 198, 210, 220, 262, 285, 310, 332, 365, 385, 410]
+MAX_PER_BAND = 4
 PULL_N = lambda t: 2.5 if t < 60 else 3 if t < 250 else 4 if t < 350 else 5      # monsters fighting together, as in doc 32
 PULL_FACTOR = lambda t: PULL_N(t) ** 0.655
 NOT_HUNT = ("trainer", "dummy", "training", "test", "magebomb", "target", "the ", "statue", "tile", "wall", "mad ", "hero ")
@@ -25,7 +26,7 @@ NOT_HUNT = ("trainer", "dummy", "training", "test", "magebomb", "target", "the "
 
 PATH_NOT_HUNT = ("boss", "arena", "trap", "rift", "dungeon", "summon", "ruthless", "quest creatures", "raid", "event")
 KNOWN_BOSSES = {"demodras", "fire overlord", "deathbringer", "alezzo", "goshnar", "unbound defiler", "ferumbras", "orshabaal", "morgaroth", "ghazbaran", "zulazza",
-                "the old widow", "massacre", "dracola", "apocalypse", "infernatil", "hellgorak", "gaz'haragoth", "lord of the elements", "annihilon", "plagirath", "ashmunrah", "mahrdis", "dipthrah", "omruc", "rahemos", "thalas", "vashresamun", "morguthis", "sir valorcrest", "the evil eye"}
+                "the old widow", "massacre", "dracola", "apocalypse", "infernatil", "hellgorak", "gaz'haragoth", "lord of the elements", "annihilon", "plagirath", "ashmunrah", "mahrdis", "dipthrah", "omruc", "rahemos", "thalas", "vashresamun", "morguthis", "sir valorcrest", "the evil eye", "lethal lissy", "brutus bloodbeard"}
 
 
 def boss_names():
@@ -73,12 +74,21 @@ def gaps(per_band):
     return out, ref
 
 
+def targets_from_gaps(gap_list):
+    """hunt levels to fill: for every band with too few hunts, as many evenly spread targets as hunts it lacks (at most MAX_PER_BAND, at least 1)"""
+    out = []
+    for g in gap_list:
+        k = max(1, min(MAX_PER_BAND, g["expected"] - g["n"], (g["hi"] - g["lo"]) // 5))
+        out += [int(round(g["lo"] + (i + 0.5) * (g["hi"] - g["lo"]) / k)) for i in range(k)]
+    return sorted(set(out))
+
+
 def fit(xs, ys):
     b, a = np.polyfit(np.log10(xs), np.log10(ys), 1)
     return lambda x: 10 ** (a + b * math.log10(max(x, 1)))
 
 
-def suggest(model, cfg, monsters, spawn_count, hunts, routes, mons_idx):
+def suggest(model, cfg, monsters, spawn_count, hunts, routes, mons_idx, targets=None):
     """returns a list of suggested hunts. `mons_idx`: monster index -> monster dict (the same ones as the page)"""
     classes = list(model["classes"])
     # trend of the monsters of the map
@@ -136,11 +146,11 @@ def suggest(model, cfg, monsters, spawn_count, hunts, routes, mons_idx):
         return L, xp, gold, xp / hunt_xp(L), gold / hunt_gold(L), pn
 
     missing = []
-    for T in TARGETS:
+    for T in (targets or TARGETS):
         lvl = T / PULL_FACTOR(T)
         win = [c for c in cands if 0.85 * lvl <= c["m"]["level"] <= 1.15 * lvl and c["key"] not in used and 0.6 <= c["xi"] <= 2.2 and 0.4 <= c["gi"] <= 2.0]
         win.sort(key=lambda c: -c["score"])
-        win = win[:9]
+        win = win[:16]
         best = None
         options = [[(c, 40)] for c in win] + [[(a_, 28), (b_, 14)] for a_, b_ in combinations(win, 2)]
         for mix in options:

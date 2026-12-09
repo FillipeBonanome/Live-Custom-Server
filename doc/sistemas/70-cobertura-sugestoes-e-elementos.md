@@ -3,63 +3,59 @@
 Gerado pela calculadora de hunts (doc 65): `hunt_suggestions.py` (cobertura e sugestões), `class_elements.py` (elementos das classes) e as abas **Classes** e **Sugestões** da página. Vale a ressalva de sempre: o modelo não foi calibrado no servidor.
 
 ## Faixas de level com poucas hunts
-Hunts por faixa de level recomendado (307 hunts analisadas: 8 spawns ou mais, sem bosses, sem a área de teste). A referência é a mediana das faixas de 30 a 140, cerca de 17 hunts por 10 levels; uma faixa entra na lista quando tem menos de 60% disso.
+Atualizado em 2026-12-09 para o mapa atual (Styller-860) e com os 259 monstros do Canary (doc 33) já na tabela de levels. Hunts por faixa de level recomendado (268 hunts analisadas: 8 spawns ou mais, sem bosses, sem a área de teste). A referência é a mediana das faixas de 30 a 180, cerca de 13 hunts por 10 levels; uma faixa entra na lista quando tem menos de 60% disso.
 
 | Faixa | Hunts |
 |---|---|
-| 1-10 | 3 |
-| 10-20 | 11 |
-| 20-30 | 7 |
-| 30-40 | 13 |
-| 40-50 | 19 |
-| 50-60 | 21 |
-| 60-70 | 17 |
-| 70-80 | 21 |
-| 80-90 | 17 |
-| 90-100 | 16 |
-| 100-120 | 35 |
-| 120-140 | 22 |
-| 140-160 | 17 |
-| 160-180 | 15 |
-| 180-200 | 11 |
-| 200-225 | 10 |
-| 225-250 | 17 |
-| 250-300 | 18 |
-| 300-350 | 13 |
-| 350-400 | 1 |
+| 1-10 | 19 |
+| 10-20 | 41 |
+| 20-30 | 20 |
+| 30-40 | 22 |
+| 40-50 | 28 |
+| 50-60 | 14 |
+| 60-70 | 11 |
+| 70-80 | 13 |
+| 80-90 | 19 |
+| 90-100 | 17 |
+| 100-120 | 23 |
+| 120-140 | 15 |
+| 140-160 | 11 |
+| 160-180 | 7 |
+| 180-200 | 3 |
+| 200-225 | 2 |
+| 225-250 | 1 |
+| 250-300 | 1 |
+| 300-350 | 1 |
+| 350-400 | 0 |
 
 Faixas com poucas hunts (da mais deficitária para a menos):
 
 | Faixa | Hunts | Referência | Densidade |
 |---|---|---|---|
-| 350-400 | 1 | ~85 | 1% |
-| 300-350 | 13 | ~85 | 15% |
-| 1-10 | 3 | ~15 | 20% |
-| 250-300 | 18 | ~85 | 21% |
-| 200-225 | 10 | ~42 | 24% |
-| 180-200 | 11 | ~34 | 32% |
-| 225-250 | 17 | ~42 | 40% |
-| 20-30 | 7 | ~17 | 41% |
-| 160-180 | 15 | ~34 | 44% |
-| 140-160 | 17 | ~34 | 50% |
+| 350-400 | 0 | ~65 | 0% |
+| 250-300 | 1 | ~65 | 2% |
+| 300-350 | 1 | ~65 | 2% |
+| 225-250 | 1 | ~32 | 3% |
+| 200-225 | 2 | ~32 | 6% |
+| 180-200 | 3 | ~26 | 12% |
+| 160-180 | 7 | ~26 | 27% |
+| 140-160 | 11 | ~26 | 42% |
+| 120-140 | 15 | ~26 | 58% |
 
-Leitura: as faixas mais críticas são **350-400** (1 hunt só), **1-10** (3 hunts, e nenhuma é segura abaixo do level 7), **250-350** (31 hunts em 100 levels), **200-225** (10 hunts) e **20-30** (7 hunts). A densidade cai de forma natural a partir do level 140, mas a queda é brusca depois do 200 e o fim do jogo (350 a 400) está praticamente sem conteúdo próprio.
+Leitura: com o mapa novo as faixas baixas (1 a 30) deixaram de ser problema, mas **tudo acima do level 120 está vazio**: 25 hunts em 280 levels, e nenhuma de 350 a 400. O conteúdo de fim de jogo precisa de monstros e spawns novos.
 
 ## Hunts sugeridas (sem bosses)
-Para cada faixa com poucas hunts o gerador escolhe monstros que **não são bosses** (fora de pastas de boss, arena, trap, rift, dungeon, summons e quest, fora dos monstros com IA de boss do servidor em `MonsterAI.register`, e fora de nomes de boss conhecidos), com level compatível com o nível alvo (nível do monstro x pull^0,655, como no doc 32), XP e gold por kill dentro da tendência dos monstros do mapa, sem resistir demais às classes e sem fugir ou ficar invisível, preferindo os que ainda não têm spawn. Cada sugestão é 28 + 14 spawns (ou 40 de um só), respawn de 60 s. O XP/h é a estimativa sem rota calibrada por x0.80 (a razão entre a conta com rota e a sem rota nas hunts existentes); os índices comparam com a tendência do mapa (1,0 = normal para o level).
+Os níveis-alvo agora **vêm dos buracos do mapa atual** (`targets_from_gaps` em `hunt_suggestions.py`: para cada faixa deficitária, até 4 alvos espalhados, um por hunt que falta), em vez da lista fixa do mapa antigo. Para cada alvo o gerador escolhe monstros que **não são bosses** (fora de pastas de boss, arena, trap, rift, dungeon, summons e quest, fora dos monstros com IA de boss do servidor em `MonsterAI.register`, e fora de nomes de boss conhecidos), com level compatível com o nível alvo (nível do monstro x pull^0,655, como no doc 32), XP e gold por kill dentro da tendência dos monstros do mapa, sem resistir demais às classes e sem fugir ou ficar invisível, preferindo os que ainda não têm spawn. Os 259 monstros do Canary entram como candidatos (todos estão sem spawn). A janela de candidatos por alvo passou de 9 para 16, porque os monstros sem spawn ganham bônus de score e lotavam as 9 vagas, empurrando para fora monstros bons que já têm spawn (o Midnight Asura sumiu da lista por isso). Cada sugestão é 28 + 14 spawns (ou 40 de um só), respawn de 60 s. O XP/h é a estimativa sem rota calibrada por x0.36 (a razão entre a conta com rota e a sem rota nas hunts existentes); os índices comparam com a tendência do mapa (1,0 = normal para o level).
 
-| Level rec. | Monstros | XP/h | Gold/h | Índice XP / gold | Monstros ainda sem spawn no mapa |
-|---|---|---|---|---|---|
-| ~12 | Frost Troll x28 (lvl 6) + Rotworm x14 (lvl 7) | 0.07 M | 17 mil | 1.32 / 0.64 | Frost Troll |
-| ~19 | Chakoya Windcaller x28 (lvl 10) + Elf x14 (lvl 10) | 0.12 M | 47 mil | 1.13 / 1.03 | Chakoya Windcaller |
-| ~22 | Minotaur Poacher x28 (lvl 11) + Orc Shaman x14 (lvl 13) | 0.17 M | 46 mil | 1.20 / 0.85 | Minotaur Poacher, Orc Shaman |
-| ~28 | Sibang x28 (lvl 15) + Nomad x14 (lvl 15) | 0.22 M | 52 mil | 1.13 / 0.74 | Nomad |
-| ~179 | Knight x28 (lvl 86) + War Golem x14 (lvl 89) | 3.61 M | 506 mil | 1.11 / 0.84 | Knight |
-| ~185 | Serpent Spawn x28 (lvl 91) + Midnight Asura x14 (lvl 88) | 4.04 M | 545 mil | 1.18 / 0.87 | — |
-| ~192 | Behemoth x28 (lvl 88) + Medusa x14 (lvl 104) | 3.85 M | 421 mil | 1.06 / 0.64 | — |
-| ~349 | Crypt Warrior x28 (lvl 144) + Dark Torturer x14 (lvl 134) | 8.10 M | 943 mil | 0.91 / 0.72 | — |
+| Level rec. | Monstros | XP/h | Gold/h | Índice XP / gold | Monstros ainda sem spawn no mapa | Do Canary |
+|---|---|---|---|---|---|---|
+| ~113 | Vile Grandmaster x28 (lvl 53) + Quara Hydromancer x14 (lvl 59) | 0.99 M | 139 mil | 0.86 / 1.12 | — | — |
+| ~120 | Lumenia x28 (lvl 59) + Lost Exile x14 (lvl 56) | 1.12 M | 149 mil | 0.87 / 1.02 | Lumenia, Lost Exile | Lost Exile |
+| ~128 | Orc Cult Fanatic x28 (lvl 58) + Animated Moohtant x14 (lvl 70) | 1.31 M | 180 mil | 0.91 / 1.04 | Orc Cult Fanatic, Animated Moohtant | Animated Moohtant |
+| ~152 | Diabolic Imp x40 (lvl 74) | 2.14 M | 236 mil | 1.11 / 0.86 | — | — |
+| ~181 | Midnight Asura x40 (lvl 88) | 2.69 M | 262 mil | 1.03 / 0.60 | — | — |
 
-**Sem sugestão** (não há monstros adequados que não sejam bosses): alvos de level 8, 220, 262, 285, 310, 365, 385, 410. Acima do level 220 os monstros existentes ou já estão em muitos spawns ou não pagam o suficiente para o level; para essas faixas é preciso **criar monstros novos** (ou subir o pull), e não só espalhar spawns. Abaixo do level 10 faltam monstros que deem gold.
+**Sem sugestão** (não há monstros adequados que não sejam bosses): 31 alvos entre os levels 142 e 394. Os monstros do Canary são quase todos de level baixo ou médio (de 259, só 13 passam do level 150, e boa parte são bosses ou versões de boss, como Ascending Ferumbras, Reflection of Obujos e Zamulosh2; nenhum dos 13 foi escolhido pelo gerador), então **não resolvem o fim do jogo**. Para o level 180 em diante é preciso **criar monstros novos** (ou subir o pull), e não só espalhar spawns. Nesta rodada também entraram na lista de bosses conhecidos o Lethal Lissy e o Brutus Bloodbeard, que o filtro por pasta deixava passar.
 
 ## Dano de cada classe por elemento
 A aba **Classes** mostra, para cada classe, a divisão do dano por elemento em duas versões: o **levantamento das magias** (para cada magia de dano de `spells.xml` conta uma vez para os elementos que o script usa, e dá a magia às vocações que a lançam; as classes novas definem parte dos elementos nas libs `data/lib/37x-38x.lua`, que também contam) e a **mistura do modelo** (`model.json`, estimada por mim). O levantamento conta magias, não pesa quanto dano cada uma causa.
