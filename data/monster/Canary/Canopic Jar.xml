@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Canopic Jar" nameDescription="a canopic jar" race="undead" experience="0" speed="200" manacost="0">
+<monster monsterId="802" name="Canopic Jar" nameDescription="a canopic jar" race="undead" experience="0" speed="200" manacost="0">
   <health now="1000" max="1000"/>
   <look type="598" head="0" body="0" legs="0" feet="0" corpse="0"/>
   <targetchange interval="5000" chance="8"/>

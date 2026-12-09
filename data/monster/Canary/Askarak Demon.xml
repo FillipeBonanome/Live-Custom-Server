@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Askarak Demon" nameDescription="an askarak demon" race="venom" experience="900" speed="230" manacost="0">
+<monster monsterId="790" name="Askarak Demon" nameDescription="an askarak demon" race="venom" experience="900" speed="230" manacost="0">
   <health now="1500" max="1500"/>
   <look type="420" head="0" body="0" legs="0" feet="0" corpse="14857"/>
   <targetchange interval="4000" chance="10"/>

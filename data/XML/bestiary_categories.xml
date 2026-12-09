@@ -26,6 +26,9 @@
 	<category name="Mammal" keywords="bear, wolf, dog, boar, deer, sheep, rabbit, lion, tiger, panther, bat, rat, mammoth, elephant, ape, monkey, yeti, horse, donkey, badger, skunk, pig, cow, bull, hyaena, hyena, fox, mouse, mole, lynx, leopard, cougar, goat, mule, camel, kongra, sibang, merlkin, werelion, gorilla, wild boar, mutated bat, polar bear, cave bear, husky, lamb, stampor, gazelle, ferret, hound, jackal, squirrel, rhino, hippo, giraffe, zebra, antelope, llama, wolverine, warg, lion, lioness, black sheep, tiger, otter, beaver, hedgehog, porcupine, warthog, bison, yak, ox, cat"/>
 	<category name="Humanoid" keywords="orc, troll, goblin, minotaur, kobold, dworc, chakoya, gnoll, bugbear, ghnoll, mutated human, dwarf, gnome"/>
 	<category name="Human" keywords="amazon, bandit, assassin, barbarian, pirate, monk, necromancer, hunter, knight, gladiator, valkyrie, smuggler, wild warrior, nomad, adventurer, hero, priest, druid, witch, thief, mercenary, soldier, guard, militia, crusader, paladin, ranger, sage, tribesman, hunter, fugitive, dark apprentice, dark monk, outlaw, corruptor, swordsman, blood priest, shadow, wanderer, cultist, acolyte, adept, warrior, captain, commander, chieftain, archer, slayer, duelist, executioner, brigand, mercenary, marksman, rogue, berserker, gladiator, peasant, dark scribe, ruthless, heretic, tribe, tamer, ranger"/>
+	<category name="Insectoid" keywords="insectoid, swarmer, waspoid, spidris"/>
+	<category name="Spirit" keywords="soul, spirit, shade"/>
+	<category name="Abomination" keywords="frazzlemaw, guzzlemaw, horror, abomination"/>
 	<category name="Extra Dimensional" keywords="rift, dimension, void, shaper, otherworld, cosmic, astral, aberration, eldritch, planar"/>
 	<category name="Bosses" keywords=""/>
 	<category name="Other" keywords=""/>
@@ -281,4 +284,140 @@
 	<monster name="Zevelon Duskbringer" category="Bosses"/>
 	<monster name="Zoralurk" category="Bosses"/>
 	<monster name="Zushuka" category="Bosses"/>
+	<!-- Canary monsters -->
+	<monster name="Insectoid Scout" category="Insectoid"/>
+	<monster name="Insectoid Worker" category="Insectoid"/>
+	<monster name="Memory of an Insectoid" category="Insectoid"/>
+	<monster name="Kollos" category="Insectoid"/>
+	<monster name="Spitter" category="Insectoid"/>
+	<monster name="Waspoid" category="Insectoid"/>
+	<monster name="Swarmer" category="Insectoid"/>
+	<monster name="Swarmer Hatchling" category="Insectoid"/>
+	<monster name="Lesser Swarmer" category="Insectoid"/>
+	<monster name="Spidris" category="Insectoid"/>
+	<monster name="Spidris Elite" category="Insectoid"/>
+	<monster name="Spidris Elite Summon" category="Insectoid"/>
+	<monster name="Hive Overseer" category="Insectoid"/>
+	<monster name="Dawnfly" category="Insectoid"/>
+	<monster name="Emerald Damselfly" category="Insectoid"/>
+	<monster name="Crawler" category="Insectoid"/>
+	<monster name="Wiggler" category="Insectoid"/>
+	<monster name="Drillworm" category="Insectoid"/>
+	<monster name="Parasite" category="Insectoid"/>
+	<monster name="Utua Stone Sting" category="Insectoid"/>
+	<monster name="Ladybug" category="Insectoid"/>
+	<monster name="Slug" category="Insectoid"/>
+	<monster name="Enraged Soul" category="Spirit"/>
+	<monster name="Frozen Soul" category="Spirit"/>
+	<monster name="Redeemed Soul" category="Spirit"/>
+	<monster name="Tainted Soul" category="Spirit"/>
+	<monster name="Tarnished Spirit" category="Spirit"/>
+	<monster name="White Shade" category="Spirit"/>
+	<monster name="Feversleep" category="Spirit"/>
+	<monster name="Shiversleep" category="Spirit"/>
+	<monster name="Terrorsleep" category="Spirit"/>
+	<monster name="Feverish Citizen" category="Spirit"/>
+	<monster name="Walker" category="Spirit"/>
+	<monster name="Zomba" category="Spirit"/>
+	<monster name="Frazzlemaw" category="Abomination"/>
+	<monster name="Guzzlemaw" category="Abomination"/>
+	<monster name="Weakened Frazzlemaw" category="Abomination"/>
+	<monster name="Memory of a Frazzlemaw" category="Abomination"/>
+	<monster name="Retching Horror" category="Abomination"/>
+	<monster name="Choking Fear" category="Abomination"/>
+	<monster name="Guilt" category="Abomination"/>
+	<monster name="Sight of Surrender" category="Abomination"/>
+	<monster name="Shock Head" category="Abomination"/>
+	<monster name="Fleshslicer" category="Abomination"/>
+	<monster name="Grimeleech" category="Abomination"/>
+	<monster name="Hellflayer" category="Abomination"/>
+	<monster name="Vexclaw" category="Abomination"/>
+	<monster name="Nightfiend" category="Abomination"/>
+	<monster name="Devourer" category="Abomination"/>
+	<monster name="Ravenous Beyondling" category="Abomination"/>
+	<monster name="Blood Beast" category="Abomination"/>
+	<monster name="Askarak Lord" category="Demon"/>
+	<monster name="Askarak Prince" category="Demon"/>
+	<monster name="Shaburak Lord" category="Demon"/>
+	<monster name="Shaburak Prince" category="Demon"/>
+	<monster name="Breach Brood" category="Extra Dimensional"/>
+	<monster name="Instable Breach Brood" category="Extra Dimensional"/>
+	<monster name="Reality Reaver" category="Extra Dimensional"/>
+	<monster name="Stabilizing Reality Reaver" category="Extra Dimensional"/>
+	<monster name="Dread Intruder" category="Extra Dimensional"/>
+	<monster name="Stabilizing Dread Intruder" category="Extra Dimensional"/>
+	<monster name="Dread Minion" category="Extra Dimensional"/>
+	<monster name="Rift Worm" category="Extra Dimensional"/>
+	<monster name="Canopic Jar" category="Undead"/>
+	<monster name="Greater Canopic Jar" category="Undead"/>
+	<monster name="Bone Jaw" category="Undead"/>
+	<monster name="Weeper" category="Undead"/>
+	<monster name="Infected Weeper" category="Undead"/>
+	<monster name="Undead Cavebear" category="Undead"/>
+	<monster name="Sandstone Scorpion" category="Undead"/>
+	<monster name="Koshei the Deathless" category="Bosses"/>
+	<monster name="Horestis" category="Bosses"/>
+	<monster name="The Pale Count" category="Bosses"/>
+	<monster name="The Scion of Havoc" category="Bosses"/>
+	<monster name="Mawhawk" category="Bosses"/>
+	<monster name="Reflection of Mawhawk" category="Bosses"/>
+	<monster name="Reflection of Obujos" category="Bosses"/>
+	<monster name="Fahim the Wise" category="Bosses"/>
+	<monster name="Grand Mother Foulscale" category="Bosses"/>
+	<monster name="Zamulosh2" category="Bosses"/>
+	<monster name="Eshtaba The Conjurer Stop" category="Bosses"/>
+	<monster name="Ascending Ferumbras" category="Bosses"/>
+	<monster name="Nightmare of Gaz'haragoth" category="Bosses"/>
+	<monster name="Rorc" category="Bosses"/>
+	<monster name="Abyssal Calamary" category="Aquatic"/>
+	<monster name="Calamary" category="Aquatic"/>
+	<monster name="Manta Ray" category="Aquatic"/>
+	<monster name="Northern Pike" category="Aquatic"/>
+	<monster name="Crustacea Gigantica" category="Aquatic"/>
+	<monster name="Armadile" category="Mammal"/>
+	<monster name="Dromedary" category="Mammal"/>
+	<monster name="Poodle" category="Mammal"/>
+	<monster name="Vulcongra" category="Mammal"/>
+	<monster name="Vicious Manbat" category="Mammal"/>
+	<monster name="Execowtioner" category="Mammal"/>
+	<monster name="Moohtant" category="Mammal"/>
+	<monster name="Water Buffalo" category="Mammal"/>
+	<monster name="Pigeon" category="Bird"/>
+	<monster name="Corym Charlatan" category="Humanoid"/>
+	<monster name="Corym Skirmisher" category="Humanoid"/>
+	<monster name="Corym Vanguard" category="Humanoid"/>
+	<monster name="Little Corym Charlatan" category="Humanoid"/>
+	<monster name="Lost Basher" category="Humanoid"/>
+	<monster name="Lost Exile" category="Humanoid"/>
+	<monster name="Lost Husher" category="Humanoid"/>
+	<monster name="Lost Thrower" category="Humanoid"/>
+	<monster name="Lost Berserker" category="Humanoid"/>
+	<monster name="Muglex Clan Footman" category="Humanoid"/>
+	<monster name="Blood Hand" category="Human"/>
+	<monster name="Knowledge Raider" category="Human"/>
+	<monster name="Elite Pirat" category="Human"/>
+	<monster name="Cliff Strider" category="Construct"/>
+	<monster name="Eternal Guardian" category="Construct"/>
+	<monster name="Golden Servant" category="Construct"/>
+	<monster name="Golden Servant Replica" category="Construct"/>
+	<monster name="Ironblight" category="Construct"/>
+	<monster name="Orewalker" category="Construct"/>
+	<monster name="Glooth Anemone" category="Construct"/>
+	<monster name="Glooth Bomb" category="Construct"/>
+	<monster name="Stone Devourer" category="Construct"/>
+	<monster name="Meadow Strider" category="Plant"/>
+	<monster name="Swampling" category="Plant"/>
+	<monster name="Woodling" category="Plant"/>
+	<monster name="Omnivora" category="Plant"/>
+	<monster name="Mutated Visco" category="Slime"/>
+	<monster name="Raging Fire" category="Elemental"/>
+	<monster name="Sparkion" category="Elemental"/>
+	<monster name="Instable Sparkion" category="Elemental"/>
+	<monster name="Draptor" category="Dragon"/>
+	<monster name="Marsh Stalker" category="Reptile"/>
+	<monster name="Clomp" category="Giant"/>
+	<monster name="Groam" category="Giant"/>
+	<monster name="Werebadger" category="Lycanthrope"/>
+	<monster name="Forest Fury" category="Fey"/>
+	<monster name="Modified Gnarlhound" category="Mammal"/>
 </bestiaryCategories>

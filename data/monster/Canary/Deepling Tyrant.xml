@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Deepling Tyrant" nameDescription="a deepling tyrant" race="blood" experience="4200" speed="310" manacost="0">
+<monster monsterId="823" name="Deepling Tyrant" nameDescription="a deepling tyrant" race="blood" experience="4200" speed="310" manacost="0">
   <health now="4500" max="4500"/>
   <look type="442" head="0" body="0" legs="0" feet="0" corpse="16074"/>
   <targetchange interval="4000" chance="10"/>

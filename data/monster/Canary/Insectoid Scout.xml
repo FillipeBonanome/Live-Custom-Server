@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Insectoid Scout" nameDescription="an insectoid scout" race="venom" experience="150" speed="202" manacost="0">
+<monster monsterId="891" name="Insectoid Scout" nameDescription="an insectoid scout" race="venom" experience="150" speed="202" manacost="0">
   <health now="230" max="230"/>
   <look type="403" head="0" body="0" legs="0" feet="0" corpse="14565"/>
   <targetchange interval="5000" chance="0"/>

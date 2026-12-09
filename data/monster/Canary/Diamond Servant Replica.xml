@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Diamond Servant Replica" nameDescription="a diamond servant replica" race="venom" experience="1400" speed="172" manacost="0">
+<monster monsterId="829" name="Diamond Servant Replica" nameDescription="a diamond servant replica" race="venom" experience="1400" speed="172" manacost="0">
   <health now="2000" max="2000"/>
   <look type="397" head="0" body="0" legs="0" feet="0" corpse="14536"/>
   <targetchange interval="5000" chance="8"/>

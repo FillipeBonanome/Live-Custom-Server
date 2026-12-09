@@ -24,6 +24,8 @@
 #include "items.h"
 #include "tools.h"
 #include "configmanager.h"
+#include "spells.h"
+#include "combat.h"
 
 extern ConfigManager g_config;
 extern Monsters g_monsters;
@@ -31,11 +33,80 @@ extern Monsters g_monsters;
 //knowledge level needed to reveal each piece of information (clamped to the last level)
 enum BestiaryReveal_t
 {
-	BESTIARY_REVEAL_BASIC = 1, //hitpoints, experience
-	BESTIARY_REVEAL_DEFENSE = 2, //armor, defense, speed
-	BESTIARY_REVEAL_ELEMENTS = 3, //resistances, immunities and loot
+	BESTIARY_REVEAL_BASIC = 1, //hitpoints, experience, suggested level
+	BESTIARY_REVEAL_DEFENSE = 1, //armor, defense, speed
+	BESTIARY_REVEAL_ELEMENTS = 2, //resistances and immunities
+	BESTIARY_REVEAL_ATTACKS = 2, //attacks: element, damage, interval, range
+	BESTIARY_REVEAL_LOOT = 3, //loot list
 	BESTIARY_REVEAL_FULL = 4 //loot chances
 };
+
+//one damaging attack of a monster (the ones without damage in the file, scripts and named spells, are not listed)
+struct BestiaryAttack
+{
+	const char* kind; //melee, ranged or area
+	const char* element;
+	int32_t minDamage, maxDamage;
+	uint32_t interval, chance, range;
+};
+
+static const char* getAttackElement(CombatType_t type)
+{
+	switch(type)
+	{
+		case COMBAT_PHYSICALDAMAGE: return "physical";
+		case COMBAT_ENERGYDAMAGE: return "energy";
+		case COMBAT_EARTHDAMAGE: return "earth";
+		case COMBAT_FIREDAMAGE: return "fire";
+		case COMBAT_ICEDAMAGE: return "ice";
+		case COMBAT_HOLYDAMAGE: return "holy";
+		case COMBAT_DEATHDAMAGE: return "death";
+		case COMBAT_DROWNDAMAGE: return "drown";
+		case COMBAT_LIFEDRAIN: return "lifedrain";
+		case COMBAT_MANADRAIN: return "manadrain";
+		case COMBAT_HEALING: return "healing";
+		default: break;
+	}
+
+	return "undefined";
+}
+
+//damage of the attacks with the monster rate (rateMonsterAttack) applied, the same numbers the monster level uses
+static void collectAttacks(const MonsterType* mType, std::vector<BestiaryAttack>& out)
+{
+	const double rate = g_config.getDouble(ConfigManager::RATE_MONSTER_ATTACK);
+	for(SpellList::const_iterator it = mType->spellAttackList.begin(); it != mType->spellAttackList.end() && out.size() < 20; ++it)
+	{
+		int32_t low = (int32_t)(std::abs(it->minCombatValue) * rate), high = (int32_t)(std::abs(it->maxCombatValue) * rate);
+		if(low > high)
+			std::swap(low, high);
+
+		if(high <= 0)
+			continue;
+
+		BestiaryAttack attack;
+		attack.element = "physical";
+		attack.kind = "ranged";
+		if(it->isMelee)
+			attack.kind = "melee";
+		else if(CombatSpell* spell = dynamic_cast<CombatSpell*>(it->spell))
+		{
+			if(Combat* combat = spell->getCombat())
+			{
+				attack.element = getAttackElement(combat->getCombatType());
+				if(combat->hasArea())
+					attack.kind = "area";
+			}
+		}
+
+		attack.minDamage = low;
+		attack.maxDamage = high;
+		attack.interval = it->speed;
+		attack.chance = it->chance;
+		attack.range = it->range;
+		out.push_back(attack);
+	}
+}
 
 typedef std::vector<std::pair<std::string, uint32_t> > BestiaryLoot;
 
@@ -617,9 +688,10 @@ static const char* getLootTier(double percent)
 
 //data of the OTClient bestiary sheet of a monster (extended opcode 108), one record per line:
 //"D|name|id" / "S|outfit" / "K|kills|level|maxLevel|expBonus|points|maxPoints|killsToNext|killsPerLevel"
-//"H|hitpoints" "E|experience" / "A|armor|defense|speed" (? when not known yet) / "V|elementsKnown|lootKnown|chancesKnown"
+//"H|hitpoints" "E|experience" "N|suggestedLevel" / "A|armor|defense|speed" (? when not known yet) / "V|elementsKnown|lootKnown|chancesKnown|attacksKnown"
+//"B|kind|element|min|max|intervalMs|chance|range" (one damaging attack; kind = melee, ranged or area)
 //"R|element|percent" (positive = resistance, negative = weakness, 100 = immune) / "L|itemId|clientId|name|tier|chance" (chance in percent, -1 hidden)
-std::string Bestiary::getDetailData(const Player* player, const MonsterType* mType) const
+std::string Bestiary::getDetailData(const Player* player, const MonsterType* mType, uint32_t suggestedLevel/* = 0*/) const
 {
 	const std::vector<uint32_t>& levels = getKillsPerLevel(mType);
 	uint32_t kills = player->getBestiaryKills(mType->bestiaryId), level = getLevel(mType, kills), maxLevel = levels.size();
@@ -636,25 +708,36 @@ std::string Bestiary::getDetailData(const Player* player, const MonsterType* mTy
 
 	ss << "\n";
 	const bool basic = BESTIARY_KNOWS(BESTIARY_REVEAL_BASIC), defense = BESTIARY_KNOWS(BESTIARY_REVEAL_DEFENSE),
-		elements = BESTIARY_KNOWS(BESTIARY_REVEAL_ELEMENTS), chances = god || (maxLevel > 0 && level >= maxLevel);
+		elements = BESTIARY_KNOWS(BESTIARY_REVEAL_ELEMENTS), attacks = BESTIARY_KNOWS(BESTIARY_REVEAL_ATTACKS),
+		loot = BESTIARY_KNOWS(BESTIARY_REVEAL_LOOT), chances = god || (maxLevel > 0 && level >= maxLevel);
 	if(basic)
+	{
 		ss << "H|" << mType->healthMax << "\n" << "E|" << mType->experience << "\n";
+		if(suggestedLevel)
+			ss << "N|" << suggestedLevel << "\n";
+	}
 
 	if(defense)
 		ss << "A|" << mType->armor << "|" << mType->defense << "|" << mType->baseSpeed << "\n";
 	else
 		ss << "A|?|?|?\n";
 
-	ss << "V|" << (elements ? 1 : 0) << "|" << (elements ? 1 : 0) << "|" << (chances ? 1 : 0) << "\n";
-	if(!elements)
-		return ss.str();
+	ss << "V|" << (elements ? 1 : 0) << "|" << (loot ? 1 : 0) << "|" << (chances ? 1 : 0) << "|" << (attacks ? 1 : 0) << "\n";
+	if(attacks)
+	{
+		std::vector<BestiaryAttack> list;
+		collectAttacks(mType, list);
+		for(uint32_t i = 0; i < list.size(); ++i)
+			ss << "B|" << list[i].kind << "|" << list[i].element << "|" << list[i].minDamage << "|" << list[i].maxDamage << "|"
+				<< list[i].interval << "|" << list[i].chance << "|" << list[i].range << "\n";
+	}
 
 	static const struct {CombatType_t type; const char* name;} resists[] = {
 		{COMBAT_PHYSICALDAMAGE, "physical"}, {COMBAT_ENERGYDAMAGE, "energy"}, {COMBAT_EARTHDAMAGE, "earth"},
 		{COMBAT_FIREDAMAGE, "fire"}, {COMBAT_ICEDAMAGE, "ice"}, {COMBAT_HOLYDAMAGE, "holy"},
 		{COMBAT_DEATHDAMAGE, "death"}, {COMBAT_DROWNDAMAGE, "drown"}
 	};
-	for(uint32_t i = 0; i < sizeof(resists) / sizeof(resists[0]); ++i)
+	for(uint32_t i = 0; elements && i < sizeof(resists) / sizeof(resists[0]); ++i)
 	{
 		int32_t value = 0;
 		ElementMap::const_iterator it = mType->elementMap.find(resists[i].type);
@@ -667,9 +750,11 @@ std::string Bestiary::getDetailData(const Player* player, const MonsterType* mTy
 		ss << "R|" << resists[i].name << "|" << std::min(100, value) << "\n";
 	}
 
-	std::map<uint16_t, uint32_t> loot;
-	collectLootIds(mType->lootItems, loot);
-	for(std::map<uint16_t, uint32_t>::const_iterator it = loot.begin(); it != loot.end(); ++it)
+	std::map<uint16_t, uint32_t> lootIds;
+	if(loot)
+		collectLootIds(mType->lootItems, lootIds);
+
+	for(std::map<uint16_t, uint32_t>::const_iterator it = lootIds.begin(); it != lootIds.end(); ++it)
 	{
 		const ItemType& type = Item::items[it->first];
 		double percent = it->second * 100. / MAX_LOOTCHANCE;
@@ -686,7 +771,7 @@ std::string Bestiary::getDetailData(const Player* player, const MonsterType* mTy
 	return ss.str();
 }
 
-std::string Bestiary::getDescription(const Player* player, const MonsterType* mType) const
+std::string Bestiary::getDescription(const Player* player, const MonsterType* mType, uint32_t suggestedLevel/* = 0*/) const
 {
 	const std::vector<uint32_t>& levels = getKillsPerLevel(mType);
 	uint32_t kills = player->getBestiaryKills(mType->bestiaryId), level = getLevel(mType, kills), maxLevel = levels.size();
@@ -717,6 +802,9 @@ std::string Bestiary::getDescription(const Player* player, const MonsterType* mT
 	#define BESTIARY_KNOWS(reveal) (god || level >= std::min<uint32_t>(reveal, maxLevel))
 	ss << "Hitpoints: " << mType->healthMax << "\n";
 	ss << "Experience: " << mType->experience << "\n";
+	if(suggestedLevel)
+		ss << "Suggested level: " << suggestedLevel << "\n";
+
 	if(BESTIARY_KNOWS(BESTIARY_REVEAL_DEFENSE))
 	{
 		ss << "Armor: " << mType->armor << "\n";
@@ -759,11 +847,32 @@ std::string Bestiary::getDescription(const Player* player, const MonsterType* mT
 
 		ss << "\nElemental properties:\n" << (elements.str().empty() ? "  none\n" : elements.str());
 
+		std::vector<BestiaryAttack> attackList;
+		collectAttacks(mType, attackList);
+		ss << "\nAttacks:\n";
+		if(attackList.empty())
+			ss << "  no damaging attacks\n";
+
+		for(uint32_t i = 0; i < attackList.size(); ++i)
+		{
+			const BestiaryAttack& attack = attackList[i];
+			ss << "  " << attack.kind << " " << attack.element << " " << attack.minDamage << "-" << attack.maxDamage
+				<< " (every " << std::fixed << std::setprecision(1) << attack.interval / 1000. << std::defaultfloat << "s, " << attack.chance << "%";
+			if(attack.range)
+				ss << ", range " << attack.range;
+
+			ss << ")\n";
+		}
+
 		BestiaryLoot loot;
-		collectLoot(mType->lootItems, loot);
+		const bool lootKnown = BESTIARY_KNOWS(BESTIARY_REVEAL_LOOT);
+		if(lootKnown)
+			collectLoot(mType->lootItems, loot);
 
 		ss << "\nLoot:\n";
-		if(loot.empty())
+		if(!lootKnown)
+			ss << "  ???\n";
+		else if(loot.empty())
 			ss << "  none\n";
 
 		std::string footer;
@@ -804,7 +913,7 @@ std::string Bestiary::getDescription(const Player* player, const MonsterType* mT
 		return ss.str();
 	}
 
-	ss << "\nElemental properties and loot: ???\n";
+	ss << "\nElemental properties, attacks and loot: ???\n";
 	if(god)
 		ss << "\nGod: every value is shown, regardless of your kills.";
 	else if(level < maxLevel)

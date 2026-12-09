@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Blood Priest" nameDescription="a blood priest" race="blood" experience="900" speed="198" manacost="0">
+<monster monsterId="795" name="Blood Priest" nameDescription="a blood priest" race="blood" experience="900" speed="198" manacost="0">
   <health now="820" max="820"/>
   <look type="553" head="0" body="0" legs="0" feet="0" corpse="21897"/>
   <targetchange interval="4000" chance="10"/>

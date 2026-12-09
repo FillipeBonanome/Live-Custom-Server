@@ -1,6 +1,24 @@
 -- !bestiary <monster name>: details of a monster (client window game_bestiary)
 -- !bestiary or !bestiary list: the monsters the player has discovered (client window game_bestiary)
 -- !bestiary help: a dialog explaining how the bestiary works
+-- suggested level of the monster (the one used by contracts, prey and tasks): the hardcoded table, or the formula for a monster that is not in it yet
+local function suggestedLevelOf(name)
+	local key = name:lower()
+	if(MonsterLevels and MonsterLevels[key]) then
+		return MonsterLevels[key]
+	end
+
+	if(MonsterLevel and getMonsterList) then
+		for _, monster in ipairs(getMonsterList()) do
+			if(monster.name:lower() == key) then
+				return MonsterLevel.get(monster.name, monster)
+			end
+		end
+	end
+
+	return 0
+end
+
 function onSay(cid, words, param, channel)
 	param = param:gsub("^%s+", ""):gsub("%s+$", "")
 	if(param == "" or param:lower() == "list") then
@@ -18,7 +36,7 @@ function onSay(cid, words, param, channel)
 		return true
 	end
 
-	if(not doPlayerSendBestiary(cid, param)) then
+	if(not doPlayerSendBestiary(cid, param, suggestedLevelOf(param))) then
 		doPlayerSendCancel(cid, "There is no monster called '" .. param .. "' in the bestiary.")
 		return true
 	end

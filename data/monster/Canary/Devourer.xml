@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Devourer" nameDescription="a devourer" race="venom" experience="1755" speed="200" manacost="0">
+<monster monsterId="828" name="Devourer" nameDescription="a devourer" race="venom" experience="1755" speed="200" manacost="0">
   <health now="1900" max="1900"/>
   <look type="617" head="0" body="0" legs="0" feet="0" corpse="24077"/>
   <targetchange interval="60000" chance="0"/>

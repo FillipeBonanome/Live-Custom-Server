@@ -60,9 +60,9 @@ class Bestiary
 		//called once for every player that took part in the death of a monster
 		void onKill(Player* player, const MonsterType* mType) const;
 
-		std::string getDescription(const Player* player, const MonsterType* mType) const;
+		std::string getDescription(const Player* player, const MonsterType* mType, uint32_t suggestedLevel = 0) const;
 		//structured text for the OTClient sheet of the monster (extended opcode 108)
-		std::string getDetailData(const Player* player, const MonsterType* mType) const;
+		std::string getDetailData(const Player* player, const MonsterType* mType, uint32_t suggestedLevel = 0) const;
 		std::string getHelp() const;
 
 		//categories (data/XML/bestiary_categories.xml): every monster of the bestiary has one

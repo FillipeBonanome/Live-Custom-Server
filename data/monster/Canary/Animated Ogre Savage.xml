@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Animated Ogre Savage" nameDescription="an animated ogre savage" race="blood" experience="950" speed="240" manacost="0">
+<monster monsterId="786" name="Animated Ogre Savage" nameDescription="an animated ogre savage" race="blood" experience="950" speed="240" manacost="0">
   <health now="1400" max="1400"/>
   <look type="858" head="0" body="0" legs="0" feet="0" corpse="25394"/>
   <targetchange interval="4000" chance="10"/>

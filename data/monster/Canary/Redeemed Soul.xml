@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Redeemed Soul" nameDescription="a redeemed soul" race="undead" experience="0" speed="140" manacost="0">
+<monster monsterId="965" name="Redeemed Soul" nameDescription="a redeemed soul" race="undead" experience="0" speed="140" manacost="0">
   <health now="250" max="250"/>
   <look type="714" head="0" body="0" legs="0" feet="0" corpse="25225"/>
   <targetchange interval="60000" chance="0"/>

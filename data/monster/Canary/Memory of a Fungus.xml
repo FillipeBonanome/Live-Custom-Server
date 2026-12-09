@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Memory of a Fungus" nameDescription="a memory of a fungus" race="blood" experience="1660" speed="260" manacost="0">
+<monster monsterId="925" name="Memory of a Fungus" nameDescription="a memory of a fungus" race="blood" experience="1660" speed="260" manacost="0">
   <health now="3580" max="3580"/>
   <look type="488" head="0" body="0" legs="0" feet="0" corpse="19139"/>
   <targetchange interval="4000" chance="15"/>

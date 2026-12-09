@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Shaburak Lord" nameDescription="a shaburak lord" race="fire" experience="1200" speed="240" manacost="0">
+<monster monsterId="983" name="Shaburak Lord" nameDescription="a shaburak lord" race="fire" experience="1200" speed="240" manacost="0">
   <health now="2100" max="2100"/>
   <look type="409" head="0" body="0" legs="0" feet="0" corpse="15000"/>
   <targetchange interval="4000" chance="10"/>

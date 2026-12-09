@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Rift Minion" nameDescription="a rift minion" race="undead" experience="0" speed="350" manacost="0">
+<monster monsterId="971" name="Rift Minion" nameDescription="a rift minion" race="undead" experience="0" speed="350" manacost="0">
   <health now="10000" max="10000"/>
   <look type="882" head="0" body="0" legs="0" feet="0" corpse="26725"/>
   <targetchange interval="5000" chance="8"/>

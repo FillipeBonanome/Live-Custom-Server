@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Memory of an Insectoid" nameDescription="a memory of an insectoid" race="venom" experience="1610" speed="240" manacost="0">
+<monster monsterId="927" name="Memory of an Insectoid" nameDescription="a memory of an insectoid" race="venom" experience="1610" speed="240" manacost="0">
   <health now="3630" max="3630"/>
   <look type="403" head="0" body="0" legs="0" feet="0" corpse="14565"/>
   <targetchange interval="4000" chance="10"/>

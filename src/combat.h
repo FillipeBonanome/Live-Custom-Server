@@ -306,6 +306,7 @@ class Combat
 			area = _area;
 		}
 		bool hasArea() const {return area != NULL;}
+		CombatType_t getCombatType() const {return params.combatType;}
 
 		bool setParam(CombatParam_t param, uint32_t value);
 		void setOrigin(uint32_t origin) {params.origin = origin;}

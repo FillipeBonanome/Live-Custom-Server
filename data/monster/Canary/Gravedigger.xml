@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Gravedigger" nameDescription="a gravedigger" race="blood" experience="950" speed="240" manacost="0">
+<monster monsterId="873" name="Gravedigger" nameDescription="a gravedigger" race="blood" experience="950" speed="240" manacost="0">
   <health now="1500" max="1500"/>
   <look type="558" head="0" body="0" legs="0" feet="0" corpse="21914"/>
   <targetchange interval="4000" chance="10"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Enraged Soul" nameDescription="an enraged soul" race="undead" experience="120" speed="160" manacost="0">
+<monster monsterId="844" name="Enraged Soul" nameDescription="an enraged soul" race="undead" experience="120" speed="160" manacost="0">
   <health now="150" max="150"/>
   <look type="568" head="0" body="0" legs="0" feet="0" corpse="22003"/>
   <targetchange interval="5000" chance="8"/>

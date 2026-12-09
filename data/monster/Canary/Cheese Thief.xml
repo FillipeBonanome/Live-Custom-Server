@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Cheese Thief" nameDescription="a cheese thief" race="blood" experience="0" speed="104" manacost="0">
+<monster monsterId="804" name="Cheese Thief" nameDescription="a cheese thief" race="blood" experience="0" speed="104" manacost="0">
   <health now="1100" max="1100"/>
   <look type="534" head="101" body="0" legs="101" feet="0" corpse="20462"/>
   <targetchange interval="4000" chance="10"/>

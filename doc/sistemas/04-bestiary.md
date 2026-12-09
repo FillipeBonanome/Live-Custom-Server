@@ -38,3 +38,20 @@ Os títulos de categoria (`type="category"` em `titles.xml`) contam as kills de 
 
 ## Categorias grandes em páginas (opcode 107)
 O servidor descarta uma string de opcode estendido acima de **8192 bytes** (`NetworkMessage::putString`), e o cliente falha com "InputMessage eof reached". A categoria **Bosses** (250 criaturas) passa disso, então o `data/creaturescripts/scripts/extendedopcode.lua` a envia em **páginas de até 7000 bytes**: a resposta é `L|Nome|página|páginas` e o módulo `game_bestiary` do cliente pede a próxima (`category|Nome|N`) até a última, montando a lista. Uma categoria que cabe numa mensagem é enviada como antes (sem número de página), então clientes antigos só quebram nas categorias grandes. **Qualquer dado novo enviado por opcode estendido deve ficar abaixo de 8192 bytes ou ser paginado.**
+
+## Monstros do Canary
+Os 259 monstros de `data/monster/Canary/` têm `monsterId` de **781 a 1039** (o `tools/monster-import/converter.py` mantém o id já gravado e dá o próximo livre aos novos). Categorias novas: **Insectoid**, **Spirit** e **Abomination**; os que nenhuma palavra-chave pegava foram atribuídos com `<monster name=... category=.../>` no fim de `bestiary_categories.xml`. Reinicie o servidor para valer.
+
+## O que cada nível revela
+| Nível de conhecimento | Informação |
+|---|---|
+| 1 | Vida, experiência, **nível sugerido**, armor, defense e speed |
+| 2 | **Ataques** (tipo, elemento, dano mínimo e máximo, intervalo, chance, alcance) e resistências/fraquezas |
+| 3 | Lista de loot |
+| 4 (completo) | Chance de cada item do loot |
+
+God (access 5+) vê tudo, sempre. Se o monstro tem menos níveis que o necessário, vale o último nível dele.
+- Constantes `BESTIARY_REVEAL_*` em `src/bestiary.cpp`.
+- **Nível sugerido:** o mesmo de contratos, prey e tasks (`MonsterLevels` em `data/lib/302-monsterlevels.lua`, ou a fórmula se o monstro ainda não estiver na tabela). Quem calcula é o talkaction `!bestiary`, que passa o número como 3º argumento de `doPlayerSendBestiary(cid, nome, nivelSugerido)`.
+- **Ataques:** só os que têm dano no XML (`min`/`max`), com `rateMonsterAttack` aplicado. Scripts e magias nomeadas sem dano não entram. Linha do opcode 108: `B|kind|element|min|max|intervaloMs|chance|alcance` (`kind` = melee, ranged ou area); `N|nivel` traz o nível sugerido; o `V` ganhou um 5º campo (`attacksKnown`).
+- O client (`modules/game_bestiary`) mostra a seção **Attacks** na ficha e o nível sugerido acima das estatísticas. Precisa recompilar o servidor e atualizar o módulo.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Leaf Golem" nameDescription="a leaf golem" race="undead" experience="45" speed="136" manacost="0">
+<monster monsterId="905" name="Leaf Golem" nameDescription="a leaf golem" race="undead" experience="45" speed="136" manacost="0">
   <health now="90" max="90"/>
   <look type="567" head="0" body="0" legs="0" feet="0" corpse="21993"/>
   <targetchange interval="4000" chance="10"/>

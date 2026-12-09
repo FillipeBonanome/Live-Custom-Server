@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="The Scion of Havoc" nameDescription="The Scion of Havoc" race="venom" experience="0" speed="350" manacost="0">
+<monster monsterId="1010" name="The Scion of Havoc" nameDescription="The Scion of Havoc" race="venom" experience="0" speed="350" manacost="0">
   <health now="10000" max="10000"/>
   <look type="875" head="94" body="79" legs="79" feet="79" addons="3" corpse="26811"/>
   <targetchange interval="5000" chance="8"/>

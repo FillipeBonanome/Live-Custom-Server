@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Midnight Panther" nameDescription="a midnight panther" race="blood" experience="900" speed="580" manacost="0">
+<monster monsterId="930" name="Midnight Panther" nameDescription="a midnight panther" race="blood" experience="900" speed="580" manacost="0">
   <health now="1200" max="1200"/>
   <look type="385" head="0" body="0" legs="0" feet="0" corpse="14474"/>
   <targetchange interval="4000" chance="10"/>

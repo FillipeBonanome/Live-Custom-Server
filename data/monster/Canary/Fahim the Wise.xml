@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Fahim the Wise" nameDescription="Fahim the Wise" race="blood" experience="1500" speed="180" manacost="0">
+<monster monsterId="850" name="Fahim the Wise" nameDescription="Fahim the Wise" race="blood" experience="1500" speed="180" manacost="0">
   <health now="2000" max="2000"/>
   <look type="104" head="0" body="0" legs="0" feet="0" corpse="6033"/>
   <targetchange interval="4000" chance="10"/>

@@ -7,7 +7,7 @@ nao sejam de quests/raids/bosses. Nada que ja existe e alterado; monsters.xml ga
 Regras de conversao (ver README-conversor.md): experiencia/vida iguais, velocidade x2, ids de item pelo client id, loot por nome,
 ataques/defesas/elementos/imunidades/vozes/summons/flags no dialeto do servidor; o que o servidor nao conhece e descartado.
 """
-import csv, os, re, sys, shutil
+import glob, csv, os, re, sys, shutil
 from xml.sax.saxutils import quoteattr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -111,6 +111,21 @@ def item_by_name(n):
     if not ids: return None
     old = [i for i in ids if i <= 12620]
     return (old or ids)[0]
+
+# monsterId (bestiario): mantem o id ja gravado no XML do Canary; monstros novos recebem o proximo livre (>= 781)
+_BID = {}
+_BID_USED = set()
+for _f in glob.glob(os.path.join(ROOT, "data/monster/**/*.xml"), recursive=True):
+    _m = re.search(r'<monster[^>]*monsterId="(\d+)"', open(_f, encoding="utf-8", errors="ignore").read(600))
+    if _m:
+        _BID_USED.add(int(_m.group(1)))
+        _n = re.search(r'<monster[^>]*name="([^"]+)"', open(_f, encoding="utf-8", errors="ignore").read(600))
+        if _n and "Canary" in _f: _BID[_n.group(1)] = int(_m.group(1))
+def bestiary_id(name):
+    if name not in _BID:
+        n = max(_BID_USED | {780}) + 1
+        _BID[name] = n; _BID_USED.add(n)
+    return str(_BID[name])
 
 SERVER_MONSTERS = {n.lower() for n in re.findall(r'<monster name="([^"]+)"', open(os.path.join(ROOT, "data/monster/monsters.xml"), encoding="utf-8", errors="ignore").read())}
 
@@ -266,7 +281,7 @@ def convert(text, name_override=None):
         if not corpse: return None, "corpo sem equivalente"
     L = []
     L.append('<?xml version="1.0" encoding="UTF-8"?>')
-    L.append("<monster %s>" % attrs({"name": name, "nameDescription": m.get("description") or name.lower(), "race": race,
+    L.append("<monster %s>" % attrs({"monsterId": bestiary_id(name), "name": name, "nameDescription": m.get("description") or name.lower(), "race": race,
              "experience": i(m.get("experience", 0)), "speed": i((m.get("speed") or 100) * 2), "manacost": i(m.get("manaCost", 0))}))
     L.append('  <health now="%s" max="%s"/>' % (i(health), i(maxh)))
     look = {"type": i(outfit.get("lookType")), "head": i(outfit.get("lookHead") or 0), "body": i(outfit.get("lookBody") or 0),

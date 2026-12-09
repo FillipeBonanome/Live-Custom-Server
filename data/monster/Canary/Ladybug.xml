@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Ladybug" nameDescription="a ladybug" race="venom" experience="70" speed="104" manacost="0">
+<monster monsterId="903" name="Ladybug" nameDescription="a ladybug" race="venom" experience="70" speed="104" manacost="0">
   <health now="255" max="255"/>
   <look type="448" head="0" body="0" legs="0" feet="0" corpse="16158"/>
   <targetchange interval="5000" chance="0"/>

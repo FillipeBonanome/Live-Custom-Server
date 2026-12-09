@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Eclipse Knight" nameDescription="an eclipse knight" race="undead" experience="4650" speed="240" manacost="0">
+<monster monsterId="838" name="Eclipse Knight" nameDescription="an eclipse knight" race="undead" experience="4650" speed="240" manacost="0">
   <health now="45000" max="45000"/>
   <look type="234" head="0" body="0" legs="0" feet="0" corpse="6328"/>
   <targetchange interval="4000" chance="10"/>

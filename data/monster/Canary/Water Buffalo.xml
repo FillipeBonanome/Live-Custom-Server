@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Water Buffalo" nameDescription="a water buffalo" race="blood" experience="20" speed="150" manacost="0">
+<monster monsterId="1023" name="Water Buffalo" nameDescription="a water buffalo" race="blood" experience="20" speed="150" manacost="0">
   <health now="390" max="390"/>
   <look type="523" head="0" body="0" legs="0" feet="0" corpse="20429"/>
   <targetchange interval="4000" chance="10"/>

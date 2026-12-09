@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Thornfire Wolf" nameDescription="a thornfire wolf" race="venom" experience="200" speed="320" manacost="0">
+<monster monsterId="1013" name="Thornfire Wolf" nameDescription="a thornfire wolf" race="venom" experience="200" speed="320" manacost="0">
   <health now="600" max="600"/>
   <look type="414" head="0" body="0" legs="0" feet="0" corpse="14901"/>
   <targetchange interval="4000" chance="10"/>

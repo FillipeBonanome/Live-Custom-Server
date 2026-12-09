@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Metal Gargoyle" nameDescription="a metal gargoyle" race="venom" experience="1278" speed="190" manacost="0">
+<monster monsterId="929" name="Metal Gargoyle" nameDescription="a metal gargoyle" race="venom" experience="1278" speed="190" manacost="0">
   <health now="2100" max="2100"/>
   <look type="601" head="0" body="0" legs="0" feet="0" corpse="23940"/>
   <targetchange interval="2000" chance="5"/>

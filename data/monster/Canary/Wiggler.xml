@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Wiggler" nameDescription="a wiggler" race="venom" experience="900" speed="360" manacost="0">
+<monster monsterId="1031" name="Wiggler" nameDescription="a wiggler" race="venom" experience="900" speed="360" manacost="0">
   <health now="1200" max="1200"/>
   <look type="510" head="0" body="0" legs="0" feet="0" corpse="19240"/>
   <targetchange interval="4000" chance="10"/>

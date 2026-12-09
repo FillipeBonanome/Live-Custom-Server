@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Stone Devourer" nameDescription="a stone devourer" race="undead" experience="2900" speed="300" manacost="0">
+<monster monsterId="1001" name="Stone Devourer" nameDescription="a stone devourer" race="undead" experience="2900" speed="300" manacost="0">
   <health now="4200" max="4200"/>
   <look type="486" head="0" body="0" legs="0" feet="0" corpse="19132"/>
   <targetchange interval="4000" chance="10"/>

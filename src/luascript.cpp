@@ -2219,7 +2219,7 @@ void LuaInterface::registerFunctions()
 	//doPlayerPopupFYI(cid, message)
 	lua_register(m_luaState, "doPlayerPopupFYI", LuaInterface::luaDoPlayerPopupFYI);
 
-	//doPlayerSendBestiary(cid, monsterName) - empty name shows the bestiary help; returns false if the monster is unknown
+	//doPlayerSendBestiary(cid, monsterName[, suggestedLevel]) - empty name shows the bestiary help; returns false if the monster is unknown
 	lua_register(m_luaState, "doPlayerSendBestiary", LuaInterface::luaDoPlayerSendBestiary);
 
 	//getPlayerDamageStats(cid) - "elapsedSeconds|healed|dealt0,...,dealt11|received0,...,received11" (index = bit of CombatType_t)
@@ -9171,7 +9171,11 @@ int32_t LuaInterface::luaGetPlayerBestiaryData(lua_State* L)
 
 int32_t LuaInterface::luaDoPlayerSendBestiary(lua_State* L)
 {
-	//doPlayerSendBestiary(cid, monsterName)
+	//doPlayerSendBestiary(cid, monsterName[, suggestedLevel])
+	uint32_t suggestedLevel = 0;
+	if(lua_gettop(L) > 2)
+		suggestedLevel = popNumber(L);
+
 	std::string name = popString(L);
 
 	ScriptEnviroment* env = getEnv();
@@ -9201,9 +9205,9 @@ int32_t LuaInterface::luaDoPlayerSendBestiary(lua_State* L)
 
 	player->setWriteItem(NULL, 0);
 	if(player->isUsingOtclient())
-		player->sendExtendedOpcode(108, Bestiary::getInstance()->getDetailData(player, mType)); //sheet of the client module game_bestiary
+		player->sendExtendedOpcode(108, Bestiary::getInstance()->getDetailData(player, mType, suggestedLevel)); //sheet of the client module game_bestiary
 	else
-		player->sendTextWindow(BESTIARY_DIALOG_ITEM_ID, Bestiary::getInstance()->getDescription(player, mType));
+		player->sendTextWindow(BESTIARY_DIALOG_ITEM_ID, Bestiary::getInstance()->getDescription(player, mType, suggestedLevel));
 	lua_pushboolean(L, true);
 	return 1;
 }

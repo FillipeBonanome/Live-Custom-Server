@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Deepling Master Librarian" nameDescription="a deepling master librarian" race="blood" experience="1900" speed="230" manacost="0">
+<monster monsterId="820" name="Deepling Master Librarian" nameDescription="a deepling master librarian" race="blood" experience="1900" speed="230" manacost="0">
   <health now="1700" max="1700"/>
   <look type="443" head="0" body="0" legs="0" feet="0" corpse="16097"/>
   <targetchange interval="4000" chance="10"/>
