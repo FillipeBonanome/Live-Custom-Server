@@ -85,6 +85,17 @@ canvas{display:block}
 .cr .sb{margin:0}.cr small{color:var(--mute);display:block;font-size:11px;margin-bottom:2px}
 .cl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin-bottom:10px;color:var(--mute)}
 .sg{cursor:default}.sg .ex{display:none;margin-top:6px}.sg.open .ex{display:block}.sg{cursor:pointer}
+.mf{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.mf .rg{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+.mf .rg div{display:flex;gap:4px;align-items:center}
+.mf .rg input{width:78px}
+#mT tbody tr{cursor:pointer}#mT tbody tr:hover{background:var(--head)}
+.pill{font-size:11px;border-radius:999px;padding:0 7px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.cn{border-color:var(--accent);color:var(--accent)}
+.rs{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-left:3px}
+.rs.w{background:rgba(180,83,26,.18);color:var(--warn)}.rs.r{background:var(--head);color:var(--mute)}
+.mlt{columns:2;column-gap:18px;font-size:12px;margin:0;padding:0;list-style:none}
+.mlt li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:2px 0;break-inside:avoid}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 </style>
 </head>
@@ -101,7 +112,7 @@ canvas{display:block}
   <label class="chk"><input type="checkbox" id="dark"> tema escuro</label>
 </div>
 
-<div class="tabs"><button id="tB" class="on">Hunts</button><button id="tA">Monstros</button><button id="tC">Classes</button><button id="tS">Sugestões</button></div>
+<div class="tabs"><button id="tB" class="on">Hunts</button><button id="tA">Monstros</button><button id="tM">Bestiário</button><button id="tC">Classes</button><button id="tS">Sugestões</button></div>
 
 <section id="B">
   <div class="bar">
@@ -132,6 +143,30 @@ canvas{display:block}
   <div class="wrap"><table id="aT"></table></div>
 </section>
 
+<section id="M" hidden>
+  <div class="bar mf">
+    <label>Nome<input type="text" id="mq" placeholder="ex.: dragon"></label>
+    <label>Origem<select id="mo"><option value="">todos</option><option value="canary">só Canary (novos)</option><option value="orig">só originais</option></select></label>
+    <div class="rg">Level<div><input type="number" id="mLmin" placeholder="mín"> – <input type="number" id="mLmax" placeholder="máx"></div></div>
+    <div class="rg">HP<div><input type="number" id="mHmin" placeholder="mín"> – <input type="number" id="mHmax" placeholder="máx"></div></div>
+    <div class="rg">Dano/s<div><input type="number" id="mDmin" placeholder="mín"> – <input type="number" id="mDmax" placeholder="máx"></div></div>
+    <div class="rg">Burst (todos os ataques juntos)<div><input type="number" id="mBmin" placeholder="mín"> – <input type="number" id="mBmax" placeholder="máx"></div></div>
+    <div class="rg">Experiência<div><input type="number" id="mXmin" placeholder="mín"> – <input type="number" id="mXmax" placeholder="máx"></div></div>
+    <div class="rg">Gold por kill<div><input type="number" id="mGmin" placeholder="mín"> – <input type="number" id="mGmax" placeholder="máx"></div></div>
+    <label title="procura no loot inteiro do monstro (inclui itens dentro de bolsas)">Item no loot<input type="text" id="mlq" placeholder="ex.: crystal coin"></label>
+    <label title="chance mínima de o item cair, já com a rate de loot">Chance mín. do item (%)<input type="number" id="mlc" step="0.1" placeholder="0"></label>
+    <label>Elemento<select id="mel"></select></label>
+    <label>Defesa contra o elemento<select id="mem"><option value="weak">fraco (toma mais dano)</option><option value="res">resiste (≥ 50%)</option><option value="imm">imune (100%)</option><option value="not">não resiste (&lt; 50%)</option></select></label>
+    <label class="chk"><input type="checkbox" id="mBoss" checked> incluir bosses</label>
+    <label class="chk"><input type="checkbox" id="mSp"> só com spawn no mapa</label>
+    <label class="chk"><input type="checkbox" id="mNl"> só níveis calculados (fora da tabela)</label>
+    <button class="btn" id="mClr">limpar filtros</button>
+  </div>
+  <p class="count" id="mCount"></p>
+  <div class="wrap"><table id="mT"></table></div>
+  <button class="btn more" id="mMore" hidden>mostrar mais</button>
+</section>
+
 <section id="C" hidden>
   <p class="count" id="cNote"></p>
   <div class="box" id="cBox"></div>
@@ -146,6 +181,7 @@ canvas{display:block}
 </section>
 
 <div class="ov" id="ov"><div class="dlg" id="dlg"></div></div>
+<div class="ov" id="ov2"><div class="dlg" id="dlg2" style="max-width:760px"></div></div>
 
 <p class="note">
 <b>Exato (vem dos arquivos):</b> XP por kill (experiência × rate), chance e quantidade de cada item do loot (com a rate de loot e o sorteio do servidor), valor das moedas.
@@ -250,6 +286,81 @@ function renderA(cls, lvl, pull){
   $('aCount').textContent = `${rows.length} monstros` + (rows.length > 400 ? ' (mostrando 400)' : '');
   drawTable($('aT'), colsA, rows.slice(0, 400), sA, sorterA);
 }
+
+/* ---------------------------------------------------------------- Bestiary tab: every monster with filters */
+const sM = {key: 'lv', dir: -1};
+let mShown = 200;
+function sorterM(k){ if (sM.key === k) sM.dir *= -1; else { sM.key = k; sM.dir = k === 'name' ? 1 : -1; } mShown = 200; renderM(); }
+const ELNAME = {physical: 'Físico', fire: 'Fogo', energy: 'Energia', earth: 'Terra', ice: 'Gelo', death: 'Morte', holy: 'Sagrado', drown: 'Afogamento'};
+function resTags(m){
+  const t = Object.entries(m.el).filter(([k, v]) => v !== 0 && ELNAME[k]).sort((a, b) => a[1] - b[1]);
+  const weak = t.filter(([, v]) => v < 0).slice(0, 2).map(([k, v]) => `<span class="rs w" title="toma ${-v}% a mais">${ELNAME[k]} ${v}%</span>`);
+  const res = t.filter(([, v]) => v >= 50).reverse().slice(0, 2).map(([k, v]) => `<span class="rs r">${ELNAME[k]} ${v === 100 ? 'imune' : v + '%'}</span>`);
+  return weak.concat(res).join('') || '<span style="color:var(--mute)">—</span>';
+}
+const colsM = [
+  {k: 'name', t: 'Monstro', l: 1, f: r => `${icoTag(r.i, 'sm')}${r.m.n}${r.m.b ? ' <span class="bad">(boss)</span>' : ''}`},
+  {k: 'or', t: 'Origem', f: r => r.m.cn ? '<span class="pill cn">Canary</span>' : '<span class="pill">original</span>'},
+  {k: 'lv', t: 'Lvl', f: r => r.m.lv + (r.m.nl ? '<span title="level calculado pela fórmula (monstro ainda fora da tabela 302-monsterlevels)" style="color:var(--mute)">*</span>' : '')},
+  {k: 'hp', t: 'HP', f: r => fmt(r.m.hp)}, {k: 'exp', t: 'Exp', f: r => fmt(r.m.exp)}, {k: 'xpk', t: 'XP/kill', f: r => fmt(r.m.xp)},
+  {k: 'dps', t: 'Dano/s', f: r => fmt(r.m.dps)}, {k: 'bu', t: 'Burst', f: r => fmt(r.m.bu)}, {k: 'mh', t: 'Maior golpe', f: r => fmt(r.m.mh)},
+  {k: 'g', t: 'Gold/kill', f: r => fmt(r.m.g)}, {k: 'sp', t: 'Spawns', f: r => r.m.sp},
+  {k: 'el', t: 'Fraco / resiste', l: 1, f: r => resTags(r.m)}];
+const valM = {name: r => r.m.n.toLowerCase(), or: r => r.m.cn, lv: r => r.m.lv, hp: r => r.m.hp, exp: r => r.m.exp, xpk: r => r.m.xp, dps: r => r.m.dps, bu: r => r.m.bu,
+  mh: r => r.m.mh, g: r => r.m.g, sp: r => r.m.sp, el: r => Math.min(0, ...Object.values(r.m.el))};
+function numBox(id, v){ const raw = $(id).value; if (raw === '') return true; return v >= +raw; }
+function numMax(id, v){ const raw = $(id).value; if (raw === '') return true; return v <= +raw; }
+function inRange(a, b, v){ return numBox(a, v) && numMax(b, v); }
+function renderM(){
+  const q = $('mq').value.trim().toLowerCase(), lq = $('mlq').value.trim().toLowerCase(), lc = +$('mlc').value || 0, org = $('mo').value, el = $('mel').value, mode = $('mem').value;
+  const rows = [];
+  MON.forEach((m, i) => {
+    if (q && !m.n.toLowerCase().includes(q)) return;
+    if (org === 'canary' && !m.cn) return;
+    if (org === 'orig' && m.cn) return;
+    if (!$('mBoss').checked && m.b) return;
+    if ($('mSp').checked && !m.sp) return;
+    if ($('mNl').checked && !m.nl) return;
+    if (!inRange('mLmin', 'mLmax', m.lv) || !inRange('mHmin', 'mHmax', m.hp) || !inRange('mDmin', 'mDmax', m.dps) || !inRange('mBmin', 'mBmax', m.bu) ||
+        !inRange('mXmin', 'mXmax', m.exp) || !inRange('mGmin', 'mGmax', m.g)) return;
+    if (lq && !m.lt.some(x => x[0].toLowerCase().includes(lq) && x[1] >= lc)) return;
+    if (el){
+      const v = m.el[el] || 0;
+      if (mode === 'weak' && !(v < 0)) return;
+      if (mode === 'res' && !(v >= 50)) return;
+      if (mode === 'imm' && v < 100) return;
+      if (mode === 'not' && v >= 50) return;
+    }
+    rows.push({m, i});
+  });
+  const f = valM[sM.key]; rows.sort((a, b) => (f(a) > f(b) ? 1 : f(a) < f(b) ? -1 : 0) * sM.dir || (a.m.n < b.m.n ? -1 : 1));
+  $('mCount').textContent = `${rows.length} de ${MON.length} monstros` + (rows.length > mShown ? ` (mostrando ${mShown})` : '') + (lq ? ` · item "${lq}"` : '');
+  drawTable($('mT'), colsM, rows.slice(0, mShown), sM, sorterM);
+  $('mT').querySelectorAll('tbody tr').forEach((tr, n) => tr.onclick = () => openMonster(rows[n].i));
+  $('mMore').hidden = rows.length <= mShown;
+}
+$('mMore').onclick = () => { mShown += 200; renderM(); };
+function openMonster(i){
+  const m = MON[i], lq = $('mlq').value.trim().toLowerCase();
+  const ad = Object.entries(m.ad).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span>${ELNAME[k] || k}</span><span>${fmt(v)}/s</span>`).join('');
+  const els = Object.entries(m.el).filter(([k]) => ELNAME[k]).sort((a, b) => a[1] - b[1]).map(([k, v]) => `<span>${ELNAME[k]}</span><span class="${v < 0 ? 'bad' : ''}">${v === 100 ? 'imune' : (v > 0 ? '+' : '') + (-v) + '% dano'}</span>`).join('');
+  const loot = m.lt.map(x => `<li${lq && x[0].toLowerCase().includes(lq) ? ' style="font-weight:600;color:var(--accent)"' : ''}><span>${x[0]}${x[2] > 1 ? ' (até ' + x[2] + ')' : ''}</span><span>${x[1] >= 10 ? x[1].toFixed(1) : x[1] >= 1 ? x[1].toFixed(2) : x[1].toFixed(3)}%</span></li>`).join('');
+  $('dlg2').innerHTML = `<div class="dh"><div><h2>${icoTag(i, 'sm')}${m.n}</h2><div class="sub" style="margin:2px 0 0">${m.cn ? 'Canary' : 'original'}${m.b ? ' · boss' : ''} · ${pl(m.sp, 'spawn', 'spawns')} no mapa</div></div><button class="btn" id="cl2">fechar ✕</button></div>` +
+    `<div class="kv"><span>Level${m.nl ? ' (calculado pela fórmula)' : ''}</span><span><b>${m.lv}</b></span><span>HP</span><span>${fmt(m.hp)}</span><span>Experiência</span><span>${fmt(m.exp)}</span><span>XP por kill (com a rate)</span><span>${fmt(m.xp)}</span>` +
+    `<span>Dano por segundo (médio)</span><span>${fmt(m.dps)}</span><span>Burst (todos os ataques juntos)</span><span>${fmt(m.bu)}</span><span>Maior golpe</span><span>${fmt(m.mh)}</span>` +
+    `<span>Gold por kill (moedas + itens vendáveis)</span><span>${fmt(m.g)}</span><span>Itens sem preço de NPC</span><span>${m.np}</span></div>` +
+    `<div class="eg"><div><b>Dano por elemento</b><div class="kv" style="margin-top:6px">${ad || '<span>—</span><span></span>'}</div></div><div><b>Defesas</b><div class="kv" style="margin-top:6px">${els || '<span>sem resistências</span><span></span>'}</div></div></div>` +
+    `<b>Loot (${m.lt.length} itens, chance já com a rate)</b><ul class="mlt" style="margin-top:6px">${loot || '<li>sem loot</li>'}</ul>`;
+  $('ov2').classList.add('on'); document.body.style.overflow = 'hidden';
+  $('cl2').onclick = closeMonster;
+}
+function closeMonster(){ $('ov2').classList.remove('on'); document.body.style.overflow = ''; }
+$('ov2').onclick = e => { if (e.target === $('ov2')) closeMonster(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMonster(); });
+$('mel').add(new Option('qualquer', ''));
+for (const k in ELNAME) $('mel').add(new Option(ELNAME[k], k));
+$('mClr').onclick = () => { document.querySelectorAll('#M input[type=text],#M input[type=number]').forEach(e => e.value = ''); $('mo').value = ''; $('mel').value = ''; $('mBoss').checked = true; $('mSp').checked = false; $('mNl').checked = false; mShown = 200; renderM(); };
+document.querySelectorAll('#M input,#M select').forEach(e => e.addEventListener('input', () => { mShown = 200; renderM(); }));
 
 /* ---------------------------------------------------------------- Hunts tab: cards */
 let shown = 48, cardRows = [];
@@ -494,8 +605,8 @@ for (const c of Object.keys(M.classes)) $('cls').add(new Option(c, c));
 $('pull').value = M.defaultPull;
 $('sub').textContent = `Rates do servidor: XP ×${D.cfg.rateExperience}, loot ×${D.cfg.rateLoot} · ${MON.length} monstros · ${HUNTS.length} hunts · gerado em ${D.built}`;
 for (const id of ['cls', 'lvl', 'pull', 'aq', 'aMin', 'aMax', 'aBoss', 'aAll', 'bq', 'bz', 'bMin', 'bUnsafe', 'bTp', 'bSort']) $(id).addEventListener('input', () => { shown = 48; render(); });
-const TABS = {tB: 'B', tA: 'A', tC: 'C', tS: 'S'};
-for (const t in TABS) $(t).onclick = () => { for (const u in TABS){ $(TABS[u]).hidden = u !== t; $(u).classList.toggle('on', u === t); } if (t === 'tS') renderS(); if (t === 'tC') renderC(); };
+const TABS = {tB: 'B', tA: 'A', tM: 'M', tC: 'C', tS: 'S'};
+for (const t in TABS) $(t).onclick = () => { for (const u in TABS){ $(TABS[u]).hidden = u !== t; $(u).classList.toggle('on', u === t); } if (t === 'tM') renderM(); if (t === 'tS') renderS(); if (t === 'tC') renderC(); };
 $('mix').addEventListener('input', () => { useSpells = $('mix').value === 'spells'; render(); });
 $('dark').onchange = e => { document.documentElement.dataset.theme = e.target.checked ? 'dark' : 'light'; if (cur) drawCanvas(); };
 $('dark').checked = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;

@@ -25,6 +25,7 @@ def find_client():
     if os.environ.get("HUNTCALC_CLIENT"):
         cands.append(Path(os.environ["HUNTCALC_CLIENT"]))
     cands.append(H.HERE / "client")
+    cands.append(H.ROOT.parent / "otclientv8-master" / "data" / "things" / "860")   # the client of this server (outfits 10.98 imported, extended)
     for base in (H.ROOT.parents[2], H.ROOT.parents[3], Path.home() / "Desktop"):
         cands += [base / "Tibia Dat SPR", base / "otclientv8-master" / "data" / "things" / "860", base / "phoenix" / "data" / "things" / "860"]
     for c in cands:
@@ -47,11 +48,18 @@ class Client:
         if folder is None:
             raise FileNotFoundError("Tibia.dat / Tibia.spr not found (see the docstring of sprites.py)")
         self.folder = folder
+        otfi = folder / "Tibia.otfi"
+        # "extended: true" (OTClient): u32 sprite ids in the .dat and a u32 sprite count in the .spr
+        self.extended = otfi.exists() and "extended: true" in otfi.read_text(errors="replace")
         self._parse_dat((folder / "Tibia.dat").read_bytes())
         self._spr = (folder / "Tibia.spr").read_bytes()
-        count = struct.unpack_from("<H", self._spr, 4)[0]
+        if self.extended:
+            count = struct.unpack_from("<I", self._spr, 4)[0]
+            self._offsets = np.frombuffer(self._spr, dtype="<u4", count=count, offset=8)
+        else:
+            count = struct.unpack_from("<H", self._spr, 4)[0]
+            self._offsets = np.frombuffer(self._spr, dtype="<u4", count=count, offset=6)
         self.sprite_count = count
-        self._offsets = np.frombuffer(self._spr, dtype="<u4", count=count, offset=6)
         self._cache = {}
 
     # ------------------------------------------------------------------ .dat
@@ -88,8 +96,9 @@ class Client:
             t.layers, t.px, t.py, t.pz, t.phases = d[pos:pos + 5]
             pos += 5
             n = t.w * t.h * t.layers * t.px * t.py * t.pz * t.phases
-            t.sprites = struct.unpack_from(f"<{n}H", d, pos)
-            pos += 2 * n
+            sw = 4 if self.extended else 2
+            t.sprites = struct.unpack_from(f"<{n}{'I' if self.extended else 'H'}", d, pos)
+            pos += sw * n
             return t, pos
 
         for cid in range(100, n_items + 1):

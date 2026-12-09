@@ -12,13 +12,36 @@ import huntmap as HM
 import route as RT
 import maprender as MR
 import page_extras as PE
+import monster_levels as ML
 
 TEMPLATE = Path(__file__).with_name("report_template.html")
+
+
+def flat_loot(items, rate, names, parent=1.0, out=None):
+    """full loot of a monster: [[item name, drop chance in % (with the loot rate), biggest stack]], most likely first"""
+    if out is None:
+        out = {}
+    for it in items:
+        p = parent * H.drop_probability(it["chance"], rate)
+        nm = names.get(it["id"], "#" + str(it["id"]))
+        old = out.get(nm)
+        out[nm] = [nm, round(min(100.0, (old[1] if old else 0) + p * 100), 3), max(it["count"], old[2] if old else 1)]
+        if it.get("inside"):
+            flat_loot(it["inside"], rate, names, p, out)
+    return out
 
 
 def build_payload():
     model = H.load_model()
     cfg, stages, monsters, prices = H.build_data()
+    levels = ML.compute_all()           # same formula as the server: used for monsters that are not in the hardcoded table yet
+    item_names = H.read_item_names()
+    for k, m in monsters.items():
+        c = levels.get(k)
+        if c:
+            m["burst"], m["max_hit"] = c["burst"], c["max_hit"]
+            if not m["has_level"]:
+                m["level"], m["dps"] = c["level"], c["dps"]
     spawns = H.read_spawns(cfg)
     spawn_count = {}
     for s in spawns:
@@ -36,7 +59,9 @@ def build_payload():
         mons.append({"n": m["name"], "lv": m["level"], "hp": m["hp"], "exp": m["exp"], "xp": round(m["xp_kill"], 4),
                      "g": round(m["gold_kill"], 4), "gc": round(m["coins_kill"], 4), "dps": m["dps"], "el": m["elements"], "kf": round(H.time_factor(model, m), 7), "hl": round(m["heal"], 6),
                      "ad": {e: round(v, 2) for e, v in m["attack_dps"].items()}, "ic": icons.get(k, ""), "b": int(m["boss"]), "sp": spawn_count.get(k, 0), "np": len(m["unpriced"]),
-                     "loot": m["top_loot"][:4], "unp": [u[0] for u in m["unpriced"][:6]]})
+                     "loot": m["top_loot"][:4], "unp": [u[0] for u in m["unpriced"][:6]],
+                     "bu": round(m.get("burst", 0)), "mh": round(m.get("max_hit", 0)), "nl": int(not m["has_level"]), "cn": int(m["file"].startswith("Canary/")),
+                     "lt": sorted(flat_loot(m["loot"], cfg["rateLoot"], item_names).values(), key=lambda x: -x[1])})
     hunts = []
     built = HM.build_hunts(spawns, monsters, cfg, min_spawns=4)
     routes = RT.routes_for(built, HM.load_map(cfg), index)
