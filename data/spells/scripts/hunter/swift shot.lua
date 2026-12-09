@@ -10,7 +10,9 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hunter.cast(cid, "swift shot") -- skill tree (data/lib/403-hunter.lua)
 	local glyph = Hunter.glyph(cid, "swift shot")
+	local snapshot = Hunter.current
 	if(glyph and glyph.mark and not Hunter.isMarked(cid, target)) then
 		Hunter.mark(cid, target, glyph.mark.seconds)
 	end
@@ -19,10 +21,12 @@ function onCastSpell(cid, var)
 	if(glyph and glyph.twin) then
 		addEvent(function()
 			if(isPlayer(cid) and isCreature(target) and Archer.valid(cid, target)) then
+				Hunter.restore(snapshot) -- skill tree: the second shot runs in an addEvent
 				Hunter.hit(cid, target, config.damage[1], config.damage[2], {ani = CONST_ANI_ARROW, mult = glyph.twin.mult})
 			end
 		end, 250)
 	end
 
+	Hunter.strike(cid, "swift shot", {target})
 	return true
 end

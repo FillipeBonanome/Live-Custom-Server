@@ -7,8 +7,9 @@ local config = {invisible = 5000}
 function onCastSpell(cid, var)
 	local glyph = Assassin.glyph(cid, "vanish")
 	Assassin.fx("assassin_vanish", cid)
-	Assassin.invisible(cid, config.invisible)
+	Assassin.invisible(cid, config.invisible + (glyph and glyph.cloak or 0)) -- glyph.cloak (tree): ms more
 	Assassin.addBuff(cid, "vanish")
+	Assassin.cast(cid)
 	if(glyph and glyph.haste) then
 		Glyphs.haste(cid, glyph.haste)
 	end

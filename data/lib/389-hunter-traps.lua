@@ -73,9 +73,13 @@ Hunter.defineTrap("frost", function(owner, trap, victim)
 end)
 
 -- Fire: the ground burns for 4 s (a pulse per second). Glyphs: wide = {radius}, long = {pulses}
-local function firePulse(owner, pos, radius, left)
+local function firePulse(owner, pos, radius, left, token)
 	if(left <= 0 or not isPlayer(owner) or getCreatureHealth(owner) <= 0) then
 		return
+	end
+
+	if(token) then
+		Hunter.restore(token) -- skill tree: the pulses run in addEvents, with the nodes of the trap
 	end
 
 	Hunter.area(owner, pos, radius, 0.6, 0.9, {combat = COMBAT_FIREDAMAGE, effect = CONST_ME_HITBYFIRE, mult = Hunter.trapDamage})
@@ -85,12 +89,12 @@ local function firePulse(owner, pos, radius, left)
 		end
 	end
 
-	addEvent(firePulse, 1000, owner, pos, radius, left - 1)
+	addEvent(firePulse, 1000, owner, pos, radius, left - 1, token)
 end
 
 Hunter.defineTrap("fire", function(owner, trap, victim)
 	local wide, long = glyphOf(trap, "wide"), glyphOf(trap, "long")
-	firePulse(owner, trap.pos, wide and wide.radius or 1, long and long.pulses or 4)
+	firePulse(owner, trap.pos, wide and wide.radius or 1, long and long.pulses or 4, trap.token)
 end)
 
 -- Poison: a cloud of 1 sqm, a hit and poison for 150% of it over 6 s. Glyphs: thick = {radius}, corrosive = {percent}

@@ -32,6 +32,8 @@ function onCastSpell(cid, var)
 
 	lock(target, duration)
 	doSendMagicEffect(center, CONST_ME_STUN)
+	Geomancer.strike(cid, {target})
+	Geomancer.cast(cid)
 
 	for x = -1, 1 do
 		for y = -1, 1 do

@@ -11,6 +11,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hunter.cast(cid, "tame") -- skill tree (data/lib/403-hunter.lua)
 	local glyph = Hunter.glyph(cid, "tame")
-	return HunterPets.tame(cid, target, glyph and glyph.patient and glyph.patient.chance or 0)
+	return HunterPets.tame(cid, target, (glyph and glyph.patient and glyph.patient.chance or 0) + ((glyph and glyph.tameBonus) or 0))
 end

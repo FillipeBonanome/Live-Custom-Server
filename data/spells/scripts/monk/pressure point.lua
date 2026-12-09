@@ -11,6 +11,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Monk.cast(cid, "pressure point") -- skill tree (data/lib/403-monk.lua)
 	local glyph = Monk.glyph(cid, "pressure point")
 	Monk.face(cid, target)
 	local percent = (glyph and glyph.deep) and glyph.deep.percent or config.percent
@@ -24,6 +25,7 @@ function onCastSpell(cid, var)
 		Monk.slow(cid, target, glyph.nerve.percent / 100, glyph.nerve.duration)
 	end
 
+	Monk.strike(cid, "pressure point", {target})
 	Monk.gain(cid, "pressure point")
 	return true
 end

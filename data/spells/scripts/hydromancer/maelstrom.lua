@@ -11,7 +11,10 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hydromancer.cast(cid, "maelstrom") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "maelstrom")
+	local snapshot = Hydromancer.current -- the pulses run in addEvents: the spell of the nodes is selected again on every one
+	local hit = {}
 	local ticks = (glyph and glyph.long and glyph.long.ticks) or config.ticks
 	local sqm = (glyph and glyph.crush and glyph.crush.sqm) or config.sqm
 	local center = getCreaturePosition(target)
@@ -21,12 +24,25 @@ function onCastSpell(cid, var)
 			return
 		end
 
+		if(snapshot) then
+			Hydromancer.restore(snapshot)
+		end
+
 		Hydromancer.effectOn(tiles, CONST_ME_WATERSPLASH)
 		doSendMagicEffect(center, CONST_ME_BUBBLES)
 		for _, tid in ipairs(Hydromancer.enemiesOn(cid, tiles, center, config.radius)) do
 			Hydromancer.pull(cid, tid, sqm, center)
 			Hydromancer.hit(cid, tid, config.damage[1], config.damage[2])
+			hit[tid] = true
 		end
+
+		local list = {}
+		for tid in pairs(hit) do
+			table.insert(list, tid)
+		end
+
+		Hydromancer.strike(cid, "maelstrom", list) -- the nodes of this spell only debuff the enemies (no mana or health per hit: it pulses)
+		hit = {}
 
 		if(left > 1) then
 			addEvent(tick, config.interval, left - 1)

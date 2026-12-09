@@ -20,5 +20,7 @@ function onCastSpell(cid, var)
 	doSendDistanceShoot(getCreaturePosition(cid), to, CONST_ANI_SMALLSTONE)
 	doSendMagicEffect(to, CONST_ME_STONES)
 	Geomancer.hit(cid, target, config.damage[1], config.damage[2], {multiplier = glyph and glyph.crush and glyph.crush.damage or 1})
+	Geomancer.strike(cid, {target}, config.damage)
+	Geomancer.cast(cid)
 	return true
 end

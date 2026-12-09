@@ -9,12 +9,14 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Spiritblade.cast(cid, "spirit lance") -- skill tree (data/lib/403-spiritblade.lua)
 	local glyph = Spiritblade.glyph(cid, "spirit lance")
 	local length = (glyph and glyph.long) and glyph.long.length or config.length
 	local tiles = Archer.line(cid, length)
 	local from = getCreaturePosition(cid)
 	local mult = (Spiritblade.blades(cid) >= 2 and 1 or 0.5) * ((glyph and glyph.heavy) and glyph.heavy.mult or 1)
-	for _, tid in ipairs(Archer.enemiesOn(cid, tiles, from, length)) do
+	local enemies = Archer.enemiesOn(cid, tiles, from, length)
+	for _, tid in ipairs(enemies) do
 		doSendDistanceShoot(from, getCreaturePosition(tid), CONST_ANI_WHIRLWINDSWORD)
 		Spiritblade.hit(cid, tid, config.damage[1], config.damage[2], {mult = mult})
 	end
@@ -22,6 +24,8 @@ function onCastSpell(cid, var)
 	for _, pos in ipairs(tiles) do
 		doSendMagicEffect(pos, Spiritblade.holy(cid) and CONST_ME_HOLYAREA or CONST_ME_BLOCKHIT)
 	end
+
+	Spiritblade.afterHit(cid, "spirit lance", enemies)
 
 	return true
 end

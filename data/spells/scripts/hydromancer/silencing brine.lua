@@ -15,6 +15,7 @@ function onCastSpell(cid, var)
 		return Hydromancer.cancel(cid, "This creature is immune to the brine.")
 	end
 
+	Hydromancer.cast(cid, "silencing brine") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "silencing brine")
 	local ms = config.ms + ((glyph and glyph.linger and glyph.linger.ms) or 0)
 	local slow = (glyph and glyph.deep and glyph.deep.slow) or config.slow
@@ -22,5 +23,6 @@ function onCastSpell(cid, var)
 	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_SMALLICE)
 	Hydromancer.exhaust(cid, target, groups, ms, slow)
 	Hydromancer.addStacks(cid, target, 1)
+	Hydromancer.strike(cid, "silencing brine", {target})
 	return true
 end

@@ -31,11 +31,17 @@ local function build(scale)
 	return combat
 end
 
-local spell = Glyphs.spellByKey(KEY)
-local executeConfig = spell and spell.glyphs.A and spell.glyphs.A.execute or {}
-
 local combat = build(1)
-local executeCombat = build(executeConfig.damage or 1.5)
+-- the extra damage of the execute (glyph A, changed by the nodes of the tree): one combat for each value
+local executeCombats = {}
+local function executeCombatFor(damage)
+	local id = math.floor(damage * 100 + 0.5)
+	if(not executeCombats[id]) then
+		executeCombats[id] = build(id / 100)
+	end
+
+	return executeCombats[id]
+end
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
@@ -43,6 +49,7 @@ function onCastSpell(cid, var)
 		return doCombat(cid, combat, var)
 	end
 
+	Knight.cast(cid, KEY)
 	local target = Glyphs.aimed(var)
 	if(target > 0 and glyph.resist) then
 		Glyphs.reduceResistance(target, COMBAT_PHYSICALDAMAGE, glyph.resist.percent, glyph.resist.duration)
@@ -50,7 +57,7 @@ function onCastSpell(cid, var)
 
 	local used = combat
 	if(target > 0 and glyph.execute and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * glyph.execute.below) then
-		used = executeCombat
+		used = executeCombatFor(glyph.execute.damage)
 	end
 
 	rolls[cid] = nil
@@ -61,6 +68,10 @@ function onCastSpell(cid, var)
 	if(ret and glyph.bleed and value and target > 0 and isCreature(target) and getCreatureHealth(target) > 0) then
 		local total = math.abs(SpellBalance.scale(cid, KEY, value)) * glyph.bleed.percent / 100
 		Glyphs.bleed(cid, target, total, glyph.bleed.ticks, glyph.bleed.interval)
+	end
+
+	if(ret and target > 0) then
+		Knight.strike(cid, KEY, {target}, {1.0, 1.8})
 	end
 
 	return ret

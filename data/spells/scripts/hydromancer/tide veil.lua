@@ -5,11 +5,13 @@
 local config = {radius = 4, percent = 15, duration = 8000}
 
 function onCastSpell(cid, var)
+	Hydromancer.cast(cid, "tide veil") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "tide veil")
+	local duration = Hydromancer.duration(cid, config.duration) -- lengthen
 	local percent = (glyph and glyph.deep and glyph.deep.percent) or config.percent
 	for _, tid in ipairs(Hydromancer.allies(cid, config.radius)) do
 		Glyphs.statBuff(tid, {
-			name = "Tide Veil", duration = config.duration, subId = 9200, effect = CONST_ME_LOSEENERGY,
+			name = "Tide Veil", duration = duration, subId = 9200, effect = CONST_ME_LOSEENERGY,
 			description = percent .. "% less drown and ice damage.",
 			params = {[CONDITION_PARAM_ABSORB_DROWN] = percent, [CONDITION_PARAM_ABSORB_ICE] = percent}
 		})

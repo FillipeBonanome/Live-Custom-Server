@@ -7,15 +7,18 @@ local config = {damage = {0.8, 1.2}, perPoint = 0.2, heal = 0.5}
 local area = createCombatArea(AREA_CIRCLE3X3)
 
 function onCastSpell(cid, var)
+	Bard.cast(cid, "crescendo") -- skill tree (data/lib/403-bard.lua)
 	local glyph = Bard.glyph(cid, "crescendo")
 	local points = Bard.tempo(cid)
-	local mult = (1 + config.perPoint * points) * ((glyph and glyph.grand) and glyph.grand.mult or 1)
+	local victims = Bard.enemies(cid, getCreaturePosition(cid), 3)
+	local mult = (1 + (config.perPoint + ((glyph and glyph.finale) or 0) / 100) * points) * ((glyph and glyph.grand) and glyph.grand.mult or 1)
 	local ok, dealt = Bard.area(cid, getCreaturePosition(cid), area, config.damage[1], config.damage[2], Bard.element(cid), {mult = mult})
 	Bard.spendTempo(cid)
 	if(glyph and glyph.echo and points > 0) then
 		Bard.setTempo(cid, math.floor(points * glyph.echo.keep))
 	end
 
+	Bard.strike(cid, "crescendo", victims)
 	local allies = Bard.allies(cid)
 	if(ok and #allies > 1) then
 		for _, tid in ipairs(allies) do

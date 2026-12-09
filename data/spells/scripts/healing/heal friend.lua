@@ -29,6 +29,7 @@ function onCastSpell(cid, var)
 		return ret
 	end
 
+	Druid.cast(cid, KEY) -- tree
 	if(glyph.hot) then
 		local total = SpellBalance.scale(cid, KEY, average(cid) * glyph.hot.percent / 100)
 		Glyphs.healOverTime(target, total, glyph.hot.ticks, glyph.hot.interval, CONST_ME_MAGIC_GREEN)

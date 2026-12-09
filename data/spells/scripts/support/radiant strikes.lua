@@ -7,6 +7,7 @@ local KEY = "support/radiant strikes"
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
+	Cleric.cast(cid, KEY) -- tree
 	local buff = (glyph and glyph.buff) or "radiant_strikes"
 	local radius = (glyph and glyph.radius) or 7
 	for _, tid in ipairs(Cleric.allies(cid, getCreaturePosition(cid), radius)) do

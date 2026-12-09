@@ -27,6 +27,7 @@ function onCastSpell(cid, var)
 		return ret
 	end
 
+	Knight.cast(cid, KEY)
 	if(glyph.hot) then
 		local min, max = values(cid, getPlayerLevel(cid))
 		local total = SpellBalance.scale(cid, KEY, (min + max) / 2 * glyph.hot.percent / 100)

@@ -9,10 +9,13 @@ function onCastSpell(cid, var)
 	local glyph = Hydromancer.glyph(cid, "waterlogged")
 	local radius = (glyph and glyph.vast and glyph.vast.radius) or config.radius
 	local from = getCreaturePosition(cid)
+	Hydromancer.select(cid, "waterlogged") -- skill tree (data/lib/403-hydromancer.lua)
 	local count = 0
+	local affected = {}
 	for _, tid in ipairs(Hydromancer.enemies(cid, from, radius)) do
 		if(Hydromancer.exhaust(cid, tid, {"attack", "support", "healing", "special"}, config.ms, config.slow)) then
 			count = count + 1
+			table.insert(affected, tid)
 		end
 	end
 
@@ -20,6 +23,8 @@ function onCastSpell(cid, var)
 		return Hydromancer.cancel(cid, "There is no enemy around you.")
 	end
 
+	Hydromancer.cast(cid, "waterlogged")
+	Hydromancer.strike(cid, "waterlogged", affected)
 	if(glyph and glyph.cleanse) then
 		for _, tid in ipairs(Hydromancer.allies(cid, glyph.cleanse.radius)) do
 			Glyphs.cleanse(tid)

@@ -11,6 +11,7 @@ function onCastSpell(cid, var)
 		return DragonKnight.cancel(cid, "You need to be in Dragon Form.")
 	end
 
+	DragonKnight.cast(cid, "draconic cataclysm") -- skill tree (data/lib/403-dragonknight.lua)
 	local glyph = DragonKnight.glyph(cid, "draconic cataclysm")
 	local ticks = (glyph and glyph.storm and glyph.storm.ticks) or config.ticks
 	local mult = glyph and glyph.wrath and glyph.wrath.damage or nil
@@ -39,5 +40,6 @@ function onCastSpell(cid, var)
 			end
 		end}
 
+	DragonKnight.strike(cid, "draconic cataclysm", DragonKnight.enemies(cid, from, config.radius))
 	return true
 end

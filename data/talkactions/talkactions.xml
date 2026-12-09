@@ -160,6 +160,9 @@
 	<talkaction log="yes" words="/boss" access="4" event="script" value="boss.lua"/>
 	<talkaction log="yes" words="/godstatue" access="4" event="script" value="godstatue.lua"/>
 	<talkaction log="yes" words="/glyph" access="4" event="script" value="glyphadmin.lua"/>
+	<talkaction log="yes" words="/tree" access="4" event="script" value="spelltree.lua"/>
+	<talkaction words="!trees" event="script" value="trees.lua"/>
+	<talkaction words="!tree" event="script" value="spelltree.lua"/>  <!-- !trees before !tree: the words are matched as a prefix -->
 	<talkaction words="!invasion" event="script" value="invasion.lua"/>
 	<talkaction words="!dungeon" event="script" value="dungeon.lua"/>
 	<talkaction words="!eventos;!events;!weekend" event="script" value="eventos.lua"/>

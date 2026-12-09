@@ -17,7 +17,9 @@ function onCastSpell(cid, var)
 		return Hydromancer.cancel(cid, "There is no room.")
 	end
 
+	Hydromancer.cast(cid, "current rush") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "current rush")
+	local snapshot = Hydromancer.current -- the wake runs in addEvents: the spell of the nodes is selected again on every tick
 	local from = getCreaturePosition(cid)
 	doSendMagicEffect(from, CONST_ME_WATERSPLASH)
 	doTeleportThing(cid, dest, false)
@@ -35,6 +37,10 @@ function onCastSpell(cid, var)
 		local function tick(left)
 			if(not isCreature(cid) or getCreatureHealth(cid) <= 0) then
 				return
+			end
+
+			if(snapshot) then
+				Hydromancer.restore(snapshot)
 			end
 
 			doSendMagicEffect(from, CONST_ME_WATERSPLASH)

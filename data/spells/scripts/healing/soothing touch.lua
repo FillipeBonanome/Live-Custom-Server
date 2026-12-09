@@ -26,6 +26,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Cleric.cast(cid, KEY) -- tree
 	Cleric.faith(cid)
 	if(target == 0 or not isCreature(target) or getCreatureHealth(target) <= 0) then
 		return true

@@ -12,6 +12,7 @@ function onCastSpell(cid, var)
 	end
 
 	local glyph = Glyphs.get(cid, KEY)
+	Necro.cast(cid, KEY) -- tree
 	local from = getCreaturePosition(cid)
 	for _, sid in ipairs(summons) do
 		local pos = getClosestFreeTile(sid, from, false, true)

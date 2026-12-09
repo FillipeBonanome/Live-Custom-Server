@@ -20,12 +20,17 @@ local function build(scale, distance)
 	return combat
 end
 
-local spell = Glyphs.spellByKey(KEY)
-local chainConfig = spell and spell.glyphs.A and spell.glyphs.A.chain or {}
-
 local combat = build(1, true)
--- the ricochets use the same formula scaled to the share of the glyph; the jump is drawn by the script
-local chainCombat = build(chainConfig.damage or 0.7, false)
+-- the ricochets use the same formula scaled to the share of the glyph (the nodes of the tree change it); the jump is drawn by the script
+local chainCombats = {}
+local function chainCombatFor(damage)
+	local id = math.floor(damage * 100 + 0.5)
+	if(not chainCombats[id]) then
+		chainCombats[id] = build(id / 100, false)
+	end
+
+	return chainCombats[id]
+end
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
@@ -33,6 +38,7 @@ function onCastSpell(cid, var)
 		return doCombat(cid, combat, var)
 	end
 
+	Knight.cast(cid, KEY)
 	local target = Glyphs.aimed(var)
 	if(target > 0 and glyph.resist) then
 		Glyphs.reduceResistance(target, COMBAT_PHYSICALDAMAGE, glyph.resist.percent, glyph.resist.duration)
@@ -49,7 +55,11 @@ function onCastSpell(cid, var)
 	end
 
 	if(fromPos and glyph.chain.bounces > 0) then
-		addEvent(Glyphs.ricochet, glyph.chain.delay or 150, cid, fromPos, {[target] = true}, glyph.chain.bounces, glyph.chain, chainCombat)
+		addEvent(Glyphs.ricochet, glyph.chain.delay or 150, cid, fromPos, {[target] = true}, glyph.chain.bounces, glyph.chain, chainCombatFor(glyph.chain.damage))
+	end
+
+	if(target > 0) then
+		Knight.strike(cid, KEY, {target}, {1 / 3, 1})
 	end
 
 	return ret

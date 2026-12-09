@@ -15,6 +15,7 @@ function onCastSpell(cid, var)
 		return Bard.cancel(cid, "Bosses are immune to the chord.")
 	end
 
+	Bard.cast(cid, "silencing chord") -- skill tree (data/lib/403-bard.lua)
 	local duration = (glyph and glyph.linger) and glyph.linger.duration or config.duration
 	if(isPlayer(target)) then
 		for _, group in ipairs({2, 4}) do
@@ -26,5 +27,6 @@ function onCastSpell(cid, var)
 
 	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_ENERGY)
 	doSendMagicEffect(getCreaturePosition(target), CONST_ME_SOUND_RED)
+	Bard.strike(cid, "silencing chord", {target})
 	return true
 end

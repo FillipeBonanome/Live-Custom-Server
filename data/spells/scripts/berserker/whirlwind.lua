@@ -11,16 +11,25 @@ function onCastSpell(cid, var)
 	local glyph = Berserker.glyph(cid, "whirlwind")
 	local wide = glyph and glyph.wide
 	local pos = getCreaturePosition(cid)
-	local hit = (glyph and glyph.heal) and #Berserker.enemiesAround(cid, pos, 1) or 0
+	local enemies = Berserker.enemiesAround(cid, pos, wide and 2 or 1)
+	local hit = #enemies
 
 	Berserker.area(cid, pos, wide and areaWide or area, config.damage[1], config.damage[2], CONST_ME_NONE)
 	Berserker.fx("berserker_whirlwind", cid, {wide = wide})
 	if(glyph and glyph.heal and hit > 0) then
-		local amount = math.floor(getCreatureMaxHealth(cid) * glyph.heal.percent / 100) * math.min(hit, glyph.heal.targets)
+		-- glyph.heal.low (tree): the heal is multiplied while you have half of your health or less
+		local percent = glyph.heal.percent
+		if(glyph.heal.low and getCreatureHealth(cid) * 2 <= getCreatureMaxHealth(cid)) then
+			percent = percent * glyph.heal.low
+		end
+
+		local amount = math.floor(getCreatureMaxHealth(cid) * percent / 100) * math.min(hit, glyph.heal.targets)
 		doCreatureAddHealth(cid, amount)
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_RED)
 	end
 
+	Berserker.strike(cid, enemies)
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 	return true
 end

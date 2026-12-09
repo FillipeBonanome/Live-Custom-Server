@@ -12,13 +12,15 @@ function onCastSpell(cid, var)
 		return DragonKnight.cancel(cid, "You need a shield.")
 	end
 
+	DragonKnight.cast(cid, "dragon scales") -- skill tree (data/lib/403-dragonknight.lua)
 	local bond = DragonKnight.bond(cid)
 	local glyph = DragonKnight.glyph(cid, "dragon scales")
-	local duration = (glyph and glyph.enduring and glyph.enduring.duration) or config.duration
-	local params = {[CONDITION_PARAM_ABSORB_PHYSICAL] = config.physical}
+	local duration = DragonKnight.duration(cid, (glyph and glyph.enduring and glyph.enduring.duration) or config.duration) -- lengthen
+	local guard = (glyph and glyph.scaleGuard) or 0 -- node: more physical resistance
+	local params = {[CONDITION_PARAM_ABSORB_PHYSICAL] = config.physical + guard}
 	if(bond == "ice") then
 		params = Glyphs.absorbAll(config.iceGuard)
-		params[CONDITION_PARAM_ABSORB_PHYSICAL] = config.physical + config.iceGuard
+		params[CONDITION_PARAM_ABSORB_PHYSICAL] = config.physical + config.iceGuard + guard
 	end
 
 	Glyphs.statBuff(cid, {

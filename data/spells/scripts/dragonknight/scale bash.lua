@@ -16,6 +16,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	DragonKnight.cast(cid, "scale bash") -- skill tree (data/lib/403-dragonknight.lua)
 	local bond = DragonKnight.bond(cid)
 	local glyph = DragonKnight.glyph(cid, "scale bash")
 	local power = getPlayerSkillLevel(cid, SKILL_SHIELD) + DragonKnight.shield(cid) * ((glyph and glyph.tower and glyph.tower.shield) or 1)
@@ -47,5 +48,6 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	DragonKnight.strike(cid, "scale bash", {target})
 	return true
 end

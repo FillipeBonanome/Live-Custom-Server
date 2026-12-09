@@ -27,6 +27,8 @@ function onCastSpell(cid, var)
 	doTargetCombatHealth(cid, target, COMBAT_DEATHDAMAGE, -min, -max, CONST_ME_MORTAREA)
 
 	local dead = not isCreature(target) or getCreatureHealth(target) <= 0
+	Necro.strike(cid, KEY, {target}, config.damage) -- tree
+	Necro.cast(cid, KEY)
 	local dealt = math.max(0, before - (dead and 0 or getCreatureHealth(target)))
 	if(dealt > 0) then
 		doSendDistanceShoot(to, from, CONST_ANI_DEATH)

@@ -5,11 +5,13 @@
 local KEY = "attack/berserk"
 
 local hitsOfCast = {} -- caster -> number of enemies hit, filled by the target callback during doCombat
+local listOfCast = {} -- caster -> the enemies hit (for the nodes of the skill tree)
 
 -- called for every creature the blow really hit (after the damage)
 local function onTarget(cid, target)
 	if(hitsOfCast[cid] and Glyphs.isEnemy(cid, target)) then
 		hitsOfCast[cid] = hitsOfCast[cid] + 1
+		table.insert(listOfCast[cid], target)
 	end
 
 	return true
@@ -44,13 +46,19 @@ function onCastSpell(cid, var)
 		return doCombat(cid, combat, var)
 	end
 
+	Knight.cast(cid, KEY)
 	hitsOfCast[cid] = 0
+	listOfCast[cid] = {}
 	local ret = doCombat(cid, combat, var)
 	local hits = hitsOfCast[cid] or 0
+	local list = listOfCast[cid]
 	hitsOfCast[cid] = nil
+	listOfCast[cid] = nil
 	if(not ret) then
 		return ret
 	end
+
+	Knight.strike(cid, KEY, list, {0.9, 2.5})
 
 	if(glyph.heal and hits > 0) then
 		local count = math.min(hits, glyph.heal.targets)

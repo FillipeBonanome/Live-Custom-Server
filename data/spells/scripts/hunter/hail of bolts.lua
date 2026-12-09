@@ -10,10 +10,12 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hunter.cast(cid, "hail of bolts") -- skill tree (data/lib/403-hunter.lua)
 	local glyph = Hunter.glyph(cid, "hail of bolts")
+	local snapshot = Hunter.current
 	local pos = getCreaturePosition(target)
 	local radius = glyph and glyph.wide and glyph.wide.radius or config.radius
-	local mult = Hunter.focusMult(Hunter.spendFocus(cid))
+	local mult = Hunter.focusMult(Hunter.spendFocus(cid), cid)
 	local hits = glyph and glyph.barrage and glyph.barrage.hits or 1
 	local wave = glyph and glyph.barrage and glyph.barrage.mult or 1
 	for i = 1, hits do
@@ -21,6 +23,8 @@ function onCastSpell(cid, var)
 			if(not isPlayer(cid)) then
 				return
 			end
+
+			Hunter.restore(snapshot) -- skill tree: the waves run in addEvents
 
 			for _, tid in ipairs(Archer.enemies(cid, pos, radius)) do
 				Hunter.hit(cid, tid, config.damage[1], config.damage[2], {ani = CONST_ANI_BOLT, mult = mult * wave, effect = CONST_ME_HITAREA})
@@ -36,5 +40,6 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	Hunter.strike(cid, "hail of bolts", Archer.enemies(cid, pos, radius))
 	return true
 end

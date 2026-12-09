@@ -8,6 +8,7 @@ local area = createCombatArea(AREA_CIRCLE3X3)
 
 function onCastSpell(cid, var)
 	local glyph = Berserker.glyph(cid, "earthshatter")
+	local enemies = Berserker.enemiesAround(cid, getCreaturePosition(cid), 3)
 	Berserker.area(cid, getCreaturePosition(cid), area, config.damage[1], config.damage[2], CONST_ME_NONE)
 	Berserker.fx("berserker_earthshatter", getCreaturePosition(cid))
 
@@ -24,6 +25,8 @@ function onCastSpell(cid, var)
 		Berserker.guard(cid, "Stonehide", 8451, glyph.guard.percent, glyph.guard.duration)
 	end
 
+	Berserker.strike(cid, enemies)
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 	return true
 end

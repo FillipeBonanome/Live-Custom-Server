@@ -44,6 +44,8 @@ function onCastSpell(cid, var)
 
 	local center = getCreaturePosition(target)
 	local gem = Geomancer.gem(cid)
+	local struck = {} -- tree: the effects of the nodes hit each creature once
+	Geomancer.cast(cid)
 
 	local function walks(pos)
 		for _, direction in ipairs(directions(config.walks)) do
@@ -84,6 +86,10 @@ function onCastSpell(cid, var)
 				doSendMagicEffect(pos, CONST_ME_GROUNDSHAKER)
 				for _, tid in ipairs(Attacks.around(cid, pos, blast)) do
 					Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {multiplier = blastDamage})
+					if(not struck[tid]) then
+						struck[tid] = true
+						Geomancer.strike(cid, {tid}, config.damage)
+					end
 				end
 
 				if(glyph and glyph.bind) then

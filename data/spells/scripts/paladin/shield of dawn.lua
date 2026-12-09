@@ -17,5 +17,6 @@ function onCastSpell(cid, var)
 	Paladin.addBuff(cid, "shield_of_dawn", extra, glyph and glyph.lasting and glyph.lasting.duration or nil)
 	Paladin.gain(cid, 1 + (glyph and glyph.fervor or 0))
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_HOLYAREA)
+	Paladin.cast(cid, KEY)
 	return true
 end

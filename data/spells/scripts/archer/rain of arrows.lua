@@ -36,7 +36,8 @@ function onCastSpell(cid, var)
 		end
 
 		local multiplier = ((element == "energy" and number == ticks) and config.lastBonus or 1) * damage
-		for _, tid in ipairs(Archer.enemies(cid, center, config.radius, target)) do
+		local enemies = Archer.enemies(cid, center, config.radius, target)
+		for _, tid in ipairs(enemies) do
 			if(number == 1 and glyph and glyph.pierce) then
 				Archer.weaken(tid, glyph.pierce.percent, glyph.pierce.duration)
 			end
@@ -46,9 +47,12 @@ function onCastSpell(cid, var)
 
 		if(number < ticks) then
 			addEvent(tick, interval, number + 1)
+		else
+			Archer.strike(cid, enemies) -- tree: after the last hit
 		end
 	end
 
+	Archer.cast(cid)
 	addEvent(tick, 300, 1)
 	return true
 end

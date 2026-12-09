@@ -6,11 +6,13 @@
 local config = {duration = 20000, amp = 5, critical = 8}
 
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "eagle eye") -- skill tree (data/lib/403-hunter.lua)
 	local glyph = Hunter.glyph(cid, "eagle eye")
 	local st = Hunter.state(cid)
-	st.eagleUntil = os.time() + config.duration / 1000
+	local duration = Hunter.duration(cid, config.duration) -- lengthen
+	st.eagleUntil = os.time() + duration / 1000
 	st.eagleRange = glyph and glyph.far and glyph.far.range or Hunter.eagleRange
-	Archer.empower(cid, "Eagle Eye", 9600, config.amp, glyph and glyph.keen and glyph.keen.critical or config.critical, config.duration)
+	Archer.empower(cid, "Eagle Eye", 9600, config.amp + ((glyph and glyph.eagleAmp) or 0), glyph and glyph.keen and glyph.keen.critical or config.critical, duration)
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_GREEN)
 	return true
 end

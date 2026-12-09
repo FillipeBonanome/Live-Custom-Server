@@ -3,5 +3,6 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.wide = {radius} snares everybody within radius; glyph.barbs = {percent} bleeds for percent% of the hit
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "snare trap") -- skill tree (data/lib/403-hunter.lua)
 	return Hunter.placeTraps(cid, "snare", Hunter.glyph(cid, "snare trap")) == true
 end

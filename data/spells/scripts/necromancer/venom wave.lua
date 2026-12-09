@@ -25,7 +25,7 @@ end)
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
-	if(not glyph or not glyph.push) then
+	if(not glyph) then
 		return doCombat(cid, combat, var)
 	end
 
@@ -34,7 +34,12 @@ function onCastSpell(cid, var)
 	local list = hitsOfCast[cid]
 	hitsOfCast[cid] = nil
 
-	if(ret and list and #list > 0) then
+	if(ret and list) then
+		Necro.strike(cid, KEY, list, {1.0, 1.7}) -- tree
+		Necro.cast(cid, KEY)
+	end
+
+	if(ret and list and #list > 0 and glyph.push) then
 		Glyphs.pushAll(cid, list, glyph.push.chance)
 	end
 

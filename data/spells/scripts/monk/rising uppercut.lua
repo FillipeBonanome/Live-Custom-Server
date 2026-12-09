@@ -10,6 +10,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Monk.cast(cid, "rising uppercut") -- skill tree (data/lib/403-monk.lua)
 	local glyph = Monk.glyph(cid, "rising uppercut")
 	Monk.face(cid, target)
 	local mult = 1
@@ -22,6 +23,7 @@ function onCastSpell(cid, var)
 		Monk.slow(cid, target, glyph.juggle.percent / 100, glyph.juggle.duration)
 	end
 
+	Monk.strike(cid, "rising uppercut", {target})
 	Monk.gain(cid, "rising uppercut")
 	return true
 end

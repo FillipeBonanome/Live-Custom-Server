@@ -22,7 +22,11 @@ function onCastSpell(cid, var)
 			usedArea, multiplier = areaWide, glyph.finale.damage
 		end
 
+		local enemies = Berserker.enemiesAround(cid, pos, (last and glyph and glyph.finale) and 2 or 1)
 		Berserker.area(cid, pos, usedArea, factor[1], factor[2], CONST_ME_NONE, multiplier)
+		if(last) then
+			Berserker.strike(cid, enemies) -- tree: wound, kills... once, with the enemies of the last blow
+		end
 		Berserker.fx("berserker_titan", pos, {last = last, wide = last and glyph and glyph.finale})
 		if(glyph and glyph.grip) then
 			local percent, duration = glyph.grip.percent, glyph.grip.duration
@@ -39,6 +43,7 @@ function onCastSpell(cid, var)
 	end
 
 	blow(1)
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 	return true
 end

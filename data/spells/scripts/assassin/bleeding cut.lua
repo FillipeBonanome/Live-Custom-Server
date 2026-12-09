@@ -3,6 +3,7 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.cutDamage = multiplier of the cut; glyph.ticks = seconds of bleeding
 --   glyph.spread = {range, percent}   the bleeding also starts on the enemies within `range` sqm of the target, with `percent`% per tick
+--   glyph.doubleAt = n   the bleeding doubles with `n` Momentum stacks (3 normally); glyph.dotPlus = x   the bleeding hurts x times more (tree)
 local config = {damage = {0.5, 0.8}, ticks = 6, doubleAt = 3}
 
 function onCastSpell(cid, var)
@@ -14,9 +15,11 @@ function onCastSpell(cid, var)
 	local glyph = Assassin.glyph(cid, "bleeding cut")
 	local ticks = glyph and glyph.ticks or config.ticks
 	local perTick = Assassin.dotTick(cid, config.damage[1], config.damage[2])
-	if(Assassin.stacks(cid) >= config.doubleAt) then
+	if(Assassin.stacks(cid) >= (glyph and glyph.doubleAt or config.doubleAt)) then
 		perTick = perTick * 2
 	end
+
+	perTick = math.max(1, math.floor(perTick * (glyph and glyph.dotPlus or 1)))
 
 	Assassin.hit(cid, target, config.damage[1], config.damage[2], COMBAT_PHYSICALDAMAGE, CONST_ME_DRAWBLOOD, glyph and glyph.cutDamage)
 	Assassin.fx("assassin_blood", target, {times = ticks})
@@ -29,6 +32,8 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	Assassin.strike(cid, {target}, config.damage)
+	Assassin.cast(cid)
 	Assassin.momentum(cid)
 	return true
 end

@@ -5,13 +5,16 @@
 local KEY = "attack/divine grenade"
 local FUSE = 2000
 
-local spell = Glyphs.spellByKey(KEY)
-local twinConfig = spell and spell.glyphs.A and spell.glyphs.A.twin or {}
+local listOfBlast = {} -- caster -> the creatures hit by the blast in progress (for the nodes of the skill tree)
 
 local function onTarget(cid, target)
 	local glyph = Glyphs.get(cid, KEY)
 	if(glyph and glyph.paralyze and Glyphs.isEnemy(cid, target)) then
 		Glyphs.paralyze(cid, target, glyph.paralyze.percent, glyph.paralyze.duration)
+	end
+
+	if(listOfBlast[cid] and Glyphs.isEnemy(cid, target)) then
+		table.insert(listOfBlast[cid], target)
 	end
 
 	return true
@@ -34,7 +37,15 @@ local function build(scale)
 end
 
 local combat = build(-1)
-local twinCombat = build(-(twinConfig.percent or 60) / 100)
+-- the second blast (glyph A, its share is changed by the nodes of the tree): one combat for each value
+local twinCombats = {}
+local function twinCombatFor(percent)
+	if(not twinCombats[percent]) then
+		twinCombats[percent] = build(-percent / 100)
+	end
+
+	return twinCombats[percent]
+end
 
 local function explode(cid, pos, twin, mult)
 	if(not isCreature(cid) or getCreatureHealth(cid) <= 0) then
@@ -42,8 +53,22 @@ local function explode(cid, pos, twin, mult)
 	end
 
 	fervorMult[cid] = mult
-	doCombat(cid, twin and twinCombat or combat, positionToVariant(pos))
+	local glyph = Glyphs.get(cid, KEY)
+	if(twin and not (glyph and glyph.twin)) then
+		fervorMult[cid] = nil
+		return
+	end
+
+	listOfBlast[cid] = {}
+	doCombat(cid, twin and twinCombatFor(glyph.twin.percent) or combat, positionToVariant(pos))
+	local list = listOfBlast[cid]
+	listOfBlast[cid] = nil
 	fervorMult[cid] = nil
+
+	-- the nodes of the skill tree work on the first blast only
+	if(not twin) then
+		Paladin.strike(cid, KEY, list, {1.2, 1.9})
+	end
 end
 
 function onCastSpell(cid, var)
@@ -55,7 +80,8 @@ function onCastSpell(cid, var)
 
 	pos = {x = pos.x, y = pos.y, z = pos.z}
 	-- finisher: spends all the Fervor, +15% damage per stack (the blasts keep the bonus of the moment of the throw)
-	local mult = Paladin.fervorMultiplier(Paladin.consume(cid), 0.15)
+	local mult = Paladin.finisher(cid, KEY, 0.15)
+	Paladin.cast(cid, KEY)
 	doSendDistanceShoot(getCreaturePosition(cid), pos, CONST_ANI_HOLY)
 	doSendMagicEffect(pos, CONST_ME_HOLYDAMAGE)
 	addEvent(explode, FUSE, cid, pos, false, mult)

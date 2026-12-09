@@ -19,6 +19,10 @@ setCombatCallback(combat, CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValues")
 function onCastSpell(cid, var)
 	local ret = doCombat(cid, combat, var)
 	local glyph = Glyphs.get(cid, KEY)
+	if(ret and glyph) then
+		Knight.cast(cid, KEY)
+	end
+
 	if(ret and glyph and glyph.cleanse) then
 		Glyphs.cleanse(cid)
 	end

@@ -14,13 +14,16 @@ function onCastSpell(cid, var)
 		return Hydromancer.cancel(cid, "There is no room.")
 	end
 
+	Hydromancer.cast(cid, "crashing surge") -- skill tree (data/lib/403-hydromancer.lua)
 	Hydromancer.effectOn(tiles, CONST_ME_WATERSPLASH)
 	local from = getCreaturePosition(cid)
-	for _, tid in ipairs(Hydromancer.enemiesOn(cid, tiles, from, length + 1)) do
+	local enemies = Hydromancer.enemiesOn(cid, tiles, from, length + 1)
+	for _, tid in ipairs(enemies) do
 		if(Hydromancer.hit(cid, tid, config.damage[1], config.damage[2])) then
 			Hydromancer.push(cid, tid, push, from)
 		end
 	end
 
+	Hydromancer.strike(cid, "crashing surge", enemies)
 	return true
 end

@@ -4,5 +4,6 @@
 function onCastSpell(cid, var)
 	local glyph = Assassin.glyph(cid, "bloodthirst")
 	Assassin.fx("assassin_bloodthirst", cid)
+	Assassin.cast(cid)
 	return Assassin.addBuff(cid, glyph and glyph.buff or "bloodthirst")
 end

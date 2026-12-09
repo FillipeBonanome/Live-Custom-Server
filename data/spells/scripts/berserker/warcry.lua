@@ -28,10 +28,15 @@ function onCastSpell(cid, var)
 			if(tid ~= cid) then
 				Berserker.addBuff(tid, "warcry")
 				Glyphs.haste(tid, glyph.rally.haste)
+				if(glyph.warband) then -- tree: the party also hits harder (subId 8458)
+					Berserker.vengeance(tid, "Warband", 8458, glyph.warband.amp, 0, glyph.warband.duration)
+				end
 			end
 		end
 	end
 
+	Berserker.strike(cid, Berserker.enemiesAround(cid, pos, config.radius))
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 	return true
 end

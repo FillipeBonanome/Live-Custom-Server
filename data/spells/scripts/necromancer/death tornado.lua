@@ -35,6 +35,8 @@ function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	local turns = glyph and glyph.turns or 1
 	local share = glyph and glyph.share or 1
+	Necro.strike(cid, KEY, Necro.enemiesAround(getCreaturePosition(cid), 5), {1.2, 2.0}) -- tree
+	Necro.cast(cid, KEY)
 	for turn = 0, turns - 1 do
 		if(turn == 0) then
 			sweep(cid, share, glyph and glyph.slow)

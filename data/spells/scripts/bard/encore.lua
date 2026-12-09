@@ -11,6 +11,11 @@ local function again(cid, mult)
 end
 
 function onCastSpell(cid, var)
+	if(not Bard.hasReplay(cid)) then
+		return Bard.cancel(cid, "You have no verse to repeat.")
+	end
+
+	Bard.cast(cid, "encore") -- skill tree (data/lib/403-bard.lua)
 	local glyph = Bard.glyph(cid, "encore")
 	local mult = config.mult
 	if(glyph and glyph.strong) then
@@ -19,9 +24,8 @@ function onCastSpell(cid, var)
 		mult = glyph.double.mult
 	end
 
-	if(not Bard.replay(cid, mult)) then
-		return Bard.cancel(cid, "You have no verse to repeat.")
-	end
+	mult = mult * (1 + ((glyph and glyph.replayPlus) or 0) / 100) -- node: a stronger repeat
+	Bard.replay(cid, mult)
 
 	if(glyph and glyph.double) then
 		addEvent(again, glyph.double.delay, cid, mult)

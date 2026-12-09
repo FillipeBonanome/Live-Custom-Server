@@ -33,6 +33,7 @@ local function strike(cid, target, mult)
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_RED)
 	end
 
+	Bard.strike(cid, "dirge", {target})
 	return true
 end
 
@@ -42,6 +43,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Bard.cast(cid, "dirge") -- skill tree (data/lib/403-bard.lua)
 	strike(cid, target, 1)
 	Bard.remember(cid, function(mult) return strike(cid, target, mult) end)
 	return true

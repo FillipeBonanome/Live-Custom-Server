@@ -36,6 +36,7 @@ function onCastSpell(cid, var)
 				if(type(getTileInfo(pos)) == "table" and isSightClear(from, pos, true)) then
 					for _, tid in ipairs(Attacks.enemiesOn(cid, {pos}, pos, 1)) do
 						Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {effect = CONST_ME_STONES})
+						Geomancer.strike(cid, {tid}, config.damage) -- tree
 					end
 
 					if(Geomancer.crystal(cid, pos, config.duration, gem and gem.area, explode)) then
@@ -51,6 +52,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Geomancer.cast(cid)
 	Geomancer.statBuff(cid, {
 		name = "Crystal Bulwark", subId = Geomancer.bulwarkSubId, duration = config.duration, effect = CONST_ME_STONES,
 		description = absorb .. "% less damage from every element while the crystals hold.",

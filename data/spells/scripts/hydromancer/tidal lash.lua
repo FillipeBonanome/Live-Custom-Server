@@ -10,6 +10,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hydromancer.cast(cid, "tidal lash") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "tidal lash")
 	local options = {}
 	if(glyph and glyph.lash) then
@@ -23,6 +24,10 @@ function onCastSpell(cid, var)
 	local damage = Hydromancer.hit(cid, target, config.damage[1], config.damage[2], options)
 	if(damage and glyph and glyph.tide) then
 		Archer.refundMana(cid, math.floor(config.mana * glyph.tide.percent / 100))
+	end
+
+	if(damage) then
+		Hydromancer.strike(cid, "tidal lash", {target})
 	end
 
 	return damage ~= false

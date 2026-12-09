@@ -6,6 +6,7 @@
 local KEY = "necromancer/dark orb"
 
 local hitsOfCast = {} -- caster -> number of enemies hit, filled by the target callback during doCombat
+local listOfCast = {}  -- caster -> the enemies hit (for the nodes of the tree)
 
 local combat = createCombatObject()
 setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_DEATHDAMAGE)
@@ -16,6 +17,7 @@ setCombatArea(combat, createCombatArea(AREA_CIRCLE3X3))
 Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, function(cid, target)
 	if(hitsOfCast[cid] and Glyphs.isEnemy(cid, target)) then
 		hitsOfCast[cid] = hitsOfCast[cid] + 1
+		table.insert(listOfCast[cid], target)
 	end
 
 	return true
@@ -31,12 +33,18 @@ function onCastSpell(cid, var)
 	local pos = (target ~= 0 and isCreature(target)) and getCreaturePosition(target) or nil
 
 	hitsOfCast[cid] = 0
+	listOfCast[cid] = {}
 	local ret = doCombat(cid, combat, var)
 	local hits = hitsOfCast[cid]
+	local list = listOfCast[cid]
 	hitsOfCast[cid] = nil
+	listOfCast[cid] = nil
 	if(not ret) then
 		return false
 	end
+
+	Necro.strike(cid, KEY, list, {1.0, 1.8})
+	Necro.cast(cid, KEY)
 
 	if(pos) then
 		animate(pos)

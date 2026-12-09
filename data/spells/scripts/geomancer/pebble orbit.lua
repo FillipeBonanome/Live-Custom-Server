@@ -21,12 +21,12 @@ local function tick(cid, token, index)
 		return
 	end
 
-	local glyph = Geomancer.glyph(cid, "pebble orbit")
+	local glyph = Geomancer.peek(cid, "pebble orbit") -- (peek: the loop must not replace the glyph of the spell being cast)
 	local pebbles = glyph and glyph.twin and glyph.twin.pebbles or 1
 	local center = getCreaturePosition(cid)
 	local gem = Geomancer.gem(cid)
 
-	for k = 0, pebbles - 1 do
+	Geomancer.run(cid, "pebble orbit", function() for k = 0, pebbles - 1 do
 		local offset = ring[((index - 1 + math.floor(k * 8 / pebbles)) % 8) + 1]
 		local pos = {x = center.x + offset[1], y = center.y + offset[2], z = center.z}
 		if(type(getTileInfo(pos)) == "table" and isSightClear(center, pos, true)) then
@@ -38,7 +38,7 @@ local function tick(cid, token, index)
 				end
 			end
 		end
-	end
+	end end)
 
 	addEvent(tick, config.step, cid, token, index % 8 + 1)
 end
@@ -53,6 +53,7 @@ function onCastSpell(cid, var)
 	})
 
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_GROUNDSHAKER)
+	Geomancer.cast(cid)
 	lastToken = lastToken + 1
 	tokens[cid] = lastToken
 	tick(cid, lastToken, 1)

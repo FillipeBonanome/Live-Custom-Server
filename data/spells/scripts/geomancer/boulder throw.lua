@@ -22,7 +22,9 @@ function onCastSpell(cid, var)
 			local pos = getCreaturePosition(target)
 			doSendMagicEffect(pos, CONST_ME_GROUNDSHAKER)
 			Geomancer.hit(cid, target, config.damage[1], config.damage[2], {multiplier = glyph and glyph.heavy and glyph.heavy.damage or 1, effect = CONST_ME_STONES})
+			Geomancer.strike(cid, {target}, config.damage) -- tree
 		end
 	end, 200)
+	Geomancer.cast(cid)
 	return true
 end

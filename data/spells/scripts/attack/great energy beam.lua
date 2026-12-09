@@ -1,9 +1,5 @@
--- Glyphs (data/lib/403-glyphs.lua):
---   glyph.long = true                  longer beam (10 sqm instead of 7)
---   glyph.damage                       multiplier of the damage (applied by SpellBalance)
---   glyph.resist = {percent, duration} every monster hit loses that much energy resistance (a condition, see Glyphs.reduceResistance)
-local KEY = "attack/great energy beam"
-
+-- Great Energy Beam: uses the area engine (data/lib/403-wave.lua). Glyph A (long, damage) and glyph B (resist) and the spell tree nodes
+-- (data/lib/403-wave-trees.lua) are explained there. The variants: default (7 sqm), long (10 sqm) and the 3-wide version of each.
 local AREA_BEAM10 = {
 	{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1},
 	{3}
@@ -23,30 +19,21 @@ local AREADIAGONAL_BEAM10 = {
 	{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3}
 }
 
--- called for every creature the beam really hit (after the damage)
-local function onTarget(cid, target)
-	local glyph = Glyphs.get(cid, KEY)
-	if(glyph and glyph.resist) then
-		Glyphs.reduceResistance(target, COMBAT_ENERGYDAMAGE, glyph.resist.percent, glyph.resist.duration)
-	end
+local broad7, broad7Diagonal = AreaSpell.broadBeam(7)
+local broad10, broad10Diagonal = AreaSpell.broadBeam(10)
 
-	return true
-end
-
-local function build(area, diagonal)
-	local combat = createCombatObject()
-	setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_ENERGYDAMAGE)
-	setCombatParam(combat, COMBAT_PARAM_EFFECT, CONST_ME_ENERGYHIT)
-	setAttackFormula(combat, COMBAT_FORMULA_LEVELMAGIC, 5, 5, 4, 7)
-	setCombatArea(combat, createCombatArea(area, diagonal))
-	Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
-	return combat
-end
-
-local combat = build(AREA_BEAM7, AREADIAGONAL_BEAM7)
-local combatLong = build(AREA_BEAM10, AREADIAGONAL_BEAM10)
+local spell = AreaSpell.new({
+	key = "attack/great energy beam", element = COMBAT_ENERGYDAMAGE, effect = CONST_ME_ENERGYHIT,
+	formula = {minl = 5, maxl = 5, minm = 4, maxm = 7},
+	areas = {
+		default = {AREA_BEAM7, AREADIAGONAL_BEAM7}, long = {AREA_BEAM10, AREADIAGONAL_BEAM10},
+		["default+broad"] = {broad7, broad7Diagonal}, ["long+broad"] = {broad10, broad10Diagonal}
+	},
+	dotField = "dot", dotType = CONDITION_ENERGY, afflicted = CONDITION_ENERGY
+})
 
 function onCastSpell(cid, var)
-	local glyph = Glyphs.get(cid, KEY)
-	return doCombat(cid, (glyph and glyph.long) and combatLong or combat, var)
+	-- not "return spell.cast(...)": a tail call hides this script from SpellBalance, which finds the spell by walking the stack
+	local ret = spell.cast(cid, var)
+	return ret
 end

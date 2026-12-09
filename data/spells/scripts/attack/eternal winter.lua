@@ -39,6 +39,11 @@ setCombatArea(combat, createCombatArea(AREA_CROSS5X5))
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
+	if(glyph) then -- tree: the enemies around you (the blast, the rain and the disc all reach about 5 sqm)
+		Druid.strike(cid, KEY, Druid.enemiesAround(cid, getCreaturePosition(cid), 5))
+		Druid.cast(cid, KEY)
+	end
+
 	if(glyph and glyph.rain) then
 		Glyphs.rain(cid, KEY, values, glyph.rain, shardArea)
 		return true

@@ -46,5 +46,9 @@ function onCastSpell(cid, var)
 		haunt(cid, pos, death, min, max)
 	end
 
+	for _, tid in ipairs(Necro.enemiesAround(pos, 3)) do
+		Necro.afterSummonHit(cid, tid, min, max) -- tree: effects of the glyph of the spell on each enemy of the haunt
+	end
+
 	return true
 end

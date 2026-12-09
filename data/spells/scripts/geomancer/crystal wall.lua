@@ -30,5 +30,10 @@ function onCastSpell(cid, var)
 		end
 	end
 
-	return Geomancer.crystalLine(cid, false, cast)
+	local raised = Geomancer.crystalLine(cid, false, cast)
+	if(raised) then
+		Geomancer.cast(cid)
+	end
+
+	return raised
 end

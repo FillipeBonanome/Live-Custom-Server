@@ -29,7 +29,8 @@ local function sentence(cid, target, mass)
 	end
 
 	local hmin, hmax = Cleric.values(cid, unpack(config.heal))
-	Cleric.heal(cid, Cleric.allies(cid, pos, config.radius), hmin, hmax, CONST_ME_MAGIC_BLUE)
+	local healing = Glyphs.multiplier(cid, KEY, "healing") -- tree
+	Cleric.heal(cid, Cleric.allies(cid, pos, config.radius), math.floor(hmin * healing), math.floor(hmax * healing), CONST_ME_MAGIC_BLUE)
 end
 
 function onCastSpell(cid, var)
@@ -42,6 +43,8 @@ function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	doSendMagicEffect(getCreaturePosition(target), CONST_ME_YELLOW_RINGS)
 	addEvent(sentence, (glyph and glyph.delay) or config.delay, cid, target, glyph and glyph.mass or nil)
+	Cleric.cast(cid, KEY) -- tree
+	Cleric.strike(cid, KEY, {target})
 	Cleric.faith(cid)
 	return true
 end

@@ -18,6 +18,7 @@ function onCastSpell(cid, var)
 	end
 
 	local glyph = Archer.glyph(cid, "overcharge shot")
+	Archer.cast(cid)
 	local charge = (glyph and glyph.quick and glyph.quick.charge) or config.charge
 	local element = Archer.element(cid)
 	Archer.fx("archer_charge", target, {element = element})
@@ -45,6 +46,7 @@ function onCastSpell(cid, var)
 		end
 
 		Archer.hit(cid, target, config.damage[1], config.damage[2], element, nil, options)
+		Archer.strike(cid, {target}) -- tree
 
 		if(element == "fire") then
 			doSendMagicEffect(pos, CONST_ME_EXPLOSIONAREA)

@@ -23,6 +23,8 @@
 -- Hydromancer.target / valid / enemies / enemiesOn / allies / cone / line / disc
 -- Hydromancer.cancel(cid, text)
 -- SubIds of the buffs: 9200 Tide Veil, 9201 Current Rush.
+-- Skill tree (data/lib/403-hydromancer.lua = engine, 403-trees-hydromancer.lua = trees): Hydromancer.cast(cid, name) at the start of each spell (after the target is valid),
+-- Hydromancer.strike(cid, name, enemies) after the damage. Hydromancer.current / Hydromancer.field(cid, name) give the fields of the nodes to values, hit, addStacks, exhaust.
 
 Hydromancer = {
 	maxStacks = 3,
@@ -32,12 +34,25 @@ Hydromancer = {
 	moveInterval = 150, -- ms between the tiles of a push/pull
 	bossHealth = 20000, -- monsters with at least this much health count as bosses
 	state = {}, -- per target: stacks, endAt, owner, tick, active
-	groups = {healing = 1, attack = 2, support = 3, special = 4}
+	groups = {healing = 1, attack = 2, support = 3, special = 4},
+	current = nil -- {cid, key, name, glyph} of the spell being cast (glyph + nodes of the skill tree), set by Hydromancer.select (data/lib/403-hydromancer.lua); nil outside a cast
 }
 
 local function now()
 	return os.mtime() / 1000
 end
+
+-- field of the glyph (with the nodes of the tree) of the spell this caster is casting right now; nil outside a cast
+local function field(cid, name)
+	local current = Hydromancer.current
+	if(current and current.cid == cid and current.glyph) then
+		return current.glyph[name]
+	end
+
+	return nil
+end
+
+Hydromancer.field = field
 
 -- active glyph of a Hydromancer spell (name = file name of the spell, "tidal lash"); nil without glyph
 function Hydromancer.glyph(cid, name)
@@ -59,11 +74,15 @@ function Hydromancer.values(cid, fmin, fmax, raw)
 	local base = getPlayerLevel(cid) / 5
 	local power = Hydromancer.power(cid)
 	local mult = (not raw and SpellBalance and SpellBalance.classDamage(cid)) or 1
+	local current = Hydromancer.current
+	if(current and current.cid == cid) then
+		mult = mult * Glyphs.multiplier(cid, current.key, raw and "healing" or "damage") -- glyph + nodes: damage / healing, drench... (data/lib/403-trees-hydromancer.lua)
+	end
 	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
 end
 
 function Hydromancer.limit(cid)
-	return getPlayerVocation(cid) == 26 and Hydromancer.maxStacksPromoted or Hydromancer.maxStacks
+	return (getPlayerVocation(cid) == 26 and Hydromancer.maxStacksPromoted or Hydromancer.maxStacks) + (field(cid, "stackMax") or 0)
 end
 
 -- Targets -----------------------------------------------------------------------------------------------------------------------
@@ -231,11 +250,11 @@ function Hydromancer.addStacks(cid, target, count)
 	end
 
 	s.owner = cid
-	s.stacks = math.min(Hydromancer.limit(cid), s.stacks + (count or 1))
-	s.endAt = now() + Hydromancer.stackSeconds
-	s.tick = math.max(1, math.floor(getPlayerLevel(cid) / 40 + Hydromancer.power(cid) * 0.06))
+	s.stacks = math.min(Hydromancer.limit(cid), s.stacks + (count or 1) + (field(cid, "stackPlus") or 0))
+	s.endAt = now() + Hydromancer.stackSeconds + (field(cid, "stackLong") or 0)
+	s.tick = math.max(1, math.floor((getPlayerLevel(cid) / 40 + Hydromancer.power(cid) * 0.06) * (1 + (field(cid, "tickPower") or 0) / 100)))
 	if(isMonster(target)) then
-		Glyphs.reduceResistance(target, COMBAT_DROWNDAMAGE, Hydromancer.ampPerStack * s.stacks, Hydromancer.stackSeconds * 1000)
+		Glyphs.reduceResistance(target, COMBAT_DROWNDAMAGE, Hydromancer.ampPerStack * s.stacks, (s.endAt - now()) * 1000)
 	end
 
 	if(not s.active) then
@@ -268,6 +287,16 @@ function Hydromancer.hit(cid, target, fmin, fmax, options)
 
 	local min, max = Hydromancer.values(cid, fmin, fmax)
 	local damage = math.random(math.min(min, max), math.max(min, max)) * (options.mult or 1)
+	-- nodes: drench (+% per stack of Drowning on the target) and ebb (more damage against a target that is low on health)
+	local drench, ebb = field(cid, "drench"), field(cid, "ebb")
+	if(drench) then
+		damage = damage * (1 + drench.percent / 100 * math.min(drench.max, Hydromancer.stacks(target)))
+	end
+
+	if(ebb and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * ebb.below) then
+		damage = damage * ebb.damage
+	end
+
 	damage = math.max(1, math.floor(damage))
 	if(not doTargetCombatHealth(cid, target, COMBAT_DROWNDAMAGE, -damage, -damage, options.effect or CONST_ME_LOSEENERGY)) then
 		return false
@@ -366,6 +395,7 @@ function Hydromancer.exhaust(cid, tid, groups, ms, slow)
 		return false
 	end
 
+	ms = ms + (field(cid, "exhaustLong") or 0) -- node
 	if(isPlayer(tid)) then
 		for _, name in ipairs(groups) do
 			local condition = createConditionObject(CONDITION_SPELLGROUPCOOLDOWN, ms, false, Hydromancer.groups[name])

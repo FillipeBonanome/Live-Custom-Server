@@ -18,8 +18,7 @@ local hitsOfCast = {} -- caster -> creatures hit, filled by the target callback 
 
 -- every creature the spell really hit (after the damage)
 local function onTarget(cid, target)
-	local glyph = Glyphs.get(cid, KEY)
-	if(glyph and glyph.push and hitsOfCast[cid]) then
+	if(hitsOfCast[cid] and Glyphs.isEnemy(cid, target)) then
 		table.insert(hitsOfCast[cid], target)
 	end
 
@@ -67,7 +66,7 @@ Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETTILE, onTile)
 
 local function cast(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
-	if(not glyph or not (glyph.push or glyph.zone)) then
+	if(not glyph) then
 		return doCombat(cid, combat, var)
 	end
 
@@ -75,6 +74,11 @@ local function cast(cid, var)
 	local ret = doCombat(cid, combat, var)
 	local hits = hitsOfCast[cid]
 	hitsOfCast[cid] = nil
+	if(ret and hits) then
+		Paladin.cast(cid, KEY)
+		Paladin.strike(cid, KEY, hits, {0.8, 1.3})
+	end
+
 	if(not ret or not glyph.push or not hits or #hits == 0) then
 		return ret
 	end
@@ -98,7 +102,7 @@ local function cast(cid, var)
 end
 
 function onCastSpell(cid, var)
-	fervorMult[cid] = Paladin.fervorMultiplier(Paladin.consume(cid), 0.2)
+	fervorMult[cid] = Paladin.finisher(cid, KEY, 0.2)
 	local ret = cast(cid, var)
 	fervorMult[cid] = nil
 	return ret

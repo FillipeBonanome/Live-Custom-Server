@@ -7,9 +7,11 @@ local area2 = createCombatArea(AREA_CIRCLE2X2)
 local area3 = createCombatArea(AREA_CIRCLE3X3)
 
 function onCastSpell(cid, var)
+	Bard.cast(cid, "choir of light") -- skill tree (data/lib/403-bard.lua)
 	local glyph = Bard.glyph(cid, "choir of light")
 	local grand = glyph and glyph.grand
 	local pos = getCreaturePosition(cid)
+	local victims = Bard.enemies(cid, pos, grand and 3 or 2)
 	local ok, dealt = Bard.area(cid, pos, grand and area3 or area2, config.damage[1], config.damage[2], COMBAT_HOLYDAMAGE)
 	if(ok and glyph and glyph.heal) then
 		for _, tid in ipairs(Glyphs.allies(cid, grand and 3 or 2)) do
@@ -18,5 +20,6 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	Bard.strike(cid, "choir of light", victims)
 	return true
 end

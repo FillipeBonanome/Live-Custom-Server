@@ -9,9 +9,11 @@ function onCastSpell(cid, var)
 		return Hunter.cancel(cid, "You have no pet in the field.")
 	end
 
+	Hunter.cast(cid, "wild bond") -- skill tree (data/lib/403-hunter.lua)
 	local glyph = Hunter.glyph(cid, "wild bond")
-	local ms = glyph and glyph.long and glyph.long.ms or config.duration
+	local ms = Hunter.duration(cid, glyph and glyph.long and glyph.long.ms or config.duration) -- lengthen
 	Hunter.state(cid).bondUntil = os.time() + math.ceil(ms / 1000)
+	Hunter.state(cid).bondBonus = 1.2 + ((glyph and glyph.bondBonus) or 0) / 100 -- node: a stronger bond
 	Glyphs.haste(cid, ms)
 	HunterPets.hasten(cid, ms)
 	if(glyph and glyph.savage) then

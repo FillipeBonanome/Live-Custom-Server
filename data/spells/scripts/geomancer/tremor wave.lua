@@ -37,6 +37,7 @@ function onCastSpell(cid, var)
 
 	local gem = Geomancer.gem(cid)
 	local hit = {}
+	Geomancer.cast(cid)
 	for _, tile in ipairs(tiles) do
 		local center = tile.offset == 0
 		addEvent(function()
@@ -53,6 +54,7 @@ function onCastSpell(cid, var)
 				if(not hit[tid]) then
 					hit[tid] = true
 					Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {multiplier = center and centerBonus or 1})
+					Geomancer.strike(cid, {tid}, config.damage) -- tree
 					if(glyph and glyph.sluggish and isCreature(tid)) then
 						Geomancer.slow(tid, glyph.sluggish.percent, glyph.sluggish.duration)
 					end

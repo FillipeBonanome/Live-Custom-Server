@@ -5,13 +5,15 @@
 local config = {duration = 12000, skill = 20, points = 2, subId = 9301}
 
 function onCastSpell(cid, var)
+	Monk.cast(cid, "inner focus") -- skill tree (data/lib/403-monk.lua)
 	local glyph = Monk.glyph(cid, "inner focus")
-	local duration = (glyph and glyph.lasting) and glyph.lasting.duration or config.duration
+	local duration = Monk.duration(cid, (glyph and glyph.lasting) and glyph.lasting.duration or config.duration) -- lengthen
+	local skill = config.skill + ((glyph and glyph.focusSkill) or 0) -- node: more fist skill
 	local points = (glyph and glyph.surge) and glyph.surge.points or config.points
 	Glyphs.statBuff(cid, {
 		name = "Inner Focus", duration = duration, subId = config.subId, effect = CONST_ME_MAGIC_BLUE,
-		description = "+" .. config.skill .. " fist skill.",
-		params = {[CONDITION_PARAM_SKILL_FIST] = config.skill}
+		description = "+" .. skill .. " fist skill.",
+		params = {[CONDITION_PARAM_SKILL_FIST] = skill}
 	})
 
 	-- the points come on top of the ones he has, up to the maximum

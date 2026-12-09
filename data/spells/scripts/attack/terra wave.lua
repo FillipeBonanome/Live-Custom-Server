@@ -13,12 +13,14 @@ end
 
 local single = createCombatArea(AREA_BEAM1)
 local hitsOfCast = {} -- caster -> number of enemies hit, filled by the target callback during doCombat
+local listOfCast = {}  -- caster -> the enemies hit (for the nodes of the tree)
 
 -- every creature the wave really hit (after the damage)
 local function onTarget(cid, target)
 	local glyph = Glyphs.get(cid, KEY)
-	if(glyph and glyph.regrowth and hitsOfCast[cid] and Glyphs.isEnemy(cid, target)) then
+	if(glyph and hitsOfCast[cid] and Glyphs.isEnemy(cid, target)) then
 		hitsOfCast[cid] = hitsOfCast[cid] + 1
+		table.insert(listOfCast[cid], target)
 	end
 
 	return true
@@ -62,16 +64,23 @@ Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETTILE, onTile)
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
-	if(not glyph or not glyph.regrowth) then
+	if(not glyph) then
 		return doCombat(cid, combat, var)
 	end
 
 	hitsOfCast[cid] = 0
+	listOfCast[cid] = {}
 	local ret = doCombat(cid, combat, var)
-	local hits = math.min(hitsOfCast[cid] or 0, glyph.regrowth.targets)
+	local hits = math.min(hitsOfCast[cid] or 0, glyph.regrowth and glyph.regrowth.targets or 0)
+	local list = listOfCast[cid]
 	hitsOfCast[cid] = nil
+	listOfCast[cid] = nil
+	if(ret) then
+		Druid.strike(cid, KEY, list) -- tree
+		Druid.cast(cid, KEY)
+	end
 
-	if(ret and hits > 0) then
+	if(ret and glyph.regrowth and hits > 0) then
 		local min, max = formula(cid)
 		local heal = math.floor(SpellBalance.scale(cid, KEY, -(min + max) / 2) * -1 * glyph.regrowth.percent / 100 * hits)
 		if(heal > 0) then

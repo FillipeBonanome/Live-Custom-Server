@@ -122,6 +122,8 @@ local TEXTS = {
 	no = {en = "no", pt = "nao"},
 	all = {en = "all", pt = "todas"},
 	glyphs = {en = "Glyphs:", pt = "Glifos:"},
+	tree = {en = "Tree:", pt = "Arvore:"},
+	treePoints = {en = "Points: ", pt = "Pontos: "},
 	yourDamage = {en = "Your damage: ", pt = "Seu dano: "},
 	yourHeal = {en = "Your healing: ", pt = "Sua cura: "},
 	yourHot = {en = "Your healing over time: ", pt = "Sua cura ao longo do tempo: "},
@@ -301,6 +303,18 @@ function onSay(cid, words, param, channel)
 		local chosen = Glyphs.chosenLetter(cid, glyphSpell)
 		table.insert(lines, chosen and (t(cid, "glyphYours") .. chosen) or t(cid, "glyphNone"))
 		table.insert(lines, string.format(t(cid, "glyphInfo"), Glyphs.requiredLevel(glyphSpell), Glyphs.cost(glyphSpell), Glyphs.swapGold(glyphSpell)))
+	end
+
+	-- spell tree (data/lib/403-spelltree.lua): one "N|..." line per node, read by the client window
+	local treeLines = SpellTree and glyphSpell and SpellTree.lines(cid, glyphSpell.key) or {}
+	if(#treeLines > 0) then
+		table.insert(lines, "")
+		table.insert(lines, t(cid, "tree"))
+		for _, line in ipairs(treeLines) do
+			table.insert(lines, line)
+		end
+
+		table.insert(lines, t(cid, "treePoints") .. Glyphs.freePoints(cid))
 	end
 
 	doShowTextDialog(cid, 2175, table.concat(lines, "\n"))

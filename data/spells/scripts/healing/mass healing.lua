@@ -21,6 +21,20 @@ local AREA_CIRCLE4X4 = {
 -- called for every creature the spell really healed
 local function onTarget(cid, target)
 	local glyph = Glyphs.get(cid, KEY)
+	if(glyph and isPlayer(target)) then -- tree: effects on every player healed
+		if(glyph.hotAll) then
+			Glyphs.regen(target, glyph.hotAll.percent, glyph.hotAll.ticks, 1000)
+		end
+
+		if(glyph.cleanseHealed) then
+			Glyphs.cleanse(target)
+		end
+
+		if(glyph.hasteHealed) then
+			Glyphs.haste(target, glyph.hasteHealed)
+		end
+	end
+
 	if(glyph and glyph.ward and isPlayer(target)) then
 		local percent = glyph.ward.percent
 		Glyphs.statBuff(target, {
@@ -56,5 +70,10 @@ local combatWide = build(AREA_CIRCLE4X4)
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
-	return doCombat(cid, (glyph and glyph.wide) and combatWide or combat, var)
+	local ret = doCombat(cid, (glyph and glyph.wide) and combatWide or combat, var)
+	if(ret) then
+		Druid.cast(cid, KEY) -- tree
+	end
+
+	return ret
 end

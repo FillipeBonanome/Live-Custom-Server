@@ -130,8 +130,41 @@ end
 -- Glyphs (data/lib/403-glyphs.lua, keys "geomancer/<script name>") ------------------------------------------------------------------
 -- The Geomancer spells do not go through the SpellBalance: every script reads the fields of its glyph by itself.
 
+-- glyph (with the nodes of the skill tree) of the last Geomancer spell each player cast: Geomancer.glyph() stores it, and Geomancer.multiplier /
+-- cast / strike / duration read the generic fields of the tree from it (see data/lib/403-trees-geomancer.lua).
+-- Geomancer.peek(cid, name) reads a glyph WITHOUT storing it (the loops of Stone Aura / Pebble Orbit / Titan's Resonance would overwrite the
+-- spell of the moment every tick); Geomancer.run(cid, name, fn) runs fn with that glyph stored and puts the previous one back (the hits of those loops).
+local cast = {}
+
 function Geomancer.glyph(cid, name)
+	local glyph = Glyphs.get(cid, "geomancer/" .. name)
+	cast[cid] = {name = name, glyph = glyph}
+	return glyph
+end
+
+function Geomancer.peek(cid, name)
 	return (Glyphs.get(cid, "geomancer/" .. name))
+end
+
+function Geomancer.run(cid, name, fn)
+	local previous = cast[cid]
+	cast[cid] = {name = name, glyph = Glyphs.get(cid, "geomancer/" .. name)}
+	local ok, problem = pcall(fn)
+	cast[cid] = previous
+	if(not ok) then
+		error(problem, 0)
+	end
+end
+
+local function current(cid)
+	local entry = cast[cid]
+	return entry and entry.glyph
+end
+
+-- duration of a buff of the spell being cast, longer with the tree (lengthen)
+function Geomancer.duration(cid, ms)
+	local glyph = current(cid)
+	return math.floor(ms * ((glyph and glyph.lengthen) or 1))
 end
 
 local resisted = {COMBAT_PHYSICALDAMAGE, COMBAT_FIREDAMAGE, COMBAT_EARTHDAMAGE, COMBAT_ICEDAMAGE, COMBAT_ENERGYDAMAGE, COMBAT_HOLYDAMAGE}
@@ -172,7 +205,7 @@ function Geomancer.hit(cid, target, fmin, fmax, options)
 	end
 
 	local min, max = Geomancer.values(cid, fmin, fmax)
-	local damage = math.max(1, math.floor(math.random(math.min(min, max), math.max(min, max)) * (options.multiplier or 1)))
+	local damage = math.max(1, math.floor(math.random(math.min(min, max), math.max(min, max)) * (options.multiplier or 1) * Geomancer.multiplier(cid, target)))
 	local effect = options.effect or CONST_ME_HITAREA
 
 	local gem = (not options.physical) and Geomancer.gem(cid) or nil
@@ -210,7 +243,7 @@ function Geomancer.titanChain(cid, target, damage)
 	addEvent(function() Geomancer.chainLock[cid] = nil end, Geomancer.titan.lockMs)
 
 	-- glyphs: storm {bounces, share} = more enemies and more damage; ward {percent, heal} = every bolt heals `heal`% of your maximum health
-	local glyph = Geomancer.glyph(cid, "titan resonance")
+	local glyph = Geomancer.peek(cid, "titan resonance")
 	local bounces = glyph and glyph.storm and glyph.storm.bounces or Geomancer.titan.bounces
 	local share = glyph and glyph.storm and glyph.storm.share or Geomancer.titan.share
 	local heal = glyph and glyph.ward and glyph.ward.heal
@@ -259,6 +292,156 @@ function Geomancer.heal(cid, fmin, fmax)
 	return amount
 end
 
+-- Tree: generic fields -------------------------------------------------------------------------------------------------------------
+-- The nodes of the skill trees (data/lib/403-trees-geomancer.lua) write these fields into the glyph. Geomancer.hit uses the multiplier; every
+-- spell calls Geomancer.cast(cid) once per cast and Geomancer.strike(cid, enemies, {fmin, fmax}) after the damage.
+--   damage:   edge (x), gemmed (x while a gem is in the ammo slot), steady = {above, damage} (x while your health is above that %),
+--             held (x against a target that is slowed, stunned or rooted), besieged = {percent, max} (+percent% per enemy within 3 sqm)
+--   on hit:   crumble = {percent, ticks} (damage over time, % of the average damage of the spell), shred = {percent, duration},
+--             slowAll = {percent, duration}, stunAll = {chance, ms}
+--   cast:     aegis = {percent, duration} (less damage from every element), plating = {armor, defense, duration}, mend (% of the max health),
+--             lengthen (x the buffs), crystalLife (x the time the crystals hold)
+--   mana:     thrift (% of the mana cost back), manaHit = {percent, targets} (% of the max mana per enemy hit), slain = {mana, heal}
+
+function Geomancer.multiplier(cid, target)
+	local glyph = current(cid)
+	if(not glyph) then
+		return 1
+	end
+
+	local multiplier = glyph.edge or 1
+	if(glyph.gemmed and Geomancer.gem(cid)) then
+		multiplier = multiplier * glyph.gemmed
+	end
+
+	local maxHealth = getCreatureMaxHealth(cid)
+	if(glyph.steady and maxHealth > 0 and getCreatureHealth(cid) * 100 >= maxHealth * glyph.steady.above) then
+		multiplier = multiplier * glyph.steady.damage
+	end
+
+	if(glyph.besieged) then
+		local around = #Attacks.around(cid, getCreaturePosition(cid), 3)
+		multiplier = multiplier * (1 + glyph.besieged.percent / 100 * math.min(around, glyph.besieged.max))
+	end
+
+	if(glyph.held and target and isCreature(target) and (getCreatureCondition(target, CONDITION_PARALYZE) or getCreatureCondition(target, CONDITION_ROOT))) then
+		multiplier = multiplier * glyph.held
+	end
+
+	return multiplier
+end
+
+-- mana costs of the spells (mana in spells.xml): the tree gives part back
+Geomancer.costs = {
+	["stone strike"] = 15, ["stone skin"] = 60, ["earthen mend"] = 40, ["crystal wall"] = 50, ["crystal pillar"] = 50, ["stone aura"] = 60,
+	["stone roar"] = 50, ["tremor wave"] = 70, ["fissure"] = 70, ["gem resonance"] = 120, ["crystal storm"] = 120, ["crystal bulwark"] = 250,
+	["seismic slam"] = 150, ["titan resonance"] = 350, ["tectonic fury"] = 400, ["pebble orbit"] = 30, ["entomb"] = 90, ["gravity pull"] = 90,
+	["boulder throw"] = 80, ["rock barrage"] = 110, ["stone golem"] = 300
+}
+
+-- mana and health the tree gives back come a moment later (the cost of the spell is taken after the script)
+local function giveBack(cid, mana, heal)
+	addEvent(function()
+		if(not isCreature(cid) or getCreatureHealth(cid) <= 0) then
+			return
+		end
+
+		if(mana > 0) then
+			doPlayerAddMana(cid, mana)
+			doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_BLUE)
+		end
+
+		if(heal > 0) then
+			doCreatureAddHealth(cid, heal)
+			doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_GREEN)
+		end
+	end, 300)
+end
+
+-- Once per cast: effects on the caster.
+function Geomancer.cast(cid)
+	local entry = cast[cid]
+	local glyph = entry and entry.glyph
+	if(not glyph) then
+		return
+	end
+
+	local mana = glyph.thrift and math.floor((Geomancer.costs[entry.name] or 0) * math.min(100, glyph.thrift) / 100) or 0
+	local heal = glyph.mend and math.floor(getCreatureMaxHealth(cid) * glyph.mend / 100) or 0
+	if(mana > 0 or heal > 0) then
+		giveBack(cid, mana, heal)
+	end
+
+	if(glyph.aegis) then
+		Geomancer.statBuff(cid, {
+			name = "Stone Aegis", subId = 8920, duration = glyph.aegis.duration, effect = CONST_ME_STONES, noLengthen = true,
+			description = glyph.aegis.percent .. "% less damage from every element.", params = Geomancer.absorbAll(glyph.aegis.percent)
+		})
+	end
+
+	if(glyph.plating) then
+		Geomancer.statBuff(cid, {
+			name = "Stone Plating", subId = 8921, duration = glyph.plating.duration, effect = CONST_ME_STONES, noLengthen = true,
+			description = "+" .. glyph.plating.armor .. " armor and +" .. glyph.plating.defense .. " defense.",
+			params = {[CONDITION_PARAM_ARMOR] = glyph.plating.armor, [CONDITION_PARAM_DEFENSE] = glyph.plating.defense}
+		})
+	end
+end
+
+-- After the damage, with the enemies hit (a creature that died is not a creature anymore: that is a kill).
+-- `factors` = {fmin, fmax} of the spell (for the damage over time).
+function Geomancer.strike(cid, targets, factors)
+	local glyph = current(cid)
+	if(not glyph or not isCreature(cid)) then
+		return
+	end
+
+	local average = 0
+	if(factors) then
+		local min, max = Geomancer.values(cid, factors[1], factors[2])
+		average = (min + max) / 2
+	end
+
+	local hits, killed = 0, 0
+	for _, tid in ipairs(targets or {}) do
+		hits = hits + 1
+		if(not isCreature(tid) or getCreatureHealth(tid) <= 0) then
+			killed = killed + 1
+		else
+			if(glyph.shred) then
+				Geomancer.weaken(tid, glyph.shred.percent, glyph.shred.duration)
+			end
+
+			if(glyph.crumble and average > 0) then
+				Geomancer.dot(cid, tid, average * glyph.crumble.percent / 100, glyph.crumble.ticks, 1000)
+			end
+
+			if(glyph.slowAll) then
+				Geomancer.slow(tid, glyph.slowAll.percent, glyph.slowAll.duration)
+				doSendMagicEffect(getCreaturePosition(tid), CONST_ME_STUN)
+			end
+
+			if(glyph.stunAll and math.random(100) <= glyph.stunAll.chance) then
+				Geomancer.stun(tid, glyph.stunAll.ms)
+			end
+		end
+	end
+
+	local mana, heal = 0, 0
+	if(hits > 0 and glyph.manaHit) then
+		mana = mana + math.floor(getCreatureMaxMana(cid) * glyph.manaHit.percent * math.min(hits, glyph.manaHit.targets) / 100)
+	end
+
+	if(killed > 0 and glyph.slain) then
+		mana = mana + math.floor(getCreatureMaxMana(cid) * (glyph.slain.mana or 0) * math.min(killed, 3) / 100)
+		heal = heal + math.floor(getCreatureMaxHealth(cid) * (glyph.slain.heal or 0) * math.min(killed, 3) / 100)
+	end
+
+	if(mana > 0 or heal > 0) then
+		giveBack(cid, mana, heal)
+	end
+end
+
 -- Crystals -------------------------------------------------------------------------------------------------------------------------
 
 -- Raises a large crystal on the tile if it is free (nobody on it, nothing solid, not a protection zone). It blocks everyone, players included.
@@ -268,6 +451,8 @@ function Geomancer.crystal(cid, pos, duration, effect, onRemove)
 		return false
 	end
 
+	local glyph = current(cid)
+	duration = math.floor(duration * ((glyph and glyph.crystalLife) or 1)) -- tree: the crystals hold longer
 	local id = Geomancer.crystalItems[math.random(#Geomancer.crystalItems)]
 	local uid = doCreateItem(id, 1, pos)
 	if(not uid) then
@@ -339,6 +524,8 @@ function Geomancer.crystalLine(cid, along, config)
 				if(Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {effect = CONST_ME_STONES}) and config.stun and isCreature(tid)) then
 					Geomancer.stun(tid, config.stun)
 				end
+
+				Geomancer.strike(cid, {tid}, config.damage) -- tree
 			end
 
 			if(not Geomancer.crystal(cid, entry.pos, config.duration, gem and gem.area, config.onRemove)) then
@@ -358,10 +545,12 @@ function Geomancer.statBuff(cid, config)
 		return false
 	end
 
+	-- tree: lengthen makes the buffs of the spell last longer (config.noLengthen: not the buffs of the tree itself)
+	local duration = config.noLengthen and config.duration or Geomancer.duration(cid, config.duration)
 	return addCreatureBuff(cid, {
-		name = config.name, category = config.name, duration = config.duration, description = config.description,
+		name = config.name, category = config.name, duration = duration, description = config.description,
 		onActivate = function(id)
-			local condition = createConditionObject(CONDITION_ATTRIBUTES, config.duration, true, config.subId)
+			local condition = createConditionObject(CONDITION_ATTRIBUTES, duration, true, config.subId)
 			for param, value in pairs(config.params) do
 				setConditionParam(condition, param, value)
 			end

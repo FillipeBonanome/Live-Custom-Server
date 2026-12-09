@@ -41,28 +41,44 @@ local function pulse(cid, center, left)
 		return
 	end
 
+	local glyph = BloodMage.select(cid, "blood rain") -- skill tree: the pulses run in an addEvent, so the spell is selected again (damage, gorge, desperation, shred...)
 	local min, max = BloodMage.values(cid, config.damage[1], config.damage[2])
 	doAreaCombatHealth(cid, COMBAT_PHYSICALDAMAGE, center, AREA, -min, -max, CONST_ME_NONE)
+	local inside = {}
 	for _, tid in ipairs(BloodMage.enemiesAround(cid, center, config.radius)) do
-		if(inDisc(center, getCreaturePosition(tid), config.radius) and math.random(100) <= config.bleedChance) then
-			BloodMage.addBleed(cid, tid, 1)
+		if(inDisc(center, getCreaturePosition(tid), config.radius)) then
+			table.insert(inside, tid)
+			if(math.random(100) <= config.bleedChance + ((glyph and glyph.rainBleed) or 0)) then
+				BloodMage.addBleed(cid, tid, 1)
+			end
 		end
+	end
+
+	BloodMage.debuff(cid, "blood rain", inside)
+	if(glyph and glyph.soak and #inside > 0) then
+		BloodMage.addSatiety(cid, glyph.soak)
 	end
 
 	addEvent(pulse, 1000, cid, center, left - 1)
 end
 
 function onCastSpell(cid, var)
+	BloodMage.cast(cid, "blood rain") -- skill tree (data/lib/403-bloodmage.lua)
 	local glyph = BloodMage.glyph(cid, "blood rain")
 	local center = getCreaturePosition(cid)
 	local chance = (glyph and glyph.pools) and glyph.pools.chance or config.pools
-	local duration = config.pulses * 1000
+	local pulses = config.pulses + ((glyph and glyph.rainPulses) or 0) -- node: the rain lasts longer
+	local duration = pulses * 1000
 
 	for i = 1, config.drops do
 		addEvent(drop, math.random(0, duration - config.flight), center, chance)
 	end
 
-	BloodMage.slow(cid, (glyph and glyph.light) and glyph.light.percent or config.slow, duration)
-	addEvent(pulse, 500, cid, center, config.pulses)
+	local slow = (glyph and glyph.light) and glyph.light.percent or config.slow
+	if(slow > 0) then
+		BloodMage.slow(cid, slow, duration)
+	end
+
+	addEvent(pulse, 500, cid, center, pulses)
 	return true
 end

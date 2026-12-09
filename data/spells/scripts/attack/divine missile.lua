@@ -6,6 +6,15 @@
 local KEY = "attack/divine missile"
 
 local fervorMult = {} -- caster -> multiplier of the cast in progress (Fervor spent)
+local listOfCast = {} -- caster -> the creatures hit by the first missile (for the nodes of the skill tree)
+
+local function onTarget(cid, target)
+	if(listOfCast[cid] and Glyphs.isEnemy(cid, target)) then
+		table.insert(listOfCast[cid], target)
+	end
+
+	return true
+end
 
 local combat = createCombatObject()
 setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_HOLYDAMAGE)
@@ -16,6 +25,7 @@ Glyphs.setCallback(combat, CALLBACK_PARAM_SKILLVALUE, function(cid, level, skill
 	local power, mult = skill + attack, Paladin.damageMultiplier(cid) * (fervorMult[cid] or 1)
 	return -(power * 0.6 + level / 5) * mult, -(power * 1.0 + level / 5) * mult
 end)
+Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
 
 -- repeated missile: same target, or the tile that was aimed at when there was no target
 local function strike(cid, target, pos, left, interval)
@@ -67,6 +77,15 @@ local function cast(cid, var)
 end
 
 function onCastSpell(cid, var)
-	fervorMult[cid] = Paladin.fervorMultiplier(Paladin.consume(cid), 0.3)
-	return cast(cid, var)
+	fervorMult[cid] = Paladin.finisher(cid, KEY, 0.3)
+	listOfCast[cid] = {}
+	local ret = cast(cid, var)
+	local list = listOfCast[cid]
+	listOfCast[cid] = nil
+	if(ret) then
+		Paladin.cast(cid, KEY)
+		Paladin.strike(cid, KEY, list, {0.6, 1.0})
+	end
+
+	return ret
 end

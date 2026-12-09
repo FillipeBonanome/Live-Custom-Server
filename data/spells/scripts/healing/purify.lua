@@ -49,7 +49,10 @@ function onCastSpell(cid, var)
 
 	local min, max = Cleric.values(cid, 5, 5, 0.8, 1.3)
 	local multiplier = Glyphs.multiplier(cid, KEY, "damage")
+	local enemies = Cleric.enemiesAround(cid, pos, radius)
 	doAreaCombatHealth(cid, COMBAT_HOLYDAMAGE, pos, areas[radius], -math.floor(min * multiplier), -math.floor(max * multiplier), CONST_ME_HOLYAREA)
+	Cleric.cast(cid, KEY) -- tree
+	Cleric.strike(cid, KEY, enemies)
 	Cleric.faith(cid)
 	return true
 end

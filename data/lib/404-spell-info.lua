@@ -6,6 +6,19 @@
 -- Both read the script of the spell (data/spells/scripts/<key>.lua), so a new spell is covered without registering anything.
 SpellInfo = {}
 
+-- spells whose damage is not written in the text of the script (the engines of data/lib/403-strike.lua and 403-wave.lua, Flame Strike):
+-- SpellInfo.register(key, combatType, function(cid) return min, max end) gives the formula (positive, before SpellBalance)
+SpellInfo.custom = {}
+local ELEMENT_OF = {[COMBAT_PHYSICALDAMAGE] = "physical", [COMBAT_ENERGYDAMAGE] = "energy", [COMBAT_EARTHDAMAGE] = "earth",
+	[COMBAT_FIREDAMAGE] = "fire", [COMBAT_ICEDAMAGE] = "ice", [COMBAT_HOLYDAMAGE] = "holy", [COMBAT_DEATHDAMAGE] = "death"}
+
+function SpellInfo.register(key, combatType, formula)
+	SpellInfo.custom[key] = function(cid)
+		local min, max = formula(cid)
+		return min, max, ELEMENT_OF[combatType]
+	end
+end
+
 -- description ----------------------------------------------------------------------------------------------------------------------
 
 local TECHNICAL_WORDS = {"config", "storage", "subid", "sub id", "glyph%.", "Lib%.", "%f[%w]cid%f[%W]", "function", "callback", "%f[%w]nil%f[%W]",
@@ -232,6 +245,18 @@ end
 
 -- key = "attack/energy strike" (the script without extension). Returns {kind, min, max, element} or nil.
 function SpellInfo.values(cid, key, text)
+	local custom = SpellInfo.custom[key]
+	if(custom) then
+		local ok, min, max, name = pcall(custom, cid)
+		if(not ok or not min or not max) then
+			return nil
+		end
+
+		local multiplier = SpellBalance and SpellBalance.multiplier and SpellBalance.multiplier(cid, key, "damage") or 1
+		min, max = math.floor(math.abs(min) * multiplier), math.floor(math.abs(max) * multiplier)
+		return {kind = "damage", min = math.min(min, max), max = math.max(min, max), element = name}
+	end
+
 	local folder = key:match("^([^/]+)/")
 	local found = element(text)
 

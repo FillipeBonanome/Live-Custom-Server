@@ -23,6 +23,8 @@ function onCastSpell(cid, var)
 		Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {effect = CONST_ME_BLOCKHIT})
 	end
 
+	Geomancer.strike(cid, enemies, config.damage)
+	Geomancer.cast(cid)
 	if(glyph and glyph.feed and challenged > 0) then
 		local percent = glyph.feed.percent * math.min(challenged, glyph.feed.max)
 		doCreatureAddHealth(cid, math.max(1, math.floor(getCreatureMaxHealth(cid) * percent / 100)))

@@ -31,6 +31,10 @@ function onCastSpell(cid, var)
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_HOLYAREA)
 
 		local glyph = Glyphs.get(cid, KEY)
+		if(glyph) then
+			Knight.cast(cid, KEY)
+		end
+
 		if(glyph and glyph.shield) then
 			Glyphs.statBuff(cid, {
 				name = "Unyielding", duration = glyph.shield.duration, subId = SHIELD_SUBID, effect = CONST_ME_HOLYAREA,

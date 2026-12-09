@@ -11,10 +11,12 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Monk.cast(cid, "dragon fist") -- skill tree (data/lib/403-monk.lua)
 	local glyph = Monk.glyph(cid, "dragon fist")
+	local hit = {target}
 	Monk.face(cid, target)
 	local points = Monk.consume(cid)
-	local mult = Monk.finisherMult(points)
+	local mult = Monk.finisherMult(points, cid)
 	if(glyph and glyph.final and getCreatureHealth(target) * 100 < getCreatureMaxHealth(target) * glyph.final.below) then
 		mult = mult * glyph.final.mult
 	end
@@ -25,9 +27,11 @@ function onCastSpell(cid, var)
 		local behind = {x = to.x + (to.x - from.x), y = to.y + (to.y - from.y), z = to.z}
 		for _, tid in ipairs(Monk.enemies(cid, behind, 0)) do
 			Monk.hit(cid, tid, config.damage[1], config.damage[2], {mult = mult * glyph.roar.mult, effect = CONST_ME_FIREAREA, noPush = true})
+			table.insert(hit, tid)
 		end
 	end
 
 	doSendDistanceShoot(from, to, CONST_ANI_FIRE)
+	Monk.strike(cid, "dragon fist", hit)
 	return true
 end

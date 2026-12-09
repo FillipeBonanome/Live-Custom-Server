@@ -22,6 +22,23 @@ function onTargetTile(cid, pos)
 			summon = nil
 		end
 
+		-- tree: glyph.vitality = x (x times the health), glyph.bornGuard = % less damage, glyph.bornHaste = true
+		if(summon and glyph) then
+			if(glyph.vitality) then
+				local hp = math.floor(getCreatureMaxHealth(summon) * glyph.vitality)
+				setCreatureMaxHealth(summon, hp)
+				doCreatureAddHealth(summon, hp)
+			end
+
+			if(glyph.bornGuard) then
+				Necro.guard(summon, glyph.bornGuard, 3600000, 8343)
+			end
+
+			if(glyph.bornHaste) then
+				Glyphs.haste(summon, 3600000)
+			end
+		end
+
 		if(summon and raisedOfCast[cid]) then
 			raisedOfCast[cid] = raisedOfCast[cid] + 1
 		end
@@ -41,16 +58,19 @@ setCombatCallback(combat, CALLBACK_PARAM_TARGETTILE, "onTargetTile")
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
-	if(not glyph or not glyph.harvest) then
+	if(not glyph) then
 		return doCombat(cid, combat, var)
 	end
 
 	raisedOfCast[cid] = 0
 	local ret = doCombat(cid, combat, var)
-	local raised = math.min(raisedOfCast[cid] or 0, glyph.harvest.max)
+	local raised = math.min(raisedOfCast[cid] or 0, glyph.harvest and glyph.harvest.max or 0)
 	raisedOfCast[cid] = nil
+	if(ret) then
+		Druid.cast(cid, KEY) -- tree
+	end
 
-	if(ret and raised > 0 and isCreature(cid)) then
+	if(ret and glyph.harvest and raised > 0 and isCreature(cid)) then
 		local percent = glyph.harvest.percent * raised
 		doCreatureAddHealth(cid, math.floor(getCreatureMaxHealth(cid) * percent / 100))
 		doPlayerAddMana(cid, math.floor(getCreatureMaxMana(cid) * percent / 100))

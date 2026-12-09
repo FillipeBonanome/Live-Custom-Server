@@ -9,5 +9,6 @@ function onCastSpell(cid, var)
 	end
 
 	local glyph = Glyphs.get(cid, KEY)
+	Necro.cast(cid, KEY) -- tree
 	return Necro.addBuff(cid, glyph and glyph.buff or "bone_shell")
 end

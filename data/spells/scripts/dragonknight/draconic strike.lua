@@ -11,6 +11,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	DragonKnight.cast(cid, "draconic strike") -- skill tree (data/lib/403-dragonknight.lua)
 	local bond = DragonKnight.bond(cid)
 	local glyph = DragonKnight.glyph(cid, "draconic strike")
 	local mult = 1
@@ -28,5 +29,6 @@ function onCastSpell(cid, var)
 		DragonKnight.addFury(cid, glyph.maw.fury)
 	end
 
+	DragonKnight.strike(cid, "draconic strike", {target})
 	return true
 end

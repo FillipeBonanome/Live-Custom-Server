@@ -23,6 +23,7 @@ function onCastSpell(cid, var)
 		damage = config.damage, bounces = bounces, jumpRange = config.jumpRange, falloff = falloff, delay = config.delay, element = element
 	})
 
+	Archer.cast(cid)
 	if(glyph and glyph.rising) then
 		Archer.empower(cid, "Rising Gale", 8714, glyph.rising.amp, glyph.rising.critical, glyph.rising.duration)
 	end

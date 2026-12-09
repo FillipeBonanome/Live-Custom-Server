@@ -4,9 +4,13 @@
 --   glyph.finish = {below, mult}   `mult` times the damage against a target below `below`% of its health
 local config = {damage = {0.9, 1.4}, interval = 100}
 
-local function follow(cid, target, mult, wide)
+local function follow(cid, target, mult, wide, snapshot)
 	if(not isCreature(cid) or not isCreature(target)) then
 		return
+	end
+
+	if(snapshot) then
+		Spiritblade.restore(snapshot) -- skill tree: this runs in an addEvent
 	end
 
 	Spiritblade.strike(cid, target, mult)
@@ -26,7 +30,9 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Spiritblade.cast(cid, "piercing flurry") -- skill tree (data/lib/403-spiritblade.lua)
 	local glyph = Spiritblade.glyph(cid, "piercing flurry")
+	local snapshot = Spiritblade.current
 	doCreatureSetLookDirection(cid, getDirectionTo(getCreaturePosition(cid), getCreaturePosition(target)))
 	local mult = 1
 	if(glyph and glyph.finish and getCreatureHealth(target) * 100 < getCreatureMaxHealth(target) * glyph.finish.below) then
@@ -35,8 +41,9 @@ function onCastSpell(cid, var)
 
 	Spiritblade.hit(cid, target, config.damage[1], config.damage[2], {mult = mult, combat = COMBAT_PHYSICALDAMAGE, effect = CONST_ME_HITAREA})
 	for i = 1, Spiritblade.blades(cid) do
-		addEvent(follow, i * config.interval, cid, target, mult, (glyph and glyph.wide) and glyph.wide.mult or nil)
+		addEvent(follow, i * config.interval, cid, target, mult, (glyph and glyph.wide) and glyph.wide.mult or nil, snapshot)
 	end
 
+	Spiritblade.afterHit(cid, "piercing flurry", {target})
 	return true
 end

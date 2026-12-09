@@ -5,12 +5,23 @@
 --   glyph.healing                      multiplier of the healing (applied here: the healing does not go through SpellBalance)
 local KEY = "attack/holy nova"
 
+local hit = {} -- enemies the nova hurt (for the nodes of the tree)
+
+local function onDamaged(cid, target)
+	if(Glyphs.isEnemy(cid, target)) then
+		table.insert(hit, target)
+	end
+
+	return true
+end
+
 local function build(area)
 	local damage = createCombatObject()
 	setCombatParam(damage, COMBAT_PARAM_TYPE, COMBAT_HOLYDAMAGE)
 	setCombatParam(damage, COMBAT_PARAM_EFFECT, CONST_ME_HOLYAREA)
 	setAttackFormula(damage, COMBAT_FORMULA_LEVELMAGIC, 5, 5, 2.6, 3.8)
 	setCombatArea(damage, createCombatArea(area))
+	Glyphs.setCallback(damage, CALLBACK_PARAM_TARGETCREATURE, onDamaged)
 	return damage
 end
 
@@ -37,8 +48,11 @@ end
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	local radius = (glyph and glyph.wide) and 3 or 2
+	hit = {}
 	local ok = doCombat(cid, radius == 3 and damageWide or damage, var)
 	if(ok) then
+		Cleric.cast(cid, KEY) -- tree
+		Cleric.strike(cid, KEY, hit)
 		Cleric.faith(cid)
 		local min, max = Cleric.values(cid, 5, 5, 1.2, 1.8)
 		local multiplier = Glyphs.multiplier(cid, KEY, "healing")

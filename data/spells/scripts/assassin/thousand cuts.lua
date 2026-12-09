@@ -17,6 +17,7 @@ function onCastSpell(cid, var)
 
 	local function cut(left)
 		if(not isCreature(cid) or not isCreature(target) or getCreatureHealth(target) <= 0) then
+			Assassin.strike(cid, {target}, config.damage) -- the target died during the cuts: counts as a kill
 			return
 		end
 
@@ -35,9 +36,12 @@ function onCastSpell(cid, var)
 
 		if(left > 1) then
 			addEvent(cut, config.interval, left - 1)
+		else
+			Assassin.strike(cid, {target}, config.damage) -- tree: once, after the last cut
 		end
 	end
 
+	Assassin.cast(cid)
 	cut(config.cuts)
 	return true
 end

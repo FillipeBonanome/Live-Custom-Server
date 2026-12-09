@@ -3,7 +3,10 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.bleed  = {ticks, multiplier}  longer bleeding (ticks of 1s) and the damage of each tick times `multiplier`
 --   glyph.resist = {percent, duration}  the monster loses physical resistance before the hit
-local config = {damage = {1.2, 1.8}, ticks = 6, perPower = 0.08, levelDivisor = 20}
+-- Mortal Wound (base of the spell): the target receives `wound.percent`% less healing for `wound.duration` ms (data/lib/375-berserker.lua).
+--   glyph.woundPlus = {percent, duration}   the tree makes the wound stronger / longer
+--   glyph.healLock  = {ms}                  players hit cannot cast healing spells (tree)
+local config = {damage = {1.2, 1.8}, ticks = 6, perPower = 0.08, levelDivisor = 20, wound = {percent = 40, duration = 8000}}
 
 function onCastSpell(cid, var)
 	local target = Berserker.target(cid, 1)
@@ -21,7 +24,14 @@ function onCastSpell(cid, var)
 	end
 
 	Berserker.hit(cid, target, config.damage[1], config.damage[2], COMBAT_PHYSICALDAMAGE, CONST_ME_DRAWBLOOD)
-	Berserker.bleed(cid, target, ticks, perTick)
+	if(isCreature(target) and getCreatureHealth(target) > 0) then
+		Berserker.bleed(cid, target, ticks, perTick)
+		local plus = glyph and glyph.woundPlus
+		Berserker.wound(cid, target, config.wound.percent + (plus and plus.percent or 0), config.wound.duration + (plus and plus.duration or 0))
+	end
+
+	Berserker.strike(cid, {target})
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 	return true
 end

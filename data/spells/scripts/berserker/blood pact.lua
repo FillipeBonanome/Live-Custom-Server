@@ -7,11 +7,19 @@ local config = {}
 function onCastSpell(cid, var)
 	local glyph = Berserker.glyph(cid, "blood pact")
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_DRAWBLOOD)
-	Berserker.addBuff(cid, (glyph and glyph.flesh) and "blood_pact_flesh" or "blood_pact")
-	if(glyph and glyph.vengeance) then
-		Berserker.vengeance(cid, "Pact of Vengeance", 8454, glyph.vengeance.amp, glyph.vengeance.critical, Berserker.buffs.blood_pact.duration)
+	local key = "blood_pact"
+	if(glyph and glyph.flesh) then
+		key = glyph.heart and "blood_pact_heart" or "blood_pact_flesh" -- heart: keystone of the tree
 	end
 
+	Berserker.addBuff(cid, key)
+	if(glyph and glyph.vengeance) then
+		Berserker.vengeance(cid, "Pact of Vengeance", 8454, glyph.vengeance.amp, glyph.vengeance.critical, Berserker.duration(cid, "blood_pact"))
+	end
+
+	-- tree: the enemies around are wounded (strike) and the generic effects of the cast
+	Berserker.strike(cid, Berserker.enemiesAround(cid, getCreaturePosition(cid), 3))
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 	return true
 end

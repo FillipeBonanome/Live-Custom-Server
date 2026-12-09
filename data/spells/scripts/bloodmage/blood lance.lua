@@ -13,7 +13,7 @@ local function build(area, diagonal)
 	setCombatParam(combat, COMBAT_PARAM_EFFECT, CONST_ME_DRAWBLOOD)
 	setCombatArea(combat, createCombatArea(area, diagonal))
 	Glyphs.setCallback(combat, CALLBACK_PARAM_LEVELMAGICVALUE, function(cid, level, maglevel)
-		local min, max = BloodMage.values(cid, config.damage[1], config.damage[2])
+		local min, max = BloodMage.values(cid, config.damage[1], config.damage[2], nil, true) -- the glyph and the nodes are applied by SpellBalance (setCombatCallback)
 		return -min, -max
 	end)
 	Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, function(cid, target)
@@ -30,6 +30,7 @@ local combat = build(AREA_BEAM5, AREADIAGONAL_BEAM5)
 local combatLong = build(AREA_BEAM7, AREADIAGONAL_BEAM7)
 
 function onCastSpell(cid, var)
+	BloodMage.cast(cid, "blood lance") -- skill tree (data/lib/403-bloodmage.lua)
 	local glyph = BloodMage.glyph(cid, "blood lance")
 	hitsOfCast[cid] = {}
 	local ret = doCombat(cid, (glyph and glyph.long) and combatLong or combat, var)
@@ -49,5 +50,6 @@ function onCastSpell(cid, var)
 		BloodMage.heal(cid, glyph.siphon.percent * math.min(#hits, glyph.siphon.targets))
 	end
 
+	BloodMage.strike(cid, "blood lance", hits)
 	return true
 end

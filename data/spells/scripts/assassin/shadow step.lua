@@ -44,6 +44,8 @@ function onCastSpell(cid, var)
 		Glyphs.paralyze(cid, target, glyph.paralyze.percent, glyph.paralyze.duration)
 	end
 
+	Assassin.strike(cid, {target})
+	Assassin.cast(cid)
 	Assassin.momentum(cid)
 	return true
 end

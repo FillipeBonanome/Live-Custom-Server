@@ -7,7 +7,7 @@ local config = {}
 
 function onCastSpell(cid, var)
 	local glyph = Berserker.glyph(cid, "undying rage")
-	local duration = Berserker.buffs.undying_rage.duration
+	local duration = Berserker.duration(cid, "undying_rage") -- longer with the tree (lengthen)
 	registerCreatureEvent(cid, "UndyingRage")
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_RED)
 	Berserker.addBuff(cid, "undying_rage")
@@ -25,6 +25,8 @@ function onCastSpell(cid, var)
 		end, duration + 100)
 	end
 
+	Berserker.strike(cid, Berserker.enemiesAround(cid, getCreaturePosition(cid), 3))
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 	return true
 end

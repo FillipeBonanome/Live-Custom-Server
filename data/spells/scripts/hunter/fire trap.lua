@@ -3,5 +3,6 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.wide = {radius} bigger area; glyph.long = {pulses} more pulses
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "fire trap") -- skill tree (data/lib/403-hunter.lua)
 	return Hunter.placeTraps(cid, "fire", Hunter.glyph(cid, "fire trap")) == true
 end

@@ -50,6 +50,7 @@ function onCastSpell(cid, var)
 
 	doSendMagicEffect(getCreaturePosition(summon), CONST_ME_GROUNDSHAKER)
 	doSendMagicEffect(getCreaturePosition(summon), CONST_ME_STONES)
+	Geomancer.cast(cid)
 	addEvent(expire, config.duration, summon)
 	addEvent(taunt, 1000, summon)
 	return true

@@ -3,5 +3,6 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.big = {radius} bigger explosion; glyph.chain = {damage} the traps set off also hit for damage x 0.8-1.2
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "blast trap") -- skill tree (data/lib/403-hunter.lua)
 	return Hunter.placeTraps(cid, "blast", Hunter.glyph(cid, "blast trap")) == true
 end

@@ -83,8 +83,27 @@ Assassin.buffs = {
 	}
 }
 
+-- glyph (with the nodes of the skill tree) of the last Assassin spell each player cast, and the Momentum stacks he had when casting it.
+-- Assassin.glyph() stores it; Assassin.multiplier / cast / strike / duration read the generic fields of the tree from it
+-- (data/lib/403-trees-assassin.lua)
+local cast = {}
+
 function Assassin.glyph(cid, name)
-	return Glyphs.get(cid, "assassin/" .. name)
+	local glyph = Glyphs.get(cid, "assassin/" .. name)
+	cast[cid] = {name = name, glyph = glyph, stacks = Assassin.stacks(cid)}
+	return glyph
+end
+
+local function current(cid)
+	local entry = cast[cid]
+	return entry and entry.glyph
+end
+
+-- real duration of a buff of the spell being cast: "lengthen" (tree) makes it longer. Never the Momentum.
+function Assassin.duration(cid, key)
+	local def = Assassin.buffs[key]
+	local glyph = (key ~= "momentum") and current(cid)
+	return math.floor(def.duration * ((glyph and glyph.lengthen) or 1))
 end
 
 -- Vanish glyph B (Lethal Shadow): the first spell hit after the Vanish deals more damage
@@ -96,11 +115,12 @@ function Assassin.addBuff(cid, key)
 		return false
 	end
 
+	local duration = Assassin.duration(cid, key)
 	return addCreatureBuff(cid, {
-		name = def.name, category = def.name, duration = def.duration, description = def.description,
+		name = def.name, category = def.name, duration = duration, description = def.description,
 		stackable = def.stackable, maxStacks = def.maxStacks,
 		onActivate = function(id, stacks)
-			local condition = createConditionObject(CONDITION_ATTRIBUTES, def.duration, true, def.subId)
+			local condition = createConditionObject(CONDITION_ATTRIBUTES, duration, true, def.subId)
 			for param, value in pairs(def.params) do
 				setConditionParam(condition, param, value * stacks)
 			end
@@ -199,7 +219,7 @@ function Assassin.hit(cid, target, fmin, fmax, combatType, effect, multiplier)
 	end
 
 	local min, max = Assassin.values(cid, fmin, fmax)
-	multiplier = multiplier or 1
+	multiplier = (multiplier or 1) * Assassin.multiplier(cid, target)
 	local lethal = Assassin.lethal[cid]
 	if(lethal) then
 		Assassin.lethal[cid] = nil
@@ -263,6 +283,11 @@ function Assassin.consume(cid)
 	local stacks = Assassin.stacks(cid)
 	if(stacks > 0) then
 		removeCreatureBuff(cid, "Momentum")
+		-- tree (keep): the finisher gives back part of the stacks it spent (the damage still counts all of them)
+		local glyph = current(cid)
+		if(glyph and glyph.keep) then
+			Assassin.momentum(cid, math.floor(stacks * glyph.keep))
+		end
 	end
 
 	return stacks
@@ -285,12 +310,244 @@ function Assassin.poison(cid, ticks, multiplier, fmin, fmax)
 	return condition
 end
 
+-- target -> os.mtime() when its bleeding ends (for the nodes that hit afflicted targets harder)
+Assassin.bleeding = {}
+
 function Assassin.bleed(cid, target, ticks, perTick)
+	Assassin.bleeding[target] = os.mtime() + ticks * 1000
 	doTargetBleed(cid, target, perTick, ticks, 1000)
+end
+
+-- bleeding or poisoned
+function Assassin.isAfflicted(target)
+	local untilMs = Assassin.bleeding[target]
+	if(untilMs and untilMs > os.mtime()) then
+		return true
+	end
+
+	Assassin.bleeding[target] = nil
+	return getCreatureCondition(target, CONDITION_POISON) and true or false
 end
 
 function Assassin.invisible(cid, ms)
 	doAddCondition(cid, createConditionObject(CONDITION_INVISIBLE, ms))
+end
+
+-- Tree: generic fields -------------------------------------------------------------------------------------------------------------
+-- The nodes of the skill trees (data/lib/403-trees-assassin.lua) write these fields into the glyph; every spell calls
+-- Assassin.cast(cid) once per cast and Assassin.strike(cid, enemies, {fmin, fmax}) after the damage, and Assassin.hit uses the multiplier.
+--   damage:  edge (x), perStack (% per Momentum stack had when casting), dual (x with two swords), ambush (x from behind), opener (x against
+--            a target with 90%+ health), cull = {below, damage}, rot (x against a bleeding / poisoned target), surrounded = {percent, max}
+--   marks:   mark = {percent, duration}   MARK: the target takes +percent% from YOUR hits for `duration` ms
+--   on hit:  bleedOn = {percent, ticks}   poisonOn = {percent, ticks}   (% of the average damage of the spell)   slowAll   stunAll
+--   mana:    refund (% of the mana cost back)   manaHit = {percent, targets} (% of the max mana per enemy hit)   sede = {percent, targets}
+--   cast:    momentumGain, mend (% of the max health), dodgeBuff = {percent, duration}, edgeBuff = {critical, amp, duration},
+--            cloakCast (ms invisible), hasteCast (ms), lengthen (x duration of the buffs), keep (% of the stacks a finisher gives back)
+--   kills:   slain = {momentum, haste, mana, invisible}
+Assassin.marks = {}
+
+function Assassin.multiplier(cid, target)
+	local multiplier = 1
+	local entry = cast[cid]
+	local glyph = entry and entry.glyph
+	if(glyph) then
+		multiplier = glyph.edge or 1
+		if(glyph.dual and Assassin.isDual(cid)) then
+			multiplier = multiplier * glyph.dual
+		end
+
+		if(glyph.perStack and entry.stacks > 0) then
+			multiplier = multiplier * (1 + glyph.perStack / 100 * entry.stacks)
+		end
+
+		if(glyph.surrounded) then
+			local around = #Assassin.enemiesAround(cid, getCreaturePosition(cid), 2)
+			multiplier = multiplier * (1 + glyph.surrounded.percent / 100 * math.min(around, glyph.surrounded.max))
+		end
+
+		if(target and isCreature(target)) then
+			local maxHealth = getCreatureMaxHealth(target)
+			if(glyph.ambush and Assassin.isBehind(cid, target, true)) then
+				multiplier = multiplier * glyph.ambush
+			end
+
+			if(glyph.opener and maxHealth > 0 and getCreatureHealth(target) * 100 >= maxHealth * 90) then
+				multiplier = multiplier * glyph.opener
+			end
+
+			if(glyph.cull and maxHealth > 0 and getCreatureHealth(target) * 100 <= maxHealth * glyph.cull.below) then
+				multiplier = multiplier * glyph.cull.damage
+			end
+
+			if(glyph.rot and Assassin.isAfflicted(target)) then
+				multiplier = multiplier * glyph.rot
+			end
+		end
+	end
+
+	-- the mark does not depend on the spell: it is on the target
+	local mark = target and Assassin.marks[target]
+	if(mark) then
+		if(mark.owner == cid and mark.untilMs > os.mtime()) then
+			multiplier = multiplier * (1 + mark.percent / 100)
+		elseif(mark.untilMs <= os.mtime()) then
+			Assassin.marks[target] = nil
+		end
+	end
+
+	return multiplier
+end
+
+-- mana costs of the spells (mana in spells.xml): the tree gives part back
+Assassin.costs = {
+	["quick slash"] = 14, ["shadow step"] = 30, ["twin fang"] = 40, ["venom edge"] = 35, ["bleeding cut"] = 45, ["backstab"] = 90,
+	["smoke bomb"] = 60, ["blade dance"] = 70, ["bloodthirst"] = 80, ["execute"] = 120, ["deathblow"] = 130, ["vanish"] = 150,
+	["thousand cuts"] = 300, ["death mark"] = 280, ["phantom clones"] = 400, ["night veil"] = 200
+}
+
+-- The mana (and the health) the tree gives back come 400 ms after the cast: the cost of the spell is taken after the script.
+local settling = {}
+
+local function settle(cid)
+	local pending = settling[cid]
+	settling[cid] = nil
+	if(not pending or not isPlayer(cid) or getCreatureHealth(cid) <= 0) then
+		return
+	end
+
+	local mana = math.floor(pending.mana + getCreatureMaxMana(cid) * pending.manaPercent / 100)
+	if(mana > 0) then
+		doPlayerAddMana(cid, mana)
+		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_BLUE)
+	end
+
+	local heal = math.floor(getCreatureMaxHealth(cid) * pending.heal / 100)
+	if(heal > 0) then
+		doCreatureAddHealth(cid, heal)
+	end
+end
+
+-- mana: flat; manaPercent / heal: % of the maximum
+function Assassin.settle(cid, mana, manaPercent, heal)
+	local pending = settling[cid]
+	if(not pending) then
+		pending = {mana = 0, manaPercent = 0, heal = 0}
+		settling[cid] = pending
+		addEvent(settle, 400, cid)
+	end
+
+	pending.mana = pending.mana + (mana or 0)
+	pending.manaPercent = pending.manaPercent + (manaPercent or 0)
+	pending.heal = pending.heal + (heal or 0)
+end
+
+-- Once per cast, before Assassin.momentum: effects on the caster.
+function Assassin.cast(cid)
+	local entry = cast[cid]
+	local glyph = entry and entry.glyph
+	if(not glyph) then
+		return
+	end
+
+	if(glyph.refund or glyph.mend) then
+		Assassin.settle(cid, (Assassin.costs[entry.name] or 0) * math.min(100, glyph.refund or 0) / 100, 0, glyph.mend or 0)
+	end
+
+	if(glyph.momentumGain) then
+		Assassin.momentum(cid, glyph.momentumGain)
+	end
+
+	if(glyph.dodgeBuff) then
+		Glyphs.statBuff(cid, {
+			name = "Evasion", duration = glyph.dodgeBuff.duration, subId = 8409, effect = CONST_ME_MAGIC_BLUE,
+			description = "+" .. glyph.dodgeBuff.percent .. "% dodge.", params = {[CONDITION_PARAM_DODGE] = glyph.dodgeBuff.percent}
+		})
+	end
+
+	if(glyph.edgeBuff) then
+		local params = {[CONDITION_PARAM_CRITICALCHANCE] = glyph.edgeBuff.critical}
+		if(glyph.edgeBuff.amp > 0) then
+			params[CONDITION_PARAM_ELEMENTAL_AMP_PHYSICAL] = glyph.edgeBuff.amp
+		end
+
+		Glyphs.statBuff(cid, {
+			name = "Killer's Edge", duration = glyph.edgeBuff.duration, subId = 8410, effect = CONST_ME_MAGIC_RED,
+			description = "+" .. glyph.edgeBuff.critical .. "% critical chance and +" .. glyph.edgeBuff.amp .. "% physical damage.", params = params
+		})
+	end
+
+	if(glyph.cloakCast) then
+		Assassin.invisible(cid, glyph.cloakCast)
+	end
+
+	if(glyph.hasteCast) then
+		Glyphs.haste(cid, glyph.hasteCast)
+	end
+end
+
+-- After the damage, with the enemies hit (list taken BEFORE the damage: a creature that died is not a creature anymore).
+-- `factors` = {fmin, fmax} of the spell (the damage-based nodes: bleedOn, poisonOn).
+function Assassin.strike(cid, targets, factors)
+	local glyph = current(cid)
+	if(not glyph or not isCreature(cid)) then
+		return
+	end
+
+	local average = factors and Assassin.average(cid, factors[1], factors[2]) or 0
+	local hits, killed = 0, 0
+	for _, tid in ipairs(targets or {}) do
+		hits = hits + 1
+		if(not isCreature(tid) or getCreatureHealth(tid) <= 0) then
+			killed = killed + 1
+		else
+			if(glyph.mark) then
+				Assassin.marks[tid] = {owner = cid, percent = glyph.mark.percent, untilMs = os.mtime() + glyph.mark.duration}
+				doSendMagicEffect(getCreaturePosition(tid), CONST_ME_MORTAREA)
+			end
+
+			if(glyph.bleedOn and average > 0) then
+				Assassin.bleed(cid, tid, glyph.bleedOn.ticks, math.max(1, math.floor(average * glyph.bleedOn.percent / 100)))
+			end
+
+			if(glyph.poisonOn and average > 0) then
+				Glyphs.poison(cid, tid, average * glyph.poisonOn.percent / 100, glyph.poisonOn.ticks, 1000)
+			end
+
+			if(glyph.slowAll and Glyphs.paralyze(cid, tid, glyph.slowAll.percent, glyph.slowAll.duration)) then
+				doSendMagicEffect(getCreaturePosition(tid), CONST_ME_STUN)
+			end
+
+			if(glyph.stunAll and math.random(100) <= glyph.stunAll.chance and Glyphs.paralyze(cid, tid, 0.95, glyph.stunAll.ms)) then
+				doSendMagicEffect(getCreaturePosition(tid), CONST_ME_STUN)
+			end
+		end
+	end
+
+	if(hits > 0 and glyph.manaHit) then
+		Assassin.settle(cid, 0, glyph.manaHit.percent * math.min(hits, glyph.manaHit.targets), 0)
+	end
+
+	if(hits > 0 and glyph.sede) then
+		Assassin.settle(cid, 0, 0, glyph.sede.percent * math.min(hits, glyph.sede.targets))
+	end
+
+	if(killed > 0 and glyph.slain) then
+		if(glyph.slain.momentum) then
+			Assassin.momentum(cid, math.min(killed * glyph.slain.momentum, Assassin.maxMomentum))
+		end
+
+		if(glyph.slain.haste) then
+			Glyphs.haste(cid, glyph.slain.haste)
+		end
+
+		if(glyph.slain.invisible) then
+			Assassin.invisible(cid, glyph.slain.invisible)
+		end
+
+		if(glyph.slain.mana) then
+			Assassin.settle(cid, 0, glyph.slain.mana * math.min(killed, 3), 0)
+		end
+	end
 end
 
 -- Phantom Clones -------------------------------------------------------------------------------------------------------------------

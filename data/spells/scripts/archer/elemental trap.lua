@@ -26,6 +26,7 @@ function onCastSpell(cid, var)
 	end
 
 	local caught = {}
+	Archer.cast(cid)
 	Archer.fx("archer_trap", center, {element = element, times = duration})
 	Archer.zone{
 		cid = cid, tiles = tiles, center = center, radius = config.radius + 1, element = element, ticks = duration,
@@ -33,6 +34,7 @@ function onCastSpell(cid, var)
 		onTick = function(tid)
 			if(not caught[tid]) then
 				caught[tid] = true
+				Archer.strike(cid, {tid}) -- tree: the first time somebody steps in (shred, slow, freeze, mana)
 				local wait = 0
 				if(element == "ice") then
 					Archer.freeze(tid, 2000)

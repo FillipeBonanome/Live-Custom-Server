@@ -21,18 +21,36 @@ local function thorn(cid, pos, left, interval)
 	end
 
 	local min, max = values(cid)
+	local glyph = Glyphs.get(cid, KEY)
+	local enemies = (glyph and (glyph.thornSlow or glyph.thornHeal)) and Druid.enemiesAround(cid, pos, 1) or {}
 	doAreaCombatHealth(cid, COMBAT_EARTHDAMAGE, pos, around, SpellBalance.scale(cid, KEY, -min), SpellBalance.scale(cid, KEY, -max),
 		CONST_ME_SMALLPLANTS)
+
+	-- tree: thornSlow = {percent, duration} slows the creatures it hurts; thornHeal = % of your health back per pulse that hurt somebody
+	for _, tid in ipairs(enemies) do
+		if(glyph.thornSlow) then
+			Glyphs.paralyze(cid, tid, glyph.thornSlow.percent, glyph.thornSlow.duration)
+		end
+	end
+
+	if(glyph and glyph.thornHeal and #enemies > 0) then
+		doCreatureAddHealth(cid, math.max(1, math.floor(getCreatureMaxHealth(cid) * glyph.thornHeal / 100)))
+		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_GREEN)
+	end
+
 	addEvent(thorn, interval, cid, pos, left - 1, interval)
 end
 
 -- puts a new wild growth where the old one still is, which starts its decay again
-local function renew(pos)
+local function renew(pos, left)
 	local field = getTileItemById(pos, FIELD)
 	if(field.uid > 0) then
 		doRemoveItem(field.uid)
 		doCreateItem(FIELD, 1, pos)
 		doSendMagicEffect(pos, CONST_ME_SMALLPLANTS)
+		if(left and left > 1) then -- tree: glyph.renews = more renewals
+			addEvent(renew, RENEW_AFTER, pos, left - 1)
+		end
 	end
 end
 
@@ -54,12 +72,13 @@ function onCastSpell(cid, var)
 	end
 
 	pos = {x = pos.x, y = pos.y, z = pos.z}
+	Druid.cast(cid, KEY) -- tree
 	if(glyph.thorns) then
 		addEvent(thorn, glyph.thorns.interval, cid, pos, glyph.thorns.ticks, glyph.thorns.interval)
 	end
 
-	if(glyph.lasting) then
-		addEvent(renew, RENEW_AFTER, pos)
+	if(glyph.lasting or glyph.renews) then
+		addEvent(renew, RENEW_AFTER, pos, (glyph.lasting and 1 or 0) + (glyph.renews or 0))
 	end
 
 	return ret

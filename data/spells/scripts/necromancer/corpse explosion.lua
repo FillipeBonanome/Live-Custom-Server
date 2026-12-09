@@ -35,6 +35,8 @@ function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	doRemoveItem(corpse)
 	explode(cid, pos, 1)
+	Necro.strike(cid, KEY, Necro.enemiesAround(pos, 2), config.damage) -- tree
+	Necro.cast(cid, KEY)
 
 	if(glyph and glyph.chain) then
 		-- the corpses closest to the explosion go off one after the other (each one is removed first, so the next search finds another)

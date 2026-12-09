@@ -158,17 +158,32 @@ Cleric.buffs = {
 	}
 }
 
+-- glyph (with the nodes of the skill tree) of the spell that is being cast, set by Cleric.cast (data/lib/403-cleric.lua); nil outside a cast
+Cleric.current = nil
+
 function Cleric.addBuff(cid, key)
 	local def = Cleric.buffs[key]
 	if(not def or not isPlayer(cid)) then
 		return false
 	end
 
+	-- tree: lengthen (x) makes the buffs of the spell last longer; faithLong (x) the Faith; faithMax = more stacks of Faith
+	local current = Cleric.current
+	local duration, maxStacks = def.duration, def.maxStacks
+	if(current) then
+		if(key == "faith") then
+			duration = math.floor(duration * (current.faithLong or 1))
+			maxStacks = maxStacks + (current.faithMax or 0)
+		else
+			duration = math.floor(duration * (current.lengthen or 1))
+		end
+	end
+
 	return addCreatureBuff(cid, {
-		name = def.name, category = def.name, duration = def.duration, description = def.description,
-		stackable = def.stackable, maxStacks = def.maxStacks,
+		name = def.name, category = def.name, duration = duration, description = def.description,
+		stackable = def.stackable, maxStacks = maxStacks,
 		onActivate = function(id, stacks)
-			local condition = createConditionObject(CONDITION_ATTRIBUTES, def.duration, true, def.subId)
+			local condition = createConditionObject(CONDITION_ATTRIBUTES, duration, true, def.subId)
 			for param, value in pairs(def.params) do
 				setConditionParam(condition, param, value * stacks)
 			end
@@ -176,7 +191,7 @@ function Cleric.addBuff(cid, key)
 			doAddCondition(id, condition)
 			if(not def.silent) then
 				doSendMagicEffect(getCreaturePosition(id), CONST_ME_MAGIC_BLUE)
-				doPlayerSendTextMessage(id, MESSAGE_STATUS_CONSOLE_BLUE, def.name .. " activated for " .. Buffs.formatTime(def.duration / 1000) .. ".")
+				doPlayerSendTextMessage(id, MESSAGE_STATUS_CONSOLE_BLUE, def.name .. " activated for " .. Buffs.formatTime(duration / 1000) .. ".")
 			end
 		end,
 		onRemove = function(id)
@@ -207,7 +222,7 @@ function Cleric.faith(cid)
 	end
 
 	Cleric.addBuff(cid, "faith")
-	if(Cleric.faithStacks(cid) >= Cleric.maxFaith) then
+	if(Cleric.faithStacks(cid) >= Cleric.maxFaith + (Cleric.current and Cleric.current.faithMax or 0)) then
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_FIREWORK_YELLOW)
 	end
 end

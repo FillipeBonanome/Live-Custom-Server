@@ -15,6 +15,7 @@ function onCastSpell(cid, var)
 		return Hydromancer.cancel(cid, "This creature is too heavy to be moved.")
 	end
 
+	Hydromancer.cast(cid, "tidal shove") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "tidal shove")
 	local sqm = (glyph and glyph.strong and glyph.strong.sqm) or config.sqm
 	local neighbours = {}
@@ -36,5 +37,7 @@ function onCastSpell(cid, var)
 		Hydromancer.addStacks(cid, tid, 1)
 	end
 
+	table.insert(neighbours, target)
+	Hydromancer.strike(cid, "tidal shove", neighbours)
 	return true
 end

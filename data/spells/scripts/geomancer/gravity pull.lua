@@ -11,7 +11,8 @@ function onCastSpell(cid, var)
 	doSendMagicEffect(center, CONST_ME_GROUNDSHAKER)
 
 	local pulled = 0
-	for _, tid in ipairs(Attacks.enemies(cid, center, config.radius)) do
+	local enemies = Attacks.enemies(cid, center, config.radius)
+	for _, tid in ipairs(enemies) do
 		doSendDistanceShoot(center, getCreaturePosition(tid), CONST_ANI_SMALLSTONE)
 		Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {multiplier = glyph and glyph.crush and glyph.crush.damage or 1, effect = CONST_ME_BLOCKHIT})
 		if(isCreature(tid) and isMonster(tid) and Hydromancer.pull(cid, tid, config.sqm, center)) then
@@ -26,5 +27,7 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	Geomancer.strike(cid, enemies, config.damage)
+	Geomancer.cast(cid)
 	return true
 end

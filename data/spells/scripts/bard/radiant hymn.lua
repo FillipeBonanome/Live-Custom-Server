@@ -27,6 +27,10 @@ local function strike(cid, target, mult)
 		end
 	end
 
+	if(ok) then
+		Bard.strike(cid, "radiant hymn", {target})
+	end
+
 	return ok
 end
 
@@ -42,6 +46,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Bard.cast(cid, "radiant hymn") -- skill tree (data/lib/403-bard.lua)
 	local glyph = Bard.glyph(cid, "radiant hymn")
 	strike(cid, target, 1)
 	if(glyph and glyph.twin) then

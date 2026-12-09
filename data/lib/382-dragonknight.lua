@@ -20,6 +20,9 @@
 -- DragonKnight.fury(cid) / addFury(cid, n) / spendFury(cid, n)
 -- DragonKnight.inForm(cid) / transform(cid) / endForm(cid)
 -- DragonKnight.glyph(cid, name)              active glyph of a Dragon Knight spell (spells have glyphs once they are registered in 403-glyphs.lua)
+-- Skill tree (data/lib/403-dragonknight.lua = engine, 403-trees-dragonknight.lua = trees): DragonKnight.cast(cid, name) at the start of each spell (after the target is valid),
+-- DragonKnight.strike(cid, name, enemies) after the damage. DragonKnight.current / DragonKnight.field(cid, name) give the fields of the nodes to values, hit, applyStatus, the
+-- statuses (burn, poison, decay), heal and zone.
 -- SubIds of the buffs: 9100 Draconic Bond, 9101 Dragon Form, 9102 Draconic Exhaustion, 9103 Dragon Scales, 9104 Dragonrage, 9105 Dragon Hide.
 -- Storage: 54310 bond.
 
@@ -37,7 +40,8 @@ DragonKnight = {
 	healBonusForm = 1.5,
 	data = {}, -- per player: fury, last (os.mtime of the last combat), form, exhaustUntil, hots
 	state = {}, -- per target: burn, poison, decay, owner
-	hotLimit = 2
+	hotLimit = 2,
+	current = nil -- {cid, key, name, glyph} of the spell being cast (glyph + nodes of the skill tree), set by DragonKnight.select (data/lib/403-dragonknight.lua); nil outside a cast
 }
 
 local BOND_PARAMS = 25 -- % of the damage of basic attacks as the element of the bond
@@ -74,6 +78,18 @@ DragonKnight.bonds = {
 local function now()
 	return os.mtime() / 1000
 end
+
+-- field of the glyph (with the nodes of the tree) of the spell this caster is casting right now; nil outside a cast
+local function field(cid, name)
+	local current = DragonKnight.current
+	if(current and current.cid == cid and current.glyph) then
+		return current.glyph[name]
+	end
+
+	return nil
+end
+
+DragonKnight.field = field
 
 local function player(cid)
 	local d = DragonKnight.data[cid]
@@ -216,6 +232,10 @@ function DragonKnight.values(cid, fmin, fmax, power)
 	power = power or DragonKnight.power(cid)
 	local base = getPlayerLevel(cid) / 5
 	local mult = (SpellBalance and SpellBalance.classDamage(cid)) or 1 -- balance of the class (data/lib/402-spell-balance.lua)
+	local current = DragonKnight.current
+	if(current and current.cid == cid) then
+		mult = mult * Glyphs.multiplier(cid, current.key, "damage") -- glyph + nodes: damage, furor, dominion, formMight (data/lib/403-trees-dragonknight.lua)
+	end
 	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
 end
 
@@ -502,14 +522,14 @@ local function startLoop(target, field, bond, amountOf)
 end
 
 local function dotBase(cid, divider, factor)
-	return math.max(1, math.floor(getPlayerLevel(cid) / divider + DragonKnight.power(cid) * factor))
+	return math.max(1, math.floor((getPlayerLevel(cid) / divider + DragonKnight.power(cid) * factor) * (1 + (field(cid, "dotPower") or 0) / 100))) -- dotPower: node
 end
 
 -- Burn: fire damage once a second for 4s, renewed by every fire hit.
 function DragonKnight.burn(cid, target)
 	local s = state(target)
 	s.owner = cid
-	s.burnEnd = now() + 4
+	s.burnEnd = now() + 4 + (field(cid, "dotLong") or 0)
 	s.burnTick = dotBase(cid, 25, 0.10)
 	startLoop(target, "burn", "fire", function(st) return st.burnTick end)
 end
@@ -518,8 +538,8 @@ end
 function DragonKnight.poison(cid, target, stacks)
 	local s = state(target)
 	s.owner = cid
-	s.poison = math.min(DragonKnight.maxPoison, s.poison + (stacks or 1))
-	s.poisonEnd = now() + 6
+	s.poison = math.min(DragonKnight.maxPoison + (field(cid, "poisonMax") or 0), s.poison + (stacks or 1))
+	s.poisonEnd = now() + 6 + (field(cid, "dotLong") or 0)
 	s.poisonTick = dotBase(cid, 30, 0.05)
 	startLoop(target, "poison", "poison", function(st) return st.poisonTick * math.max(1, st.poison) end)
 end
@@ -528,7 +548,7 @@ end
 function DragonKnight.decay(cid, target)
 	local s = state(target)
 	s.owner = cid
-	s.decayEnd = now() + 4
+	s.decayEnd = now() + 4 + (field(cid, "dotLong") or 0)
 	s.decayTick = dotBase(cid, 30, 0.08)
 	startLoop(target, "decay", "death", function(st) return st.decayTick end)
 end
@@ -612,6 +632,16 @@ function DragonKnight.hit(cid, target, fmin, fmax, options)
 		damage = damage * 1.10
 	end
 
+	-- nodes: exploit (+% per status on the target) and hunger (more damage against a target that is low on health)
+	local exploit, hunger = field(cid, "exploit"), field(cid, "hunger")
+	if(exploit) then
+		damage = damage * (1 + exploit.percent / 100 * math.min(exploit.max or 3, DragonKnight.statusCount(target)))
+	end
+
+	if(hunger and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * hunger.below) then
+		damage = damage * hunger.damage
+	end
+
 	damage = math.max(1, math.floor(damage))
 	if(not doTargetCombatHealth(cid, target, def.combat, -damage, -damage, options.effect or def.effect)) then
 		return false
@@ -634,7 +664,12 @@ function DragonKnight.hit(cid, target, fmin, fmax, options)
 	DragonKnight.leech(cid, damage, leech)
 
 	if(bond ~= "physical" and not options.plain and isCreature(target) and getCreatureHealth(target) > 0) then
-		DragonKnight.applyStatus(cid, target, bond, options.intensity)
+		local intensity = options.intensity
+		if(intensity ~= 0) then
+			intensity = (intensity or 1) + (field(cid, "statusAll") or 0) -- statusAll: node, extra stacks of the status of the bond
+		end
+
+		DragonKnight.applyStatus(cid, target, bond, intensity)
 	end
 
 	return damage
@@ -656,9 +691,14 @@ end
 
 function DragonKnight.zone(o)
 	local def = DragonKnight.bonds[o.bond or "physical"]
+	local snapshot = DragonKnight.current and DragonKnight.current.cid == o.cid and DragonKnight.current or nil -- the spell of the nodes, for the next pulses
 	local function tick(left)
 		if(not isCreature(o.cid)) then
 			return
+		end
+
+		if(snapshot) then
+			DragonKnight.restore(snapshot)
 		end
 
 		if(o.effect ~= false) then
@@ -717,6 +757,7 @@ end
 
 function DragonKnight.heal(cid, name, total, ticks, interval, onTick)
 	local d = player(cid)
+	total = total * DragonKnight.healing(cid) -- nodes: healing
 	if(DragonKnight.inForm(cid)) then
 		total = total * DragonKnight.healBonusForm
 	end

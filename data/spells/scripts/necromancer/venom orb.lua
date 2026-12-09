@@ -6,6 +6,7 @@
 local KEY = "necromancer/venom orb"
 
 local area = createCombatArea(AREA_CIRCLE3X3)
+local hit = {} -- enemies hit by the cast (for the nodes of the tree)
 
 local combat = createCombatObject()
 setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_EARTHDAMAGE)
@@ -17,6 +18,9 @@ setCombatArea(combat, area)
 -- poison over time (10s) on everything that is hit: each tick = 30% of the damage of the spell (Necro.poisonPercent)
 Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, function(cid, target)
 	doTargetCombatCondition(cid, target, Necro.poisonCondition(cid, nil, 0.8, 1.4), CONST_ME_NONE)
+	if(Glyphs.isEnemy(cid, target)) then
+		table.insert(hit, target)
+	end
 
 	local glyph = Glyphs.get(cid, KEY)
 	if(glyph and glyph.resist) then
@@ -46,10 +50,13 @@ function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	local target = getCreatureTarget(cid)
 	local pos = (target ~= 0 and isCreature(target)) and getCreaturePosition(target) or nil
+	hit = {}
 	if(not doCombat(cid, combat, var)) then
 		return false
 	end
 
+	Necro.strike(cid, KEY, hit, {0.8, 1.4})
+	Necro.cast(cid, KEY)
 	if(pos) then
 		animate(pos)
 		if(glyph and glyph.cloud) then

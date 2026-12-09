@@ -17,6 +17,9 @@ function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	local dmin, dmax = Cleric.values(cid, unpack(config.damage))
 	local hmin, hmax = Cleric.values(cid, unpack(config.heal))
+	local damageMultiplier, healing = Glyphs.multiplier(cid, KEY, "damage"), Glyphs.multiplier(cid, KEY, "healing") -- tree
+	dmin, dmax = math.floor(dmin * damageMultiplier), math.floor(dmax * damageMultiplier)
+	hmin, hmax = math.floor(hmin * healing), math.floor(hmax * healing)
 
 	local extra
 	if(glyph and glyph.salvation) then
@@ -39,6 +42,8 @@ function onCastSpell(cid, var)
 		ticks = (glyph and glyph.ticks) or config.ticks, interval = config.interval, extra = extra
 	}
 
+	Cleric.cast(cid, KEY) -- tree
+	Cleric.strike(cid, KEY, Cleric.enemiesAround(cid, getCreaturePosition(cid), config.radius))
 	Cleric.faith(cid)
 	return true
 end

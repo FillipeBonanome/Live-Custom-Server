@@ -18,6 +18,7 @@ function onCastSpell(cid, var)
 		return ret
 	end
 
+	Knight.cast(cid, KEY)
 	if(glyph.cleanse) then
 		Glyphs.cleanse(cid)
 	end

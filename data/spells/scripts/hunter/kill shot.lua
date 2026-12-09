@@ -11,15 +11,17 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hunter.cast(cid, "kill shot") -- skill tree (data/lib/403-hunter.lua)
 	local glyph = Hunter.glyph(cid, "kill shot")
 	local threshold = glyph and glyph.execute and glyph.execute.threshold or config.threshold
 	local percent = getCreatureHealth(target) * 100 / math.max(1, getCreatureMaxHealth(target))
-	local mult = Hunter.focusMult(Hunter.spendFocus(cid)) * (percent <= threshold and 2 or 1)
+	local mult = Hunter.focusMult(Hunter.spendFocus(cid), cid) * (percent <= threshold and 2 or 1)
 	Hunter.hit(cid, target, config.damage[1], config.damage[2], {ani = CONST_ANI_SNIPERARROW, mult = mult, effect = CONST_ME_EXPLOSIONHIT})
 	if(glyph and glyph.bounty and (not isCreature(target) or getCreatureHealth(target) <= 0)) then
 		doPlayerAddMana(cid, math.floor(getCreatureMaxMana(cid) * glyph.bounty.percent / 100))
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_BLUE)
 	end
 
+	Hunter.strike(cid, "kill shot", {target})
 	return true
 end

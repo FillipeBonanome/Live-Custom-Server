@@ -10,18 +10,21 @@ function onCastSpell(cid, var)
 	local from = getCreaturePosition(cid)
 	local bond = DragonKnight.bond(cid)
 	local def = DragonKnight.def(cid)
+	DragonKnight.select(cid, "roar") -- skill tree (data/lib/403-dragonknight.lua)
 	local glyph = DragonKnight.glyph(cid, "roar")
 	local radius = (glyph and glyph.tyrant and glyph.tyrant.radius) or config.radius
 	local count = 0
+	local affected = {}
 	for _, tid in ipairs(DragonKnight.enemies(cid, from, radius)) do
 		if(isMonster(tid)) then
 			count = count + 1
+			table.insert(affected, tid)
 			doChallengeCreature(cid, tid)
 			doSendMagicEffect(getCreaturePosition(tid), def.effect)
 			if(bond == "ice") then
-				Glyphs.paralyze(cid, tid, config.slow, config.slowTime)
+				Glyphs.paralyze(cid, tid, config.slow, DragonKnight.duration(cid, config.slowTime))
 			elseif(config.weaken[bond]) then
-				DragonKnight.weaken(tid, config.weaken[bond], config.weakenTime)
+				DragonKnight.weaken(tid, config.weaken[bond], DragonKnight.duration(cid, config.weakenTime))
 			end
 
 			if(bond == "death") then
@@ -34,11 +37,12 @@ function onCastSpell(cid, var)
 		return DragonKnight.cancel(cid, "There is no monster around you.")
 	end
 
+	DragonKnight.cast(cid, "roar")
 	doSendMagicEffect(from, def.big)
 	if(glyph and glyph.cry) then
 		local amp = glyph.cry.percent
 		Glyphs.statBuff(cid, {
-			name = "Battle Cry", duration = glyph.cry.duration, subId = 9110, effect = CONST_ME_MAGIC_RED,
+			name = "Battle Cry", duration = DragonKnight.duration(cid, glyph.cry.duration), subId = 9110, effect = CONST_ME_MAGIC_RED,
 			description = "+" .. amp .. "% damage.",
 			params = {
 				[CONDITION_PARAM_ELEMENTAL_AMP_PHYSICAL] = amp, [CONDITION_PARAM_ELEMENTAL_AMP_FIRE] = amp, [CONDITION_PARAM_ELEMENTAL_AMP_EARTH] = amp,
@@ -49,5 +53,6 @@ function onCastSpell(cid, var)
 	end
 
 	DragonKnight.addFury(cid, config.fury * count)
+	DragonKnight.strike(cid, "roar", affected)
 	return true
 end

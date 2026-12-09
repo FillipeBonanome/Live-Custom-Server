@@ -3,6 +3,7 @@
 --   glyph.count = clones; glyph.duration = ms; glyph.challenge = radius (the clones challenge the monsters within that many sqm)
 function onCastSpell(cid, var)
 	local glyph = Assassin.glyph(cid, "phantom clones")
+	Assassin.cast(cid)
 	if(not glyph) then
 		return Assassin.clones(cid)
 	end

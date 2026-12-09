@@ -16,5 +16,6 @@ function onCastSpell(cid, var)
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_BLUE)
 	end
 
+	Paladin.cast(cid, KEY)
 	return true
 end

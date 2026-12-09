@@ -3,5 +3,6 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.deep = {damage} damage multiplier; glyph.venom = {percent} also poisons for percent% of the hit
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "spike trap") -- skill tree (data/lib/403-hunter.lua)
 	return Hunter.placeTraps(cid, "spike", Hunter.glyph(cid, "spike trap")) == true
 end

@@ -11,6 +11,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	BloodMage.cast(cid, "blood bolt") -- skill tree (data/lib/403-bloodmage.lua)
 	local glyph = BloodMage.glyph(cid, "blood bolt")
 	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_EXPLOSION)
 	local damage = BloodMage.hit(cid, target, config.damage[1], config.damage[2], CONST_ME_DRAWBLOOD)
@@ -23,5 +24,6 @@ function onCastSpell(cid, var)
 		BloodMage.addBleed(cid, target, glyph.bleed.stacks)
 	end
 
+	BloodMage.strike(cid, "blood bolt", {target})
 	return true
 end

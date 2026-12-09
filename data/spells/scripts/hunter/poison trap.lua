@@ -3,5 +3,6 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph. a hit and poison for 150% of it over 6 s:thick = {radius} bigger cloud; glyph.corrosive = {percent} the monsters take percent% more damage for 8 s
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "poison trap") -- skill tree (data/lib/403-hunter.lua)
 	return Hunter.placeTraps(cid, "poison", Hunter.glyph(cid, "poison trap")) == true
 end

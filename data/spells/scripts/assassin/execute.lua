@@ -16,6 +16,7 @@ function onCastSpell(cid, var)
 	local lowBonus = glyph and glyph.execute and glyph.execute.damage or config.lowHealthBonus
 	local stacks = Assassin.consume(cid)
 	local multiplier = 1 + config.perStack * stacks
+	Assassin.cast(cid)
 	Assassin.fx("assassin_execute", target, {from = getCreaturePosition(cid)})
 	addEvent(function()
 		if(isCreature(cid) and isCreature(target)) then
@@ -25,12 +26,16 @@ function onCastSpell(cid, var)
 			end
 
 			Assassin.hit(cid, target, config.damage[1], config.damage[2], COMBAT_PHYSICALDAMAGE, CONST_ME_EXPLOSIONHIT, finisher)
+			Assassin.strike(cid, {target}, config.damage) -- tree
 			if(glyph and glyph.bounty and isPlayer(cid) and (not isCreature(target) or getCreatureHealth(target) <= 0)) then
 				if(stacks > 0) then
 					Assassin.momentum(cid, stacks)
 				end
 
 				doPlayerAddMana(cid, math.floor(getCreatureMaxMana(cid) * glyph.bounty.mana / 100))
+				if(glyph.bounty.haste) then
+					Glyphs.haste(cid, glyph.bounty.haste)
+				end
 			end
 		end
 	end, config.delay)

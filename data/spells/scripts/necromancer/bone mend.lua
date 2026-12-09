@@ -14,6 +14,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Necro.cast(cid, KEY) -- tree
 	if(glyph and glyph.link) then
 		local min, max = Necro.values(cid, 2.0 * multiplier, 3.5 * multiplier)
 		doCreatureAddHealth(cid, math.max(1, math.floor((min + max) / 2 * glyph.link.percent / 100)))

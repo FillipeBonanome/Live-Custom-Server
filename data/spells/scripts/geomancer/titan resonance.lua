@@ -24,5 +24,6 @@ function onCastSpell(cid, var)
 	})
 
 	doSendMagicEffect(getCreaturePosition(cid), gem and gem.area or CONST_ME_STONES)
+	Geomancer.cast(cid)
 	return true
 end

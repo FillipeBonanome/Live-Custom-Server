@@ -27,13 +27,16 @@ local neighbours = {{x = 0, y = -1}, {x = 1, y = 0}, {x = 0, y = 1}, {x = -1, y 
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
-	local target = (glyph and glyph.cleave) and Glyphs.aimed(var) or 0
+	local aimed = Glyphs.aimed(var)
+	local target = (glyph and glyph.cleave) and aimed or 0
 	local center = target > 0 and getCreaturePosition(target) or nil
 
 	if(not doCombat(cid, (glyph and glyph.stun) and combatLong or combat, var)) then
 		return false
 	end
 
+	Cleric.cast(cid, KEY) -- tree
+	Cleric.strike(cid, KEY, aimed > 0 and {aimed} or {})
 	Cleric.faith(cid)
 	if(center) then
 		-- same formula as the hammer, `share` of it, on each of the 4 sqm around the target

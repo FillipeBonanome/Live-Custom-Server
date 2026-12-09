@@ -25,6 +25,7 @@ local function pull(cid)
 end
 
 function onCastSpell(cid, var)
+	DragonKnight.cast(cid, "tail sweep") -- skill tree (data/lib/403-dragonknight.lua)
 	local from = getCreaturePosition(cid)
 	local bond = DragonKnight.bond(cid)
 	local def = DragonKnight.def(cid)
@@ -42,9 +43,12 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	DragonKnight.strike(cid, "tail sweep", enemies)
+
 	if(bond == "fire") then
 		addEvent(function(id, center)
 			if(isCreature(id)) then
+				DragonKnight.select(id, "tail sweep") -- skill tree: the explosion runs in an addEvent
 				doSendMagicEffect(center, CONST_ME_FIREATTACK)
 				DragonKnight.areaHit(id, DragonKnight.enemies(id, center, 1), config.explosion[1], config.explosion[2], {plain = true})
 			end

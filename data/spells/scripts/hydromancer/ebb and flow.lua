@@ -38,6 +38,7 @@ function onCastSpell(cid, var)
 		return Hydromancer.cancel(cid, "There is no room to swap.")
 	end
 
+	Hydromancer.cast(cid, "ebb and flow") -- skill tree (data/lib/403-hydromancer.lua)
 	doSendMagicEffect(from, CONST_ME_WATERSPLASH)
 	doSendMagicEffect(to, CONST_ME_WATERSPLASH)
 	doTeleportThing(target, tmp, false)
@@ -57,6 +58,8 @@ function onCastSpell(cid, var)
 		if(glyph and glyph.snare and isCreature(target)) then
 			Glyphs.paralyze(cid, target, glyph.snare.slow, glyph.snare.ms)
 		end
+
+		Hydromancer.strike(cid, "ebb and flow", {target})
 	end
 
 	return true

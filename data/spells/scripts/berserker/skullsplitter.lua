@@ -3,7 +3,7 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.execute = {below, damage}     `damage` times more damage when the target has `below`% of its health or less
 --   glyph.bounty  = {fury}              if the blow kills the target you get back the health the spell cost and `fury` stacks of Fury
-local config = {damage = {3.0, 4.2}, cost = 15}
+local config = {damage = {3.0, 4.2}, cost = 15, healLock = 2000}
 
 function onCastSpell(cid, var)
 	local target = Berserker.target(cid, 1)
@@ -19,6 +19,14 @@ function onCastSpell(cid, var)
 	end
 
 	Berserker.hit(cid, target, config.damage[1], config.damage[2], COMBAT_PHYSICALDAMAGE, CONST_ME_EXPLOSIONHIT, multiplier)
+
+	-- base of the spell: a player hit cannot cast healing spells for 2s (glyph.healLockPlus = {ms}, tree, makes it longer)
+	if(isCreature(target) and getCreatureHealth(target) > 0) then
+		Berserker.healLock(cid, target, config.healLock + (glyph and glyph.healLockPlus and glyph.healLockPlus.ms or 0))
+	end
+
+	Berserker.strike(cid, {target})
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 
 	if(glyph and glyph.bounty and (not isCreature(target) or getCreatureHealth(target) <= 0)) then

@@ -72,7 +72,9 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hydromancer.cast(cid, "abyssal torrent") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "abyssal torrent")
+	local snapshot = Hydromancer.current -- the pulses run in addEvents: the spell of the nodes is selected again on every one
 	local base = (glyph and glyph.crush and glyph.crush.damage) or 1
 	local center = getCreaturePosition(target)
 	center = {x = center.x, y = center.y, z = center.z}
@@ -83,10 +85,15 @@ function onCastSpell(cid, var)
 			return
 		end
 
+		if(snapshot) then
+			Hydromancer.restore(snapshot)
+		end
+
 		Hydromancer.effectOn(tiles, CONST_ME_WATERSPLASH)
 		doSendMagicEffect(center, CONST_ME_BUBBLES)
 		spiralEffect(center)
-		for _, tid in ipairs(Hydromancer.enemiesOn(cid, tiles, center, config.radius)) do
+		local enemies = Hydromancer.enemiesOn(cid, tiles, center, config.radius)
+		for _, tid in ipairs(enemies) do
 			if(first) then
 				local stacks = Hydromancer.stacks(tid)
 				Hydromancer.hit(cid, tid, config.first[1], config.first[2], {mult = base * (1 + config.perStack * stacks), noStack = true})
@@ -105,6 +112,8 @@ function onCastSpell(cid, var)
 				Hydromancer.pull(cid, tid, config.sqm, center)
 			end
 		end
+
+		Hydromancer.strike(cid, "abyssal torrent", enemies) -- the nodes of this spell only debuff the enemies (no mana or health per hit: it pulses)
 
 		if(left > 0) then
 			addEvent(tick, config.interval, left - 1, false)

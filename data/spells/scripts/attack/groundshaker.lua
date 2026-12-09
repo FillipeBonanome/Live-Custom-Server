@@ -32,7 +32,7 @@ local function onTarget(cid, target)
 		end
 	end
 
-	if(glyph.push and hitsOfCast[cid]) then
+	if(hitsOfCast[cid]) then
 		table.insert(hitsOfCast[cid], target)
 	end
 
@@ -63,10 +63,14 @@ function onCastSpell(cid, var)
 		return doCombat(cid, combat, var)
 	end
 
+	Knight.cast(cid, KEY)
 	hitsOfCast[cid] = {}
 	local ret = doCombat(cid, glyph.wide and combatWide or combat, var)
 	local hits = hitsOfCast[cid]
 	hitsOfCast[cid] = nil
+	if(ret and hits) then
+		Knight.strike(cid, KEY, hits, {0.5, 1.1})
+	end
 
 	if(ret and glyph.push and hits and #hits > 0) then
 		Glyphs.pushAll(cid, hits, glyph.push.chance)

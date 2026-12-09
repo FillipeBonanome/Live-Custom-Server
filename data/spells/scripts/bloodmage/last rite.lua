@@ -7,23 +7,25 @@
 local config = {radius = 3, damage = {2.5, 3.8}, stackDamage = 0.5, heal = 15, satiety = 10, satietyPerStack = 8, maxStackSatiety = 40}
 
 function onCastSpell(cid, var)
+	BloodMage.cast(cid, "last rite") -- skill tree (data/lib/403-bloodmage.lua); the damage of the glyph and of the nodes is applied by BloodMage.values
 	local glyph = BloodMage.glyph(cid, "last rite")
 	local center = getCreaturePosition(cid)
-	local multiplier = (glyph and glyph.damage) or 1
 	local consumed = 0
 
 	VFX.Wave(cid, CONST_ME_DRAWBLOOD, {radius = config.radius, interval = 130})
-	for _, tid in ipairs(BloodMage.enemiesAround(cid, center, config.radius)) do
-		BloodMage.hit(cid, tid, config.damage[1], config.damage[2], CONST_ME_DRAWBLOOD, multiplier)
+	local enemies = BloodMage.enemiesAround(cid, center, config.radius)
+	for _, tid in ipairs(enemies) do
+		BloodMage.hit(cid, tid, config.damage[1], config.damage[2], CONST_ME_DRAWBLOOD)
 		local stacks = BloodMage.consumeBleed(tid)
 		if(stacks > 0) then
 			consumed = consumed + stacks
-			BloodMage.hit(cid, tid, config.stackDamage * stacks, config.stackDamage * stacks, CONST_ME_DRAWBLOOD, multiplier)
+			BloodMage.hit(cid, tid, config.stackDamage * stacks, config.stackDamage * stacks, CONST_ME_DRAWBLOOD)
 		end
 	end
 
 	BloodMage.heal(cid, (glyph and glyph.heal) and glyph.heal.percent or config.heal)
 	BloodMage.addSatiety(cid, config.satiety + math.min(config.maxStackSatiety, config.satietyPerStack * consumed))
 	BloodMage.showSatiety(cid)
+	BloodMage.strike(cid, "last rite", enemies)
 	return true
 end

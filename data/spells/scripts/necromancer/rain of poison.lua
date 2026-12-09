@@ -48,6 +48,8 @@ function onCastSpell(cid, var)
 		radius = config.radius, duration = ticks * config.interval, drops = math.floor(config.drops * ticks / config.ticks),
 		offsetX = config.offset, height = config.height, effect = CONST_ME_HITBYPOISON, skipVoid = true
 	})
+	Necro.strike(cid, KEY, Necro.enemiesAround(pos, config.radius), config.damage) -- tree
+	Necro.cast(cid, KEY)
 	pulse(cid, pos, ticks)
 	return true
 end

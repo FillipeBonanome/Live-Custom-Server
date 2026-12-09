@@ -32,8 +32,11 @@ function onCastSpell(cid, var)
 		if(isCreature(cid) and isCreature(target) and getDistanceBetween(getCreaturePosition(cid), getCreaturePosition(target)) <= 2) then
 			cut(cid, target, multiplier, glyph)
 		end
+
+		Assassin.strike(cid, {target}, config.damage) -- tree: after the second cut
 	end, config.delay)
 
+	Assassin.cast(cid)
 	Assassin.momentum(cid)
 	return true
 end

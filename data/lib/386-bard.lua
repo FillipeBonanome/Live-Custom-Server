@@ -27,7 +27,9 @@
 -- Bard.boost(cid, seconds)             Requiem: the songs count double
 -- Bard.remember(cid, fn) / Bard.replay(cid, mult)   the last single-target verse, for the Encore
 -- Bard.glyph(cid, name)                active glyph of a spell (data/lib/403-glyphs.lua, key bard/<name>)
--- SubIds of the conditions: 9400 War March, 9401 Ballad of Iron, 9402 Rally shield.
+-- SubIds of the conditions: 9400 War March, 9401 Ballad of Iron, 9402 Rally shield, 9403 Bard Aegis, 9404 Bard Ward.
+-- Skill tree (data/lib/403-bard.lua = engine, 403-trees-bard.lua = trees): Bard.cast(cid, name) at the start of each spell (after the target is valid), Bard.strike(cid, name, enemies)
+-- after the damage. Bard.current / Bard.field(cid, name) give the fields of the nodes to values, hit, maxTempo and the Encore (it replays a verse with the nodes of that verse).
 
 Bard = {
 	baseRadius = 5,
@@ -41,7 +43,8 @@ Bard = {
 	pulseEvery = 2, -- seconds
 	tempoPerPoint = 0.03,
 	state = {}, -- per player: {songs = {keys}, boostUntil = os.time, count = ticks}
-	last = {} -- per player: the last single-target verse (function)
+	last = {}, -- per player: the last single-target verse (function)
+	current = nil -- {cid, key, name, glyph} of the spell being cast (glyph + nodes of the skill tree), set by Bard.select (data/lib/403-bard.lua); nil outside a cast
 }
 
 Bard.songDefs = {
@@ -59,6 +62,18 @@ local PULSE = {0.25, 0.35} -- factors of the pulse of a song (times def.pulse)
 local ALL_TYPES = {COMBAT_PHYSICALDAMAGE, COMBAT_ENERGYDAMAGE, COMBAT_EARTHDAMAGE, COMBAT_FIREDAMAGE, COMBAT_ICEDAMAGE, COMBAT_HOLYDAMAGE, COMBAT_DEATHDAMAGE, COMBAT_DROWNDAMAGE}
 
 -- Basics ------------------------------------------------------------------------------------------------------------------------
+
+-- field of the glyph (with the nodes of the tree) of the spell this caster is casting right now; nil outside a cast
+local function field(cid, name)
+	local current = Bard.current
+	if(current and current.cid == cid and current.glyph) then
+		return current.glyph[name]
+	end
+
+	return nil
+end
+
+Bard.field = field
 
 function Bard.glyph(cid, name)
 	return Glyphs and Glyphs.get and (Glyphs.get(cid, "bard/" .. name)) or nil
@@ -83,7 +98,7 @@ function Bard.radius(cid)
 end
 
 function Bard.maxTempo(cid)
-	return Bard.promoted(cid) and Bard.promotedTempo or Bard.baseTempo
+	return (Bard.promoted(cid) and Bard.promotedTempo or Bard.baseTempo) + (field(cid, "tempoMax") or 0)
 end
 
 function Bard.maxSongs(cid)
@@ -134,6 +149,11 @@ function Bard.values(cid, fmin, fmax, raw)
 		mult = ((SpellBalance and SpellBalance.classDamage(cid)) or 1) * tempoMult(cid)
 	end
 
+	local current = Bard.current
+	if(current and current.cid == cid) then
+		mult = mult * Glyphs.multiplier(cid, current.key, raw and "healing" or "damage") -- glyph + nodes: damage, healing, cadence, accompany, ensemble (data/lib/403-trees-bard.lua)
+	end
+
 	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
 end
 
@@ -162,6 +182,11 @@ function Bard.hit(cid, target, fmin, fmax, combatType, o)
 
 	local min, max = Bard.values(cid, fmin, fmax)
 	local mult = o.mult or 1
+	local breaker = field(cid, "breaker") -- node: more damage against a target that is low on health
+	if(breaker and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * breaker.below) then
+		mult = mult * breaker.damage
+	end
+
 	doTargetCombatHealth(cid, target, combatType, -math.floor(min * mult), -math.floor(max * mult), o.effect or effectOf(combatType))
 	return true, math.floor((min + max) / 2 * mult)
 end
@@ -239,7 +264,12 @@ end
 -- Encore ------------------------------------------------------------------------------------------------------------------------
 
 function Bard.remember(cid, fn)
-	Bard.last[cid] = {fn = fn, at = os.time()}
+	Bard.last[cid] = {fn = fn, at = os.time(), snapshot = Bard.current} -- the snapshot: the repeat uses the nodes of the verse
+end
+
+function Bard.hasReplay(cid)
+	local last = Bard.last[cid]
+	return last ~= nil and os.time() - last.at <= 20
 end
 
 -- repeats the last verse (single target) with `mult` of the effect; false when there is none (or it is older than 20 seconds)
@@ -247,6 +277,10 @@ function Bard.replay(cid, mult)
 	local last = Bard.last[cid]
 	if(not last or os.time() - last.at > 20) then
 		return false
+	end
+
+	if(last.snapshot and Bard.restore) then
+		Bard.restore(last.snapshot)
 	end
 
 	return last.fn(mult) ~= false

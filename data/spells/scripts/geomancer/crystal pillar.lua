@@ -21,6 +21,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Geomancer.cast(cid)
 	if(glyph and glyph.shelter) then
 		Geomancer.statBuff(cid, {
 			name = "Sheltering Lane", subId = 8911, duration = config.duration, effect = CONST_ME_STONES,

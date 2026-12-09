@@ -6,6 +6,7 @@
 local config = {damage = {0.8, 1.2}}
 
 function onCastSpell(cid, var)
+	DragonKnight.cast(cid, "wyrm cleave") -- skill tree (data/lib/403-dragonknight.lua)
 	local from = getCreaturePosition(cid)
 	local glyph = DragonKnight.glyph(cid, "wyrm cleave")
 	local radius = (glyph and glyph.wide and glyph.wide.radius) or 1
@@ -14,7 +15,8 @@ function onCastSpell(cid, var)
 	DragonKnight.effectOn(tiles, DragonKnight.def(cid).area)
 
 	local main = getCreatureTarget(cid)
-	for _, tid in ipairs(DragonKnight.enemiesOn(cid, tiles, from, radius + 1)) do
+	local enemies = DragonKnight.enemiesOn(cid, tiles, from, radius + 1)
+	for _, tid in ipairs(enemies) do
 		DragonKnight.hit(cid, tid, config.damage[1], config.damage[2])
 		if(tid == main and isCreature(tid) and getCreatureHealth(tid) > 0) then
 			if(bond == "poison") then
@@ -27,5 +29,6 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	DragonKnight.strike(cid, "wyrm cleave", enemies)
 	return true
 end

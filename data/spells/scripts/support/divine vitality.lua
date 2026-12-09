@@ -6,6 +6,7 @@ local KEY = "support/divine vitality"
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
+	Cleric.cast(cid, KEY) -- tree
 	local buff = (glyph and glyph.buff) or "divine_vitality"
 	for _, tid in ipairs(Cleric.allies(cid, getCreaturePosition(cid), 7)) do
 		Cleric.addBuff(tid, buff)

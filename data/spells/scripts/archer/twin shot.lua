@@ -62,6 +62,10 @@ function onCastSpell(cid, var)
 			Archer.areaHit(cid, pos, 1, config.damage[1] * 0.5, config.damage[2] * 0.5, "fire", {plain = true})
 			doSendMagicEffect(pos, CONST_ME_EXPLOSIONAREA)
 		end
+
+		if(not (glyph and glyph.triple)) then
+			Archer.strike(cid, {target}) -- tree: after the last arrow (the triple glyph does it after the third)
+		end
 	end, config.delay)
 
 	if(glyph and glyph.triple) then
@@ -74,8 +78,11 @@ function onCastSpell(cid, var)
 			if(Archer.hit(cid, target, config.damage[1], config.damage[2], element, multiplier)) then
 				leech()
 			end
+
+			Archer.strike(cid, {target}) -- tree: after the last arrow
 		end, config.delay * 2)
 	end
 
+	Archer.cast(cid)
 	return true
 end

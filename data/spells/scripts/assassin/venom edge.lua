@@ -27,7 +27,9 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	Assassin.strike(cid, {target}, config.damage)
 	Assassin.addBuff(cid, "venom_blade")
+	Assassin.cast(cid)
 	Assassin.momentum(cid)
 	return true
 end

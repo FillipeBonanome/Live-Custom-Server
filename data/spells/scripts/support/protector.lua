@@ -30,6 +30,7 @@ function onCastSpell(cid, var)
 		return ret
 	end
 
+	Knight.cast(cid, KEY)
 	if(glyph.ward) then
 		Glyphs.statBuff(cid, {
 			name = "Iron Wall", duration = glyph.ward.duration, subId = WARD_SUBID, effect = CONST_ME_MAGIC_BLUE,

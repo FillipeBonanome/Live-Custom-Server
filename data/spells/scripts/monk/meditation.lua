@@ -5,6 +5,7 @@
 local config = {heal = {1.6, 2.2}, ticks = 4, interval = 1000}
 
 function onCastSpell(cid, var)
+	Monk.cast(cid, "meditation") -- skill tree (data/lib/403-monk.lua)
 	local glyph = Monk.glyph(cid, "meditation")
 	local power, base = Monk.power(cid), getPlayerLevel(cid) / 3
 	local min, max = math.floor(base + power * config.heal[1]), math.floor(base + power * config.heal[2])
@@ -13,6 +14,7 @@ function onCastSpell(cid, var)
 		total = math.floor(total * glyph.deep.heal)
 	end
 
+	total = math.floor(total * Monk.healing(cid)) -- nodes: healing
 	Glyphs.healOverTime(cid, total, config.ticks, config.interval, CONST_ME_MAGIC_GREEN)
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_GREEN)
 	if(glyph and glyph.still) then

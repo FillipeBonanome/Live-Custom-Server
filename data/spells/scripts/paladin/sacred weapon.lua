@@ -28,5 +28,6 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	Paladin.cast(cid, KEY)
 	return true
 end

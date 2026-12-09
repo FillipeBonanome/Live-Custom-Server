@@ -21,12 +21,23 @@ function onGetFormulaValues(cid, level, maglevel)
 	return math.floor((level / 5 + maglevel * 1.0) * multiplier), math.floor((level / 5 + maglevel * 1.5) * multiplier)
 end
 
+local hit = {} -- enemies the beam hurt (for the nodes of the tree)
+
+local function onDamaged(cid, target)
+	if(Glyphs.isEnemy(cid, target)) then
+		table.insert(hit, target)
+	end
+
+	return true
+end
+
 local function build(area, diagonal)
 	local damage = createCombatObject()
 	setCombatParam(damage, COMBAT_PARAM_TYPE, COMBAT_HOLYDAMAGE)
 	setCombatParam(damage, COMBAT_PARAM_EFFECT, CONST_ME_HOLYAREA)
 	setAttackFormula(damage, COMBAT_FORMULA_LEVELMAGIC, 5, 5, 2.4, 3.6)
 	setCombatArea(damage, createCombatArea(area, diagonal))
+	Glyphs.setCallback(damage, CALLBACK_PARAM_TARGETCREATURE, onDamaged)
 
 	-- Same beam, but healing: heals the players (and summons) in the line, like Mass Healing.
 	local heal = createCombatObject()
@@ -47,7 +58,10 @@ function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
 	local long = glyph and glyph.long
 	doCombat(cid, long and healLong or heal, var)
+	hit = {}
 	if(doCombat(cid, long and damageLong or damage, var)) then
+		Cleric.cast(cid, KEY) -- tree
+		Cleric.strike(cid, KEY, hit)
 		Cleric.faith(cid)
 		return true
 	end

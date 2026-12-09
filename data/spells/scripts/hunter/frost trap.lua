@@ -3,5 +3,6 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.deep = {radius} bigger area; glyph.brittle = {percent} the monsters take percent% more damage for 8 s
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "frost trap") -- skill tree (data/lib/403-hunter.lua)
 	return Hunter.placeTraps(cid, "frost", Hunter.glyph(cid, "frost trap")) == true
 end

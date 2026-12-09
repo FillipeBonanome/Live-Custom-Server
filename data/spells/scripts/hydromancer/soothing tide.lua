@@ -6,6 +6,7 @@ local config = {range = 7, heal = {0.8, 1.1}}
 
 function onCastSpell(cid, var)
 	local tid = Hydromancer.healTarget(cid, config.range)
+	Hydromancer.cast(cid, "soothing tide") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "soothing tide")
 	local mult = 1
 	if(glyph and glyph.lifeline and getCreatureHealth(tid) < getCreatureMaxHealth(tid) * glyph.lifeline.percent / 100) then

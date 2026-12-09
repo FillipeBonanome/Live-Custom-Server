@@ -48,19 +48,22 @@ local function inFront(cid, direction, half)
 end
 
 function onCastSpell(cid, var)
+	Spiritblade.cast(cid, "cleaving arc") -- skill tree (data/lib/403-spiritblade.lua)
 	local glyph = Spiritblade.glyph(cid, "cleaving arc")
 	local direction = getCreatureLookDirection(cid)
 	local victims = {}
-	if(glyph and glyph.shock and direction >= 0 and direction <= 3) then
-		victims = inFront(cid, direction, (glyph.wide and 2) or 1)
+	if(direction >= 0 and direction <= 3) then
+		victims = inFront(cid, direction, (glyph and glyph.wide and 2) or 1)
 	end
 
 	local result = doCombat(cid, (glyph and glyph.wide) and combatWide or combat, var)
 	for _, tid in ipairs(victims) do
-		if(isCreature(tid)) then
+		if(isCreature(tid) and glyph and glyph.shock) then
 			Spiritblade.push(cid, tid, 100)
 		end
 	end
+
+	Spiritblade.afterHit(cid, "cleaving arc", victims)
 
 	return result
 end

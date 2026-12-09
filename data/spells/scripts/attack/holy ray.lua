@@ -16,11 +16,14 @@ setCombatParam(combat, COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_HOLY)
 setAttackFormula(combat, COMBAT_FORMULA_LEVELMAGIC, 5, 5, 1.6, 2.4, 5, 15)
 
 function onCastSpell(cid, var)
+	local aimed = Glyphs.aimed(var)
 	if(not doCombat(cid, combat, var)) then
 		return false
 	end
 
 	local glyph = Glyphs.get(cid, KEY)
+	Cleric.cast(cid, KEY) -- tree
+	Cleric.strike(cid, KEY, aimed > 0 and {aimed} or {})
 	Cleric.faith(cid)
 	if(not glyph) then
 		return true

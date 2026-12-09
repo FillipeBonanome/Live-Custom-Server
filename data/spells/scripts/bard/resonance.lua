@@ -50,19 +50,22 @@ local function inFront(cid, direction, half)
 end
 
 function onCastSpell(cid, var)
+	Bard.cast(cid, "resonance") -- skill tree (data/lib/403-bard.lua)
 	local glyph = Bard.glyph(cid, "resonance")
 	local direction = getCreatureLookDirection(cid)
 	local victims = {}
-	if(glyph and glyph.shock and direction >= 0 and direction <= 3) then
-		victims = inFront(cid, direction, (glyph.wide and 2) or 1)
+	if(direction >= 0 and direction <= 3) then
+		victims = inFront(cid, direction, (glyph and glyph.wide and 2) or 1)
 	end
 
 	local result = doCombat(cid, (glyph and glyph.wide) and combatWide or combat, var)
 	for _, tid in ipairs(victims) do
-		if(isCreature(tid)) then
+		if(isCreature(tid) and glyph and glyph.shock) then
 			Bard.push(cid, tid, 100)
 		end
 	end
+
+	Bard.strike(cid, "resonance", victims)
 
 	return result
 end

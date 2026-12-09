@@ -5,9 +5,10 @@
 --   glyph.regen   = {percent}           `percent`% of the maximum health back every second while it lasts
 function onCastSpell(cid, var)
 	local glyph = Archer.glyph(cid, "elemental avatar")
-	local duration = Archer.buffs.avatar.duration
+	local duration = Archer.duration(cid, "avatar") -- longer with the tree (lengthen)
 	Archer.addBuff(cid, "avatar")
 	Archer.fx("archer_avatar", cid)
+	Archer.cast(cid)
 
 	if(glyph and glyph.radiant) then
 		Archer.empower(cid, "Radiant Avatar", 8715, glyph.radiant.amp, glyph.radiant.critical, duration)

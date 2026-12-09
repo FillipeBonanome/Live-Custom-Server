@@ -21,6 +21,7 @@ function onCastSpell(cid, var)
 
 	local function blow(left)
 		if(not isCreature(cid) or not isCreature(target) or getCreatureHealth(target) <= 0) then
+			Berserker.strike(cid, {target}) -- the target died during the combo: counts as a kill
 			return
 		end
 
@@ -30,6 +31,8 @@ function onCastSpell(cid, var)
 
 		if(left > 1) then
 			addEvent(blow, interval, left - 1)
+		else
+			Berserker.strike(cid, {target}) -- tree: wound, kills... once, after the last blow
 		end
 	end
 
@@ -38,6 +41,7 @@ function onCastSpell(cid, var)
 	end
 
 	blow(blows)
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 	return true
 end

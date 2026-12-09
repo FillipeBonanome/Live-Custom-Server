@@ -15,9 +15,15 @@ setCombatArea(combat, createCombatArea(AREA_SQUAREWAVE5, AREADIAGONAL_SQUAREWAVE
 local PERCENT = 10
 local DURATION = 8000
 
+local hit = {} -- enemies hit by the wave (for the nodes of the tree)
+
 function onTargetCreature(cid, target)
 	if(isPlayer(target) and Cleric.isAlly(cid, target)) then
 		return true
+	end
+
+	if(Glyphs.isEnemy(cid, target)) then
+		table.insert(hit, target)
 	end
 
 	local glyph = Glyphs.get(cid, KEY)
@@ -36,7 +42,10 @@ end
 setCombatCallback(combat, CALLBACK_PARAM_TARGETCREATURE, "onTargetCreature")
 
 function onCastSpell(cid, var)
+	hit = {}
 	if(doCombat(cid, combat, var)) then
+		Cleric.cast(cid, KEY) -- tree
+		Cleric.strike(cid, KEY, hit)
 		Cleric.faith(cid)
 		return true
 	end

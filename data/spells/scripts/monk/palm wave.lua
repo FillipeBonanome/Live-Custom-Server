@@ -56,19 +56,22 @@ local function inFront(cid, direction, half)
 end
 
 function onCastSpell(cid, var)
+	Monk.cast(cid, "palm wave") -- skill tree (data/lib/403-monk.lua)
 	local glyph = Monk.glyph(cid, "palm wave")
 	local direction = getCreatureLookDirection(cid)
 	local victims = {}
-	if(glyph and glyph.thunder and direction >= 0 and direction <= 3) then
-		victims = inFront(cid, direction, (glyph.wide and 2) or 1)
+	if(direction >= 0 and direction <= 3) then
+		victims = inFront(cid, direction, (glyph and glyph.wide and 2) or 1)
 	end
 
 	local result = doCombat(cid, (glyph and glyph.wide) and combatWide or combat, var)
 	for _, tid in ipairs(victims) do
-		if(isCreature(tid)) then
+		if(isCreature(tid) and glyph and glyph.thunder) then
 			Monk.push(cid, tid, 100)
 		end
 	end
+
+	Monk.strike(cid, "palm wave", victims)
 
 	Monk.gain(cid, "palm wave")
 	return result

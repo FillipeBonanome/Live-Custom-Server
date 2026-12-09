@@ -33,7 +33,7 @@ local function build(area, diagonal)
 	setCombatParam(combat, COMBAT_PARAM_EFFECT, CONST_ME_DRAWBLOOD)
 	setCombatArea(combat, createCombatArea(area, diagonal))
 	Glyphs.setCallback(combat, CALLBACK_PARAM_LEVELMAGICVALUE, function(cid, level, maglevel)
-		local min, max = BloodMage.values(cid, config.damage[1], config.damage[2])
+		local min, max = BloodMage.values(cid, config.damage[1], config.damage[2], nil, true) -- the glyph and the nodes are applied by SpellBalance (setCombatCallback)
 		return -min, -max
 	end)
 	Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, function(cid, target)
@@ -50,6 +50,7 @@ local combat = build(AREA_SQUAREWAVE5, AREADIAGONAL_SQUAREWAVE5)
 local combatWide = build(AREA_WAVE_WIDE, AREADIAGONAL_WAVE_WIDE)
 
 function onCastSpell(cid, var)
+	BloodMage.cast(cid, "blood wave") -- skill tree (data/lib/403-bloodmage.lua)
 	local glyph = BloodMage.glyph(cid, "blood wave")
 	hitsOfCast[cid] = {}
 	local ret = doCombat(cid, (glyph and glyph.wide) and combatWide or combat, var)
@@ -66,5 +67,6 @@ function onCastSpell(cid, var)
 	end
 
 	BloodMage.makePuddles(positions, (glyph and glyph.pools) and glyph.pools.count or config.pools, "pool")
+	BloodMage.strike(cid, "blood wave", hits)
 	return true
 end

@@ -14,5 +14,6 @@ function onCastSpell(cid, var)
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_GREEN)
 	end
 
+	Necro.cast(cid, KEY) -- tree
 	return Necro.addBuff(cid, glyph and glyph.buff or "soul_sacrifice")
 end

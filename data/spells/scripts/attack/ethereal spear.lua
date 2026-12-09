@@ -4,6 +4,16 @@
 --   glyph.execute = {below, damage}   the hit deals `damage` times more against a target with `below`% of its health or less
 local KEY = "attack/ethereal spear"
 
+local listOfCast = {} -- caster -> the creatures hit (for the nodes of the skill tree)
+
+local function onTarget(cid, target)
+	if(listOfCast[cid] and Glyphs.isEnemy(cid, target)) then
+		table.insert(listOfCast[cid], target)
+	end
+
+	return true
+end
+
 local function build(scale, distance)
 	local combat = createCombatObject()
 	setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
@@ -17,14 +27,21 @@ local function build(scale, distance)
 		local power, mult = skill + attack, Paladin.damageMultiplier(cid) * scale
 		return -(power * 0.3 + level / 5) * mult, -(power * 0.9 + level / 5) * mult
 	end)
+	Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
 	return combat
 end
 
-local spell = Glyphs.spellByKey(KEY)
-local executeConfig = spell and spell.glyphs.B and spell.glyphs.B.execute or {}
-
 local combat = build(1, true)
-local executeCombat = build(executeConfig.damage or 1.5, true)
+-- the extra damage of the execute (glyph B, changed by the nodes of the tree): one combat for each value
+local executeCombats = {}
+local function executeCombatFor(damage)
+	local id = math.floor(damage * 100 + 0.5)
+	if(not executeCombats[id]) then
+		executeCombats[id] = build(id / 100, true)
+	end
+
+	return executeCombats[id]
+end
 local lineCombat = build(1, false) -- hits one tile; the shot is drawn once by the script
 
 local function cast(cid, var)
@@ -52,7 +69,7 @@ local function cast(cid, var)
 	if(glyph and glyph.execute) then
 		local target = Glyphs.aimed(var)
 		if(target > 0 and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * glyph.execute.below) then
-			return doCombat(cid, executeCombat, var)
+			return doCombat(cid, executeCombatFor(glyph.execute.damage), var)
 		end
 	end
 
@@ -61,9 +78,14 @@ end
 
 -- builder: a hit that hurts gives 2 Fervor (the basic attacks give 1 each)
 function onCastSpell(cid, var)
+	listOfCast[cid] = {}
 	local ret = cast(cid, var)
+	local list = listOfCast[cid]
+	listOfCast[cid] = nil
 	if(ret) then
 		Paladin.gain(cid, 2)
+		Paladin.cast(cid, KEY)
+		Paladin.strike(cid, KEY, list, {0.3, 0.9})
 	end
 
 	return ret

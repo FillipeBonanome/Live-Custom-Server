@@ -14,16 +14,19 @@ function onCastSpell(cid, var)
 		data = DragonKnight.data[cid]
 	end
 
+	DragonKnight.cast(cid, "dragon hide") -- skill tree (data/lib/403-dragonknight.lua)
 	local bond = DragonKnight.bond(cid)
 	local glyph = DragonKnight.glyph(cid, "dragon hide")
+	local duration = DragonKnight.duration(cid, config.duration) -- lengthen
+	local healing = DragonKnight.healing(cid) -- the heal runs in an addEvent, so the multiplier of the nodes is taken now
 	local ticks = (glyph and glyph.quick and glyph.quick.ticks) or config.ticks
-	data.hide = {stored = 0, ends = os.mtime() / 1000 + config.duration / 1000, percent = (glyph and glyph.thick and glyph.thick.stored) or config.stored}
+	data.hide = {stored = 0, ends = os.mtime() / 1000 + duration / 1000, percent = (glyph and glyph.thick and glyph.thick.stored) or config.stored}
 	local token = data.hide
 	doSendMagicEffect(getCreaturePosition(cid), DragonKnight.def(cid).big)
 
 	if(bond == "ice") then
 		Glyphs.statBuff(cid, {
-			name = "Dragon Hide", duration = config.duration, subId = 9105, effect = CONST_ME_ICEAREA,
+			name = "Dragon Hide", duration = duration, subId = 9105, effect = CONST_ME_ICEAREA,
 			description = config.iceGuard .. "% less damage from every element; 35% of the damage you take comes back as a heal.",
 			params = Glyphs.absorbAll(config.iceGuard)
 		})
@@ -40,7 +43,7 @@ function onCastSpell(cid, var)
 		end
 
 		d.hide = nil
-		local stored = token.stored
+		local stored = token.stored * healing
 		if(stored <= 0) then
 			return
 		end
@@ -62,7 +65,7 @@ function onCastSpell(cid, var)
 		end
 
 		DragonKnight.heal(id, "Dragon Hide", stored, ticks, config.interval, onTick)
-	end, config.duration, cid)
+	end, duration, cid)
 
 	return true
 end

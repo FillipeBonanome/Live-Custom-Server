@@ -9,14 +9,15 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Spiritblade.cast(cid, "sheathe") -- skill tree (data/lib/403-spiritblade.lua)
 	local glyph = Spiritblade.glyph(cid, "sheathe")
 	local blades = Spiritblade.blades(cid)
 	local percent = (glyph and glyph.deep) and glyph.deep.percent or config.percent
 	local st = Spiritblade.state(cid)
 	st.fast = (glyph and glyph.quick) and true or false
 	st.nextRegen = 0
-	Spiritblade.setBlades(cid, 0)
-	doCreatureAddHealth(cid, math.max(1, math.floor(getCreatureMaxHealth(cid) * percent * blades / 100)))
+	Spiritblade.setBlades(cid, Spiritblade.keep(cid)) -- node: it leaves blades with you
+	doCreatureAddHealth(cid, math.max(1, math.floor(getCreatureMaxHealth(cid) * percent * blades / 100 * Spiritblade.healing(cid))))
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_GREEN)
 	Spiritblade.showBlades(cid)
 	return true

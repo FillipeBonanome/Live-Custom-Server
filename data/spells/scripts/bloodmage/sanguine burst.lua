@@ -12,6 +12,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	BloodMage.cast(cid, "sanguine burst") -- skill tree (data/lib/403-bloodmage.lua)
 	local glyph = BloodMage.glyph(cid, "sanguine burst")
 	local radius = (glyph and glyph.wide) and 2 or 1
 	local center = getCreaturePosition(target)
@@ -20,7 +21,8 @@ function onCastSpell(cid, var)
 
 	doSendDistanceShoot(getCreaturePosition(cid), center, CONST_ANI_EXPLOSION)
 	BloodMage.fx("bloodmage_burst", center, {wide = radius == 2})
-	for _, tid in ipairs(BloodMage.enemiesAround(cid, center, radius)) do
+	local enemies = BloodMage.enemiesAround(cid, center, radius)
+	for _, tid in ipairs(enemies) do
 		BloodMage.hit(cid, tid, config.damage[1], config.damage[2], CONST_ME_NONE, multiplier)
 		local stacks = BloodMage.consumeBleed(tid)
 		if(stacks > 0) then
@@ -40,5 +42,6 @@ function onCastSpell(cid, var)
 		BloodMage.addSatiety(cid, glyph.pools.satiety)
 	end
 
+	BloodMage.strike(cid, "sanguine burst", enemies)
 	return true
 end

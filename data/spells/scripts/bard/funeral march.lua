@@ -7,6 +7,7 @@ local area2 = createCombatArea(AREA_CIRCLE2X2)
 local area3 = createCombatArea(AREA_CIRCLE3X3)
 
 function onCastSpell(cid, var)
+	Bard.cast(cid, "funeral march") -- skill tree (data/lib/403-bard.lua)
 	local glyph = Bard.glyph(cid, "funeral march")
 	local echo = glyph and glyph.echo
 	local pos = getCreaturePosition(cid)
@@ -20,6 +21,8 @@ function onCastSpell(cid, var)
 			Bard.slow(cid, tid, percent / 100, duration)
 		end
 	end
+
+	Bard.strike(cid, "funeral march", victims)
 
 	return true
 end

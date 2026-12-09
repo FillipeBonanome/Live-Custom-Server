@@ -17,6 +17,7 @@ function onCastSpell(cid, var)
 		return DragonKnight.cancel(cid, "You need " .. cost .. " fury.")
 	end
 
+	DragonKnight.select(cid, "wyrmfang finisher") -- skill tree: the nodes of damage count in the blow (the effects of the cast come after it)
 	local bond = DragonKnight.bond(cid)
 	local multiplier = (DragonKnight.statusCount(target) >= config.statusNeeded and config.statusBonus or 1) * ((glyph and glyph.heart and glyph.heart.damage) or 1)
 	local pos = getCreaturePosition(target)
@@ -25,6 +26,7 @@ function onCastSpell(cid, var)
 	end
 
 	DragonKnight.spendFury(cid, cost)
+	DragonKnight.cast(cid, "wyrmfang finisher")
 	doSendMagicEffect(pos, DragonKnight.def(cid).big)
 	if(isCreature(target) and getCreatureHealth(target) > 0) then
 		if(bond == "ice") then
@@ -42,5 +44,6 @@ function onCastSpell(cid, var)
 		end
 	end
 
+	DragonKnight.strike(cid, "wyrmfang finisher", {target})
 	return true
 end

@@ -7,7 +7,7 @@
 --   * Frenzy: below 40% health, +15% damage and +5% leech.
 --
 -- BloodMage.power(cid)                       level / 5 + magic level * 1.4
--- BloodMage.values(cid, fmin, fmax [, mult]) min/max damage = power * factor * (1 + bonus)   (bonus = satiety tier + frenzy)
+-- BloodMage.values(cid, fmin, fmax [, mult [, skipGlyph]]) min/max damage = power * factor * (1 + bonus)   (bonus = satiety tier + frenzy)
 -- BloodMage.target(cid, maxDistance)         current target if valid and close (cancels the spell otherwise)
 -- BloodMage.hit(cid, target, fmin, fmax, effect [, mult])   one physical hit, returns the average damage dealt or false
 -- BloodMage.leech(cid, damage, percent)      heals `percent` + the leech bonus (satiety, frenzy, Crimson Pact) of `damage`
@@ -18,6 +18,8 @@
 -- BloodMage.enemiesAround(cid, pos, radius [, except])   enemies (Glyphs.isEnemy) within `radius` sqm of pos
 -- BloodMage.disc(radius)                     combat area id of a filled disc. createCombatArea only works WHILE THE SCRIPT LOADS: call it in the top level of the spell script, never inside onCastSpell or a timer
 -- BloodMage.glyph(cid, name)                 active glyph of a Blood Mage spell
+-- Skill tree (data/lib/403-bloodmage.lua = engine, 403-trees-bloodmage.lua = trees): BloodMage.cast(cid, name) at the start of each spell (after the target is valid), BloodMage.strike(cid, name, enemies)
+-- after the damage. BloodMage.current / BloodMage.field(cid, name) give the fields of the nodes to the helpers below (values, hit, leech, heal, addBleed, frenzy).
 -- SubIds of the buffs: 8950 Crimson Pact, 8951 Sanguine Shield, 8952 Blood Feast.
 -- Storages: 52230 satiety, 52231 time of the last change of the satiety.
 
@@ -45,7 +47,9 @@ BloodMage = {
 	powerPerMagicLevel = 1.4,
 	puddles = {}, -- "x:y:z" -> {pos, kind, token}
 	bleeds = {}, -- creature id -> {stacks, expires}
-	areas = {} -- radius -> combat area id
+	areas = {}, -- radius -> combat area id
+	current = nil, -- {cid, key, name, glyph} of the spell being cast (glyph + nodes of the skill tree), set by BloodMage.select (data/lib/403-bloodmage.lua); nil outside a cast
+	pactBonus = {} -- caster -> {leech, expires}: extra leech of Crimson Pact (nodes of the tree)
 }
 
 -- satiety tiers, from the highest: minimum satiety, name, bonus damage (%), bonus leech (%), extra radius of Blood Feast
@@ -68,6 +72,18 @@ function BloodMage.glyph(cid, name)
 	return (Glyphs.get(cid, "bloodmage/" .. name))
 end
 
+-- field of the glyph (with the nodes of the tree) of the spell this caster is casting right now; nil outside a cast
+local function field(cid, name)
+	local current = BloodMage.current
+	if(current and current.cid == cid and current.glyph) then
+		return current.glyph[name]
+	end
+
+	return nil
+end
+
+BloodMage.field = field
+
 -- Power and damage ------------------------------------------------------------------------------------------------------------
 
 function BloodMage.power(cid)
@@ -76,12 +92,12 @@ end
 
 function BloodMage.frenzy(cid)
 	local maxHealth = getCreatureMaxHealth(cid)
-	return maxHealth > 0 and getCreatureHealth(cid) * 100 < maxHealth * BloodMage.frenzyBelow
+	return maxHealth > 0 and getCreatureHealth(cid) * 100 < maxHealth * (BloodMage.frenzyBelow + (field(cid, "frenzyEdge") or 0))
 end
 
 -- percent of extra damage of the spells: tier of the satiety + frenzy
 function BloodMage.bonusDamage(cid)
-	return BloodMage.tier(cid).damage + (BloodMage.frenzy(cid) and BloodMage.frenzyDamage or 0)
+	return BloodMage.tier(cid).damage + (BloodMage.frenzy(cid) and BloodMage.frenzyDamage + (field(cid, "frenzyBoost") or 0) or 0)
 end
 
 -- percent of extra leech of the spells: tier + frenzy + Crimson Pact
@@ -93,13 +109,23 @@ function BloodMage.bonusLeech(cid)
 
 	if(hasCreatureBuff(cid, "Crimson Pact")) then
 		bonus = bonus + 5
+		local extra = BloodMage.pactBonus[cid]
+		if(extra and extra.expires > os.time()) then
+			bonus = bonus + extra.leech
+		end
 	end
 
 	return bonus
 end
 
-function BloodMage.values(cid, fmin, fmax, multiplier)
+function BloodMage.values(cid, fmin, fmax, multiplier, skipGlyph)
 	local power = BloodMage.power(cid) * (1 + BloodMage.bonusDamage(cid) / 100) * (multiplier or 1)
+	local current = BloodMage.current
+	if(current and current.cid == cid and not skipGlyph) then
+		-- skipGlyph: the combat callbacks of Blood Lance and Blood Wave already go through SpellBalance.multiplier, which applies Glyphs.multiplier by itself
+		power = power * Glyphs.multiplier(cid, current.key, "damage") -- glyph + nodes: damage, gorge, desperation (data/lib/403-trees-bloodmage.lua)
+	end
+
 	power = power * ((SpellBalance and SpellBalance.classDamage(cid)) or 1) -- balance of the class (data/lib/402-spell-balance.lua)
 	return math.floor(power * fmin), math.floor(power * fmax)
 end
@@ -127,6 +153,16 @@ function BloodMage.hit(cid, target, fmin, fmax, effect, multiplier)
 		return false
 	end
 
+	-- nodes: rending (+% per stack of Bleeding the target has) and scent (more damage against a target that is low on health)
+	local rending, scent = field(cid, "rending"), field(cid, "scent")
+	if(rending) then
+		multiplier = (multiplier or 1) * (1 + rending.percent / 100 * math.min(BloodMage.bleedStacks(target), rending.max or 5))
+	end
+
+	if(scent and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * scent.below) then
+		multiplier = (multiplier or 1) * scent.damage
+	end
+
 	local min, max = BloodMage.values(cid, fmin, fmax, multiplier)
 	doTargetCombatHealth(cid, target, COMBAT_PHYSICALDAMAGE, -min, -max, effect or CONST_ME_DRAWBLOOD)
 	return (min + max) / 2
@@ -137,7 +173,7 @@ function BloodMage.leech(cid, damage, percent)
 		return 0
 	end
 
-	local amount = math.floor(damage * ((percent or 0) + BloodMage.bonusLeech(cid)) / 100)
+	local amount = math.floor(damage * ((percent or 0) + BloodMage.bonusLeech(cid)) / 100 * BloodMage.healing(cid))
 	if(amount > 0) then
 		doCreatureAddHealth(cid, amount)
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_RED)
@@ -146,8 +182,18 @@ function BloodMage.leech(cid, damage, percent)
 	return amount
 end
 
+-- multiplier of the healing of the spell being cast (glyph + nodes: healing)
+function BloodMage.healing(cid)
+	local current = BloodMage.current
+	if(current and current.cid == cid) then
+		return Glyphs.multiplier(cid, current.key, "healing")
+	end
+
+	return 1
+end
+
 function BloodMage.heal(cid, percentOfMaxHealth)
-	local amount = math.max(1, math.floor(getCreatureMaxHealth(cid) * percentOfMaxHealth / 100))
+	local amount = math.max(1, math.floor(getCreatureMaxHealth(cid) * percentOfMaxHealth / 100 * BloodMage.healing(cid)))
 	doCreatureAddHealth(cid, amount)
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_RED)
 	return amount
@@ -201,7 +247,7 @@ end
 -- Bleeding --------------------------------------------------------------------------------------------------------------------
 
 local function maxStacks(cid)
-	return getPlayerVocation(cid) == BloodMage.sanguinarchVocation and BloodMage.sanguinarchStacks or BloodMage.maxStacks
+	return (getPlayerVocation(cid) == BloodMage.sanguinarchVocation and BloodMage.sanguinarchStacks or BloodMage.maxStacks) + (field(cid, "bleedMax") or 0)
 end
 
 function BloodMage.bleedStacks(target)
@@ -221,13 +267,14 @@ function BloodMage.addBleed(cid, target, stacks)
 	end
 
 	local now = math.min(maxStacks(cid), BloodMage.bleedStacks(target) + (stacks or 1))
-	local perTick = math.max(1, math.floor(BloodMage.power(cid) * BloodMage.bleedPercent * now))
+	local ticks = BloodMage.bleedTicks + (field(cid, "bleedLong") or 0)
+	local perTick = math.max(1, math.floor(BloodMage.power(cid) * BloodMage.bleedPercent * now * (1 + (field(cid, "bleedPower") or 0) / 100)))
 	if(getCreatureCondition(target, CONDITION_PHYSICAL)) then
 		doRemoveCondition(target, CONDITION_PHYSICAL)
 	end
 
-	doTargetBleed(cid, target, perTick, BloodMage.bleedTicks, 1000)
-	BloodMage.bleeds[target] = {stacks = now, expires = os.time() + BloodMage.bleedTicks}
+	doTargetBleed(cid, target, perTick, ticks, 1000)
+	BloodMage.bleeds[target] = {stacks = now, expires = os.time() + ticks}
 	return now
 end
 

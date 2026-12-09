@@ -7,6 +7,7 @@
 local config = {heal = {4.5, 5.6}, ticks = 8, interval = 1000, fireInterval = 600, iceGuard = 10, deathBonus = 1.3, deathWindow = 3}
 
 function onCastSpell(cid, var)
+	DragonKnight.cast(cid, "greater dragon mend") -- skill tree (data/lib/403-dragonknight.lua)
 	local bond = DragonKnight.bond(cid)
 	local glyph = DragonKnight.glyph(cid, "greater dragon mend")
 	local total = DragonKnight.healTotal(cid, config.heal[1], config.heal[2]) * ((glyph and glyph.blood and glyph.blood.heal) or 1)

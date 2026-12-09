@@ -7,12 +7,16 @@ local KEY = "attack/wrath of nature"
 local BUFF_SUBID = 8812
 
 local hitsOfCast = {} -- caster -> positions of the enemies hit, filled by the target callback during doCombat
+local listOfCast = {}  -- caster -> the enemies hit (for the nodes of the tree)
 
 -- every creature the blast really hit (after the damage)
 local function onTarget(cid, target)
 	local glyph = Glyphs.get(cid, KEY)
-	if(glyph and glyph.summon and hitsOfCast[cid] and Glyphs.isEnemy(cid, target)) then
-		table.insert(hitsOfCast[cid], getCreaturePosition(target))
+	if(glyph and listOfCast[cid] and Glyphs.isEnemy(cid, target)) then
+		table.insert(listOfCast[cid], target)
+		if(glyph.summon and hitsOfCast[cid]) then
+			table.insert(hitsOfCast[cid], getCreaturePosition(target))
+		end
 	end
 
 	return true
@@ -32,9 +36,16 @@ function onCastSpell(cid, var)
 	end
 
 	hitsOfCast[cid] = {}
+	listOfCast[cid] = {}
 	local ret = doCombat(cid, combat, var)
 	local positions = hitsOfCast[cid]
+	local list = listOfCast[cid]
 	hitsOfCast[cid] = nil
+	listOfCast[cid] = nil
+	if(ret) then
+		Druid.strike(cid, KEY, list) -- tree
+		Druid.cast(cid, KEY)
+	end
 
 	if(ret and glyph.summon and positions and #positions > 0) then
 		Glyphs.summonAt(cid, positions, glyph.summon)

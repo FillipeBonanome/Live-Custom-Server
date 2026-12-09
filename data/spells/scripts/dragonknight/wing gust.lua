@@ -22,6 +22,7 @@ function onCastSpell(cid, var)
 		return DragonKnight.cancel(cid, "You need to be in Dragon Form.")
 	end
 
+	DragonKnight.cast(cid, "wing gust") -- skill tree (data/lib/403-dragonknight.lua)
 	local from = getCreaturePosition(cid)
 	local def = DragonKnight.def(cid)
 	local glyph = DragonKnight.glyph(cid, "wing gust")
@@ -29,7 +30,8 @@ function onCastSpell(cid, var)
 	local push = (glyph and glyph.hurricane and glyph.hurricane.push) or config.push
 	local mult = glyph and glyph.gale and glyph.gale.damage or nil
 	DragonKnight.effectOn(DragonKnight.disc(from, radius, from), def.area)
-	for _, tid in ipairs(DragonKnight.enemies(cid, from, radius)) do
+	local enemies = DragonKnight.enemies(cid, from, radius)
+	for _, tid in ipairs(enemies) do
 		DragonKnight.hit(cid, tid, config.damage[1], config.damage[2], {mult = mult})
 		if(isCreature(tid) and getCreatureHealth(tid) > 0 and isMonster(tid)) then
 			pushAway(from, tid, push)
@@ -40,5 +42,6 @@ function onCastSpell(cid, var)
 		DragonKnight.addFury(cid, glyph.gale.fury)
 	end
 
+	DragonKnight.strike(cid, "wing gust", enemies)
 	return true
 end

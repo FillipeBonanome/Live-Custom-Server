@@ -10,14 +10,17 @@ function onCastSpell(cid, var)
 	local wide = glyph and glyph.wide
 	local pos = getCreaturePosition(cid)
 	local stacks = Assassin.consume(cid)
-	local multiplier = 1 + config.perStack * stacks
+	local multiplier = (1 + config.perStack * stacks) * Assassin.multiplier(cid)
 	local min, max = Assassin.values(cid, config.damage[1], config.damage[2])
-	local hit = (glyph and glyph.heal) and #Assassin.enemiesAround(cid, pos, wide and 2 or 1) or 0
+	local enemies = Assassin.enemiesAround(cid, pos, wide and 2 or 1)
+	local hit = (glyph and glyph.heal) and #enemies or 0
 	doAreaCombatHealth(cid, COMBAT_PHYSICALDAMAGE, pos, wide and areas.wide or areas.normal, -math.floor(min * multiplier), -math.floor(max * multiplier), CONST_ME_NONE)
 	Assassin.fx("assassin_dance", cid)
 	if(hit > 0) then
 		doCreatureAddHealth(cid, math.floor(getCreatureMaxHealth(cid) * glyph.heal.percent / 100 * math.min(hit, glyph.heal.targets)))
 	end
 
+	Assassin.strike(cid, enemies, config.damage)
+	Assassin.cast(cid)
 	return true
 end

@@ -39,11 +39,15 @@ function onCastSpell(cid, var)
 			return
 		end
 
-		for _, tid in ipairs(Attacks.enemiesOn(cid, tiles, center, radius)) do
+		local enemies = Attacks.enemiesOn(cid, tiles, center, radius)
+		for _, tid in ipairs(enemies) do
 			if(Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {multiplier = multiplier, effect = CONST_ME_BLOCKHIT}) and glyph and glyph.daze and isCreature(tid)) then
 				Geomancer.stun(tid, glyph.daze.ms)
 			end
 		end
+
+		Geomancer.strike(cid, enemies, config.damage) -- tree
 	end, 300)
+	Geomancer.cast(cid)
 	return true
 end

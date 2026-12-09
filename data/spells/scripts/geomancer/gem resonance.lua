@@ -27,6 +27,7 @@ function onCastSpell(cid, var)
 	end
 
 	tick(1)
+	Geomancer.cast(cid)
 
 	if(not gem) then
 		doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "Put a gem in the ammo slot to amplify its element.")

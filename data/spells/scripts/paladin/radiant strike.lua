@@ -53,6 +53,9 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Paladin.cast(cid, KEY)
+	Paladin.strike(cid, KEY, {target}, {0.7, 1.1})
+
 	if(multi and multi.hits > 1) then
 		addEvent(repeatStrike, multi.interval, cid, target, multi.hits - 1, multi.interval)
 	end

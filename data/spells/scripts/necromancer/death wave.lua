@@ -25,6 +25,7 @@ local AREADIAGONAL_WAVE_WIDE = {
 }
 
 local hitsOfCast = {} -- caster -> number of enemies hit, filled by the target callback during doCombat
+local listOfCast = {}  -- caster -> the enemies hit (for the nodes of the tree)
 
 local function build(area, diagonal)
 	local combat = createCombatObject()
@@ -36,6 +37,7 @@ local function build(area, diagonal)
 	Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, function(cid, target)
 		if(hitsOfCast[cid] and Glyphs.isEnemy(cid, target)) then
 			hitsOfCast[cid] = hitsOfCast[cid] + 1
+			table.insert(listOfCast[cid], target)
 		end
 
 		return true
@@ -53,9 +55,16 @@ function onCastSpell(cid, var)
 	end
 
 	hitsOfCast[cid] = 0
+	listOfCast[cid] = {}
 	local ret = doCombat(cid, (glyph.wide and combatWide) or combat, var)
 	local hits = hitsOfCast[cid]
+	local list = listOfCast[cid]
 	hitsOfCast[cid] = nil
+	listOfCast[cid] = nil
+	if(ret) then
+		Necro.strike(cid, KEY, list, {1.2, 2.0})
+		Necro.cast(cid, KEY)
+	end
 
 	if(ret and glyph.reap and hits and hits >= glyph.reap.targets and math.random(100) <= glyph.reap.chance) then
 		doPlayerAddSoul(cid, glyph.reap.soul)

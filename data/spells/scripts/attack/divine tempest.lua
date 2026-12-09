@@ -83,6 +83,8 @@ function onCastSpell(cid, var)
 		addEvent(graceTick, glyph.grace.interval, cid, amount, glyph.grace.ticks, glyph.grace.interval, glyph.grace.radius)
 	end
 
+	Cleric.cast(cid, KEY) -- tree
+	Cleric.strike(cid, KEY, Cleric.enemiesAround(cid, getCreaturePosition(cid), config.radius))
 	Cleric.faith(cid)
 	return true
 end

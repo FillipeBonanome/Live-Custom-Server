@@ -7,10 +7,16 @@ local KEY = "attack/fierce berserk"
 local FURY_SUBID, ROAR_SUBID = 8820, 8821
 
 -- called for every creature the blow really hit (after the damage)
+local listOfCast = {} -- caster -> the enemies hit (for the nodes of the skill tree)
+
 local function onTarget(cid, target)
 	local glyph = Glyphs.get(cid, KEY)
 	if(glyph and glyph.resist and Glyphs.isEnemy(cid, target)) then
 		Glyphs.reduceResistance(target, COMBAT_PHYSICALDAMAGE, glyph.resist.percent, glyph.resist.duration)
+	end
+
+	if(listOfCast[cid] and Glyphs.isEnemy(cid, target)) then
+		table.insert(listOfCast[cid], target)
 	end
 
 	return true
@@ -28,11 +34,17 @@ end)
 Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
 
 function onCastSpell(cid, var)
+	Knight.cast(cid, KEY)
+	listOfCast[cid] = {}
 	local ret = doCombat(cid, combat, var)
+	local list = listOfCast[cid]
+	listOfCast[cid] = nil
 	local glyph = Glyphs.get(cid, KEY)
 	if(not ret or not glyph) then
 		return ret
 	end
+
+	Knight.strike(cid, KEY, list, {1.7, 3.3})
 
 	if(glyph.buff) then
 		local config = glyph.buff

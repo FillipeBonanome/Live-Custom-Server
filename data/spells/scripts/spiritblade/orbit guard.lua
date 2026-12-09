@@ -9,9 +9,10 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Spiritblade.cast(cid, "orbit guard") -- skill tree (data/lib/403-spiritblade.lua)
 	local glyph = Spiritblade.glyph(cid, "orbit guard")
-	local each = (glyph and glyph.heavy) and glyph.heavy.percent or config.percent
-	local duration = (glyph and glyph.long) and glyph.long.duration or config.duration
+	local each = ((glyph and glyph.heavy) and glyph.heavy.percent or config.percent) + ((glyph and glyph.guardPlus) or 0) -- node: more protection per blade
+	local duration = Spiritblade.duration(cid, ((glyph and glyph.long) and glyph.long.duration or config.duration) + ((glyph and glyph.guardLong) or 0)) -- lengthen
 	local total = math.min(30, Spiritblade.blades(cid) * each)
 	Glyphs.statBuff(cid, {
 		name = "Orbit Guard", duration = duration, subId = config.subId, effect = CONST_ME_MAGIC_BLUE,

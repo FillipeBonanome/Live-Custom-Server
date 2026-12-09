@@ -25,9 +25,16 @@ local AREADIAGONAL_WAVE_WIDE = {
 }
 
 -- called for every creature the wave really hit (after the damage): the glyph slow and stun
+local hit = {} -- enemies hit by the wave (for the nodes: wound, kills...)
+
 local function onTarget(cid, target)
 	local glyph = Berserker.glyph(cid, "ground slam")
-	if(not glyph or not glyph.stun or not Glyphs.isEnemy(cid, target)) then
+	if(not Glyphs.isEnemy(cid, target)) then
+		return true
+	end
+
+	table.insert(hit, target)
+	if(not glyph or not glyph.stun) then
 		return true
 	end
 
@@ -51,14 +58,15 @@ local function build(area, diagonal, withSlow)
 		setConditionParam(slow, CONDITION_PARAM_TICKS, 3000)
 		setConditionFormula(slow, -0.6, 0, -0.6, 0)
 		setCombatCondition(combat, slow)
-	else
-		Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
 	end
+
+	Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
 
 	-- each combat registers its own copy of the callback (the server forgets a global function once it is registered)
 	Glyphs.setCallback(combat, CALLBACK_PARAM_LEVELMAGICVALUE, function(cid, level, maglevel)
 		local min, max = Berserker.values(cid, config.damage[1], config.damage[2])
-		return -min, -max
+		local multiplier = Berserker.multiplier(cid) -- the tree (data/lib/403-trees-berserker.lua)
+		return -math.floor(min * multiplier), -math.floor(max * multiplier)
 	end)
 	return combat
 end
@@ -76,8 +84,11 @@ function onCastSpell(cid, var)
 		used = combatStun
 	end
 
+	hit = {}
 	local result = doCombat(cid, used, var)
 	Berserker.fx("berserker_slam", cid, {direction = getCreatureLookDirection(cid), long = glyph and glyph.long})
+	Berserker.strike(cid, hit)
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 	return result
 end

@@ -10,8 +10,9 @@ function onCastSpell(cid, var)
 	local glyph = Archer.glyph(cid, "spirit falcon")
 	local interval = (glyph and glyph.fast and glyph.fast.interval) or config.interval
 	Archer.addBuff(cid, "falcon")
+	Archer.cast(cid)
 	if(glyph and glyph.focus) then
-		Archer.empower(cid, "Falcon's Focus", 8716, glyph.focus.amp, glyph.focus.critical, Archer.buffs.falcon.duration)
+		Archer.empower(cid, "Falcon's Focus", 8716, glyph.focus.amp, glyph.focus.critical, Archer.duration(cid, "falcon"))
 	end
 
 	local token = (tokens[cid] or 0) + 1
@@ -39,7 +40,9 @@ function onCastSpell(cid, var)
 		if(victim) then
 			local element = Archer.element(cid)
 			Archer.fx("archer_falcon", victim, {from = from, element = element})
+			Archer.glyph(cid, "spirit falcon") -- gives the nodes of the falcon back to the hit (the last spell cast may be another one)
 			Archer.hit(cid, victim, config.damage[1], config.damage[2], element)
+			Archer.strike(cid, {victim}) -- tree (shred, slow, mana per kill...)
 		end
 
 		addEvent(strike, interval)

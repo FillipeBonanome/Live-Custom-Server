@@ -7,6 +7,15 @@
 local KEY = "attack/strong ethereal spear"
 
 local fervorMult = {} -- caster -> multiplier of the cast in progress (Fervor spent and execution bonus)
+local listOfCast = {} -- caster -> the creatures hit (for the nodes of the skill tree)
+
+local function onTarget(cid, target)
+	if(listOfCast[cid] and Glyphs.isEnemy(cid, target)) then
+		table.insert(listOfCast[cid], target)
+	end
+
+	return true
+end
 
 local function build(distance)
 	local combat = createCombatObject()
@@ -20,6 +29,7 @@ local function build(distance)
 		local power, mult = skill + attack, Paladin.damageMultiplier(cid) * (fervorMult[cid] or 1)
 		return -(power * 0.6 + level / 5) * mult, -(power * 1.8 + level / 5) * mult
 	end)
+	Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
 	return combat
 end
 
@@ -60,14 +70,22 @@ local function cast(cid, var)
 end
 
 function onCastSpell(cid, var)
-	local mult = Paladin.fervorMultiplier(Paladin.consume(cid), 0.3)
+	local mult = Paladin.finisher(cid, KEY, 0.3)
 	local target = Glyphs.aimed(var)
 	if(target > 0 and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * 30) then
 		mult = mult * 1.5
 	end
 
 	fervorMult[cid] = mult
+	listOfCast[cid] = {}
 	local ret = cast(cid, var)
+	local list = listOfCast[cid]
+	listOfCast[cid] = nil
 	fervorMult[cid] = nil
+	if(ret) then
+		Paladin.cast(cid, KEY)
+		Paladin.strike(cid, KEY, list, {0.6, 1.8})
+	end
+
 	return ret
 end

@@ -16,7 +16,10 @@
 -- Hunter.placeTrap(cid, kind, pos) / trapPosition(cid) / traps(cid) / maxTraps(cid)
 -- Hunter.glyph(cid, name)     active glyph of a spell (data/lib/403-glyphs.lua, key hunter/<name>)
 -- Hunter.ensureLoop(cid)      starts the half second loop (it stops by itself when there is nothing to watch)
--- SubIds of the conditions: 9600 Eagle Eye, 9601 Pack Tactics (owner), 9602 Wild Bond (owner).
+-- SubIds of the conditions: 9600 Eagle Eye, 9601 Pack Tactics (owner), 9602 Wild Bond (owner), 9603 Armored Lure, 9604 and 9605 shields of the pet, 9610 Hunter Aegis.
+-- Skill tree (data/lib/403-hunter.lua = engine, 403-trees-hunter.lua = trees): Hunter.cast(cid, name) at the start of each spell (after the target is valid), Hunter.strike(cid, name, enemies)
+-- after the damage. Hunter.current / Hunter.field(cid, name) give the fields of the nodes to values, hit, the Focus, the marks and the traps. A trap springs with the glyph (and the nodes) it
+-- was put with: Hunter.spring makes that glyph the current one while the trap works.
 
 Hunter = {
 	baseTraps = 4,
@@ -37,12 +40,25 @@ Hunter = {
 	states = {},
 	traps = {}, -- trap id -> {id, owner, pos, kind, armAt, expires, glyph}
 	nextTrapId = 0,
-	loops = {}
+	loops = {},
+	current = nil -- {cid, key, name, glyph} of the spell being cast (glyph + nodes of the skill tree), set by Hunter.select (data/lib/403-hunter.lua); nil outside a cast
 }
 
 local function now()
 	return os.time()
 end
+
+-- field of the glyph (with the nodes of the tree) of the spell this caster is casting right now; nil outside a cast
+local function field(cid, name)
+	local current = Hunter.current
+	if(current and current.cid == cid and current.glyph) then
+		return current.glyph[name]
+	end
+
+	return nil
+end
+
+Hunter.field = field
 
 local ALL_COMBATS = {COMBAT_PHYSICALDAMAGE, COMBAT_FIREDAMAGE, COMBAT_EARTHDAMAGE, COMBAT_ICEDAMAGE, COMBAT_ENERGYDAMAGE, COMBAT_HOLYDAMAGE, COMBAT_DEATHDAMAGE}
 
@@ -97,7 +113,7 @@ function Hunter.power(cid)
 end
 
 local function multiplier(cid)
-	return Hunter.bond(cid) and 1.2 or 1
+	return Hunter.bond(cid) and (Hunter.state(cid).bondBonus or 1.2) or 1
 end
 
 function Hunter.values(cid, fmin, fmax, raw)
@@ -105,6 +121,11 @@ function Hunter.values(cid, fmin, fmax, raw)
 	local mult = 1
 	if(not raw) then
 		mult = ((SpellBalance and SpellBalance.classDamage(cid)) or 1) * multiplier(cid)
+	end
+
+	local current = Hunter.current
+	if(current and current.cid == cid) then
+		mult = mult * Glyphs.multiplier(cid, current.key, raw and "healing" or "damage") -- glyph + nodes: damage, focusFire, packFury, ambush (data/lib/403-trees-hunter.lua)
 	end
 
 	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
@@ -131,6 +152,16 @@ function Hunter.hit(cid, target, fmin, fmax, o)
 	local combat = o.combat or COMBAT_PHYSICALDAMAGE
 	local min, max = Hunter.values(cid, fmin, fmax)
 	local mult = o.mult or 1
+	-- nodes: markHunter (more damage against a marked prey) and hunger (more damage against a target that is low on health)
+	local markHunter, hunger = field(cid, "markHunter"), field(cid, "hunger")
+	if(markHunter and Hunter.isMarked(cid, target)) then
+		mult = mult * (1 + markHunter.percent / 100)
+	end
+
+	if(hunger and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * hunger.below) then
+		mult = mult * hunger.damage
+	end
+
 	-- a monster marked already takes more damage through its resistance; any other creature takes it here
 	if(not isMonster(target) and Hunter.isMarked(cid, target)) then
 		mult = mult * (1 + Hunter.markPercent / 100)
@@ -142,7 +173,7 @@ function Hunter.hit(cid, target, fmin, fmax, o)
 
 	doTargetCombatHealth(cid, target, combat, -math.floor(min * mult), -math.floor(max * mult), o.effect or Hunter.effectOf(combat))
 	if(o.focus and Hunter.isMarked(cid, target)) then
-		Hunter.addFocus(cid, 1)
+		Hunter.addFocus(cid, 1 + (field(cid, "focusPlus") or 0))
 	end
 
 	return true, math.floor((min + max) / 2 * mult)
@@ -218,7 +249,7 @@ end
 
 function Hunter.addFocus(cid, amount)
 	local st = Hunter.state(cid)
-	st.focus = math.min(Hunter.focusMax, st.focus + amount)
+	st.focus = math.min(Hunter.focusMax + (field(cid, "focusCap") or 0), st.focus + amount)
 	showFocus(cid)
 end
 
@@ -235,14 +266,14 @@ function Hunter.spendFocus(cid)
 end
 
 -- 1 + 10% per point (use with the points spent)
-function Hunter.focusMult(points)
-	return 1 + points * Hunter.focusStep
+function Hunter.focusMult(points, cid)
+	return 1 + points * (Hunter.focusStep + (cid and (field(cid, "focusPower") or 0) / 100 or 0)) -- cid: the node focusPower adds more damage per point
 end
 
 -- Marks ---------------------------------------------------------------------------------------------------------------------------
 
 function Hunter.maxMarks(cid)
-	return Hunter.promoted(cid) and Hunter.promotedMarks or Hunter.baseMarks
+	return (Hunter.promoted(cid) and Hunter.promotedMarks or Hunter.baseMarks) + (field(cid, "markMax") or 0)
 end
 
 function Hunter.isMarked(cid, tid)
@@ -263,8 +294,8 @@ end
 
 function Hunter.mark(cid, target, seconds, percent)
 	local st = Hunter.state(cid)
-	seconds = seconds or Hunter.markSeconds
-	percent = percent or Hunter.markPercent
+	seconds = (seconds or Hunter.markSeconds) + (field(cid, "markLong") or 0)
+	percent = (percent or Hunter.markPercent) + (field(cid, "markPlus") or 0)
 	if(not st.marks[target]) then
 		table.insert(st.markOrder, target)
 		while(#st.markOrder > Hunter.maxMarks(cid)) do
@@ -307,7 +338,7 @@ end
 -- Traps ---------------------------------------------------------------------------------------------------------------------------
 
 function Hunter.maxTraps(cid)
-	return Hunter.promoted(cid) and Hunter.promotedTraps or Hunter.baseTraps
+	return (Hunter.promoted(cid) and Hunter.promotedTraps or Hunter.baseTraps) + (field(cid, "trapMax") or 0)
 end
 
 function Hunter.trapsOf(cid)
@@ -382,7 +413,8 @@ function Hunter.placeTrap(cid, kind, pos, glyph)
 	end
 
 	Hunter.nextTrapId = Hunter.nextTrapId + 1
-	local trap = {id = Hunter.nextTrapId, owner = cid, pos = pos, kind = kind, armAt = now() + Hunter.armSeconds, expires = now() + Hunter.trapSeconds, glyph = glyph}
+	local arm = field(cid, "trapQuick") and 0 or Hunter.armSeconds -- node: the trap is armed at once
+	local trap = {id = Hunter.nextTrapId, owner = cid, pos = pos, kind = kind, armAt = now() + arm, expires = now() + Hunter.trapSeconds + (field(cid, "trapLong") or 0), glyph = glyph}
 	Hunter.traps[trap.id] = trap
 	doSendMagicEffect(pos, CONST_ME_TELEPORT)
 	Hunter.ensureLoop(cid)
@@ -396,7 +428,7 @@ local TRAP_ANI = {
 
 -- the spell of a trap: throws Hunter.trapsPerCast traps (with the distance animation of their kind) to random tiles around the caster
 function Hunter.placeTraps(cid, kind, glyph)
-	local positions = Hunter.trapPositions(cid, Hunter.trapsPerCast)
+	local positions = Hunter.trapPositions(cid, Hunter.trapsPerCast + (field(cid, "trapMore") or 0))
 	if(#positions == 0) then
 		return Hunter.cancel(cid, "There is no room for a trap here.")
 	end
@@ -417,12 +449,27 @@ function Hunter.defineTrap(kind, fn)
 	Hunter.springs[kind] = fn
 end
 
+-- the spell of each kind of trap (the key of its glyph)
+Hunter.trapSpells = {snare = "snare trap", spike = "spike trap", frost = "frost trap", fire = "fire trap", poison = "poison trap", shock = "shock trap", lure = "lure trap", blast = "blast trap"}
+
 function Hunter.spring(trap, victim)
 	Hunter.removeTrap(trap.id)
 	local fn = Hunter.springs[trap.kind]
 	if(fn and isPlayer(trap.owner)) then
 		doSendMagicEffect(trap.pos, Hunter.trapEffect(trap.kind))
+		-- the trap works with the glyph (and the nodes) it was put with
+		local name = Hunter.trapSpells[trap.kind]
+		local token = {cid = trap.owner, key = "hunter/" .. tostring(name), name = name, glyph = trap.glyph}
+		Hunter.current = token
+		trap.token = token
 		fn(trap.owner, trap, victim)
+		if(Hunter.afterSpring) then
+			Hunter.afterSpring(trap.owner, trap, victim)
+		end
+
+		if(Hunter.current == token) then
+			Hunter.current = nil
+		end
 	end
 end
 

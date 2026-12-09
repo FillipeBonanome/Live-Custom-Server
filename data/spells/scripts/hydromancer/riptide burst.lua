@@ -11,15 +11,18 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hydromancer.cast(cid, "riptide burst") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "riptide burst")
 	local radius = (glyph and glyph.wide and glyph.wide.radius) or config.radius
 	local perStack = (glyph and glyph.heavy and glyph.heavy.perStack) or config.perStack
 	local center = getCreaturePosition(target)
 	Hydromancer.effectOn(Hydromancer.disc(center, radius, center), CONST_ME_WATERSPLASH)
 	doSendDistanceShoot(getCreaturePosition(cid), center, CONST_ANI_SMALLICE)
-	for _, tid in ipairs(Hydromancer.enemies(cid, center, radius, target)) do
+	local enemies = Hydromancer.enemies(cid, center, radius, target)
+	for _, tid in ipairs(enemies) do
 		Hydromancer.hit(cid, tid, config.damage[1], config.damage[2], {mult = 1 + perStack * Hydromancer.stacks(tid)})
 	end
 
+	Hydromancer.strike(cid, "riptide burst", enemies)
 	return true
 end

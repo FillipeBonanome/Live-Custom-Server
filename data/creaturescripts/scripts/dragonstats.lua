@@ -39,6 +39,10 @@ function onStatsChange(cid, attacker, type, combat, value, origin)
 		end
 
 		busy = false
+		if(glyph and glyph.reflectHeal and isMonster(attacker)) then -- skill tree: you heal part of the reflected damage
+			doCreatureAddHealth(cid, math.max(1, math.floor(reflected * glyph.reflectHeal / 100)))
+		end
+
 		if(bond == "death") then
 			DragonKnight.heal(cid, "Dragon Scales", math.max(4, math.floor(value * 0.1)), 4, 1000)
 		end

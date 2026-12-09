@@ -5,8 +5,9 @@
 local config = {percent = 60}
 
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "pet heal") -- skill tree (data/lib/403-hunter.lua)
 	local glyph = Hunter.glyph(cid, "pet heal")
-	local percent = glyph and glyph.great and glyph.great.percent or config.percent
+	local percent = (glyph and glyph.great and glyph.great.percent or config.percent) * Hunter.healing(cid) -- nodes: healing
 	if(not HunterPets.heal(cid, percent)) then
 		return false
 	end

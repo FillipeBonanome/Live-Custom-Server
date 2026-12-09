@@ -37,9 +37,12 @@ function onCastSpell(cid, var)
 
 		if(index < #config.order) then
 			addEvent(shoot, config.interval, index + 1)
+		else
+			Archer.strike(cid, {target}) -- tree: after the last arrow
 		end
 	end
 
+	Archer.cast(cid)
 	shoot(1)
 	return true
 end

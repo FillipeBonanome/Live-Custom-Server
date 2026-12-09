@@ -18,6 +18,8 @@ function onCastSpell(cid, var)
 		Assassin.hit(cid, target, config.damage[1], config.damage[2], COMBAT_PHYSICALDAMAGE, CONST_ME_HITAREA, glyph.flurry.percent / 100)
 	end
 
+	Assassin.strike(cid, {target}, config.damage)
+	Assassin.cast(cid)
 	if(glyph and glyph.momentum and math.random(100) <= glyph.momentum.chance) then
 		Assassin.momentum(cid, glyph.momentum.amount)
 	else

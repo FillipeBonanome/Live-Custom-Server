@@ -12,8 +12,10 @@ function onCastSpell(cid, var)
 		return Hydromancer.cancel(cid, "There is no room.")
 	end
 
+	Hydromancer.cast(cid, "undertow wave") -- skill tree (data/lib/403-hydromancer.lua)
 	Hydromancer.effectOn(tiles, CONST_ME_WATERSPLASH)
 	local enemies = Hydromancer.enemiesOn(cid, tiles, getCreaturePosition(cid), length + 1)
 	Hydromancer.areaHit(cid, enemies, config.damage[1], config.damage[2], {stacks = (glyph and glyph.double and glyph.double.stacks) or 1})
+	Hydromancer.strike(cid, "undertow wave", enemies)
 	return true
 end

@@ -50,6 +50,8 @@ function onCastSpell(cid, var)
 		Archer.hit(cid, tid, config.damage[1], config.damage[2], element, nil, options)
 	end
 
+	Archer.strike(cid, hit)
+	Archer.cast(cid)
 	if(glyph and glyph.scatter) then
 		Glyphs.pushAll(cid, hit, glyph.scatter.chance)
 	end

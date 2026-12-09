@@ -11,6 +11,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hunter.cast(cid, "mark prey") -- skill tree (data/lib/403-hunter.lua)
 	local glyph = Hunter.glyph(cid, "mark prey")
 	Hunter.mark(cid, target, glyph and glyph.long and glyph.long.seconds or Hunter.markSeconds, glyph and glyph.deep and glyph.deep.percent or Hunter.markPercent)
 	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_REDSTAR)

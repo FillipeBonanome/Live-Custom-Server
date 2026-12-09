@@ -30,8 +30,10 @@ function onCastSpell(cid, var)
 	})
 
 	if(glyph and glyph.living) then
-		Glyphs.regen(cid, glyph.living.percent, config.duration / 1000, 1000)
+		Glyphs.regen(cid, glyph.living.percent, Geomancer.duration(cid, config.duration) / 1000, 1000)
 	end
+
+	Geomancer.cast(cid)
 
 	if(gem) then
 		doSendMagicEffect(getCreaturePosition(cid), gem.area)

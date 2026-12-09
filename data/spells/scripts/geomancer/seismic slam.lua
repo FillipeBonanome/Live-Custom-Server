@@ -68,6 +68,8 @@ function onCastSpell(cid, var)
 
 	Geomancer.slow(target, 0.95, config.stun)
 	doSendMagicEffect(pos, CONST_ME_STUN)
+	Geomancer.strike(cid, {target}, config.damage)
+	Geomancer.cast(cid)
 
 	if(glyph and glyph.shockwave) then
 		for _, tid in ipairs(Attacks.around(cid, pos, 1)) do

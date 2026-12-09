@@ -25,7 +25,9 @@
 -- Monk.enemies(cid, pos, radius)           valid enemies around a position
 -- Monk.isBoss / Monk.slow / Monk.push      control helpers (boss immune)
 -- Monk.glyph(cid, name)                    active glyph of a spell (data/lib/403-glyphs.lua, key monk/<name>)
--- SubIds of the conditions: 9300 Crane Stance, 9301 Inner Focus.
+-- SubIds of the conditions: 9300 Crane Stance, 9301 Inner Focus, 9302 Crane Guard, 9303 Monk Aegis.
+-- Skill tree (data/lib/403-monk.lua = engine, 403-trees-monk.lua = trees): Monk.cast(cid, name) at the start of each spell (after the target is valid), Monk.strike(cid, name, enemies)
+-- after the damage. Monk.current / Monk.field(cid, name) give the fields of the nodes to values, hit, gain, consume, finisherMult and the Combo.
 
 Monk = {
 	basePoints = 5,
@@ -37,7 +39,8 @@ Monk = {
 	pushChance = 30, -- % (Tiger)
 	stanceCategory = "Monk Stance",
 	comboCategory = "Combo",
-	last = {} -- per player: the key of the last striker (cleared when the Combo ends)
+	last = {}, -- per player: the key of the last striker (cleared when the Combo ends)
+	current = nil -- {cid, key, name, glyph} of the spell being cast (glyph + nodes of the skill tree), set by Monk.select (data/lib/403-monk.lua); nil outside a cast
 }
 
 Monk.stances = {
@@ -50,6 +53,18 @@ Monk.stances = {
 }
 
 -- Basics ------------------------------------------------------------------------------------------------------------------------
+
+-- field of the glyph (with the nodes of the tree) of the spell this caster is casting right now; nil outside a cast
+local function field(cid, name)
+	local current = Monk.current
+	if(current and current.cid == cid and current.glyph) then
+		return current.glyph[name]
+	end
+
+	return nil
+end
+
+Monk.field = field
 
 function Monk.glyph(cid, name)
 	return Glyphs and Glyphs.get and (Glyphs.get(cid, "monk/" .. name)) or nil
@@ -114,6 +129,11 @@ function Monk.values(cid, fmin, fmax, raw)
 		mult = ((SpellBalance and SpellBalance.classDamage(cid)) or 1) * Monk.damageMultiplier(cid)
 	end
 
+	local current = Monk.current
+	if(current and current.cid == cid) then
+		mult = mult * Glyphs.multiplier(cid, current.key, raw and "healing" or "damage") -- glyph + nodes: damage, rhythm, poise, kiBurn (data/lib/403-trees-monk.lua)
+	end
+
 	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
 end
 
@@ -161,16 +181,17 @@ function Monk.combo(cid)
 end
 
 function Monk.maxCombo(cid)
-	return getPlayerVocation(cid) == 28 and Monk.promotedPoints or Monk.basePoints
+	return (getPlayerVocation(cid) == 28 and Monk.promotedPoints or Monk.basePoints) + (field(cid, "comboMax") or 0)
 end
 
-function Monk.finisherMult(points)
-	return 1 + Monk.perPoint * points
+-- cid is optional: with it the node finisherPower adds more damage per point
+function Monk.finisherMult(points, cid)
+	return 1 + (Monk.perPoint + (cid and (field(cid, "finisherPower") or 0) / 100 or 0)) * points
 end
 
 local function setCombo(cid, points)
 	local stance = Monk.stance(cid)
-	local duration = stance and Monk.stances[stance].comboMs or Monk.comboMs
+	local duration = (stance and Monk.stances[stance].comboMs or Monk.comboMs) + (field(cid, "comboLong") or 0)
 	local result = addCreatureBuff(cid, {
 		name = "Combo", category = Monk.comboCategory, duration = duration, stacks = points,
 		description = "Each point adds 25% damage to your next finisher (Dragon Fist, Hundred Fists). Use different strikers in a row to build it.",
@@ -189,6 +210,11 @@ function Monk.gain(cid, key, amount)
 	end
 
 	local current = Monk.combo(cid)
+	local bonus = field(cid, "comboBonus") -- node: a chance of 1 extra point
+	if(bonus and math.random(100) <= bonus.chance) then
+		amount = (amount or 1) + 1
+	end
+
 	local repeated = (current > 0 and Monk.last[cid] == key)
 	local total = repeated and current or math.min(Monk.maxCombo(cid), current + (amount or 1))
 	if(total <= 0) then
@@ -214,10 +240,16 @@ function Monk.consume(cid)
 
 	local stance = Monk.stance(cid)
 	if(stance == "dragon" and points > 0) then
-		doCreatureAddHealth(cid, math.max(1, math.floor(getCreatureMaxHealth(cid) * 0.02 * points)))
+		doCreatureAddHealth(cid, math.max(1, math.floor(getCreatureMaxHealth(cid) * (0.02 + (field(cid, "dragonHeal") or 0) / 100) * points)))
 		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_RED)
 	elseif(stance == "crane" and points > 0) then
-		Monk.shield(cid, points)
+		Monk.shield(cid, points, field(cid, "craneShield"))
+	end
+
+	local keep = field(cid, "comboKeep") -- node: the finisher keeps some of the points
+	if(keep and points > 0) then
+		setCombo(cid, math.min(points, keep))
+		Monk.last[cid] = nil
 	end
 
 	return points
@@ -225,11 +257,12 @@ end
 
 -- Crane: absorbs 8% of the max health per point for 4 seconds (a plain 100% physical-and-magic absorb until it is used up is not
 -- possible in Lua, so it is a +40% resistance to every element while it lasts)
-function Monk.shield(cid, points)
+function Monk.shield(cid, points, extra)
+	local percent = math.min(40, points * 8) + (extra or 0)
 	Glyphs.statBuff(cid, {
 		name = "Crane Guard", duration = 4000, subId = 9302, effect = CONST_ME_MAGIC_BLUE,
-		description = "+" .. math.min(40, points * 8) .. "% resistance to every element.",
-		params = Glyphs.absorbAll(math.min(40, points * 8))
+		description = "+" .. percent .. "% resistance to every element.",
+		params = Glyphs.absorbAll(percent)
 	})
 end
 
@@ -283,7 +316,7 @@ local function tigerPush(cid, target, o)
 	end
 
 	if(Monk.stance(cid) == "tiger") then
-		Monk.push(cid, target, (o and o.finisher) and 100 or Monk.pushChance)
+		Monk.push(cid, target, (o and o.finisher) and 100 or Monk.pushChance + (field(cid, "pushPlus") or 0))
 	end
 end
 
@@ -295,6 +328,11 @@ function Monk.hit(cid, target, fmin, fmax, o)
 
 	local min, max = Monk.values(cid, fmin, fmax)
 	local mult = o.mult or 1
+	local breaker = field(cid, "breaker") -- node: more damage against a target that is low on health
+	if(breaker and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * breaker.below) then
+		mult = mult * breaker.damage
+	end
+
 	doTargetCombatHealth(cid, target, COMBAT_PHYSICALDAMAGE, -math.floor(min * mult), -math.floor(max * mult), o.effect or CONST_ME_HITAREA)
 	if(isCreature(target)) then
 		tigerPush(cid, target, o)

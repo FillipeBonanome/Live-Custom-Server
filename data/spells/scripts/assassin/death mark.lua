@@ -14,6 +14,8 @@ function onCastSpell(cid, var)
 
 	local glyph = Assassin.glyph(cid, "death mark")
 	local area = glyph and glyph.wide and areas.wide or areas.normal
+	local radius = (glyph and glyph.wide) and 2 or 1
+	Assassin.cast(cid)
 	if(glyph and glyph.resist) then
 		Glyphs.reduceResistance(target, COMBAT_DEATHDAMAGE, glyph.resist.percent, glyph.resist.duration)
 	end
@@ -39,7 +41,11 @@ function onCastSpell(cid, var)
 		end
 
 		local min, max = Assassin.values(cid, config.damage[1], config.damage[2])
+		local multiplier = Assassin.multiplier(cid)
+		min, max = math.floor(min * multiplier), math.floor(max * multiplier)
+		local enemies = Assassin.enemiesAround(cid, pos, radius)
 		doAreaCombatHealth(cid, COMBAT_DEATHDAMAGE, pos, area, -min, -max, CONST_ME_MORTAREA)
+		Assassin.strike(cid, enemies, config.damage)
 		Assassin.fx("assassin_mark_blast", pos)
 	end, config.duration)
 

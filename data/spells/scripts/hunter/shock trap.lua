@@ -3,5 +3,6 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.web = {ms} longer paralysis; glyph.forked = {jumps} more jumps
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "shock trap") -- skill tree (data/lib/403-hunter.lua)
 	return Hunter.placeTraps(cid, "shock", Hunter.glyph(cid, "shock trap")) == true
 end

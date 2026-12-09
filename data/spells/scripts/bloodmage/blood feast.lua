@@ -16,6 +16,8 @@ function onCastSpell(cid, var)
 		return BloodMage.cancel(cid, "There is no blood around you.")
 	end
 
+	BloodMage.cast(cid, "blood feast") -- skill tree (data/lib/403-bloodmage.lua)
+	local duration = BloodMage.duration(cid, config.duration) -- lengthen
 	BloodMage.fx("bloodmage_feast", cid, {radius = math.min(4, radius)})
 	if(glyph and glyph.sated) then
 		worth = worth * glyph.sated.multiplier
@@ -23,16 +25,18 @@ function onCastSpell(cid, var)
 
 	BloodMage.addSatiety(cid, worth)
 
-	local magic = math.min(config.maxMagic, puddles)
+	local extraRegen = (glyph and glyph.feastRegen) or 0 -- node: +1 health per second per puddle (up to 8 more)
+	local magic = math.min(config.maxMagic + ((glyph and glyph.feastMagic) or 0), puddles) -- node: up to 3 more magic levels
 	local speed = math.min(config.maxSpeed, puddles * config.speedPerPuddle)
-	local regen = math.min(config.maxRegen, puddles * config.regenPerPuddle)
+	local regen = math.min(config.maxRegen + extraRegen * 8, puddles * (config.regenPerPuddle + extraRegen))
 	BloodMage.statBuff(cid, {
-		name = "Blood Feast", duration = config.duration, subId = BloodMage.feastSubId, effect = CONST_ME_DRAWBLOOD,
+		name = "Blood Feast", duration = duration, subId = BloodMage.feastSubId, effect = CONST_ME_DRAWBLOOD,
 		description = "+" .. magic .. " magic level, +" .. math.floor(speed * 100) .. "% speed and " .. regen .. " health per second.",
 		params = {[CONDITION_PARAM_STAT_MAGICLEVEL] = magic}
 	})
-	BloodMage.haste(cid, speed, config.duration)
-	Glyphs.healOverTime(cid, regen * (config.duration / 1000), config.duration / 1000, 1000, CONST_ME_MAGIC_RED)
+	BloodMage.haste(cid, speed, duration)
+	Glyphs.healOverTime(cid, regen * (duration / 1000), duration / 1000, 1000, CONST_ME_MAGIC_RED)
 	BloodMage.showSatiety(cid)
+	BloodMage.strike(cid, "blood feast", BloodMage.enemiesAround(cid, getCreaturePosition(cid), radius))
 	return true
 end

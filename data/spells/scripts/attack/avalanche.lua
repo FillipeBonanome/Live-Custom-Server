@@ -8,9 +8,15 @@ local KEY = "attack/avalanche"
 local spell = Glyphs.spellByKey(KEY)
 local rollConfig = spell and spell.glyphs.A and spell.glyphs.A.roll or {}
 
+local listOfCast = {} -- caster -> the enemies hit by the first impact (for the nodes of the tree)
+
 -- called for every creature the avalanche really hit (after the damage)
 local function onTarget(cid, target)
 	local glyph = Glyphs.get(cid, KEY)
+	if(listOfCast[cid] and Glyphs.isEnemy(cid, target)) then
+		table.insert(listOfCast[cid], target)
+	end
+
 	if(glyph and glyph.resist) then
 		Glyphs.reduceResistance(target, COMBAT_ICEDAMAGE, glyph.resist.percent, glyph.resist.duration)
 	end
@@ -56,7 +62,15 @@ function onCastSpell(cid, var)
 		pos = target > 0 and getCreaturePosition(target) or variantToPosition(var)
 	end
 
+	listOfCast[cid] = {}
 	local ret = doCombat(cid, combat, var)
+	local list = listOfCast[cid]
+	listOfCast[cid] = nil
+	if(ret) then
+		Druid.strike(cid, KEY, list) -- tree
+		Druid.cast(cid, KEY)
+	end
+
 	if(ret and pos and pos.x and pos.x > 0) then
 		local from = getCreaturePosition(cid)
 		local dx, dy = sign(pos.x - from.x), sign(pos.y - from.y)

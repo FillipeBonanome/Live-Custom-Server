@@ -23,6 +23,7 @@ function onCastSpell(cid, var)
 	end
 
 	doSendMagicEffect(pos, CONST_ME_HOLYAREA)
+	Cleric.cast(cid, KEY) -- tree
 	Cleric.faith(cid)
 	return true
 end

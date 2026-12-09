@@ -30,10 +30,12 @@ function onCastSpell(cid, var)
 				local tid = thing and thing.uid or 0
 				if(tid > 0 and tid ~= target and isCreature(tid) and isMonster(tid) and not getCreatureMaster(tid)) then
 					doTargetCombatHealth(cid, tid, COMBAT_DEATHDAMAGE, -min, -max, CONST_ME_MORTAREA)
+					Necro.afterSummonHit(cid, tid, min, max) -- tree
 				end
 			end
 		end
 	end
 
+	Necro.afterSummonHit(cid, target, min, max) -- tree
 	return true
 end

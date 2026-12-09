@@ -12,5 +12,8 @@ function onCastSpell(cid, var)
 		Berserker.slowAll(cid, Berserker.enemiesAround(cid, getCreaturePosition(cid), glyph.slow.radius), glyph.slow.percent, glyph.slow.duration)
 	end
 
+	-- tree: wound / heal lock on the enemies within `radius` (the slow radius, or 3)
+	Berserker.strike(cid, Berserker.enemiesAround(cid, getCreaturePosition(cid), (glyph and glyph.slow and glyph.slow.radius) or 3))
+	Berserker.cast(cid)
 	return true
 end

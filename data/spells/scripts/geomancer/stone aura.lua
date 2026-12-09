@@ -69,7 +69,7 @@ local function tick(cid, token)
 		return
 	end
 
-	local glyph = Geomancer.glyph(cid, "stone aura")
+	local glyph = Geomancer.peek(cid, "stone aura") -- (peek: the loop must not replace the glyph of the spell being cast)
 	local stacks = getCreatureBuffStacks(cid, category)
 	local radius, cost = radiusFor(stacks, glyph), costFor(stacks, glyph)
 
@@ -106,9 +106,11 @@ local function tick(cid, token)
 		doSendMagicEffect(center, gem.area)
 	end
 
-	for _, tid in ipairs(Attacks.enemiesOn(cid, tiles, center, radius)) do
-		Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {multiplier = multiplier})
-	end
+	Geomancer.run(cid, "stone aura", function() -- the nodes of the tree (edge, gemmed...) count in the hits
+		for _, tid in ipairs(Attacks.enemiesOn(cid, tiles, center, radius)) do
+			Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {multiplier = multiplier})
+		end
+	end)
 
 	addEvent(tick, config.interval, cid, token)
 end
@@ -126,6 +128,7 @@ function onCastSpell(cid, var)
 
 	doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "Stone Aura: " .. stacks .. "/" .. maxStacks(cid) .. " stacks, radius " .. radius .. ", " .. cost .. " mana per second.")
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_GROUNDSHAKER)
+	Geomancer.cast(cid)
 
 	lastToken = lastToken + 1
 	tokens[cid] = lastToken

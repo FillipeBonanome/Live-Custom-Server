@@ -49,6 +49,7 @@
 	<event type="login" name="GodsLogin" event="script" value="gods.lua"/>
 	<event type="death" name="GodsDeath" event="script" value="gods.lua"/>
 	<event type="statschange" name="UndyingRage" event="script" value="undyingrage.lua"/>
+	<event type="statschange" name="MortalWound" event="script" value="mortalwound.lua"/>
 	<event type="kill" name="SoulHarvest" event="script" value="soulharvest.lua"/>
 	<event type="death" name="NecroAbomination" event="script" value="necroabomination.lua"/>
 	<event type="statschange" name="NecroSpikes" event="script" value="necrospikes.lua"/>

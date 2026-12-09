@@ -16,9 +16,15 @@ local function build(duration)
 end
 
 local combat = build(5000)
-local spell = Glyphs.spellByKey(KEY)
-local longerConfig = spell and spell.glyphs.B and spell.glyphs.B.longer or {}
-local combatLonger = build(longerConfig.duration or 8000)
+-- the speed of glyph B (the nodes of the tree make it longer): one combat for each duration
+local combats = {}
+local function combatFor(duration)
+	if(not combats[duration]) then
+		combats[duration] = build(duration)
+	end
+
+	return combats[duration]
+end
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
@@ -26,17 +32,17 @@ function onCastSpell(cid, var)
 		return doCombat(cid, combat, var)
 	end
 
-	-- the enemies are pushed first, so the way is clear when the speed starts
-	if(glyph.push) then
-		local from, range, list = getCreaturePosition(cid), glyph.push.range, {}
-		for _, tid in ipairs(getSpectators(from, range, range, false) or {}) do
-			if(tid ~= cid and isCreature(tid) and Glyphs.isEnemy(cid, tid) and getDistanceBetween(from, getCreaturePosition(tid)) <= range) then
-				table.insert(list, tid)
-			end
-		end
+	Knight.cast(cid, KEY)
 
+	-- the enemies are pushed first, so the way is clear when the speed starts
+	local from, range = getCreaturePosition(cid), glyph.push and glyph.push.range or 1
+	local list = Knight.enemiesAround(cid, from, range)
+	if(glyph.push) then
 		Glyphs.pushAll(cid, list, glyph.push.chance)
 	end
 
-	return doCombat(cid, glyph.longer and combatLonger or combat, var)
+	-- the nodes of the tree that hit the enemies next to you
+	Knight.strike(cid, KEY, list)
+
+	return doCombat(cid, glyph.longer and combatFor(glyph.longer.duration) or combat, var)
 end

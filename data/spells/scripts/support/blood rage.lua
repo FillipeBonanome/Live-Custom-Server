@@ -22,13 +22,17 @@ local function build(melee, leech)
 	return combat
 end
 
-local spell = Glyphs.spellByKey(KEY)
-local meleeConfig = spell and spell.glyphs.A and spell.glyphs.A.melee or 150
-local leechConfig = spell and spell.glyphs.B and spell.glyphs.B.leech or 5
-
 local combat = build(135)
-local combatHeart = build(meleeConfig)
-local combatFrenzy = build(135, leechConfig)
+-- the melee bonus (glyph A) and the leech (glyph B) are changed by the nodes of the tree: one combat for each value
+local combats = {}
+local function combatFor(melee, leech)
+	local id = melee .. "/" .. (leech or 0)
+	if(not combats[id]) then
+		combats[id] = build(melee, leech)
+	end
+
+	return combats[id]
+end
 
 function onCastSpell(cid, var)
 	local glyph = Glyphs.get(cid, KEY)
@@ -38,12 +42,16 @@ function onCastSpell(cid, var)
 
 	local used = combat
 	if(glyph.melee) then
-		used = combatHeart
+		used = combatFor(glyph.melee)
 	elseif(glyph.leech) then
-		used = combatFrenzy
+		used = combatFor(135, glyph.leech)
 	end
 
 	local ret = doCombat(cid, used, var)
+	if(ret) then
+		Knight.cast(cid, KEY)
+	end
+
 	if(ret and glyph.regen) then
 		Glyphs.regen(cid, glyph.regen.percent, glyph.regen.ticks, glyph.regen.interval)
 	end

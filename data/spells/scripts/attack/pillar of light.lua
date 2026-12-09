@@ -44,6 +44,8 @@ local function pulse(cid, target, pos, left, explodeMax, mercy)
 	markEnemies(pos, config.interval + 600)
 	doAreaCombatHealth(cid, COMBAT_HOLYDAMAGE, pos, area, -min, -max, CONST_ME_HOLYAREA)
 	local hmin, hmax = Cleric.values(cid, unpack(config.heal))
+	local healing = Glyphs.multiplier(cid, KEY, "healing") -- tree
+	hmin, hmax = math.floor(hmin * healing), math.floor(hmax * healing)
 	local allies = Cleric.allies(cid, pos, config.radius)
 	if(mercy) then
 		hmin, hmax = math.floor(hmin * mercy.heal), math.floor(hmax * mercy.heal)
@@ -81,6 +83,8 @@ function onCastSpell(cid, var)
 
 	-- the circle stays where the pillar fell; the explosion value is half of the first hit's max
 	addEvent(pulse, config.interval, cid, target, pos, (glyph and glyph.pulses) or config.pulses, math.floor(max / 2), glyph and glyph.mercy or nil)
+	Cleric.cast(cid, KEY) -- tree
+	Cleric.strike(cid, KEY, Cleric.enemiesAround(cid, pos, 1))
 	Cleric.faith(cid)
 	return true
 end

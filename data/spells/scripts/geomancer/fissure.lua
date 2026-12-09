@@ -26,6 +26,7 @@ function onCastSpell(cid, var)
 	local main = Attacks.sign(getCreaturePosition(cid), start) or Attacks.vector(getCreatureLookDirection(cid))
 	local gem = Geomancer.gem(cid)
 	local festering = {}
+	local struck = {} -- tree: the effects of the nodes hit each creature once
 
 	for index = 1, math.random(walks[1], walks[2]) do
 		Attacks.randomWalk(cid, {
@@ -44,11 +45,22 @@ function onCastSpell(cid, var)
 						festering[tid] = true
 						Geomancer.dot(cid, tid, damage * glyph.festering.percent / 100, glyph.festering.ticks, glyph.festering.interval)
 					end
+
+					if(damage and not struck[tid]) then
+						struck[tid] = true
+						Geomancer.strike(cid, {tid}, config.damage)
+					end
 				end
 			end
 		})
 	end
 
 	Geomancer.hit(cid, target, config.damage[1], config.damage[2])
+	if(not struck[target]) then
+		struck[target] = true
+		Geomancer.strike(cid, {target}, config.damage)
+	end
+
+	Geomancer.cast(cid)
 	return true
 end

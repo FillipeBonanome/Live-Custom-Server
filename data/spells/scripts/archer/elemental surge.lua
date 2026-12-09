@@ -7,13 +7,15 @@ function onCastSpell(cid, var)
 	local glyph = Archer.glyph(cid, "elemental surge")
 	Archer.addBuff(cid, "surge", {[Archer.def(cid).onhit] = 40})
 	Archer.fx("archer_surge", cid)
+	Archer.cast(cid)
 
+	local duration = Archer.duration(cid, "surge") -- longer with the tree (lengthen)
 	if(glyph and glyph.haste) then
-		Glyphs.haste(cid, Archer.buffs.surge.duration)
+		Glyphs.haste(cid, duration)
 	end
 
 	if(glyph and glyph.ward) then
-		Archer.guard(cid, "Warding Surge", 8712, glyph.ward.percent, Archer.buffs.surge.duration)
+		Archer.guard(cid, "Warding Surge", 8712, glyph.ward.percent, duration)
 	end
 
 	return true

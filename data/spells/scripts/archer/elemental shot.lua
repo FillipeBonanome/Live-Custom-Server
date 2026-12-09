@@ -31,5 +31,8 @@ function onCastSpell(cid, var)
 		Archer.refundMana(cid, config.cost)
 	end
 
+	Archer.strike(cid, {target})
+	Archer.cast(cid)
+
 	return true
 end

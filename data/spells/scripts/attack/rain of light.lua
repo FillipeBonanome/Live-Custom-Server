@@ -27,6 +27,8 @@ function onCastSpell(cid, var)
 
 	local dmin, dmax = Cleric.damageValues(cid, KEY, unpack(config.damage))
 	local hmin, hmax = Cleric.values(cid, unpack(config.heal))
+	local healing = Glyphs.multiplier(cid, KEY, "healing") -- tree
+	hmin, hmax = math.floor(hmin * healing), math.floor(hmax * healing)
 	local extra
 	if(glyph and glyph.mana) then
 		local percent = glyph.mana.percent
@@ -44,6 +46,8 @@ function onCastSpell(cid, var)
 		effect = CONST_ME_HOLYAREA, ticks = ticks, interval = config.interval, extra = extra
 	}
 
+	Cleric.cast(cid, KEY) -- tree
+	Cleric.strike(cid, KEY, Cleric.enemiesAround(cid, getCreaturePosition(target), config.radius))
 	Cleric.faith(cid)
 	return true
 end

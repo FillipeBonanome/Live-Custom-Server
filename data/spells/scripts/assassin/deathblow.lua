@@ -21,6 +21,8 @@ function onCastSpell(cid, var)
 
 	local multiplier = 1 + config.perStack * Assassin.consume(cid)
 	Assassin.hit(cid, target, config.damage[1], config.damage[2], COMBAT_PHYSICALDAMAGE, CONST_ME_MORTAREA, multiplier)
+	Assassin.strike(cid, {target}, config.damage)
+	Assassin.cast(cid)
 	if(glyph and glyph.reaper and (not isCreature(target) or getCreatureHealth(target) <= 0)) then
 		Glyphs.haste(cid, glyph.reaper.haste)
 		Assassin.invisible(cid, glyph.reaper.invisible)

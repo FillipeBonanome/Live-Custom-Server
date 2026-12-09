@@ -26,6 +26,7 @@ function onCastSpell(cid, var)
 		return Monk.cancel(cid, "There is no room to land next to your target.")
 	end
 
+	Monk.cast(cid, "flying step") -- skill tree (data/lib/403-monk.lua)
 	doSendMagicEffect(from, CONST_ME_POFF)
 	doTeleportThing(cid, dest)
 	doCreatureSetLookDirection(cid, getDirectionTo(dest, to))

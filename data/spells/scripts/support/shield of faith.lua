@@ -26,6 +26,8 @@ function onTargetCreature(cid, target)
 	end
 
 	local min, max = Cleric.values(cid, unpack(config.heal))
+	local healing = Glyphs.multiplier(cid, KEY, "healing") -- tree
+	min, max = math.floor(min * healing), math.floor(max * healing)
 	local burst = glyph and glyph.burst or nil
 	return addCreatureBuff(target, {
 		name = "Shield of Faith", category = "Shield of Faith", duration = duration,
@@ -62,5 +64,6 @@ end
 setCombatCallback(combat, CALLBACK_PARAM_TARGETCREATURE, "onTargetCreature")
 
 function onCastSpell(cid, var)
+	Cleric.cast(cid, KEY) -- tree
 	return doCombat(cid, combat, var)
 end

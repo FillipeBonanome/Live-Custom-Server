@@ -5,6 +5,7 @@
 local config = {radius = 4, heal = {0.6, 0.9}}
 
 function onCastSpell(cid, var)
+	Hydromancer.cast(cid, "healing rain") -- skill tree (data/lib/403-hydromancer.lua)
 	local glyph = Hydromancer.glyph(cid, "healing rain")
 	local radius = (glyph and glyph.great and glyph.great.radius) or config.radius
 	local center = getCreaturePosition(cid)

@@ -1,28 +1,14 @@
--- Glyphs (data/lib/403-glyphs.lua):
---   glyph.damage                             multiplier of the damage (applied by SpellBalance)
---   glyph.haste = {chance, duration}         chance (%) of getting the speed of the Haste spell (+30%) for `duration` ms on each cast
-local KEY = "attack/energy beam"
-
-local combat = createCombatObject()
-setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_ENERGYDAMAGE)
-setCombatParam(combat, COMBAT_PARAM_EFFECT, CONST_ME_ENERGYHIT)
-setAttackFormula(combat, COMBAT_FORMULA_LEVELMAGIC, 5, 5, 2.5, 4)
-
-local area = createCombatArea(AREA_BEAM5, AREADIAGONAL_BEAM5)
-setCombatArea(combat, area)
+-- Energy Beam: uses the area engine (data/lib/403-wave.lua). The fields of the glyphs (damage, haste) and of the spell tree nodes
+-- (data/lib/403-wave-trees.lua) are explained there.
+local spell = AreaSpell.new({
+	key = "attack/energy beam", element = COMBAT_ENERGYDAMAGE, effect = CONST_ME_ENERGYHIT,
+	formula = {minl = 5, maxl = 5, minm = 2.5, maxm = 4},
+	areas = {default = {AREA_BEAM5, AREADIAGONAL_BEAM5}, reach = {AREA_BEAM7, AREADIAGONAL_BEAM7}},
+	dotField = "dot", dotType = CONDITION_ENERGY, afflicted = CONDITION_ENERGY
+})
 
 function onCastSpell(cid, var)
-	local glyph = Glyphs.get(cid, KEY)
-	local ret = doCombat(cid, combat, var)
-
-	-- a haste that is already running (Haste, Strong Haste or this one) is never replaced, so the glyph cannot make it worse
-	if(ret and glyph and glyph.haste and math.random(100) <= glyph.haste.chance and not getCreatureCondition(cid, CONDITION_HASTE)) then
-		local condition = createConditionObject(CONDITION_HASTE)
-		setConditionParam(condition, CONDITION_PARAM_TICKS, glyph.haste.duration)
-		setConditionFormula(condition, 0.3, -24, 0.3, -24)
-		doAddCondition(cid, condition)
-		doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_GREEN)
-	end
-
+	-- not "return spell.cast(...)": a tail call hides this script from SpellBalance, which finds the spell by walking the stack
+	local ret = spell.cast(cid, var)
 	return ret
 end

@@ -35,6 +35,15 @@ Archer = {
 	statesCreated = 0
 }
 
+-- glyph (with the nodes of the skill tree) of the last Archer spell each player cast: Archer.glyph() stores it, and Archer.multiplier / cast /
+-- strike / duration (below) read the generic fields of the tree from it (see data/lib/403-trees-archer.lua)
+local cast = {}
+
+local function current(cid)
+	local entry = cast[cid]
+	return entry and entry.glyph
+end
+
 -- Elements --------------------------------------------------------------------------------------------------------------------
 
 Archer.order = {"fire", "poison", "ice", "energy"}
@@ -173,6 +182,13 @@ for _, key in ipairs(Archer.order) do
 	end
 end
 
+-- real duration of a buff of the spell being cast: "lengthen" (tree) makes it longer. The permanent buffs (duration 0) stay as they are.
+function Archer.duration(cid, key)
+	local def = Archer.buffs[key]
+	local glyph = current(cid)
+	return math.floor(def.duration * ((def.duration > 0 and glyph and glyph.lengthen) or 1))
+end
+
 -- extra: more condition params to add on top of the ones of the buff (e.g. Elemental Surge adds +40% of the current element)
 function Archer.addBuff(cid, key, extra)
 	local def = Archer.buffs[key]
@@ -180,9 +196,10 @@ function Archer.addBuff(cid, key, extra)
 		return false
 	end
 
-	local ticks = def.duration > 0 and def.duration or -1
+	local duration = Archer.duration(cid, key)
+	local ticks = duration > 0 and duration or -1
 	return addCreatureBuff(cid, {
-		name = def.name, category = def.category or def.name, duration = def.duration, description = def.description,
+		name = def.name, category = def.category or def.name, duration = duration, description = def.description,
 		onActivate = function(id, stacks)
 			local params = {}
 			for param, value in pairs(def.params) do
@@ -625,8 +642,9 @@ end
 function Archer.burn(cid, target)
 	local state = Archer.get(target)
 	state.owner = cid
-	state.burnEnd = now() + 4
-	local tick = math.max(1, math.floor(getPlayerLevel(cid) / 25 + Archer.power(cid) * 0.10))
+	local glyph = current(cid)
+	state.burnEnd = now() + 4 + (glyph and glyph.statusLong or 0) -- tree: statusLong (seconds), statusPower (x damage)
+	local tick = math.max(1, math.floor((getPlayerLevel(cid) / 25 + Archer.power(cid) * 0.10) * (glyph and glyph.statusPower or 1)))
 	state.burnTick = tick
 	startLoop(target, "burn", "fire", function(s) return s.burnTick end)
 end
@@ -636,8 +654,9 @@ function Archer.poison(cid, target, stacks)
 	local state = Archer.get(target)
 	state.owner = cid
 	state.poison = math.min(Archer.maxPoison, state.poison + (stacks or 1))
-	state.poisonEnd = now() + 6
-	state.poisonTick = math.max(1, math.floor(getPlayerLevel(cid) / 30 + Archer.power(cid) * 0.05))
+	local glyph = current(cid)
+	state.poisonEnd = now() + 6 + (glyph and glyph.statusLong or 0)
+	state.poisonTick = math.max(1, math.floor((getPlayerLevel(cid) / 30 + Archer.power(cid) * 0.05) * (glyph and glyph.statusPower or 1)))
 	startLoop(target, "poison", "poison", function(s) return s.poisonTick * math.max(1, s.poison) end)
 end
 
@@ -792,6 +811,11 @@ function Archer.applyStatus(cid, target, element, damage, options)
 		intensity = intensity + 1
 	end
 
+	local glyph = current(cid)
+	if(glyph and glyph.extraStack) then
+		intensity = intensity + glyph.extraStack -- tree
+	end
+
 	if(element == "fire") then
 		Archer.burn(cid, target)
 	elseif(element == "poison") then
@@ -799,7 +823,7 @@ function Archer.applyStatus(cid, target, element, damage, options)
 	elseif(element == "ice") then
 		Archer.chill(cid, target, intensity)
 	elseif(element == "energy") then
-		Archer.shock(cid, target, damage, options.shockChance or (20 * intensity))
+		Archer.shock(cid, target, damage, (options.shockChance or (20 * intensity)) + (glyph and glyph.shockPlus or 0))
 	end
 end
 
@@ -819,9 +843,12 @@ function Archer.hit(cid, target, fmin, fmax, element, multiplier, options)
 		damage = damage * Archer.vulnerability
 	end
 
+	damage = damage * Archer.multiplier(cid, target)
+
 	local reaction = (not options.plain) and Archer.peekReaction(target, element) or nil
 	if(reaction) then
-		damage = damage * Archer.reactionBonus
+		local glyph = current(cid)
+		damage = damage * Archer.reactionBonus * (glyph and glyph.reaction or 1)
 	end
 
 	damage = math.max(1, math.floor(damage))
@@ -940,22 +967,32 @@ function Archer.chain(cid, target, o)
 	local hitList = {}
 	local falloff = o.falloff or 0.9
 
+	-- tree: when the arrow stops bouncing the nodes see everyone it hit (Archer.strike)
+	local hitOrder, finished = {}, false
+	local function finish()
+		if(not finished) then
+			finished = true
+			Archer.strike(cid, hitOrder)
+		end
+	end
+
 	local function bounce(current, lastPos, number)
 		if(not isCreature(cid) or not Archer.valid(cid, current)) then
-			return
+			return finish()
 		end
 
 		local pos = getCreaturePosition(current)
 		if(number > 1 and not isSightClear(lastPos, pos, true)) then
-			return
+			return finish()
 		end
 
 		hitList[current] = true
+		table.insert(hitOrder, current)
 		doSendDistanceShoot(lastPos, pos, def.ani)
 		Archer.hit(cid, current, o.damage[1], o.damage[2], element, math.max(0.5, falloff ^ (number - 1)), {intensity = o.intensity})
 
 		if(number > o.bounces) then
-			return
+			return finish()
 		end
 
 		local next, nextDistance
@@ -970,6 +1007,8 @@ function Archer.chain(cid, target, o)
 
 		if(next) then
 			addEvent(bounce, o.delay or 180, next, pos, number + 1)
+		else
+			finish()
 		end
 	end
 
@@ -987,7 +1026,9 @@ end
 -- 8715 Radiant Avatar, 8716 Falcon's Focus.
 
 function Archer.glyph(cid, name)
-	return (Glyphs.get(cid, "archer/" .. name))
+	local glyph = Glyphs.get(cid, "archer/" .. name)
+	cast[cid] = {name = name, glyph = glyph}
+	return glyph
 end
 
 function Archer.guard(cid, name, subId, percent, ms)
@@ -1023,6 +1064,141 @@ function Archer.refundMana(cid, amount)
 			doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_BLUE)
 		end
 	end, 300)
+end
+
+-- Tree: generic fields -------------------------------------------------------------------------------------------------------------
+-- The nodes of the skill trees (data/lib/403-trees-archer.lua) write these fields into the glyph. Archer.hit uses the multiplier; every spell
+-- calls Archer.cast(cid) once per cast and Archer.strike(cid, enemies) after the damage.
+--   damage:   edge (x), sniper = {distance, damage} (x at that distance or farther), cull = {below, damage},
+--             exploit = {burn, poison, chill, mark} (x against a burning target / +x per stack of venom / x against a chilled one / x against a marked one)
+--   elements: reaction (x on the damage of the elemental reactions), statusPower (x damage of burn and venom), statusLong (seconds more of
+--             burn and venom), extraStack (stacks more of every status), shockPlus (% more chance of the energy jump)
+--   on hit:   shred = {percent, duration} (resistance), slowAll = {percent, duration}, freezeAll = {chance, ms} (freeze, with its immunity)
+--   mana:     thrift (% of the mana cost back), manaHit = {percent, targets} (% of the max mana per enemy hit), slain = {haste, mana}
+--   cast:     mend (% of the max health), screen = {percent, duration}, tempoBuff = {amp, critical, duration}, hasteCast (ms), lengthen (x buffs)
+
+function Archer.multiplier(cid, target)
+	local glyph = current(cid)
+	if(not glyph) then
+		return 1
+	end
+
+	local multiplier = glyph.edge or 1
+	if(target and isCreature(target)) then
+		if(glyph.sniper and getDistanceBetween(getCreaturePosition(cid), getCreaturePosition(target)) >= glyph.sniper.distance) then
+			multiplier = multiplier * glyph.sniper.damage
+		end
+
+		local maxHealth = getCreatureMaxHealth(target)
+		if(glyph.cull and maxHealth > 0 and getCreatureHealth(target) * 100 <= maxHealth * glyph.cull.below) then
+			multiplier = multiplier * glyph.cull.damage
+		end
+
+		local exploit, state = glyph.exploit, Archer.state[target]
+		if(exploit and state) then
+			local t = now()
+			if(exploit.burn and state.burnEnd and state.burnEnd > t) then
+				multiplier = multiplier * exploit.burn
+			end
+
+			if(exploit.poison and state.poison > 0) then
+				multiplier = multiplier * (1 + exploit.poison * state.poison)
+			end
+
+			if(exploit.chill and (state.chill > 0 or (state.chillEnd and state.chillEnd > t))) then
+				multiplier = multiplier * exploit.chill
+			end
+
+			if(exploit.mark and state.mark and state.mark.expire > t) then
+				multiplier = multiplier * exploit.mark
+			end
+		end
+	end
+
+	return multiplier
+end
+
+-- mana costs of the spells (mana in spells.xml): the tree gives part back
+Archer.costs = {
+	["elemental shot"] = 10, ["piercing arrow"] = 35, ["twin shot"] = 40, ["elemental trap"] = 55, ["disengage"] = 50, ["arrow fan"] = 70,
+	["rain of arrows"] = 110, ["elemental surge"] = 150, ["overcharge shot"] = 130, ["convergence"] = 200, ["arrow tempest"] = 300,
+	["elemental avatar"] = 350, ["spirit falcon"] = 400, ["perfect shot"] = 250
+}
+
+-- Once per cast: effects on the caster.
+function Archer.cast(cid)
+	local entry = cast[cid]
+	local glyph = entry and entry.glyph
+	if(not glyph) then
+		return
+	end
+
+	if(glyph.thrift) then
+		Archer.refundMana(cid, math.floor((Archer.costs[entry.name] or 0) * math.min(100, glyph.thrift) / 100))
+	end
+
+	if(glyph.mend) then
+		addEvent(function()
+			if(isCreature(cid) and getCreatureHealth(cid) > 0) then
+				doCreatureAddHealth(cid, math.floor(getCreatureMaxHealth(cid) * glyph.mend / 100))
+				doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_GREEN)
+			end
+		end, 300)
+	end
+
+	if(glyph.screen) then
+		Archer.guard(cid, "Smoke Screen", 8717, glyph.screen.percent, glyph.screen.duration)
+	end
+
+	if(glyph.tempoBuff) then
+		Archer.empower(cid, "Hunter's Focus", 8718, glyph.tempoBuff.amp, glyph.tempoBuff.critical, glyph.tempoBuff.duration)
+	end
+
+	if(glyph.hasteCast) then
+		Glyphs.haste(cid, glyph.hasteCast)
+	end
+end
+
+-- After the damage, with the enemies hit (a creature that died is not a creature anymore: that is a kill).
+function Archer.strike(cid, targets)
+	local glyph = current(cid)
+	if(not glyph or not isCreature(cid)) then
+		return
+	end
+
+	local hits, killed = 0, 0
+	for _, tid in ipairs(targets or {}) do
+		hits = hits + 1
+		if(not isCreature(tid) or getCreatureHealth(tid) <= 0) then
+			killed = killed + 1
+		else
+			if(glyph.shred) then
+				Archer.weaken(tid, glyph.shred.percent, glyph.shred.duration)
+			end
+
+			if(glyph.slowAll and Glyphs.paralyze(cid, tid, glyph.slowAll.percent, glyph.slowAll.duration)) then
+				doSendMagicEffect(getCreaturePosition(tid), CONST_ME_STUN)
+			end
+
+			if(glyph.freezeAll and math.random(100) <= glyph.freezeAll.chance) then
+				Archer.freeze(tid, glyph.freezeAll.ms)
+			end
+		end
+	end
+
+	if(hits > 0 and glyph.manaHit) then
+		Archer.refundMana(cid, math.floor(getCreatureMaxMana(cid) * glyph.manaHit.percent * math.min(hits, glyph.manaHit.targets) / 100))
+	end
+
+	if(killed > 0 and glyph.slain) then
+		if(glyph.slain.haste) then
+			Glyphs.haste(cid, glyph.slain.haste)
+		end
+
+		if(glyph.slain.mana) then
+			Archer.refundMana(cid, math.floor(getCreatureMaxMana(cid) * glyph.slain.mana * math.min(killed, 3) / 100))
+		end
+	end
 end
 
 -- VFX profiles ---------------------------------------------------------------------------------------------------------------------

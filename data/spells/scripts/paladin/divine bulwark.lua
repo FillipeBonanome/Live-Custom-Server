@@ -12,7 +12,9 @@ local function retaliate(cid, config)
 	local pos = getCreaturePosition(cid)
 	doSendMagicEffect(pos, CONST_ME_HOLYAREA)
 	local min, max = Paladin.values(cid, config.min, config.max)
+	local list = Paladin.enemies(cid, pos, config.radius)
 	Paladin.areaHit(cid, KEY, pos, config.radius, min, max, COMBAT_HOLYDAMAGE, CONST_ME_HOLYDAMAGE)
+	Paladin.strike(cid, KEY, list)
 end
 
 function onCastSpell(cid, var)
@@ -25,5 +27,6 @@ function onCastSpell(cid, var)
 		addEvent(retaliate, duration, cid, glyph.retaliate)
 	end
 
+	Paladin.cast(cid, KEY)
 	return true
 end

@@ -2703,6 +2703,11 @@ local function rainLand(cid, key, values, config, area, pos)
 	local min, max = values(cid)
 	doAreaCombatHealth(cid, config.combatType, pos, area, SpellBalance.scale(cid, key, -min * config.share),
 		SpellBalance.scale(cid, key, -max * config.share), config.effect)
+
+	-- optional: config.landed(cid, pos) runs after each bolt lands (the area engine of data/lib/403-wave.lua uses it for the nodes)
+	if(config.landed) then
+		config.landed(cid, pos)
+	end
 end
 
 local function rainDrop(cid, key, values, config, area)

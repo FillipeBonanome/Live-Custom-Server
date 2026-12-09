@@ -39,6 +39,8 @@ function onCastSpell(cid, var)
 		Archer.hit(cid, tid, config.damage[1], config.damage[2], element, multiplier)
 	end
 
+	Archer.strike(cid, enemies)
+	Archer.cast(cid)
 	if(glyph and glyph.tempo) then
 		Archer.empower(cid, "Hunter's Tempo", 8710, glyph.tempo.amp, glyph.tempo.critical, glyph.tempo.duration)
 	end

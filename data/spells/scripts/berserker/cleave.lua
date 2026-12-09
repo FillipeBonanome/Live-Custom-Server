@@ -11,8 +11,19 @@ local config = {damage = {0.6, 0.9}}
 local function getValues(cid, level, maglevel)
 	local min, max = Berserker.values(cid, config.damage[1], config.damage[2])
 	local glyph = Berserker.glyph(cid, "cleave")
-	local multiplier = glyph and glyph.damage or 1
+	local multiplier = (glyph and glyph.damage or 1) * Berserker.multiplier(cid) -- the tree (data/lib/403-trees-berserker.lua)
 	return -math.floor(min * multiplier), -math.floor(max * multiplier)
+end
+
+-- enemies hit by the swing (for the nodes: wound, kills...)
+local hit = {}
+
+local function onTarget(cid, target)
+	if(Glyphs.isEnemy(cid, target)) then
+		table.insert(hit, target)
+	end
+
+	return true
 end
 
 -- each combat registers its own copy of the callback (the server forgets a global function once it is registered)
@@ -22,6 +33,7 @@ local function build(area)
 	setCombatParam(combat, COMBAT_PARAM_EFFECT, CONST_ME_NONE)
 	setCombatArea(combat, createCombatArea(area))
 	Glyphs.setCallback(combat, CALLBACK_PARAM_LEVELMAGICVALUE, getValues)
+	Glyphs.setCallback(combat, CALLBACK_PARAM_TARGETCREATURE, onTarget)
 	return combat
 end
 
@@ -37,6 +49,7 @@ local combatWide = build({
 
 function onCastSpell(cid, var)
 	local glyph = Berserker.glyph(cid, "cleave")
+	hit = {}
 	local result = doCombat(cid, (glyph and glyph.wide) and combatWide or combat, var)
 	Berserker.fx("berserker_cleave", cid)
 	local stacks = 1
@@ -44,6 +57,8 @@ function onCastSpell(cid, var)
 		stacks = 2
 	end
 
+	Berserker.strike(cid, hit)
+	Berserker.cast(cid)
 	Berserker.fury(cid, stacks)
 	return result
 end

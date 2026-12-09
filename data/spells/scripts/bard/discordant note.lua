@@ -11,15 +11,21 @@ local function strike(cid, target, mult)
 	end
 
 	local glyph = Bard.glyph(cid, "discordant note")
+	local hit = {target}
 	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_SMALLSTONE)
 	local ok = Bard.hit(cid, target, config.damage[1], config.damage[2], COMBAT_PHYSICALDAMAGE, {mult = mult})
 	if(ok and glyph and glyph.pierce and math.random(100) <= glyph.pierce.chance) then
 		for _, tid in ipairs(Bard.enemies(cid, getCreaturePosition(target), 2)) do
 			if(tid ~= target) then
 				Bard.hit(cid, tid, config.damage[1], config.damage[2], COMBAT_PHYSICALDAMAGE, {mult = mult * glyph.pierce.mult})
+				table.insert(hit, tid)
 				break
 			end
 		end
+	end
+
+	if(ok) then
+		Bard.strike(cid, "discordant note", hit)
 	end
 
 	return ok
@@ -31,6 +37,7 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Bard.cast(cid, "discordant note") -- skill tree (data/lib/403-bard.lua)
 	local glyph = Bard.glyph(cid, "discordant note")
 	strike(cid, target, 1)
 	if(#Bard.songs(cid) > 0) then

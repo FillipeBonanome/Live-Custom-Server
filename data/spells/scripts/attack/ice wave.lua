@@ -4,6 +4,7 @@
 local KEY = "attack/ice wave"
 
 local hitsOfCast = {} -- caster -> number of enemies hit, filled by the target callback during doCombat
+local listOfCast = {}  -- caster -> the enemies hit (for the nodes of the tree)
 
 -- called for every creature the wave really hit (after the damage)
 local function onTarget(cid, target)
@@ -14,6 +15,7 @@ local function onTarget(cid, target)
 
 	if(hitsOfCast[cid]) then
 		hitsOfCast[cid] = hitsOfCast[cid] + 1
+		table.insert(listOfCast[cid], target)
 	end
 
 	if(glyph.paralyze) then
@@ -38,9 +40,16 @@ function onCastSpell(cid, var)
 	end
 
 	hitsOfCast[cid] = 0
+	listOfCast[cid] = {}
 	local ret = doCombat(cid, combat, var)
 	local hits = hitsOfCast[cid]
+	local list = listOfCast[cid]
 	hitsOfCast[cid] = nil
+	listOfCast[cid] = nil
+	if(ret) then
+		Druid.strike(cid, KEY, list) -- tree
+		Druid.cast(cid, KEY)
+	end
 
 	if(ret and glyph.haste and hits and hits > 0) then
 		Glyphs.haste(cid, glyph.haste.duration)

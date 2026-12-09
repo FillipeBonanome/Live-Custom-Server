@@ -5,8 +5,9 @@
 function onCastSpell(cid, var)
 	local glyph = Assassin.glyph(cid, "night veil")
 	Assassin.fx("assassin_veil", cid)
+	Assassin.cast(cid)
 	if(glyph and glyph.swift) then
-		Glyphs.haste(cid, Assassin.buffs.night_veil_swift.duration)
+		Glyphs.haste(cid, Assassin.duration(cid, "night_veil_swift"))
 		return Assassin.addBuff(cid, "night_veil_swift")
 	end
 

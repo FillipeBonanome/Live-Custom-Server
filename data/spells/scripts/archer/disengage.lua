@@ -28,10 +28,13 @@ function onCastSpell(cid, var)
 
 	local element = Archer.element(cid)
 	local def = Archer.elements[element]
+	local enemies = Archer.enemies(cid, from, 1)
 	doTeleportThing(cid, dest)
 	doSendMagicEffect(dest, CONST_ME_POFF)
 	doSendMagicEffect(from, def.big)
 	Archer.areaHit(cid, from, 1, config.damage[1], config.damage[2], element)
+	Archer.strike(cid, enemies)
+	Archer.cast(cid)
 
 	if(element == "energy") then
 		local condition = createConditionObject(CONDITION_HASTE)

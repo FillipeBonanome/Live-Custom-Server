@@ -22,7 +22,9 @@
 -- Spiritblade.target / enemies / ally helpers
 -- Spiritblade.tick(cid)                         once a second (globalevent "spiritblade")
 -- Spiritblade.glyph(cid, name)                  active glyph of a spell (data/lib/403-glyphs.lua, key spiritblade/<name>)
--- SubIds of the conditions: 9500 Orbit Guard, 9501 Soulbind.
+-- SubIds of the conditions: 9500 Orbit Guard, 9501 Soulbind, 9503 Spirit Aegis.
+-- Skill tree (data/lib/403-spiritblade.lua = engine, 403-trees-spiritblade.lua = trees): Spiritblade.cast(cid, name) at the start of each spell (after the target is valid),
+-- Spiritblade.afterHit(cid, name, enemies) after the damage (Spiritblade.strike is already the strike of ONE blade). The passive strikes of the blades (the tick) run outside a cast: no nodes.
 
 Spiritblade = {
 	baseMax = 3,
@@ -34,12 +36,25 @@ Spiritblade = {
 	promotedBonus = 1.05, -- Soulsworn: +5% on the strikes of the blades
 	legionBlades = 3,
 	promotedLegionBlades = 5,
-	states = {}
+	states = {},
+	current = nil -- {cid, key, name, glyph} of the spell being cast (glyph + nodes of the skill tree), set by Spiritblade.select (data/lib/403-spiritblade.lua); nil outside a cast
 }
 
 local function now()
 	return os.time()
 end
+
+-- field of the glyph (with the nodes of the tree) of the spell this caster is casting right now; nil outside a cast
+local function field(cid, name)
+	local current = Spiritblade.current
+	if(current and current.cid == cid and current.glyph) then
+		return current.glyph[name]
+	end
+
+	return nil
+end
+
+Spiritblade.field = field
 
 function Spiritblade.glyph(cid, name)
 	return Glyphs and Glyphs.get and (Glyphs.get(cid, "spiritblade/" .. name)) or nil
@@ -144,7 +159,7 @@ local function multiplier(cid)
 	local st = Spiritblade.state(cid)
 	local mult = 1
 	if(now() < st.surgeUntil) then
-		mult = mult * 1.2
+		mult = mult * (st.surgeBonus or 1.2)
 	end
 
 	if(now() < st.holyUntil) then
@@ -159,6 +174,11 @@ function Spiritblade.values(cid, fmin, fmax, raw)
 	local mult = 1
 	if(not raw) then
 		mult = ((SpellBalance and SpellBalance.classDamage(cid)) or 1) * multiplier(cid)
+	end
+
+	local current = Spiritblade.current
+	if(current and current.cid == cid) then
+		mult = mult * Glyphs.multiplier(cid, current.key, raw and "healing" or "damage") -- glyph + nodes: damage, bladestorm, surgeBurn, holyFury (data/lib/403-trees-spiritblade.lua)
 	end
 
 	return math.floor((base + power * fmin) * mult), math.floor((base + power * fmax) * mult)
@@ -182,6 +202,11 @@ function Spiritblade.hit(cid, target, fmin, fmax, o)
 	local combat = o.combat or Spiritblade.combat(cid)
 	local min, max = Spiritblade.values(cid, fmin, fmax)
 	local mult = o.mult or 1
+	local breaker = field(cid, "breaker") -- node: more damage against a target that is low on health
+	if(breaker and getCreatureHealth(target) * 100 <= getCreatureMaxHealth(target) * breaker.below) then
+		mult = mult * breaker.damage
+	end
+
 	doTargetCombatHealth(cid, target, combat, -math.floor(min * mult), -math.floor(max * mult), o.effect or effectOf(combat))
 	return true, math.floor((min + max) / 2 * mult)
 end
@@ -206,7 +231,7 @@ function Spiritblade.strike(cid, target, mult)
 	end
 
 	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_WHIRLWINDSWORD)
-	return Spiritblade.hit(cid, target, Spiritblade.strikeFactors[1], Spiritblade.strikeFactors[2], {mult = (mult or 1) * (Spiritblade.promoted(cid) and Spiritblade.promotedBonus or 1)})
+	return Spiritblade.hit(cid, target, Spiritblade.strikeFactors[1], Spiritblade.strikeFactors[2], {mult = (mult or 1) * (Spiritblade.promoted(cid) and Spiritblade.promotedBonus or 1) * (1 + (field(cid, "bladeBoost") or 0) / 100)})
 end
 
 -- Targets -------------------------------------------------------------------------------------------------------------------------

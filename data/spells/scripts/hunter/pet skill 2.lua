@@ -6,7 +6,9 @@
 --   glyph.echo  = {mult}      the ability is repeated 1.5 s later with `mult` of the strength
 --   glyph.leech = {percent}   you recover `percent`% of the damage the ability does
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "pet skill 2") -- skill tree (data/lib/403-hunter.lua)
 	local glyph = Hunter.glyph(cid, "pet skill 2")
+	local snapshot = Hunter.current
 	local opts = {mult = glyph and glyph.power and glyph.power.mult or 1, leech = glyph and glyph.leech and glyph.leech.percent or 0}
 	if(not HunterPets.cast(cid, 2, opts)) then
 		return false
@@ -15,9 +17,15 @@ function onCastSpell(cid, var)
 	if(glyph and glyph.echo) then
 		addEvent(function()
 			if(isPlayer(cid) and HunterPets.petCid(cid)) then
+				Hunter.restore(snapshot) -- skill tree: the repeat runs in an addEvent
 				HunterPets.cast(cid, 2, {mult = glyph.echo.mult * opts.mult, leech = opts.leech})
 			end
 		end, 1500)
+	end
+
+	local target = getCreatureTarget(cid)
+	if(target and target ~= 0 and isCreature(target)) then
+		Hunter.strike(cid, "pet skill 2", {target})
 	end
 
 	return true

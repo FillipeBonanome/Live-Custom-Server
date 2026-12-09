@@ -8,9 +8,11 @@ local config = {seconds = 10}
 
 function onCastSpell(cid, var)
 	local glyph = Berserker.glyph(cid, "blood frenzy")
-	local duration = Berserker.buffs.blood_frenzy.duration
+	local duration = Berserker.duration(cid, "blood_frenzy") -- longer with the tree (lengthen)
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_DRAWBLOOD)
 	Berserker.addBuff(cid, "blood_frenzy")
+	Berserker.strike(cid, Berserker.enemiesAround(cid, getCreaturePosition(cid), 3))
+	Berserker.cast(cid)
 	Berserker.fury(cid)
 
 	if(glyph and glyph.haste) then
@@ -25,7 +27,7 @@ function onCastSpell(cid, var)
 		Glyphs.paralysisImmunity(cid, duration)
 	end
 
-	for i = 1, config.seconds - 1 do
+	for i = 1, math.floor(duration / 1000) - 1 do
 		addEvent(function()
 			if(isCreature(cid) and hasCreatureBuff(cid, "Blood Frenzy")) then
 				Berserker.fury(cid)

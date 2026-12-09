@@ -27,6 +27,7 @@ end
 
 function onCastSpell(cid, var)
 	local tid = Bard.healTarget(cid, config.range)
+	Bard.cast(cid, "grand verse") -- skill tree (data/lib/403-bard.lua)
 	verse(cid, tid, 1)
 	Bard.remember(cid, function(mult) return verse(cid, tid, mult) end)
 	return true

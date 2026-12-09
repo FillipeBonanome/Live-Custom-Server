@@ -34,6 +34,7 @@ function onCastSpell(cid, var)
 		return DragonKnight.cancel(cid, "There is no room to land.")
 	end
 
+	DragonKnight.cast(cid, "draconic charge") -- skill tree (data/lib/403-dragonknight.lua)
 	local from = getCreaturePosition(cid)
 	local bond = DragonKnight.bond(cid)
 	local def = DragonKnight.def(cid)
@@ -44,7 +45,9 @@ function onCastSpell(cid, var)
 
 	doSendMagicEffect(dest, def.big)
 	local tiles = DragonKnight.disc(dest, 1, dest)
-	DragonKnight.areaHit(cid, DragonKnight.enemies(cid, dest, 1), config.damage[1], config.damage[2], {mult = glyph and glyph.leap and glyph.leap.damage or nil})
+	local enemies = DragonKnight.enemies(cid, dest, 1)
+	DragonKnight.areaHit(cid, enemies, config.damage[1], config.damage[2], {mult = glyph and glyph.leap and glyph.leap.damage or nil})
+	DragonKnight.strike(cid, "draconic charge", enemies)
 	if(glyph and glyph.guard) then
 		Glyphs.statBuff(cid, {
 			name = "Landing Guard", duration = glyph.guard.duration, subId = 9109, effect = CONST_ME_MAGIC_BLUE,

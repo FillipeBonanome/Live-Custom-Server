@@ -18,6 +18,7 @@ function onCastSpell(cid, var)
 		return Hydromancer.cancel(cid, "This creature is too heavy to be moved.")
 	end
 
+	Hydromancer.cast(cid, "drag down") -- skill tree (data/lib/403-hydromancer.lua)
 	doSendDistanceShoot(getCreaturePosition(cid), getCreaturePosition(target), CONST_ANI_SMALLICE)
 	Hydromancer.pull(cid, target, sqm)
 	doSendMagicEffect(getCreaturePosition(target), CONST_ME_WATERSPLASH)
@@ -26,5 +27,6 @@ function onCastSpell(cid, var)
 		Glyphs.paralyze(cid, target, glyph.heavy.slow, glyph.heavy.ms)
 	end
 
+	Hydromancer.strike(cid, "drag down", {target})
 	return true
 end

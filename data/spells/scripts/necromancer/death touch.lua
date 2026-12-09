@@ -22,6 +22,11 @@ function onCastSpell(cid, var)
 	end
 
 	local ret = doCombat(cid, combat, var)
+	if(ret) then
+		Necro.strike(cid, KEY, target > 0 and {target} or {}, {0.7, 1.3}) -- tree
+		Necro.cast(cid, KEY)
+	end
+
 	if(ret and glyph.mana) then
 		local min, max = Necro.values(cid, 0.7, 1.3)
 		local average = math.abs(SpellBalance.scale(cid, KEY, -(min + max) / 2))

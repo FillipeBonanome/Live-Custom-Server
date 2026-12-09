@@ -13,14 +13,16 @@ function onCastSpell(cid, var)
 		return false
 	end
 
+	Hunter.cast(cid, "impaling shot") -- skill tree (data/lib/403-hunter.lua)
 	local from = getCreaturePosition(cid)
 	local tiles = Archer.lineToward(cid, getCreaturePosition(target), Hunter.range(cid, length))
 	if(#tiles == 0) then
 		return Hunter.cancel(cid, "There is no room to shoot.")
 	end
 
-	local mult = Hunter.focusMult(Hunter.spendFocus(cid)) * (glyph and glyph.deep and glyph.deep.damage or 1)
-	for _, tid in ipairs(Archer.enemiesOn(cid, tiles, from, Hunter.range(cid, length))) do
+	local mult = Hunter.focusMult(Hunter.spendFocus(cid), cid) * (glyph and glyph.deep and glyph.deep.damage or 1)
+	local enemies = Archer.enemiesOn(cid, tiles, from, Hunter.range(cid, length))
+	for _, tid in ipairs(enemies) do
 		Hunter.hit(cid, tid, config.damage[1], config.damage[2], {ani = CONST_ANI_PIERCINGBOLT, mult = mult, effect = CONST_ME_BLOCKHIT})
 	end
 
@@ -28,5 +30,6 @@ function onCastSpell(cid, var)
 		doSendMagicEffect(pos, CONST_ME_HITAREA)
 	end
 
+	Hunter.strike(cid, "impaling shot", enemies)
 	return true
 end

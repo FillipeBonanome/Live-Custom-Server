@@ -24,6 +24,8 @@ function onCastSpell(cid, var)
 
 	Archer.fx("archer_shot", target, {from = getCreaturePosition(cid), element = element})
 	Archer.hit(cid, target, config.damage[1], config.damage[2], element, nil, {critical = critical})
+	Archer.strike(cid, {target})
+	Archer.cast(cid)
 
 	if(glyph and glyph.rush and (not isCreature(target) or getCreatureHealth(target) <= 0)) then
 		Archer.refundMana(cid, math.floor(config.cost * glyph.rush.mana / 100))

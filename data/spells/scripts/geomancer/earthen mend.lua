@@ -8,6 +8,7 @@ function onCastSpell(cid, var)
 	local glyph = Geomancer.glyph(cid, "earthen mend")
 	local multiplier = glyph and glyph.deep and glyph.deep.heal or 1
 	Geomancer.heal(cid, config.heal[1] * multiplier, config.heal[2] * multiplier)
+	Geomancer.cast(cid)
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_MAGIC_BLUE)
 	doSendMagicEffect(getCreaturePosition(cid), CONST_ME_STONES)
 

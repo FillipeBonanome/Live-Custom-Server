@@ -5,8 +5,9 @@
 local config = {duration = 4000}
 
 function onCastSpell(cid, var)
+	Bard.cast(cid, "quickstep") -- skill tree (data/lib/403-bard.lua)
 	local glyph = Bard.glyph(cid, "quickstep")
-	local duration = (glyph and glyph.long) and glyph.long.duration or config.duration
+	local duration = Bard.duration(cid, (glyph and glyph.long) and glyph.long.duration or config.duration) -- lengthen
 	for _, tid in ipairs(Glyphs.allies(cid, Bard.radius(cid))) do
 		if(glyph and glyph.gust and getCreatureCondition(tid, CONDITION_PARALYZE)) then
 			doRemoveCondition(tid, CONDITION_PARALYZE)

@@ -37,6 +37,7 @@ function onCastSpell(cid, var)
 	local hit = {}
 
 	doSendMagicEffect(from, CONST_ME_GROUNDSHAKER)
+	Geomancer.cast(cid)
 
 	for r = 1, config.radius do
 		addEvent(function()
@@ -56,6 +57,7 @@ function onCastSpell(cid, var)
 				if(not hit[tid]) then
 					hit[tid] = true
 					Geomancer.hit(cid, tid, config.damage[1], config.damage[2], {multiplier = damage})
+					Geomancer.strike(cid, {tid}, config.damage) -- tree
 					if(glyph and glyph.gravity and isCreature(tid)) then
 						Geomancer.slow(tid, glyph.gravity.percent, glyph.gravity.duration)
 					end

@@ -43,14 +43,16 @@ function onCastSpell(cid, var)
 	end
 
 	local glyph = Glyphs.get(cid, KEY)
-	local stacks = Paladin.consume(cid)
+	local mult = Paladin.finisher(cid, KEY, 0.35)
 	local min, max = Paladin.values(cid, 1.6, 2.4)
-	local mult = Paladin.fervorMultiplier(stacks, 0.35)
 	local pos = getCreaturePosition(target)
 	pos = {x = pos.x, y = pos.y, z = pos.z}
+	local list = Paladin.enemies(cid, pos, RADIUS)
 
 	doSendDistanceShoot(getCreaturePosition(cid), pos, CONST_ANI_HOLY)
 	fall(cid, pos, min * mult, max * mult, glyph and glyph.resist)
+	Paladin.cast(cid, KEY)
+	Paladin.strike(cid, KEY, list, {1.6, 2.4})
 
 	if(glyph and glyph.echo) then
 		local share = glyph.echo.percent / 100

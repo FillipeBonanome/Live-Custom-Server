@@ -3,5 +3,6 @@
 -- Glyphs (data/lib/403-glyphs.lua):
 --   glyph.long = {radius} bigger radius; glyph.armor = {percent} the pet takes percent% less damage for 6 s
 function onCastSpell(cid, var)
+	Hunter.cast(cid, "lure trap") -- skill tree (data/lib/403-hunter.lua)
 	return Hunter.placeTraps(cid, "lure", Hunter.glyph(cid, "lure trap")) == true
 end
