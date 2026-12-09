@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Boar" nameDescription="a boar" race="blood" experience="60" speed="410" manacost="465">
+  <health now="198" max="198"/>
+  <look type="380" head="0" body="0" legs="0" feet="0" corpse="14455"/>
+  <targetchange interval="4000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="1"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="1"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="30"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-50"/>
+  </attacks>
+  <defenses armor="10" defense="35"/>
+  <voices interval="5000" chance="10">
+    <voice sentence="Grunt! Grunt!" yell="0"/>
+    <voice sentence="Grunt" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="20" chance="25000"/>
+    <item id="14444" countmax="2" chance="20000"/>
+  </loot>
+</monster>

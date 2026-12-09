@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Deepling Master Librarian" nameDescription="a deepling master librarian" race="blood" experience="1900" speed="230" manacost="0">
+  <health now="1700" max="1700"/>
+  <look type="443" head="0" body="0" legs="0" feet="0" corpse="16097"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="60"/>
+    <flag runonhealth="250"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-210"/>
+    <attack name="ice" interval="2000" chance="10" length="10" spread="3" target="0" min="-260" max="-450">
+      <attribute key="areaEffect" value="icetornado"/>
+    </attack>
+    <attack name="drown" interval="2000" chance="20" radius="4" target="1" min="-150" max="-280">
+      <attribute key="areaEffect" value="bubbles"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="15" range="7" target="0" min="-80" max="-140">
+      <attribute key="areaEffect" value="smallplants"/>
+    </attack>
+    <attack name="manadrain" interval="2000" chance="10" range="7" target="0" min="-60" max="-140">
+      <attribute key="areaEffect" value="smallplants"/>
+    </attack>
+  </attacks>
+  <defenses armor="45" defense="20">
+    <defense name="healing" interval="2000" chance="15" target="0" min="40" max="80" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="-10"/>
+    <element earthPercent="-10"/>
+    <element firePercent="100"/>
+    <element icePercent="100"/>
+    <element deathPercent="50"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="3" chance="89000"/>
+    <item id="16307" chance="25000"/>
+    <item id="16374" chance="20000"/>
+    <item id="16308" chance="20000"/>
+    <item id="14912" chance="9380"/>
+    <item id="2667" countmax="2" chance="9090"/>
+    <item id="2146" countmax="3" chance="8440"/>
+    <item id="16286" chance="3130"/>
+    <item id="2168" chance="3200"/>
+    <item id="5895" chance="1800"/>
+    <item id="16289" chance="1250"/>
+    <item id="16530" chance="35"/>
+  </loot>
+</monster>

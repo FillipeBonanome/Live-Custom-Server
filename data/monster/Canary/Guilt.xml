@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Guilt" nameDescription="Guilt" race="undead" experience="320" speed="200" manacost="0">
+  <health now="2000" max="2000"/>
+  <look type="583" head="0" body="0" legs="0" feet="0" corpse="0"/>
+  <targetchange interval="2000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="physical" interval="2000" chance="50" range="7" target="1" min="-200" max="-500">
+      <attribute key="shootEffect" value="energy"/>
+    </attack>
+  </attacks>
+  <defenses armor="199" defense="199"/>
+  <elements>
+    <element physicalPercent="100"/>
+    <element energyPercent="100"/>
+    <element earthPercent="100"/>
+    <element firePercent="100"/>
+    <element lifeDrainPercent="100"/>
+    <element manaDrainPercent="100"/>
+    <element icePercent="100"/>
+    <element holyPercent="100"/>
+    <element deathPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity outfit="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+</monster>

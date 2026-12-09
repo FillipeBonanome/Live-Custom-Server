@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Minotaur Amazon" nameDescription="a minotaur amazon" race="blood" experience="2200" speed="250" manacost="0">
+  <health now="2600" max="2600"/>
+  <look type="608" head="0" body="0" legs="0" feet="0" corpse="23964"/>
+  <targetchange interval="2000" chance="11"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="240"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+    <attack name="manadrain" interval="2000" chance="10" length="8" spread="0" target="0" min="-50" max="-305">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="16" radius="4" target="0" min="-50" max="-150">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="22" range="7" target="0" min="0" max="-150">
+      <attribute key="shootEffect" value="huntingspear"/>
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="37" defense="35"/>
+  <elements>
+    <element energyPercent="-10"/>
+    <element firePercent="-5"/>
+    <element icePercent="5"/>
+    <element holyPercent="10"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="I'll protect the herd!" yell="0"/>
+    <voice sentence="Never surrender!" yell="0"/>
+    <voice sentence="You won't hurt us!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="7368" countmax="5" chance="3040"/>
+    <item id="24168" chance="19830"/>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2671" chance="60780"/>
+    <item id="2666" chance="4920"/>
+    <item id="2152" countmax="3" chance="62080"/>
+    <item id="9971" chance="290"/>
+    <item id="5878" chance="17950"/>
+    <item id="7591" chance="7670"/>
+    <item id="7590" chance="7380"/>
+    <item id="12389" countmax="2" chance="6800"/>
+    <item id="2214" chance="3040"/>
+    <item id="2147" countmax="2" chance="5500"/>
+    <item id="9970" countmax="2" chance="900"/>
+    <item id="2150" countmax="2" chance="970"/>
+    <item id="2149" countmax="2" chance="4050"/>
+    <item id="24139" chance="3040"/>
+    <item id="24138" chance="1740"/>
+    <item id="5911" chance="710"/>
+    <item id="2156" chance="430"/>
+    <item id="2197" chance="850"/>
+    <item id="2154" chance="870"/>
+    <item id="2475" chance="1160"/>
+    <item id="7443" chance="720"/>
+  </loot>
+</monster>

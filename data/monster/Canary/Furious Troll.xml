@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Furious Troll" nameDescription="a furious troll" race="blood" experience="185" speed="180" manacost="0">
+  <health now="245" max="245"/>
+  <look type="281" head="0" body="0" legs="0" feet="0" corpse="5960"/>
+  <targetchange interval="2000" chance="5"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-100"/>
+  </attacks>
+  <defenses armor="15" defense="15"/>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Slice! Slice!" yell="0"/>
+    <voice sentence="DIE!!!" yell="1"/>
+  </voices>
+  <summons maxSummons="2">
+    <summon name="Mechanical Fighter" interval="2000" chance="90" max="2"/>
+  </summons>
+  <loot>
+    <item id="2148" countmax="100" chance="93000"/>
+    <item id="2152" chance="6000"/>
+    <item id="2391" chance="750"/>
+    <item id="10605" chance="4400"/>
+  </loot>
+</monster>

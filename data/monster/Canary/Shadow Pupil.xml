@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shadow Pupil" nameDescription="a shadow pupil" race="blood" experience="410" speed="170" manacost="0">
+  <health now="450" max="450"/>
+  <look type="551" head="0" body="0" legs="0" feet="0" corpse="21889"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-70" poison="9" tick="4000"/>
+    <attack name="death" interval="2000" chance="20" range="7" target="1" min="-60" max="-80">
+      <attribute key="shootEffect" value="suddendeath"/>
+      <attribute key="areaEffect" value="mortarea"/>
+    </attack>
+    <attack name="death" interval="2000" chance="15" radius="3" target="0" min="-30" max="-60">
+      <attribute key="areaEffect" value="mortarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="32" defense="25"/>
+  <elements>
+    <element physicalPercent="-5"/>
+    <element energyPercent="10"/>
+    <element earthPercent="100"/>
+    <element firePercent="-5"/>
+    <element drownPercent="100"/>
+    <element icePercent="20"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="50"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="When I'm finished with you, you'll be a shadow of your former self." yell="0"/>
+    <voice sentence="Come forth from the shadows, my minions..." yell="0"/>
+    <voice sentence="The shadows follow your every step..." yell="0"/>
+    <voice sentence="The shadows will swallow you..." yell="0"/>
+  </voices>
+  <summons maxSummons="4">
+    <summon name="Skeleton" interval="2000" chance="10" max="4"/>
+    <summon name="Ghost" interval="2000" chance="5" max="4"/>
+  </summons>
+  <loot>
+    <item id="2148" countmax="64" chance="100000"/>
+    <item id="2195" chance="60"/>
+    <item id="2423" chance="290"/>
+    <item id="2663" chance="580"/>
+    <item id="2789" chance="5170"/>
+    <item id="7589" chance="470"/>
+    <item id="8900" chance="290"/>
+    <item id="11231" chance="6920"/>
+    <item id="21878" chance="15000"/>
+    <item id="21881" chance="9130"/>
+    <item id="21882" chance="4300"/>
+  </loot>
+</monster>

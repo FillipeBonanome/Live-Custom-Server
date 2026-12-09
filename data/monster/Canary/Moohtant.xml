@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Moohtant" nameDescription="a moohtant" race="blood" experience="2600" speed="260" manacost="0">
+  <health now="3200" max="3200"/>
+  <look type="607" head="0" body="0" legs="0" feet="0" corpse="23960"/>
+  <targetchange interval="2000" chance="3"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+    <attack name="physical" interval="2000" chance="13" length="3" spread="0" target="0" min="-100" max="-230">
+      <attribute key="areaEffect" value="groundshaker"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="12" radius="3" target="0" min="-100" max="-200">
+      <attribute key="areaEffect" value="groundshaker"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="19" radius="5" target="0" min="-50" max="-225">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="10" range="7" radius="4" target="1" min="-150" max="-235">
+      <attribute key="shootEffect" value="largerock"/>
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="40" defense="45">
+    <defense name="healing" interval="2000" chance="9" target="0" min="50" max="150" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="15"/>
+    <element earthPercent="100"/>
+    <element firePercent="5"/>
+    <element icePercent="15"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="2" chance="58160"/>
+    <item id="24164" countmax="2" chance="2740"/>
+    <item id="24163" chance="1770"/>
+    <item id="7591" countmax="3" chance="7380"/>
+    <item id="7590" countmax="3" chance="7230"/>
+    <item id="2666" chance="6520"/>
+    <item id="2147" countmax="2" chance="4680"/>
+    <item id="5878" chance="4110"/>
+    <item id="2145" countmax="2" chance="4400"/>
+    <item id="2214" chance="2410"/>
+    <item id="5911" chance="900"/>
+    <item id="24137" chance="860"/>
+    <item id="2154" chance="710"/>
+    <item id="7452" chance="430"/>
+    <item id="7427" chance="280"/>
+    <item id="9971" chance="280"/>
+    <item id="7401" chance="280"/>
+  </loot>
+</monster>

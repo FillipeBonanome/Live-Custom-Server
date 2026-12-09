@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Modified Gnarlhound" nameDescription="a modified gnarlhound" race="blood" experience="0" speed="450" manacost="0">
+  <health now="1500" max="1500"/>
+  <look type="515" head="0" body="0" legs="0" feet="0" corpse="11244"/>
+  <targetchange interval="2000" chance="20"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="0"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="25"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+  </attacks>
+  <defenses armor="200" defense="5"/>
+  <elements>
+    <element physicalPercent="90"/>
+    <element energyPercent="90"/>
+    <element earthPercent="100"/>
+    <element firePercent="90"/>
+    <element icePercent="90"/>
+    <element holyPercent="100"/>
+    <element deathPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Gnarllll!" yell="0"/>
+  </voices>
+</monster>

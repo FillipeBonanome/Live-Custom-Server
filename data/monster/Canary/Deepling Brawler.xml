@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Deepling Brawler" nameDescription="a deepling brawler" race="blood" experience="260" speed="170" manacost="0">
+  <health now="380" max="380"/>
+  <look type="470" head="0" body="0" legs="0" feet="0" corpse="14882"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="95"/>
+    <flag runonhealth="40"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-100"/>
+    <attack name="drown" interval="2000" chance="15" range="7" target="1" min="-60" max="-120">
+      <attribute key="shootEffect" value="spear"/>
+      <attribute key="areaEffect" value="bluebubble"/>
+    </attack>
+  </attacks>
+  <defenses armor="18" defense="18"/>
+  <elements>
+    <element energyPercent="-10"/>
+    <element earthPercent="-10"/>
+    <element firePercent="100"/>
+    <element icePercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="?" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="44" chance="96000"/>
+    <item id="2667" countmax="3" chance="19730"/>
+    <item id="16316" chance="14500"/>
+    <item id="14912" chance="6500"/>
+    <item id="14880" chance="2720"/>
+    <item id="5895" chance="680"/>
+  </loot>
+</monster>

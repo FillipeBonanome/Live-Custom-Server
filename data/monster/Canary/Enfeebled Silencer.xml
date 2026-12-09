@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Enfeebled Silencer" nameDescription="an enfeebled silencer" race="blood" experience="1100" speed="330" manacost="0">
+  <health now="1100" max="1100"/>
+  <look type="585" head="0" body="0" legs="0" feet="0" corpse="23099"/>
+  <targetchange interval="4000" chance="5"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" poison="20" tick="4000"/>
+    <attack name="manadrain" interval="2000" chance="15" radius="4" target="1" min="-40" max="-90">
+      <attribute key="shootEffect" value="onyxarrow"/>
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+  </attacks>
+  <defenses armor="44" defense="20">
+    <defense name="speed" interval="2000" chance="15" target="0" speedchange="450" duration="5000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+    <defense name="healing" interval="2000" chance="10" target="0" min="80" max="225" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="15"/>
+    <element earthPercent="60"/>
+    <element firePercent="30"/>
+    <element icePercent="15"/>
+    <element holyPercent="-25"/>
+    <element deathPercent="65"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Prrrroooaaaah!!! PRROAAAH!!" yell="0"/>
+    <voice sentence="PRRRROOOOOAAAAAHHHH!!!" yell="1"/>
+    <voice sentence="HUUUSSSSSSSSH!!" yell="1"/>
+    <voice sentence="Hussssssh!!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="1" chance="40000"/>
+    <item id="2165" chance="1200"/>
+    <item id="2195" chance="500"/>
+    <item id="7368" countmax="10" chance="7600"/>
+    <item id="7387" chance="800"/>
+    <item id="7407" chance="1600"/>
+    <item id="7451" chance="1000"/>
+    <item id="7454" chance="1000"/>
+    <item id="7885" chance="960"/>
+    <item id="7886" chance="480"/>
+    <item id="23144" chance="4000"/>
+  </loot>
+</monster>

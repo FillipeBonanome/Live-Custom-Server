@@ -1,0 +1,260 @@
+﻿nome;categoria;descartes;loot_ok;loot_total;descartado;loot_faltando
+Bog Frog;amphibics;0;0;0;;
+Green Frog;amphibics;0;0;0;;
+Salamander;amphibics;0;9;9;;
+Abyssal Calamary;aquatics;0;7;7;;
+Calamary;aquatics;0;1;1;;
+Crustacea Gigantica;aquatics;0;7;7;;
+Deepling Brawler;aquatics;0;6;6;;
+Deepling Elite;aquatics;0;16;16;;
+Deepling Guard;aquatics;0;16;16;;
+Deepling Master Librarian;aquatics;1;13;13;deepling spellsinger skill reducer;
+Deepling Scout;aquatics;0;7;9;;"rusted armor;flask of rust remover"
+Deepling Spellsinger;aquatics;1;13;13;deepling spellsinger skill reducer;
+Deepling Tyrant;aquatics;0;16;16;;
+Deepling Warrior;aquatics;0;16;16;;
+Deepling Worker;aquatics;0;7;7;;
+Fish;aquatics;0;0;0;;
+Jellyfish;aquatics;0;1;1;;
+Manta Ray;aquatics;0;1;1;;
+Northern Pike;aquatics;0;0;0;;
+Renegade Quara Constrictor;aquatics;2;14;14;"quara constrictor electrify;quara constrictor freeze";
+Shark;aquatics;0;8;8;;
+Marsh Stalker;birds;0;9;9;;
+Parrot;birds;0;0;0;;
+Pigeon;birds;0;0;0;;
+Fleshslicer;bosses;0;0;0;;
+Groam;bosses;0;4;5;;rusted armor
+Koshei the Deathless;bosses;0;0;0;;
+Mad Mage;bosses;1;18;18;summon Golden Servant;
+Mutated Visco;bosses;0;23;23;;
+Damaged Crystal Golem;constructs;0;0;0;;
+Diamond Servant;constructs;0;18;18;;
+Diamond Servant Replica;constructs;1;17;17;wyrm wave;
+Enraged Crystal Golem;constructs;0;8;8;;
+Eternal Guardian;constructs;0;12;14;;"clay lump;piece of marble rock"
+Glooth Golem;constructs;2;19;19;"war golem electrify;war golem skill reducer";
+Golden Servant;constructs;0;13;13;;
+Golden Servant Replica;constructs;0;12;12;;
+Infected Weeper;constructs;1;3;3;summon Parasite;
+Iron Servant;constructs;0;5;5;;
+Iron Servant Replica;constructs;0;5;5;;
+Lava Golem;constructs;1;29;29;lava golem soulfire;
+Magma Crawler;constructs;3;27;27;"magma crawler soulfire;magma crawler wave;soulfire rune";
+Metal Gargoyle;constructs;1;14;14;metal gargoyle curse;
+Orewalker;constructs;1;29;29;orewalker wave;
+Rustheap Golem;constructs;3;17;17;"frazzlemaw paralyze;rustheap golem electrify;rustheap golem wave";
+Sandstone Scorpion;constructs;0;6;7;;daramian mace
+Stone Devourer;constructs;0;22;22;;
+Walker;constructs;1;11;11;walker skill reducer;
+Weeper;constructs;0;20;20;;
+Dawnfly;dawnport;0;8;9;;50166
+Meadow Strider;dawnport;0;11;11;;
+Mountain Troll;dawnport;0;9;9;;
+Muglex Clan Footman;dawnport;0;12;12;;
+Salamander Trainer;dawnport;1;5;5;salamander trainer summon;
+Spidris Elite Summon;dawnport;0;0;0;;
+Troll-Trained Salamander;dawnport;0;12;12;;
+Woodling;dawnport;1;8;8;woodling paralyze;
+Askarak Demon;demons;1;14;14;askarak wave;
+Askarak Lord;demons;1;14;14;askarak wave;
+Askarak Prince;demons;1;14;14;askarak wave;
+Demon Outcast;demons;1;24;24;demon outcast skill reducer;
+Grimeleech;demons;5;30;31;"combat COMBAT_LIFEDRAINDAMAGE;combat COMBAT_MANADRAINDAMAGE;effect";flask of demonic blood
+Hellflayer;demons;2;29;29;"choking fear drown;warlock skill reducer";
+Nightfiend;demons;0;12;12;;
+Shaburak Demon;demons;1;14;14;shaburak wave;
+Shaburak Lord;demons;1;13;13;shaburak wave;
+Shaburak Prince;demons;1;15;15;shaburak wave;
+Vexclaw;demons;2;35;35;"choking fear drown;energy strike";
+Elder Wyrm;dragons;1;20;21;elder wyrm wave;legs of wisdom
+Cliff Strider;elementals;2;34;34;"cliff strider electrify;cliff strider skill reducer";
+Ironblight;elementals;0;24;24;;
+Raging Fire;elementals;1;0;0;massive fire elemental soulfire;
+Eclipse Knight;event_creatures;1;1;1;dark torturer skill reducer;
+The Halloween Hare;event_creatures;15;0;0;outfit;
+Memory of an Insectoid;event_creatures;0;5;6;;bottle of champagne
+Memory of an Ogre;event_creatures;0;10;12;;"37531;bottle of champagne"
+Memory of a Frazzlemaw;event_creatures;1;11;11;condition CONDITION_BLEEDING;
+Memory of a Fungus;event_creatures;0;6;7;;37531
+Memory of a Golem;event_creatures;1;6;8;war golem skill reducer;"37531;special fx box"
+Breach Brood;extra_dimensional;1;19;19;breach brood reducer;
+Dread Intruder;extra_dimensional;1;23;23;dread intruder wave;
+Instable Breach Brood;extra_dimensional;1;13;13;breach brood reducer;
+Instable Sparkion;extra_dimensional;0;13;13;;
+Reality Reaver;extra_dimensional;1;22;22;reality reaver wave;
+Sparkion;extra_dimensional;0;23;23;;
+Stabilizing Dread Intruder;extra_dimensional;1;16;16;dread intruder wave;
+Stabilizing Reality Reaver;extra_dimensional;1;16;16;reality reaver wave;
+Yielothax;extra_dimensional;0;18;18;;
+Tainted Soul;fey;0;1;1;;
+Ogre Brute;giants;0;17;18;;rusted helmet
+Ogre Savage;giants;0;15;15;;
+Ogre Shaman;giants;1;20;20;outfit;
+Cheese Thief;humanoids;0;0;0;;
+Corym Charlatan;humanoids;0;12;12;;
+Corym Skirmisher;humanoids;0;13;13;;
+Corym Vanguard;humanoids;1;14;14;corym vanguard wave;
+Elite Pirat;humanoids;0;12;14;;"35572;35596"
+Enslaved Dwarf;humanoids;2;26;26;"enslaved dwarf skill reducer 1;enslaved dwarf skill reducer 2";
+Execowtioner;humanoids;0;18;18;;
+Furious Troll;humanoids;0;4;4;;
+Glooth Powered Minotaur;humanoids;0;0;0;;
+Little Corym Charlatan;humanoids;0;0;0;;
+Lost Basher;humanoids;0;25;25;;
+Lost Berserker;humanoids;0;26;27;;clay lump
+Lost Exile;humanoids;2;26;28;sudden death rune;"clay lump;suspicious device"
+Lost Husher;humanoids;0;21;22;;clay lump
+Lost Thrower;humanoids;0;15;15;;
+Minotaur Amazon;humanoids;2;24;24;"condition CONDITION_BLEEDING;minotaur amazon paralyze";
+Minotaur Bruiser;humanoids;0;11;11;;
+Minotaur Cult Follower;humanoids;0;23;23;;
+Minotaur Cult Prophet;humanoids;1;21;21;Minotaur Cult Prophet Mass Healing;
+Minotaur Cult Zealot;humanoids;0;18;18;;
+Minotaur Hunter;humanoids;1;21;21;condition CONDITION_BLEEDING;
+Mooh'Tah Warrior;humanoids;2;19;19;"haste;mooh'tah master skill reducer";
+Moohtant;humanoids;0;18;18;;
+Worm Priestess;humanoids;2;21;21;"haste;worm priestess paralyze";
+Blood Hand;humans;2;17;17;"condition CONDITION_BLEEDING;effect";
+Blood Priest;humans;1;19;19;condition CONDITION_BLEEDING;
+Feverish Citizen;humans;1;9;9;outfit;
+Necromancer Servant;humans;0;6;6;;
+Nomad Blue;humans;0;10;10;;
+Nomad Female;humans;0;10;10;;
+Shadow Pupil;humans;0;11;11;;
+Werebadger;lycanthropes;0;17;17;;
+Werebear;lycanthropes;0;21;21;;
+Wereboar;lycanthropes;0;17;17;;
+Armadile;magicals;0;21;22;;jade conical hat
+Choking Fear;magicals;1;22;22;choking fear drown;
+Crystalcrusher;magicals;0;6;6;;
+Dragonling;magicals;1;6;6;dragonling wave;
+Enfeebled Silencer;magicals;1;12;13;silencer skill reducer;fairy wings
+Fahim the Wise;magicals;2;16;16;"djinn electrify;outfit";
+Feversleep;magicals;0;13;13;;
+Forest Fury;magicals;1;9;9;forest fury skill reducer;
+Frazzlemaw;magicals;1;28;29;condition CONDITION_BLEEDING;traditional sai
+Guzzlemaw;magicals;1;27;28;condition CONDITION_BLEEDING;traditional sai
+Midnight Panther;magicals;0;5;5;;
+Retching Horror;magicals;0;16;16;;
+Rorc;magicals;0;8;8;;
+Shiversleep;magicals;0;0;0;;
+Shock Head;magicals;2;3;3;"shock head skill reducer 1;shock head skill reducer 2";
+Sight of Surrender;magicals;0;25;25;;
+Silencer;magicals;1;16;16;silencer skill reducer;
+Terrorsleep;magicals;1;19;19;feversleep skill reducer;
+Weakened Frazzlemaw;magicals;1;17;18;condition CONDITION_BLEEDING;fairy wings
+Boar;mammals;0;2;2;;
+Brown Horse;mammals;0;0;0;;
+Clomp;mammals;0;6;6;;
+Crystal Wolf;mammals;1;6;6;crystal wolf wave;
+Desperate White Deer;mammals;0;3;3;;
+Donkey;mammals;0;1;1;;
+Dromedary;mammals;0;1;1;;
+Enraged White Deer;mammals;0;3;3;;
+Ghost Wolf;mammals;0;1;1;;
+Ghoulish Hyaena;mammals;1;5;5;ghoulish hyaena wave;
+Gloom Wolf;mammals;0;6;6;;
+Grey Horse;mammals;0;0;0;;
+Horse;mammals;0;0;0;;
+Hot Dog;mammals;1;1;1;hot dog wave;
+Husky;mammals;0;0;0;;
+Killer Rabbit;mammals;1;1;1;summon killer rabbit;
+Modified Gnarlhound;mammals;0;0;0;;
+Noble Lion;mammals;0;4;4;;
+Poodle;mammals;0;0;0;;
+Roaring Lion;mammals;0;12;12;;
+Thornfire Wolf;mammals;0;5;5;;
+Vulcongra;mammals;1;17;17;vulcongra soulfire;
+Water Buffalo;mammals;0;3;3;;
+White Deer;mammals;0;0;0;;
+Wild Horse;mammals;0;0;0;;
+Glooth Anemone;plants;1;18;18;glooth anemone summon;
+Hideous Fungus;plants;1;20;20;summon humorless fungus;
+Humongous Fungus;plants;0;22;22;;
+Leaf Golem;plants;0;6;6;;
+Omnivora;plants;0;14;14;;
+Swampling;plants;0;6;6;;
+Wilting Leaf Golem;plants;0;6;6;;
+Utua Stone Sting;quests/ancient_feud;0;24;29;;"24391;34101;24392;34258"
+Horestis;quests/ancient_tombs;1;13;13;summon Sandstone Scorpion;
+Humorless Fungus;quests/bigfoots_burden;0;0;0;;
+Animated Clomp;quests/cults_of_tibia;0;6;6;;
+Animated Guzzlemaw;quests/cults_of_tibia;1;26;28;condition CONDITION_BLEEDING;"remains of a fish;traditional sai"
+Animated Moohtant;quests/cults_of_tibia;0;18;18;;
+Animated Ogre Brute;quests/cults_of_tibia;0;18;18;;
+Animated Ogre Savage;quests/cults_of_tibia;0;16;16;;
+Animated Ogre Shaman;quests/cults_of_tibia;1;21;21;outfit;
+Eshtaba The Conjurer Stop;quests/cults_of_tibia;5;0;0;summon Dread Minion;
+Dread Minion;quests/cults_of_tibia;0;0;0;;
+Captured Dwarf;quests/dangerous_depth;0;0;0;;
+Gnome Pack Crawler;quests/dangerous_depth;0;1;1;;
+Lost Gnome;quests/dangerous_depth;0;1;2;;heavy old tome
+Canopic Jar;quests/dark_trails;0;0;0;;
+Greater Canopic Jar;quests/dark_trails;0;0;0;;
+Ascending Ferumbras;quests/ferumbras_ascension;0;0;0;;
+Enraged Soul;quests/ferumbras_ascension;0;9;9;;
+Redeemed Soul;quests/ferumbras_ascension;0;0;0;;
+Zamulosh2;quests/ferumbras_ascension;0;0;0;;
+Lovely Yielothax;quests/ferumbras_ascension;0;16;16;;
+Guilt;quests/ferumbras_ascension;0;0;0;;
+Thorn Minion;quests/forgotten_knowledge;0;0;0;;
+Thorn Steed;quests/forgotten_knowledge;0;0;0;;
+Frozen Soul;quests/grave_danger;0;0;0;;
+Rift Brood;quests/in_service_of_yalahar;0;0;0;;
+Rift Scythe;quests/in_service_of_yalahar;0;0;0;;
+Rift Worm;quests/in_service_of_yalahar;0;0;0;;
+Leviathan;quests/killing_in_the_name_of;0;10;10;;
+Reflection of Mawhawk;quests/mysterious_ornate_chest;0;18;18;;
+Reflection of Obujos;quests/mysterious_ornate_chest;0;3;3;;
+Nightmare of Gaz'haragoth;quests/roshamuul;0;0;0;;
+Nightmare Tendril;quests/the_dream_courts;0;0;0;;
+Plant Attendant;quests/the_dream_courts;0;0;0;;
+Bone Jaw;quests/the_secret_library;0;0;0;;
+Furious Scorpion;quests/the_secret_library;0;1;1;;
+Knowledge Raider;quests/the_secret_library;0;0;0;;
+Neutral Deepling Warrior;quests/the_secret_library;0;0;0;;
+Ravenous Beyondling;quests/the_secret_library;0;0;0;;
+Rift Minion;quests/the_secret_library;0;0;0;;
+The Scion of Havoc;quests/the_secret_library;0;0;0;;
+Draptor;raids;0;6;6;;
+Glooth Bomb;raids;0;14;14;;
+Grand Mother Foulscale;raids;1;19;19;summon dragon hatchlings;
+Mawhawk;raids;0;17;17;;
+The Pale Count;raids;1;28;28;summon Nightfiend;
+Zomba;raids;0;4;4;;
+Lizard Magistratus;reptiles;1;7;7;lizard magistratus curse;
+Lizard Noble;reptiles;0;7;7;;
+Seacrest Serpent;reptiles;1;20;20;seacrest serpent wave;
+Stampor;reptiles;1;10;11;stampor skill reducer;stampor horn
+Young Sea Serpent;reptiles;1;13;13;young sea serpent drown;
+Devourer;slimes;2;20;20;"devourer paralyze;devourer wave";
+Glooth Blob;slimes;1;8;8;summon Glooth Blob;
+Squidgy Slime;slimes;1;0;0;summon Squidgy Slime;
+Floor Blob;traps;0;0;0;;
+Blood Beast;undeads;0;12;12;;
+Gravedigger;undeads;0;12;13;;mysterious voodoo skull
+Rot Elemental;undeads;1;13;13;rot elemental paralyze;
+Tarnished Spirit;undeads;0;9;9;;
+Undead Cavebear;undeads;0;4;4;;
+Vampire Viscount;undeads;2;13;13;"condition CONDITION_BLEEDING;outfit";
+Vicious Manbat;undeads;1;1;1;condition CONDITION_BLEEDING;
+White Shade;undeads;0;1;1;;
+Crawler;vermins;0;11;11;;
+Drillworm;vermins;0;15;16;;clay lump
+Emerald Damselfly;vermins;0;7;8;;50166
+Hive Overseer;vermins;1;16;16;summon Spidris Elite Summon;
+Insectoid Scout;vermins;0;4;4;;
+Insectoid Worker;vermins;0;6;6;;
+Kollos;vermins;0;17;17;;
+Ladybug;vermins;0;1;1;;
+Lesser Swarmer;vermins;0;0;0;;
+Parasite;vermins;0;0;0;;
+Slug;vermins;0;2;2;;
+Spidris;vermins;0;15;15;;
+Spidris Elite;vermins;0;15;15;;
+Spitter;vermins;0;17;17;;
+Swarmer;vermins;0;5;5;;
+Swarmer Hatchling;vermins;0;0;0;;
+Waspoid;vermins;0;12;12;;
+Wiggler;vermins;0;14;14;;

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Choking Fear" nameDescription="a choking fear" race="undead" experience="4700" speed="380" manacost="0">
+  <health now="5800" max="5800"/>
+  <look type="586" head="0" body="0" legs="0" feet="0" corpse="23103"/>
+  <targetchange interval="4000" chance="5"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-499" poison="60" tick="4000"/>
+    <attack name="poisoncondition" interval="2000" chance="10" length="5" spread="0" target="0" min="-700" max="-900">
+      <attribute key="areaEffect" value="greenspark"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="10" radius="1" target="1" min="0" max="-300">
+      <attribute key="shootEffect" value="explosion"/>
+      <attribute key="areaEffect" value="sleep"/>
+    </attack>
+    <attack name="speed" interval="2000" chance="20" radius="1" target="1" speedchange="-800" duration="15000">
+      <attribute key="shootEffect" value="explosion"/>
+      <attribute key="areaEffect" value="sleep"/>
+    </attack>
+    <attack name="manadrain" interval="2000" chance="10" radius="4" target="0" min="-130" max="-300">
+      <attribute key="areaEffect" value="rednote"/>
+    </attack>
+    <attack name="death" interval="2000" chance="20" radius="4" target="1" min="-250" max="-500">
+      <attribute key="shootEffect" value="suddendeath"/>
+      <attribute key="areaEffect" value="mortarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="65" defense="35">
+    <defense name="healing" interval="2000" chance="10" target="0" min="80" max="150" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="10"/>
+    <element energyPercent="2"/>
+    <element earthPercent="100"/>
+    <element firePercent="100"/>
+    <element icePercent="10"/>
+    <element deathPercent="55"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Ah, sweet air... don't you miss it?" yell="0"/>
+    <voice sentence="Murr tat muuza!" yell="0"/>
+    <voice sentence="kchh" yell="0"/>
+    <voice sentence="hsssss" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="8" chance="100000"/>
+    <item id="2167" chance="3000"/>
+    <item id="2168" chance="4200"/>
+    <item id="2214" chance="3000"/>
+    <item id="2515" chance="1540"/>
+    <item id="3962" chance="3290"/>
+    <item id="5913" chance="6000"/>
+    <item id="5914" chance="3500"/>
+    <item id="7590" countmax="3" chance="20000"/>
+    <item id="7886" chance="720"/>
+    <item id="8472" countmax="3" chance="20000"/>
+    <item id="8473" countmax="3" chance="19000"/>
+    <item id="8902" chance="720"/>
+    <item id="8910" chance="720"/>
+    <item id="8912" chance="510"/>
+    <item id="19172" chance="1540"/>
+    <item id="19174" countmax="2" chance="52500"/>
+    <item id="19175" countmax="3" chance="10000"/>
+    <item id="23006" chance="4620"/>
+    <item id="23146" chance="14180"/>
+    <item id="23150" chance="14180"/>
+  </loot>
+</monster>

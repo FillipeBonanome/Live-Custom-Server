@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Rorc" nameDescription="a rorc" race="blood" experience="105" speed="176" manacost="0">
+  <health now="260" max="260"/>
+  <look type="550" head="0" body="0" legs="0" feet="0" corpse="21858"/>
+  <targetchange interval="5000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-100"/>
+  </attacks>
+  <defenses armor="25" defense="25">
+    <defense name="healing" interval="2000" chance="10" target="0" min="40" max="55" self="1"/>
+    <defense name="speed" interval="2000" chance="15" target="0" speedchange="300" duration="3000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="20"/>
+    <element earthPercent="-10"/>
+    <element holyPercent="10"/>
+    <element deathPercent="-10"/>
+  </elements>
+  <voices interval="5000" chance="10">
+    <voice sentence="Kroaaah!!" yell="0"/>
+    <voice sentence="Butak &lt;crooooarck&gt; bana zamar!" yell="0"/>
+    <voice sentence="Krrrooow truaaak kiiiii!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2129" chance="7410"/>
+    <item id="2148" countmax="25" chance="73640"/>
+    <item id="2425" chance="930"/>
+    <item id="2428" chance="2040"/>
+    <item id="2510" chance="6700"/>
+    <item id="21945" chance="12520"/>
+    <item id="21948" chance="790"/>
+    <item id="21949" chance="12670"/>
+  </loot>
+</monster>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Troll-Trained Salamander" nameDescription="a troll-trained salamander" race="blood" experience="23" speed="112" manacost="0">
+  <health now="70" max="70"/>
+  <look type="529" head="0" body="0" legs="0" feet="0" corpse="20435"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="1"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" poison="1" tick="4000"/>
+    <attack name="earth" interval="2000" chance="11" range="5" target="1" min="-4" max="-6">
+      <attribute key="shootEffect" value="smallearth"/>
+      <attribute key="areaEffect" value="greenspark"/>
+    </attack>
+  </attacks>
+  <defenses armor="1" defense="0"/>
+  <elements>
+    <element firePercent="15"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2386" chance="5080"/>
+    <item id="2449" chance="4630"/>
+    <item id="24431" countmax="5" chance="17650"/>
+    <item id="2148" countmax="11" chance="100000"/>
+    <item id="2458" chance="6300"/>
+    <item id="7618" chance="1520"/>
+    <item id="20465" countmax="5" chance="34410"/>
+    <item id="2666" chance="9940"/>
+    <item id="2545" countmax="2" chance="2970"/>
+    <item id="2406" chance="4470"/>
+    <item id="2554" chance="5080"/>
+    <item id="2482" chance="4070"/>
+  </loot>
+</monster>

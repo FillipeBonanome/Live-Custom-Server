@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Emerald Damselfly" nameDescription="an emerald damselfly" race="venom" experience="35" speed="200" manacost="0">
+  <health now="90" max="90"/>
+  <look type="528" head="0" body="0" legs="0" feet="0" corpse="20434"/>
+  <targetchange interval="5000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-4" poison="1" tick="4000"/>
+    <attack name="earth" interval="2000" chance="15" range="7" target="0" min="0" max="-12">
+      <attribute key="shootEffect" value="poison"/>
+    </attack>
+  </attacks>
+  <defenses armor="6" defense="10">
+    <defense name="healing" interval="2000" chance="10" target="0" min="4" max="10" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <voices interval="5000" chance="10">
+    <voice sentence="Bzzzzz!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2120" chance="4300"/>
+    <item id="2148" countmax="18" chance="90000"/>
+    <item id="2544" countmax="5" chance="7570"/>
+    <item id="7618" chance="3580"/>
+    <item id="7620" chance="3550"/>
+    <item id="20466" chance="11830"/>
+    <item id="20471" chance="9970"/>
+  </loot>
+</monster>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Dread Intruder" nameDescription="a dread intruder" race="venom" experience="2400" speed="330" manacost="0">
+  <health now="4500" max="4500"/>
+  <look type="882" head="0" body="0" legs="0" feet="0" corpse="26725"/>
+  <targetchange interval="2000" chance="25"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-500"/>
+    <attack name="energycondition" interval="2000" chance="20" radius="5" target="0" min="-400" max="-600">
+      <attribute key="areaEffect" value="energy"/>
+    </attack>
+    <attack name="death" interval="2000" chance="25" range="4" radius="4" target="1" min="-250" max="-400">
+      <attribute key="shootEffect" value="suddendeath"/>
+      <attribute key="areaEffect" value="mortarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="50" defense="50">
+    <defense name="healing" interval="2000" chance="5" target="0" min="80" max="250" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="90"/>
+    <element firePercent="10"/>
+    <element icePercent="5"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="80"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Whirr!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2148" countmax="89" chance="100000"/>
+    <item id="2152" countmax="8" chance="100000"/>
+    <item id="26792" chance="15000"/>
+    <item id="26782" chance="15000"/>
+    <item id="26766" chance="15000"/>
+    <item id="26763" chance="8000"/>
+    <item id="8472" chance="14000"/>
+    <item id="8473" chance="13500"/>
+    <item id="7590" chance="12700"/>
+    <item id="26770" chance="11800"/>
+    <item id="26757" chance="9600"/>
+    <item id="19175" chance="9500"/>
+    <item id="19176" chance="6200"/>
+    <item id="2147" countmax="2" chance="5400"/>
+    <item id="2146" countmax="2" chance="5400"/>
+    <item id="2150" countmax="2" chance="5000"/>
+    <item id="19171" chance="4500"/>
+    <item id="2153" chance="1000"/>
+    <item id="26780" chance="450"/>
+    <item id="26789" chance="230"/>
+    <item id="26790" chance="230"/>
+    <item id="26776" chance="230"/>
+  </loot>
+</monster>

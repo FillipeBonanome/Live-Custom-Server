@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Noble Lion" nameDescription="a noble lion" race="blood" experience="400" speed="230" manacost="0">
+  <health now="1000" max="1000"/>
+  <look type="570" head="0" body="0" legs="0" feet="0" corpse="24823"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+  </attacks>
+  <defenses armor="27" defense="26">
+    <defense name="speed" interval="2000" chance="15" target="0" speedchange="250" duration="5000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="5"/>
+    <element earthPercent="20"/>
+    <element firePercent="20"/>
+    <element holyPercent="50"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Groarrrr! Rwarrrr" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="68" chance="100000"/>
+    <item id="2666" chance="25000"/>
+    <item id="2671" chance="25000"/>
+    <item id="10607" chance="20000"/>
+  </loot>
+</monster>

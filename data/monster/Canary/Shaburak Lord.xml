@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shaburak Lord" nameDescription="a shaburak lord" race="fire" experience="1200" speed="240" manacost="0">
+  <health now="2100" max="2100"/>
+  <look type="409" head="0" body="0" legs="0" feet="0" corpse="15000"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="80"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-251"/>
+    <attack name="fire" interval="2000" chance="20" range="7" radius="6" target="0" min="-30" max="-75">
+      <attribute key="shootEffect" value="fire"/>
+      <attribute key="areaEffect" value="fireattack"/>
+    </attack>
+    <attack name="fire" interval="2000" chance="10" length="4" spread="0" target="0" min="-140" max="-200">
+      <attribute key="areaEffect" value="fireattack"/>
+    </attack>
+    <attack name="speed" interval="2000" chance="10" radius="1" target="1" speedchange="-650" duration="15000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+  </attacks>
+  <defenses armor="40" defense="20">
+    <defense name="healing" interval="2000" chance="5" target="0" min="100" max="150" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="65"/>
+    <element earthPercent="-20"/>
+    <element firePercent="100"/>
+    <element icePercent="65"/>
+    <element deathPercent="-5"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="GREEN IS MEAN!" yell="1"/>
+    <voice sentence="WE RULE!" yell="1"/>
+    <voice sentence="POWER TO THE SHABURAK!" yell="1"/>
+    <voice sentence="DEATH TO THE ASKARAK!" yell="1"/>
+    <voice sentence="ONLY WE ARE TRUE DEMONS!" yell="1"/>
+  </voices>
+  <loot>
+    <item id="2147" countmax="5" chance="6120"/>
+    <item id="2148" countmax="100" chance="50000"/>
+    <item id="2148" countmax="78" chance="50000"/>
+    <item id="2152" countmax="2" chance="33333"/>
+    <item id="2167" chance="1652"/>
+    <item id="2187" chance="800"/>
+    <item id="2645" chance="160"/>
+    <item id="2789" chance="5346"/>
+    <item id="5904" chance="620"/>
+    <item id="7443" chance="400"/>
+    <item id="7588" chance="7000"/>
+    <item id="7589" chance="7000"/>
+    <item id="7899" chance="100"/>
+  </loot>
+</monster>

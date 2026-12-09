@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Clomp" nameDescription="a clomp" race="blood" experience="475" speed="430" manacost="0">
+  <health now="900" max="900"/>
+  <look type="860" head="0" body="0" legs="0" feet="0" corpse="25989"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="300"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="40" max="-289" fire="1" tick="9000"/>
+  </attacks>
+  <defenses armor="45" defense="20">
+    <defense name="healing" interval="2000" chance="10" target="0" min="80" max="95" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Snort!" yell="0"/>
+    <voice sentence="Grunt!" yell="0"/>
+    <voice sentence="Snarl!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="92000"/>
+    <item id="25433" chance="2200"/>
+    <item id="5925" countmax="2" chance="1200"/>
+    <item id="11218" chance="900"/>
+    <item id="3973" chance="400"/>
+    <item id="7432" chance="200"/>
+  </loot>
+</monster>

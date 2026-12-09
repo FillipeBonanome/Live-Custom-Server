@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Nomad Blue" nameDescription="a nomad" race="blood" experience="60" speed="190" manacost="0">
+  <health now="160" max="160"/>
+  <look type="146" head="104" body="48" legs="49" feet="3" addons="3" corpse="21328"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="1"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="15"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-80"/>
+    <attack name="physical" interval="2000" chance="10" target="0">
+      <attribute key="areaEffect" value="whitenote"/>
+    </attack>
+  </attacks>
+  <defenses armor="15" defense="15"/>
+  <elements>
+    <element physicalPercent="-10"/>
+    <element firePercent="20"/>
+    <element icePercent="-10"/>
+    <element holyPercent="20"/>
+    <element deathPercent="-10"/>
+  </elements>
+  <voices interval="5000" chance="10">
+    <voice sentence="I will leave your remains to the vultures!" yell="0"/>
+    <voice sentence="We are the true sons of the desert!" yell="0"/>
+    <voice sentence="We are swift as the wind of the desert!" yell="0"/>
+    <voice sentence="Your riches will be mine!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="40" chance="56000"/>
+    <item id="12409" chance="6420"/>
+    <item id="8838" countmax="3" chance="4840"/>
+    <item id="2386" chance="2730"/>
+    <item id="2465" chance="2350"/>
+    <item id="2398" chance="2150"/>
+    <item id="12373" chance="2140"/>
+    <item id="2509" chance="900"/>
+    <item id="2459" chance="660"/>
+    <item id="8267" chance="210"/>
+  </loot>
+</monster>

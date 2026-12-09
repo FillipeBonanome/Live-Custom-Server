@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Crustacea Gigantica" nameDescription="a crustacea gigantica" race="blood" experience="1800" speed="480" manacost="0">
+  <health now="1600" max="1600"/>
+  <look type="383" head="0" body="0" legs="0" feet="0" corpse="14478"/>
+  <targetchange interval="5000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-600"/>
+  </attacks>
+  <defenses armor="40" defense="45"/>
+  <elements>
+    <element physicalPercent="20"/>
+    <element energyPercent="-5"/>
+    <element icePercent="100"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Chrchrchr" yell="0"/>
+    <voice sentence="Klonklonk" yell="0"/>
+    <voice sentence="Chrrrrr" yell="0"/>
+    <voice sentence="Crunch crunch" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="96000"/>
+    <item id="2148" countmax="75" chance="56000"/>
+    <item id="7589" chance="8885"/>
+    <item id="7588" chance="3880"/>
+    <item id="14451" countmax="2" chance="5000"/>
+    <item id="2214" chance="3000"/>
+    <item id="7590" chance="1220"/>
+  </loot>
+</monster>

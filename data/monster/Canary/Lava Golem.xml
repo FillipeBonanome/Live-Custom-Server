@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Lava Golem" nameDescription="a lava golem" race="fire" experience="7900" speed="420" manacost="0">
+  <health now="9000" max="9000"/>
+  <look type="491" head="0" body="0" legs="0" feet="0" corpse="18090"/>
+  <targetchange interval="5000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+    <flag lightlevel="10"/>
+    <flag lightcolor="206"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-400"/>
+    <attack name="fire" interval="2000" chance="15" length="8" spread="0" target="0" min="-350" max="-700">
+      <attribute key="areaEffect" value="fireattack"/>
+    </attack>
+    <attack name="fire" interval="2000" chance="15" radius="4" target="1" min="-220" max="-350">
+      <attribute key="areaEffect" value="firearea"/>
+    </attack>
+    <attack name="speed" interval="2000" chance="10" length="5" spread="3" target="0" speedchange="-800" duration="30000">
+      <attribute key="areaEffect" value="yellowspark"/>
+    </attack>
+    <attack name="fire" interval="2000" chance="30" radius="3" target="0" min="-280" max="-350">
+      <attribute key="areaEffect" value="fire"/>
+    </attack>
+  </attacks>
+  <defenses armor="84" defense="60"/>
+  <elements>
+    <element physicalPercent="30"/>
+    <element energyPercent="30"/>
+    <element earthPercent="100"/>
+    <element firePercent="100"/>
+    <element icePercent="-5"/>
+    <element deathPercent="35"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Grrrrunt" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="11" chance="100000"/>
+    <item id="2154" chance="6480"/>
+    <item id="2156" chance="1180"/>
+    <item id="2187" chance="2950"/>
+    <item id="2392" chance="1710"/>
+    <item id="2432" chance="1560"/>
+    <item id="2519" chance="1180"/>
+    <item id="5880" chance="11570"/>
+    <item id="5909" chance="4810"/>
+    <item id="5911" chance="3530"/>
+    <item id="5914" chance="7230"/>
+    <item id="7588" countmax="2" chance="18830"/>
+    <item id="7589" countmax="2" chance="18150"/>
+    <item id="7590" countmax="2" chance="16030"/>
+    <item id="7620" countmax="2" chance="20720"/>
+    <item id="7890" chance="2900"/>
+    <item id="7891" chance="2650"/>
+    <item id="7899" chance="430"/>
+    <item id="8473" chance="15390"/>
+    <item id="8902" chance="450"/>
+    <item id="10552" chance="13510"/>
+    <item id="19166" chance="1390"/>
+    <item id="19171" chance="6200"/>
+    <item id="19173" countmax="2" chance="13990"/>
+    <item id="19177" chance="10990"/>
+    <item id="19181" countmax="2" chance="15370"/>
+    <item id="19182" chance="15200"/>
+    <item id="19192" countmax="5" chance="12580"/>
+  </loot>
+</monster>

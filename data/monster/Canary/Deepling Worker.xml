@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Deepling Worker" nameDescription="a deepling worker" race="blood" experience="130" speed="130" manacost="0">
+  <health now="190" max="190"/>
+  <look type="470" head="0" body="0" legs="0" feet="0" corpse="16383"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="95"/>
+    <flag runonhealth="20"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-80"/>
+  </attacks>
+  <defenses armor="7" defense="10"/>
+  <elements>
+    <element energyPercent="-10"/>
+    <element earthPercent="-10"/>
+    <element firePercent="100"/>
+    <element drownPercent="100"/>
+    <element icePercent="100"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Qjell afar gou jey!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="25" chance="75000"/>
+    <item id="2667" countmax="3" chance="12020"/>
+    <item id="16316" chance="6950"/>
+    <item id="14880" chance="510"/>
+    <item id="5895" chance="350"/>
+    <item id="14912" chance="283"/>
+    <item id="2149" countmax="1" chance="110"/>
+  </loot>
+</monster>

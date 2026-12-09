@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Guzzlemaw" nameDescription="a guzzlemaw" race="blood" experience="6050" speed="400" manacost="0">
+  <health now="6400" max="6400"/>
+  <look type="584" head="0" body="0" legs="0" feet="0" corpse="23095"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="80"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-499"/>
+    <attack name="lifedrain" interval="2000" chance="10" length="8" spread="0" target="0" min="0" max="-900">
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="20" radius="2" target="1" min="0" max="-500">
+      <attribute key="shootEffect" value="largerock"/>
+      <attribute key="areaEffect" value="stones"/>
+    </attack>
+    <attack name="speed" interval="2000" chance="15" radius="6" target="0" speedchange="-800" duration="15000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="10" length="8" spread="0" target="0" min="0" max="-800">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+  </attacks>
+  <defenses armor="74" defense="50">
+    <defense name="healing" interval="2000" chance="20" target="0" min="250" max="425" self="1">
+      <attribute key="areaEffect" value="greenspark"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="15"/>
+    <element earthPercent="20"/>
+    <element firePercent="10"/>
+    <element icePercent="5"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="7" chance="100000"/>
+    <item id="2219" chance="10700"/>
+    <item id="2225" chance="10500"/>
+    <item id="2226" chance="9500"/>
+    <item id="2229" chance="10400"/>
+    <item id="2230" chance="9200"/>
+    <item id="2231" chance="4500"/>
+    <item id="2377" chance="2700"/>
+    <item id="2667" countmax="3" chance="7000"/>
+    <item id="2671" chance="10000"/>
+    <item id="5880" chance="3000"/>
+    <item id="5895" chance="5000"/>
+    <item id="5925" chance="5700"/>
+    <item id="5951" chance="9400"/>
+    <item id="7404" chance="1000"/>
+    <item id="7407" chance="2000"/>
+    <item id="7418" chance="380"/>
+    <item id="7590" countmax="3" chance="17000"/>
+    <item id="7591" countmax="2" chance="18500"/>
+    <item id="19171" chance="3000"/>
+    <item id="19174" countmax="2" chance="12000"/>
+    <item id="19177" chance="7600"/>
+    <item id="19309" chance="12000"/>
+    <item id="23006" chance="8920"/>
+    <item id="23142" chance="15000"/>
+    <item id="23143" chance="14000"/>
+  </loot>
+</monster>

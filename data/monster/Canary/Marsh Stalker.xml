@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Marsh Stalker" nameDescription="a marsh stalker" race="blood" experience="50" speed="150" manacost="0">
+  <health now="100" max="100"/>
+  <look type="530" head="0" body="0" legs="0" feet="0" corpse="20436"/>
+  <targetchange interval="5000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="10"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-10"/>
+    <attack name="physical" interval="2000" chance="20" range="7" radius="1" target="1" min="0" max="-8">
+      <attribute key="shootEffect" value="explosion"/>
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="3" defense="3"/>
+  <elements>
+    <element earthPercent="-5"/>
+    <element icePercent="5"/>
+  </elements>
+  <voices interval="5000" chance="10">
+    <voice sentence="Rrrawk! Rrrrawk!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="23" chance="64090"/>
+    <item id="2666" countmax="2" chance="19950"/>
+    <item id="2667" countmax="2" chance="20320"/>
+    <item id="3976" countmax="2" chance="14730"/>
+    <item id="20470" chance="8650"/>
+    <item id="2397" chance="7560"/>
+    <item id="20469" chance="6080"/>
+    <item id="2120" chance="4830"/>
+    <item id="7732" chance="110"/>
+  </loot>
+</monster>

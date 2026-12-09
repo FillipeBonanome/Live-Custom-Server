@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Vicious Manbat" nameDescription="a vicious manbat" race="blood" experience="1200" speed="210" manacost="0">
+  <health now="1700" max="1700"/>
+  <look type="554" head="0" body="0" legs="0" feet="0" corpse="21901"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="70"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-215"/>
+    <attack name="physical" interval="2000" chance="15" radius="3" target="0" min="-100" max="-250">
+      <attribute key="areaEffect" value="blackspark"/>
+    </attack>
+  </attacks>
+  <defenses armor="44" defense="35"/>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="5"/>
+    <element earthPercent="100"/>
+    <element firePercent="-10"/>
+    <element icePercent="20"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2148" countmax="100" chance="50000"/>
+  </loot>
+</monster>

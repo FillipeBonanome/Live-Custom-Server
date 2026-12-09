@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Crystalcrusher" nameDescription="a crystalcrusher" race="venom" experience="500" speed="390" manacost="0">
+  <health now="570" max="570"/>
+  <look type="511" head="0" body="0" legs="0" feet="0" corpse="19244"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="80"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-167"/>
+    <attack name="earth" interval="2000" chance="10" radius="3" target="1" min="-110" max="-260">
+      <attribute key="areaEffect" value="greenbubble"/>
+    </attack>
+  </attacks>
+  <defenses armor="48" defense="20">
+    <defense name="healing" interval="2000" chance="30" target="0" min="5" max="15" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+    <defense name="healing" interval="2000" chance="10" target="0" min="129" max="175" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="-5"/>
+    <element earthPercent="100"/>
+    <element firePercent="15"/>
+    <element icePercent="-3"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Creak!" yell="0"/>
+    <voice sentence="Crackle!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="90" chance="85000"/>
+    <item id="19061" countmax="3" chance="5000"/>
+    <item id="19173" chance="4920"/>
+    <item id="19174" chance="5250"/>
+    <item id="19175" chance="5000"/>
+    <item id="19189" chance="3690"/>
+  </loot>
+</monster>

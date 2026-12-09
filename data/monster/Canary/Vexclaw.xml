@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Vexclaw" nameDescription="a vexclaw" race="fire" experience="6248" speed="270" manacost="0">
+  <health now="8500" max="8500"/>
+  <look type="854" head="0" body="0" legs="0" feet="0" corpse="26023"/>
+  <targetchange interval="4000" chance="20"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="70"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+    <attack name="manadrain" interval="2000" chance="10" range="7" target="0" min="0" max="-120"/>
+    <attack name="fire" interval="2000" chance="20" range="7" radius="7" target="1" min="-150" max="-250">
+      <attribute key="shootEffect" value="fire"/>
+      <attribute key="areaEffect" value="firearea"/>
+    </attack>
+    <attack name="death" interval="2000" chance="20" radius="4" target="1" min="-150" max="-400">
+      <attribute key="shootEffect" value="suddendeath"/>
+      <attribute key="areaEffect" value="mortarea"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="10" length="8" spread="0" target="0" min="-50" max="-200">
+      <attribute key="areaEffect" value="purpleenergy"/>
+    </attack>
+    <attack name="firefield" interval="2000" chance="10" range="7" radius="1" target="1">
+      <attribute key="shootEffect" value="fire"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="10" length="8" spread="0" target="0" min="-300" max="-490">
+      <attribute key="areaEffect" value="purpleenergy"/>
+    </attack>
+    <attack name="speed" interval="2000" chance="15" radius="1" target="1" speedchange="-300" duration="30000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+  </attacks>
+  <defenses armor="55" defense="55">
+    <defense name="healing" interval="2000" chance="15" target="0" min="180" max="250" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+    <defense name="speed" interval="2000" chance="15" target="0" speedchange="320" duration="5000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="10"/>
+    <element earthPercent="40"/>
+    <element firePercent="75"/>
+    <element lifeDrainPercent="100"/>
+    <element drownPercent="100"/>
+    <element icePercent="-5"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="20"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Weakness must be culled!" yell="0"/>
+    <voice sentence="Power is miiiiine!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="6" chance="100000"/>
+    <item id="8472" countmax="5" chance="26010"/>
+    <item id="7590" countmax="5" chance="25210"/>
+    <item id="25975" chance="21500"/>
+    <item id="6500" chance="20730"/>
+    <item id="8473" countmax="5" chance="19960"/>
+    <item id="2795" countmax="6" chance="19940"/>
+    <item id="2418" chance="18940"/>
+    <item id="1982" chance="18450"/>
+    <item id="2150" countmax="5" chance="10090"/>
+    <item id="9970" countmax="5" chance="9790"/>
+    <item id="2149" countmax="5" chance="9770"/>
+    <item id="2147" countmax="5" chance="9590"/>
+    <item id="2151" chance="5400"/>
+    <item id="2154" chance="5090"/>
+    <item id="8922" chance="4940"/>
+    <item id="2156" chance="4730"/>
+    <item id="2396" chance="4730"/>
+    <item id="2432" chance="3520"/>
+    <item id="2164" chance="2250"/>
+    <item id="2393" chance="1880"/>
+    <item id="2165" chance="1790"/>
+    <item id="2167" chance="1790"/>
+    <item id="25974" chance="1360"/>
+    <item id="2214" chance="1320"/>
+    <item id="2171" chance="940"/>
+    <item id="2462" chance="520"/>
+    <item id="26114" chance="370"/>
+    <item id="26113" chance="370"/>
+    <item id="25973" chance="370"/>
+    <item id="2520" chance="370"/>
+    <item id="2472" chance="70"/>
+    <item id="2470" chance="50"/>
+    <item id="7382" chance="30"/>
+  </loot>
+</monster>

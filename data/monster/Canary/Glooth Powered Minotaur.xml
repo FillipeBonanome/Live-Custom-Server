@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Glooth Powered Minotaur" nameDescription="a glooth powered minotaur" race="blood" experience="2600" speed="200" manacost="0">
+  <health now="3200" max="3200"/>
+  <look type="607" head="0" body="0" legs="0" feet="0" corpse="23960"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-290"/>
+    <attack name="physical" interval="2000" chance="15" radius="3" target="0" min="0" max="-200">
+      <attribute key="areaEffect" value="blackspark"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="15" range="7" radius="4" target="1" min="-100" max="-225">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+  </attacks>
+  <defenses armor="40" defense="45">
+    <defense name="healing" interval="4000" chance="15" target="0" min="50" max="145" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="95"/>
+    <element energyPercent="95"/>
+    <element earthPercent="95"/>
+    <element firePercent="95"/>
+    <element icePercent="95"/>
+    <element holyPercent="95"/>
+    <element deathPercent="95"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="POOOWEEER!" yell="1"/>
+  </voices>
+</monster>

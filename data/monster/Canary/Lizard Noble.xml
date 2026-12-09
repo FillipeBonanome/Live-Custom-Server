@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Lizard Noble" nameDescription="a lizard noble" race="blood" experience="2000" speed="256" manacost="0">
+  <health now="7000" max="7000"/>
+  <look type="115" head="0" body="0" legs="0" feet="0" corpse="6041"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-30"/>
+    <attack name="earth" interval="2000" chance="25" range="7" target="0" min="-120" max="-250">
+      <attribute key="shootEffect" value="poison"/>
+      <attribute key="areaEffect" value="poison"/>
+    </attack>
+    <attack name="manadrain" interval="2000" chance="10" range="7" target="0" min="0" max="-100">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </attack>
+  </attacks>
+  <defenses armor="27" defense="15">
+    <defense name="healing" interval="2000" chance="50" target="0" min="200" max="250" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element earthPercent="100"/>
+    <element firePercent="85"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Where are zhe guardz when you need zhem!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2147" countmax="5" chance="7100"/>
+    <item id="2148" countmax="100" chance="91300"/>
+    <item id="2152" countmax="20" chance="10000"/>
+    <item id="5876" chance="220"/>
+    <item id="5881" chance="650"/>
+    <item id="7588" chance="2550"/>
+    <item id="7591" chance="2900"/>
+  </loot>
+</monster>

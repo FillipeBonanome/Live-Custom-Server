@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Iron Servant" nameDescription="an iron servant" race="venom" experience="210" speed="190" manacost="0">
+  <health now="350" max="350"/>
+  <look type="395" head="0" body="0" legs="0" feet="0" corpse="14537"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="50"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-45"/>
+    <attack name="physical" interval="2000" chance="15" range="7" target="0" min="0" max="-60">
+      <attribute key="shootEffect" value="smallstone"/>
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+    <attack name="drunk" interval="2000" chance="10" range="7" target="1" duration="2000">
+      <attribute key="shootEffect" value="explosion"/>
+      <attribute key="areaEffect" value="stun"/>
+    </attack>
+  </attacks>
+  <defenses armor="17" defense="15"/>
+  <elements>
+    <element energyPercent="25"/>
+    <element earthPercent="-10"/>
+    <element firePercent="25"/>
+    <element holyPercent="20"/>
+    <element deathPercent="-10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Error. LOAD 'PROGRAM',8,1" yell="0"/>
+    <voice sentence="Remain. Obedient." yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="55" chance="82000"/>
+    <item id="2381" chance="1000"/>
+    <item id="9690" chance="4840"/>
+    <item id="9808" chance="200"/>
+    <item id="14800" chance="310"/>
+  </loot>
+</monster>

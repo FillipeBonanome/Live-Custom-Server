@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Gravedigger" nameDescription="a gravedigger" race="blood" experience="950" speed="240" manacost="0">
+  <health now="1500" max="1500"/>
+  <look type="558" head="0" body="0" legs="0" feet="0" corpse="21914"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="70"/>
+    <flag runonhealth="200"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-320" poison="18" tick="4000"/>
+    <attack name="manadrain" interval="2000" chance="10" range="1" target="0" min="-40" max="-250">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </attack>
+    <attack name="death" interval="2000" chance="15" range="1" target="0" min="-175" max="-300">
+      <attribute key="shootEffect" value="death"/>
+    </attack>
+    <attack name="drunk" interval="2000" chance="10" radius="5" target="0" duration="4000">
+      <attribute key="areaEffect" value="smallclouds"/>
+    </attack>
+  </attacks>
+  <defenses armor="58" defense="20">
+    <defense name="invisible" interval="2000" chance="15" duration="10000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+    <defense name="healing" interval="2000" chance="20" target="0" min="100" max="250" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+    <defense name="speed" interval="2000" chance="15" target="0" speedchange="420" duration="5000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="100"/>
+    <element earthPercent="-5"/>
+    <element firePercent="-10"/>
+    <element icePercent="100"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="High Five!" yell="0"/>
+    <voice sentence="scrabble" yell="0"/>
+    <voice sentence="Put it there!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" chance="24470"/>
+    <item id="2154" chance="800"/>
+    <item id="2187" chance="5590"/>
+    <item id="2268" chance="7300"/>
+    <item id="2436" chance="130"/>
+    <item id="6300" chance="800"/>
+    <item id="7588" countmax="2" chance="2260"/>
+    <item id="7589" countmax="2" chance="3600"/>
+    <item id="11227" chance="9570"/>
+    <item id="13634" chance="6650"/>
+    <item id="13643" chance="6000"/>
+  </loot>
+</monster>

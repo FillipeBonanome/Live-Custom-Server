@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Lost Exile" nameDescription="a lost exile" race="blood" experience="1800" speed="250" manacost="0">
+  <health now="1600" max="1600"/>
+  <look type="537" head="0" body="0" legs="0" feet="0" corpse="20692"/>
+  <targetchange interval="5000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-120"/>
+    <attack name="manadrain" interval="2000" chance="15" range="3" length="5" spread="5" target="0" min="-150" max="-250">
+      <attribute key="areaEffect" value="smoke"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="15" range="3" length="5" spread="5" target="0" min="-150" max="-290">
+      <attribute key="shootEffect" value="largerock"/>
+      <attribute key="areaEffect" value="poison"/>
+    </attack>
+    <attack name="drunk" interval="2000" chance="10" range="7" target="0" duration="5000">
+      <attribute key="shootEffect" value="energy"/>
+    </attack>
+  </attacks>
+  <defenses armor="20" defense="20">
+    <defense name="healing" interval="2000" chance="20" target="0" min="0" max="160" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="10"/>
+    <element earthPercent="100"/>
+    <element firePercent="25"/>
+    <element icePercent="15"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="20"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="**" yell="0"/>
+    <voice sentence="**" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="2" chance="60240"/>
+    <item id="7588" countmax="2" chance="10950"/>
+    <item id="7590" countmax="2" chance="8330"/>
+    <item id="2789" countmax="2" chance="16900"/>
+    <item id="14799" chance="13100"/>
+    <item id="20858" chance="13100"/>
+    <item id="9970" chance="10240"/>
+    <item id="20856" chance="6900"/>
+    <item id="20857" chance="7620"/>
+    <item id="20855" chance="11900"/>
+    <item id="20863" chance="12620"/>
+    <item id="20864" chance="8100"/>
+    <item id="20838" chance="8100"/>
+    <item id="20865" chance="8100"/>
+    <item id="20839" chance="8881"/>
+    <item id="2213" chance="1043"/>
+    <item id="2515" chance="1430"/>
+    <item id="20837" chance="1900"/>
+    <item id="2430" chance="950"/>
+    <item id="7886" chance="240"/>
+    <item id="2528" chance="240"/>
+    <item id="7885" chance="240"/>
+    <item id="2432" chance="710"/>
+    <item id="2436" chance="480"/>
+    <item id="7452" chance="240"/>
+  </loot>
+</monster>

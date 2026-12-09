@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Mooh'Tah Warrior" nameDescription="a mooh'tah warrior" race="blood" experience="900" speed="220" manacost="0">
+  <health now="1200" max="1200"/>
+  <look type="611" head="0" body="0" legs="0" feet="0" corpse="24055"/>
+  <targetchange interval="2000" chance="4"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+    <attack name="energy" interval="2000" chance="14" length="4" spread="0" target="0" min="-150" max="-200">
+      <attribute key="areaEffect" value="yellowenergy"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="11" range="7" target="0" min="0" max="-135">
+      <attribute key="shootEffect" value="largerock"/>
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="15" radius="3" target="0" min="-50" max="-150">
+      <attribute key="areaEffect" value="blackspark"/>
+    </attack>
+  </attacks>
+  <defenses armor="37" defense="37">
+    <defense name="healing" interval="2000" chance="22" target="0" min="110" max="160" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="5"/>
+    <element earthPercent="10"/>
+    <element firePercent="15"/>
+    <element icePercent="10"/>
+    <element deathPercent="15"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Feel the power of the Mooh'Tah!" yell="0"/>
+    <voice sentence="Ommm!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="3" chance="45450"/>
+    <item id="24166" chance="18970"/>
+    <item id="7589" chance="9290"/>
+    <item id="7588" chance="8500"/>
+    <item id="2147" chance="7710"/>
+    <item id="2149" chance="6320"/>
+    <item id="2150" chance="5340"/>
+    <item id="5878" chance="5340"/>
+    <item id="13622" countmax="2" chance="4550"/>
+    <item id="9970" chance="4350"/>
+    <item id="2210" chance="1580"/>
+    <item id="24141" chance="1380"/>
+    <item id="24130" chance="1380"/>
+    <item id="2476" chance="990"/>
+    <item id="5911" chance="790"/>
+    <item id="2477" chance="590"/>
+    <item id="2515" chance="590"/>
+    <item id="7401" chance="160"/>
+  </loot>
+</monster>

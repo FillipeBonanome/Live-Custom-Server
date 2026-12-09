@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Leaf Golem" nameDescription="a leaf golem" race="undead" experience="45" speed="136" manacost="0">
+  <health now="90" max="90"/>
+  <look type="567" head="0" body="0" legs="0" feet="0" corpse="21993"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-90"/>
+    <attack name="physical" interval="2000" chance="15" range="7" target="1" min="0" max="-15">
+      <attribute key="shootEffect" value="smallstone"/>
+    </attack>
+    <attack name="speed" interval="2000" chance="20" radius="3" target="0" speedchange="-600" duration="9000">
+      <attribute key="areaEffect" value="smallplants"/>
+    </attack>
+  </attacks>
+  <defenses armor="11" defense="10"/>
+  <elements>
+    <element earthPercent="40"/>
+    <element firePercent="-5"/>
+    <element icePercent="-5"/>
+  </elements>
+  <voices interval="5000" chance="10">
+    <voice sentence="*crackle*" yell="0"/>
+    <voice sentence="*swwwwishhhh*" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="27" chance="87460"/>
+    <item id="22063" chance="14930"/>
+    <item id="22062" chance="12190"/>
+    <item id="20832" chance="5130"/>
+    <item id="2787" countmax="3" chance="4920"/>
+    <item id="2149" chance="950"/>
+  </loot>
+</monster>

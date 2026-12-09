@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Minotaur Bruiser" nameDescription="a minotaur bruiser" race="blood" experience="50" speed="168" manacost="330">
+  <health now="100" max="100"/>
+  <look type="25" head="0" body="0" legs="0" feet="0" corpse="5969"/>
+  <targetchange interval="4000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="1"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="1"/>
+    <flag pushable="1"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-45"/>
+  </attacks>
+  <defenses armor="11" defense="15"/>
+  <elements>
+    <element firePercent="20"/>
+  </elements>
+  <loot>
+    <item id="2148" countmax="15" chance="65700"/>
+    <item id="2510" chance="20000"/>
+    <item id="2398" chance="12900"/>
+    <item id="2464" chance="10000"/>
+    <item id="2460" chance="7800"/>
+    <item id="2376" chance="5000"/>
+    <item id="2666" chance="5000"/>
+    <item id="2386" chance="4000"/>
+    <item id="12389" countmax="2" chance="2000"/>
+    <item id="5878" chance="980"/>
+    <item id="2554" chance="310"/>
+  </loot>
+</monster>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Gloom Wolf" nameDescription="a gloom wolf" race="blood" experience="70" speed="250" manacost="0">
+  <health now="200" max="200"/>
+  <look type="716" head="0" body="0" legs="0" feet="0" corpse="25230"/>
+  <targetchange interval="4000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="8"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-92"/>
+  </attacks>
+  <defenses armor="10" defense="5"/>
+  <elements>
+    <element earthPercent="20"/>
+    <element firePercent="-5"/>
+    <element icePercent="-5"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="10"/>
+  </elements>
+  <loot>
+    <item id="2671" chance="20120"/>
+    <item id="2129" chance="2000"/>
+    <item id="2148" countmax="48" chance="65000"/>
+    <item id="2666" countmax="2" chance="55000"/>
+    <item id="5897" chance="980"/>
+    <item id="25254" chance="8000"/>
+  </loot>
+</monster>

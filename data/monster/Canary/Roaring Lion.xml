@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Roaring Lion" nameDescription="a roaring lion" race="blood" experience="800" speed="210" manacost="0">
+  <health now="1000" max="1000"/>
+  <look type="570" head="0" body="0" legs="0" feet="0" corpse="22055"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+  </attacks>
+  <defenses armor="28" defense="28"/>
+  <elements>
+    <element earthPercent="20"/>
+    <element firePercent="20"/>
+    <element icePercent="-10"/>
+    <element holyPercent="50"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Groarrrr! Rwarrrr!" yell="0"/>
+    <voice sentence="Growl!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2666" chance="25000"/>
+    <item id="2671" chance="25000"/>
+    <item id="10607" chance="16666"/>
+    <item id="2152" chance="10000"/>
+    <item id="2147" chance="7692"/>
+    <item id="2150" chance="7142"/>
+    <item id="9970" chance="6666"/>
+    <item id="2146" chance="5555"/>
+    <item id="2193" chance="1612"/>
+    <item id="2164" chance="1204"/>
+    <item id="2491" chance="1010"/>
+  </loot>
+</monster>

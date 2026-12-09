@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Undead Cavebear" nameDescription="an undead cavebear" race="undead" experience="600" speed="218" manacost="0">
+  <health now="450" max="450"/>
+  <look type="384" head="0" body="0" legs="0" feet="0" corpse="14470"/>
+  <targetchange interval="5000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-400"/>
+  </attacks>
+  <defenses armor="28" defense="27"/>
+  <elements>
+    <element earthPercent="100"/>
+    <element holyPercent="-25"/>
+    <element deathPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Grrrrrrrrrrrr" yell="0"/>
+    <voice sentence="Groooowl" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="80" chance="31820"/>
+    <item id="14449" chance="13640"/>
+    <item id="14450" chance="2600"/>
+    <item id="7618" chance="1300"/>
+  </loot>
+</monster>

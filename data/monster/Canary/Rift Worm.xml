@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Rift Worm" nameDescription="a rift worm" race="blood" experience="1195" speed="200" manacost="0">
+  <health now="2800" max="2800"/>
+  <look type="295" head="0" body="0" legs="0" feet="0" corpse="0"/>
+  <targetchange interval="60000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="50"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-160"/>
+    <attack name="manadrain" interval="2000" chance="10" range="7" target="0" min="-500" max="-1000"/>
+  </attacks>
+  <defenses armor="25" defense="25">
+    <defense name="invisible" interval="2000" chance="10" duration="10000">
+      <attribute key="areaEffect" value="groundshaker"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element earthPercent="-25"/>
+    <element firePercent="-5"/>
+    <element icePercent="-5"/>
+    <element holyPercent="-5"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+</monster>

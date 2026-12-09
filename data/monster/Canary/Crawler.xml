@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Crawler" nameDescription="a crawler" race="venom" experience="1000" speed="250" manacost="0">
+  <health now="1450" max="1450"/>
+  <look type="456" head="0" body="0" legs="0" feet="0" corpse="16178"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="95"/>
+    <flag runonhealth="40"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-228" poison="8" tick="4000"/>
+    <attack name="earth" interval="2000" chance="20" range="7" target="0" min="-100" max="-180">
+      <attribute key="shootEffect" value="smallearth"/>
+    </attack>
+  </attacks>
+  <defenses armor="38" defense="30">
+    <defense name="speed" interval="2000" chance="15" target="0" speedchange="300" duration="3000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element earthPercent="100"/>
+    <element firePercent="-8"/>
+    <element icePercent="-7"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="5"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2148" countmax="100" chance="50000"/>
+    <item id="2148" countmax="90" chance="50000"/>
+    <item id="2154" chance="530"/>
+    <item id="2391" chance="2070"/>
+    <item id="7590" chance="9300"/>
+    <item id="7591" chance="6200"/>
+    <item id="8912" chance="710"/>
+    <item id="9970" countmax="2" chance="10040"/>
+    <item id="16368" chance="18430"/>
+    <item id="16372" chance="14640"/>
+    <item id="16376" chance="100"/>
+  </loot>
+</monster>

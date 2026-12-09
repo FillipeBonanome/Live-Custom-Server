@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Golden Servant Replica" nameDescription="a golden servant replica" race="venom" experience="1250" speed="210" manacost="0">
+  <health now="2000" max="2000"/>
+  <look type="396" head="0" body="0" legs="0" feet="0" corpse="14535"/>
+  <targetchange interval="5000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="80"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+    <attack name="fire" interval="2000" chance="11" length="5" spread="0" target="0" min="-80" max="-110">
+      <attribute key="areaEffect" value="yellowenergy"/>
+    </attack>
+    <attack name="energy" interval="2000" chance="15" range="7" radius="4" target="1" min="-70" max="-110">
+      <attribute key="shootEffect" value="energy"/>
+      <attribute key="areaEffect" value="purpleenergy"/>
+    </attack>
+  </attacks>
+  <defenses armor="29" defense="45">
+    <defense name="healing" interval="2000" chance="13" target="0" min="40" max="70" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="25"/>
+    <element earthPercent="80"/>
+    <element firePercent="15"/>
+    <element icePercent="-5"/>
+    <element holyPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2796" chance="1450"/>
+    <item id="9690" chance="940"/>
+    <item id="2148" countmax="100" chance="85180"/>
+    <item id="7618" chance="4930"/>
+    <item id="7620" chance="4950"/>
+    <item id="2381" chance="3030"/>
+    <item id="8900" chance="520"/>
+    <item id="2165" chance="450"/>
+    <item id="14800" chance="340"/>
+    <item id="14980" chance="36"/>
+    <item id="2466" chance="13"/>
+    <item id="2179" chance="8"/>
+  </loot>
+</monster>

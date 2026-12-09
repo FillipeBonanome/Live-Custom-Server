@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Lost Thrower" nameDescription="a lost thrower" race="blood" experience="1500" speed="240" manacost="0">
+  <health now="1700" max="1700"/>
+  <look type="539" head="0" body="0" legs="0" feet="0" corpse="20726"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-301"/>
+    <attack name="physical" interval="2000" chance="20" range="7" radius="1" target="1" min="0" max="-250">
+      <attribute key="shootEffect" value="throwingstar"/>
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="5" range="7" radius="2" target="0">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="10" range="7" radius="2" target="1" min="-150" max="-300">
+      <attribute key="shootEffect" value="whirlwindclub"/>
+      <attribute key="areaEffect" value="stun"/>
+    </attack>
+    <attack name="drunk" interval="2000" chance="10" radius="3" target="1" duration="6000">
+      <attribute key="shootEffect" value="whirlwindaxe"/>
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="50" defense="30">
+    <defense name="healing" interval="2000" chance="5" target="0" min="100" max="500" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+    <defense name="invisible" interval="2000" chance="10" duration="10000">
+      <attribute key="areaEffect" value="teleport"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="10"/>
+    <element energyPercent="10"/>
+    <element earthPercent="100"/>
+    <element firePercent="15"/>
+    <element icePercent="-5"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2148" countmax="100" chance="50000"/>
+    <item id="2148" countmax="37" chance="50000"/>
+    <item id="2152" countmax="2" chance="70000"/>
+    <item id="2789" countmax="2" chance="14500"/>
+    <item id="5880" chance="9470"/>
+    <item id="7590" chance="13470"/>
+    <item id="7591" chance="14730"/>
+    <item id="14799" chance="12180"/>
+    <item id="20837" chance="850"/>
+    <item id="20859" chance="1390"/>
+    <item id="20860" chance="13560"/>
+    <item id="20861" chance="14860"/>
+    <item id="20862" chance="11810"/>
+    <item id="20864" chance="6150"/>
+    <item id="20865" chance="7900"/>
+  </loot>
+</monster>

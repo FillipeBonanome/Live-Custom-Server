@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Lost Gnome" nameDescription="a lost gnome" race="blood" experience="0" speed="200" manacost="0">
+  <health now="10000" max="10000"/>
+  <look type="493" head="10" body="32" legs="15" feet="7" corpse="0"/>
+  <targetchange interval="5000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="1"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="95"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+  </attacks>
+  <defenses armor="45" defense="33"/>
+  <elements>
+    <element deathPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Are we there yet?" yell="0"/>
+    <voice sentence="Think I saw a nice gem back there, I need to..." yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="2" chance="10000"/>
+  </loot>
+</monster>

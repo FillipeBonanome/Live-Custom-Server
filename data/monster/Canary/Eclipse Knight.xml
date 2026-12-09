@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Eclipse Knight" nameDescription="an eclipse knight" race="undead" experience="4650" speed="240" manacost="0">
+  <health now="45000" max="45000"/>
+  <look type="234" head="0" body="0" legs="0" feet="0" corpse="6328"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="80"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-5000"/>
+    <attack name="physical" interval="2000" chance="10" range="7" target="0" min="0" max="-781">
+      <attribute key="shootEffect" value="throwingknife"/>
+    </attack>
+  </attacks>
+  <defenses armor="40" defense="40">
+    <defense name="healing" interval="2000" chance="10" target="0" min="200" max="250" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element firePercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Yes, flee from me!" yell="0"/>
+    <voice sentence="You can run but you can not hide!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="10531" chance="25000"/>
+  </loot>
+</monster>

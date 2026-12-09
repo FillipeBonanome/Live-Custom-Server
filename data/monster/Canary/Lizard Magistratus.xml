@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Lizard Magistratus" nameDescription="a lizard magistratus" race="blood" experience="2000" speed="256" manacost="0">
+  <health now="6250" max="6250"/>
+  <look type="115" head="0" body="0" legs="0" feet="0" corpse="6041"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-60"/>
+  </attacks>
+  <defenses armor="25" defense="15">
+    <defense name="healing" interval="2000" chance="50" target="0" min="200" max="250" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element earthPercent="100"/>
+    <element firePercent="85"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Shhhhhhhh." yell="0"/>
+    <voice sentence="I can't work wizh zuch dizturbancez!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2147" countmax="5" chance="8970"/>
+    <item id="2148" countmax="50" chance="77230"/>
+    <item id="2152" countmax="19" chance="13400"/>
+    <item id="5876" chance="220"/>
+    <item id="5881" chance="450"/>
+    <item id="7589" chance="6280"/>
+    <item id="7590" chance="4480"/>
+  </loot>
+</monster>

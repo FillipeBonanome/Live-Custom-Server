@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Infected Weeper" nameDescription="an infected weeper" race="fire" experience="1200" speed="340" manacost="0">
+  <health now="3000" max="3000"/>
+  <look type="489" head="0" body="0" legs="0" feet="0" corpse="18008"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="80"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+    <flag lightlevel="5"/>
+    <flag lightcolor="157"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-280"/>
+    <attack name="lifedrain" interval="2000" chance="15" length="5" spread="3" target="0" min="-250" max="-700">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+    <attack name="fire" interval="2000" chance="30" radius="3" target="0" min="-80" max="-250">
+      <attribute key="areaEffect" value="fire"/>
+    </attack>
+    <attack name="speed" interval="2000" chance="10" length="5" spread="3" target="0" speedchange="-800" duration="30000">
+      <attribute key="areaEffect" value="yellowspark"/>
+    </attack>
+  </attacks>
+  <defenses armor="76" defense="45">
+    <defense name="invisible" interval="2000" chance="10" duration="10000">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="50"/>
+    <element energyPercent="25"/>
+    <element earthPercent="100"/>
+    <element firePercent="-100"/>
+    <element icePercent="-10"/>
+    <element deathPercent="30"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Moooaaan" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="7" chance="100000"/>
+    <item id="14799" chance="1460"/>
+  </loot>
+</monster>

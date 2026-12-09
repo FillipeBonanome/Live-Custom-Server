@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Werebadger" nameDescription="a werebadger" race="blood" experience="1600" speed="260" manacost="0">
+  <health now="1700" max="1700"/>
+  <look type="729" head="0" body="0" legs="0" feet="0" corpse="25314"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="80"/>
+    <flag runonhealth="275"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" poison="14" tick="4000"/>
+    <attack name="lifedrain" interval="2000" chance="20" range="7" target="1" min="-21" max="-150">
+      <attribute key="shootEffect" value="earth"/>
+      <attribute key="areaEffect" value="carniphila"/>
+    </attack>
+    <attack name="earth" interval="2000" chance="15" length="8" spread="0" target="0" min="-10" max="-100">
+      <attribute key="areaEffect" value="carniphila"/>
+    </attack>
+  </attacks>
+  <defenses armor="31" defense="30">
+    <defense name="healing" interval="2000" chance="25" target="0" min="50" max="100" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+    <defense name="invisible" interval="2000" chance="20" duration="10000">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="10"/>
+    <element earthPercent="50"/>
+    <element firePercent="-5"/>
+    <element icePercent="-5"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="40"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="SNUFFLE" yell="1"/>
+    <voice sentence="Sniff Sniff" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="97000"/>
+    <item id="2152" countmax="5" chance="18200"/>
+    <item id="8845" chance="2000"/>
+    <item id="2789" chance="2000"/>
+    <item id="7620" chance="2210"/>
+    <item id="7589" chance="1200"/>
+    <item id="2805" chance="1900"/>
+    <item id="25298" chance="950"/>
+    <item id="25302" chance="780"/>
+    <item id="25333" chance="200"/>
+    <item id="2171" chance="160"/>
+    <item id="2214" chance="430"/>
+    <item id="8910" chance="220"/>
+    <item id="8922" chance="200"/>
+    <item id="25330" chance="150"/>
+    <item id="25307" chance="200"/>
+    <item id="25348" chance="100"/>
+  </loot>
+</monster>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Greater Canopic Jar" nameDescription="a greater canopic jar" race="undead" experience="0" speed="200" manacost="0">
+  <health now="7000" max="7000"/>
+  <look type="599" head="0" body="0" legs="0" feet="0" corpse="0"/>
+  <targetchange interval="5000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="1"/>
+  </flags>
+  <attacks>
+  </attacks>
+  <defenses armor="35" defense="35">
+    <defense name="healing" interval="2000" chance="50" radius="7" target="0" min="1000" max="1500" self="1">
+      <attribute key="areaEffect" value="greenshimmer"/>
+    </defense>
+  </defenses>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity outfit="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <summons maxSummons="1">
+    <summon name="Elder Mummy" interval="2000" chance="20" max="1"/>
+  </summons>
+</monster>

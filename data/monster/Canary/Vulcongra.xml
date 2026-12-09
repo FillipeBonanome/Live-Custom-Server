@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Vulcongra" nameDescription="a vulcongra" race="fire" experience="1100" speed="320" manacost="0">
+  <health now="1600" max="1600"/>
+  <look type="509" head="0" body="0" legs="0" feet="0" corpse="19233"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="220"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-235"/>
+    <attack name="fire" interval="2000" chance="10" length="8" spread="0" target="0" min="-195" max="-340">
+      <attribute key="areaEffect" value="explosion"/>
+    </attack>
+    <attack name="fire" interval="2000" chance="15" range="7" target="1" min="-100" max="-200">
+      <attribute key="shootEffect" value="fire"/>
+    </attack>
+  </attacks>
+  <defenses armor="50" defense="35"/>
+  <elements>
+    <element earthPercent="100"/>
+    <element firePercent="100"/>
+    <element icePercent="-5"/>
+    <element deathPercent="5"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Fuchah!" yell="0"/>
+    <voice sentence="Fuchah! Fuchah!" yell="0"/>
+    <voice sentence="Yag! Yag! Yag!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="50000"/>
+    <item id="2148" countmax="7" chance="50000"/>
+    <item id="2152" chance="14780"/>
+    <item id="2187" chance="1000"/>
+    <item id="2207" chance="2920"/>
+    <item id="2392" chance="260"/>
+    <item id="2676" countmax="10" chance="10420"/>
+    <item id="7588" chance="7100"/>
+    <item id="7589" chance="7100"/>
+    <item id="7890" chance="970"/>
+    <item id="7899" chance="140"/>
+    <item id="10552" chance="9380"/>
+    <item id="14799" chance="940"/>
+    <item id="19174" chance="4850"/>
+    <item id="19177" chance="2280"/>
+    <item id="19181" chance="12440"/>
+    <item id="19182" chance="8030"/>
+  </loot>
+</monster>

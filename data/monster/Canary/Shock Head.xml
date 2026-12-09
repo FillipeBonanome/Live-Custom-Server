@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shock Head" nameDescription="a shock head" race="blood" experience="2300" speed="272" manacost="0">
+  <health now="4200" max="4200"/>
+  <look type="579" head="0" body="0" legs="0" feet="0" corpse="23002"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="80"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-798"/>
+    <attack name="death" interval="2000" chance="15" length="5" spread="2" target="0" min="-200" max="-300"/>
+    <attack name="speed" interval="2000" chance="15" length="8" spread="0" target="0" speedchange="-800" duration="7500">
+      <attribute key="areaEffect" value="purpleenergy"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="20" radius="4" target="1" min="0" max="-350">
+      <attribute key="shootEffect" value="earth"/>
+      <attribute key="areaEffect" value="stones"/>
+    </attack>
+  </attacks>
+  <defenses armor="30" defense="30">
+    <defense name="healing" interval="2000" chance="15" target="0" min="250" max="350" self="1">
+      <attribute key="areaEffect" value="insects"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="10"/>
+    <element energyPercent="10"/>
+    <element earthPercent="100"/>
+    <element firePercent="100"/>
+    <element icePercent="25"/>
+    <element deathPercent="20"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="&lt;brrzz&gt;" yell="0"/>
+    <voice sentence="Thun... Thun... THUNDER!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2146" chance="5000"/>
+    <item id="2148" countmax="100" chance="92000"/>
+    <item id="2498" chance="270"/>
+  </loot>
+</monster>

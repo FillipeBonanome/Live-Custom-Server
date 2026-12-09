@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Rustheap Golem" nameDescription="a rustheap golem" race="venom" experience="2100" speed="250" manacost="0">
+  <health now="2800" max="2800"/>
+  <look type="603" head="0" body="0" legs="0" feet="0" corpse="23948"/>
+  <targetchange interval="2000" chance="5"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+  </attacks>
+  <defenses armor="40" defense="45">
+    <defense name="speed" interval="2000" chance="11" target="0" speedchange="428" duration="6000">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="-5"/>
+    <element energyPercent="-5"/>
+    <element firePercent="70"/>
+    <element lifeDrainPercent="100"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="*clatter*" yell="0"/>
+    <voice sentence="*krrk*" yell="0"/>
+    <voice sentence="*frzzp*" yell="0"/>
+  </voices>
+  <loot>
+    <item id="8309" chance="1950"/>
+    <item id="9930" chance="5860"/>
+    <item id="24160" chance="14980"/>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="5880" chance="330"/>
+    <item id="24715" chance="1950"/>
+    <item id="2152" countmax="3" chance="58310"/>
+    <item id="2143" chance="1300"/>
+    <item id="2144" chance="1630"/>
+    <item id="7588" countmax="2" chance="10100"/>
+    <item id="7589" countmax="2" chance="7170"/>
+    <item id="2391" chance="3580"/>
+    <item id="7452" chance="330"/>
+    <item id="24135" chance="330"/>
+    <item id="24134" chance="2930"/>
+    <item id="9810" chance="5860"/>
+    <item id="9813" chance="4230"/>
+  </loot>
+</monster>

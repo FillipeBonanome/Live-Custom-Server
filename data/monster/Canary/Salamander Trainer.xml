@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Salamander Trainer" nameDescription="a salamander trainer" race="blood" experience="70" speed="290" manacost="0">
+  <health now="220" max="220"/>
+  <look type="15" head="0" body="0" legs="0" feet="0" corpse="5960"/>
+  <targetchange interval="2000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="1"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+  </attacks>
+  <defenses armor="7" defense="13">
+    <defense name="healing" interval="2000" chance="25" target="0" min="10" max="25" self="1">
+      <attribute key="areaEffect" value="greenshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="15"/>
+    <element earthPercent="15"/>
+    <element firePercent="15"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="10605" chance="1050"/>
+    <item id="2148" countmax="12" chance="65300"/>
+    <item id="2666" chance="15200"/>
+    <item id="2120" chance="7960"/>
+    <item id="2389" countmax="3" chance="12970"/>
+  </loot>
+</monster>

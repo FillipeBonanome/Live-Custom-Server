@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Wiggler" nameDescription="a wiggler" race="venom" experience="900" speed="360" manacost="0">
+  <health now="1200" max="1200"/>
+  <look type="510" head="0" body="0" legs="0" feet="0" corpse="19240"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="359"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-200" poison="50" tick="4000"/>
+    <attack name="earth" interval="2000" chance="10" length="4" spread="3" target="0" min="-180" max="-270">
+      <attribute key="areaEffect" value="greenspark"/>
+    </attack>
+    <attack name="poisoncondition" interval="2000" chance="10" range="7" target="0" min="-160" max="-200">
+      <attribute key="shootEffect" value="poisonarrow"/>
+      <attribute key="areaEffect" value="smallplants"/>
+    </attack>
+    <attack name="speed" interval="2000" chance="15" length="3" spread="2" target="0" speedchange="-700" duration="30000">
+      <attribute key="areaEffect" value="blackspark"/>
+    </attack>
+  </attacks>
+  <defenses armor="15" defense="15">
+    <defense name="speed" interval="2000" chance="15" target="0" speedchange="510" duration="5000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="5"/>
+    <element earthPercent="100"/>
+    <element firePercent="-5"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Zzzrp" yell="0"/>
+    <voice sentence="Crick! Crick!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" chance="14790"/>
+    <item id="2181" chance="850"/>
+    <item id="2409" chance="1360"/>
+    <item id="2529" chance="1320"/>
+    <item id="2787" countmax="5" chance="7142"/>
+    <item id="5912" chance="2080"/>
+    <item id="5914" chance="2160"/>
+    <item id="7588" chance="4930"/>
+    <item id="7589" chance="5250"/>
+    <item id="19061" countmax="5" chance="15540"/>
+    <item id="19173" chance="3600"/>
+    <item id="19178" chance="2070"/>
+    <item id="19193" countmax="5" chance="15260"/>
+  </loot>
+</monster>

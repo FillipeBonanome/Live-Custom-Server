@@ -1,0 +1,970 @@
+﻿name;cat;file;look;lookex;outfit_ok;corpse;corpse_ok;loot_total;loot_found;loot_missing;bad_att;events;summons;exp;nivel
+Bog Frog;amphibics;amphibics\bog_frog.lua;412;;True;6079;True;0;0;;;False;False;0;A pronto
+Green Frog;amphibics;amphibics\green_frog.lua;224;;True;6079;True;0;0;;;False;False;0;A pronto
+Makara;amphibics;amphibics\makara.lua;1565;;False;39366;False;12;8;"makara tongue;makara fin;rainbow quartz;sea horse figurine";makarawatersplash;False;False;5720;D sem outfit no client
+Salamander;amphibics;amphibics\salamander.lua;529;;True;17427;True;9;9;;;False;False;25;A pronto
+Abyssal Calamary;aquatics;aquatics\abyssal_calamary.lua;451;;True;13853;True;7;7;;;False;False;200;A pronto
+Calamary;aquatics;aquatics\calamary.lua;451;;True;13853;True;1;1;;;False;False;0;A pronto
+Crustacea Gigantica;aquatics;aquatics\crustacea_gigantica.lua;383;;True;12344;True;7;7;;;False;False;1800;A pronto
+Deathling Scout;aquatics;aquatics\deathling_scout.lua;1073;;False;28629;False;17;16;small enchanted sapphire;;False;False;6300;D sem outfit no client
+Deathling Spellsinger;aquatics;aquatics\deathling_spellsinger.lua;1088;;False;28851;False;18;17;small enchanted sapphire;;False;False;6400;D sem outfit no client
+Deepling Brawler;aquatics;aquatics\deepling_brawler.lua;470;;True;12685;True;6;6;;;False;False;260;A pronto
+Deepling Elite;aquatics;aquatics\deepling_elite.lua;441;;True;13713;True;16;16;;;False;False;3000;A pronto
+Deepling Guard;aquatics;aquatics\deepling_guard.lua;442;;True;13750;True;16;16;;;False;False;2100;A pronto
+Deepling Master Librarian;aquatics;aquatics\deepling_master_librarian.lua;443;;True;13774;True;13;13;;deepling spellsinger skill reducer;False;False;1900;B parcial (script/magia)
+Deepling Scout;aquatics;aquatics\deepling_scout.lua;413;;True;12684;True;9;7;"rusted armor;flask of rust remover";;False;False;160;A pronto
+Deepling Spellsinger;aquatics;aquatics\deepling_spellsinger.lua;443;;True;13771;True;13;13;;deepling spellsinger skill reducer;False;False;1000;B parcial (script/magia)
+Deepling Tyrant;aquatics;aquatics\deepling_tyrant.lua;442;;True;13751;True;16;16;;;False;False;4200;A pronto
+Deepling Warrior;aquatics;aquatics\deepling_warrior.lua;441;;True;13712;True;16;16;;;False;False;1500;A pronto
+Deepling Worker;aquatics;aquatics\deepling_worker.lua;470;;True;14094;True;7;7;;;False;False;130;A pronto
+Fish;aquatics;aquatics\fish.lua;455;;True;3578;True;0;0;;;False;False;0;A pronto
+Jellyfish;aquatics;aquatics\jellyfish.lua;452;;True;13857;True;1;1;;;False;False;0;A pronto
+Manta Ray;aquatics;aquatics\manta_ray.lua;449;;True;13849;True;1;1;;;False;False;125;A pronto
+Northern Pike;aquatics;aquatics\northern_pike.lua;454;;True;3580;True;0;0;;;False;False;0;A pronto
+Quara Looter;aquatics;aquatics\quara_looter.lua;1741;;False;48277;False;14;9;"Amber Souvenir;Resinous Fish Fin;Preserved Light Blue Seed;Preserved Purple Seed;Preserved Violet Seed";"podzillaphyschain;quarasmallicering";False;False;8650;D sem outfit no client
+Quara Plunderer;aquatics;aquatics\quara_plunderer.lua;1758;;False;48389;False;6;4;"Amber Souvenir;Resinous Fish Fin";"quaracrossdeath;quarasmokedeath";False;False;10800;D sem outfit no client
+Quara Raider;aquatics;aquatics\quara_raider.lua;1759;;False;48393;False;12;8;"Amber Souvenir;Resinous Fish Fin;Preserved Light Blue Seed;Preserved Purple Seed";"quaralargeicering;quararaidershoot;quaraseamonster;quarawatersplash";False;False;8150;D sem outfit no client
+Renegade Quara Constrictor;aquatics;aquatics\renegade_quara_constrictor.lua;46;;True;6065;True;14;14;;"quara constrictor electrify;quara constrictor freeze";False;False;1250;B parcial (script/magia)
+Shark;aquatics;aquatics\shark.lua;453;;True;13860;True;8;8;;;False;False;700;A pronto
+Headpecker;birds;birds\headpecker.lua;1557;;False;39319;False;12;10;"Headpecker Beak;Headpecker Feather";headpecker explosion;False;False;12026;D sem outfit no client
+Jungle Moa;birds;birds\jungle_moa.lua;1534;;False;39208;False;9;6;"Jungle Moa Claw;Jungle Moa Feather;Jungle Moa Egg";;False;False;1200;D sem outfit no client
+Marsh Stalker;birds;birds\marsh_stalker.lua;530;;True;17428;True;9;9;;;False;False;50;A pronto
+Parrot;birds;birds\parrot.lua;217;;True;6056;True;0;0;;;False;False;0;A pronto
+Pigeon;birds;birds\pigeon.lua;531;;True;17429;True;0;0;;;False;False;0;A pronto
+Alchemist Container;bosses;bosses\alchemist_container.lua;;39952;False;39949;False;0;0;;;False;False;0;D sem outfit no client
+Bakragore;bosses;bosses\bakragore.lua;1671;;False;44012;False;15;7;"giant amethyst;giant topaz;giant ruby;giant sapphire;figurine of bakragore;bakragore's amalgamation";;True;True;15000000;D sem outfit no client
+Brain Head;bosses;bosses\brain_head.lua;;32418;False;32272;False;20;7;"diamond;white gem;cursed bone;death toll;ivory comb;moonstone";;False;False;0;D sem outfit no client
+Bullwark;bosses;bosses\bullwark.lua;607;;True;20996;True;18;18;;"bullwark paralyze;bullwark summon";False;False;22000;B parcial (script/magia)
+Cerebellum;bosses;bosses\cerebellum.lua;;32572;False;32576;False;0;0;;heal brain head;False;False;0;D sem outfit no client
+Chagorz;bosses;bosses\chagorz.lua;1666;;False;44024;False;15;11;"giant sapphire;giant amethyst;giant topaz;white gem";;True;True;3250000;D sem outfit no client
+Custodian;bosses;bosses\custodian.lua;1217;;False;31923;False;10;8;"cobra crest;cobra club";explosion wave;True;False;27500;D sem outfit no client
+Doctor Marrow;bosses;bosses\doctor_marrow.lua;1611;;False;18074;True;0;0;;"doctor marrow explosion;fear;root";False;False;0;D sem outfit no client
+Energized Raging Mage;bosses;bosses\energized_raging_mage.lua;423;;True;0;True;0;0;;"energized raging mage skill reducer;thunderstorm rune";True;True;0;B parcial (script/magia)
+Fleshslicer;bosses;bosses\fleshslicer.lua;457;;True;13870;True;0;0;;;False;False;5500;A pronto
+Gaffir;bosses;bosses\gaffir.lua;1217;;False;31307;False;24;19;"cobra crest;cobra wand;cobra axe;cobra rod;cobra crest";;True;True;25000;D sem outfit no client
+Groam;bosses;bosses\groam.lua;413;;True;12684;True;5;4;rusted armor;;False;False;180;A pronto
+Guard Captain Quaid;bosses;bosses\guard_captain_quaid.lua;1217;;False;31654;False;15;10;"leaf star;cobra crest;cobra boots;cobra hood;cobra crossbow";;True;False;28000;D sem outfit no client
+Ichgahal;bosses;bosses\ichgahal.lua;1665;;False;44018;False;19;12;"amber with a bug;raw watermelon tourmaline;amber with a dragonfly;putrefactive figurine;ichgahal's fungal infestation;white gem";;True;True;3250000;D sem outfit no client
+Izcandar Champion of Summer;bosses;bosses\izcandar_champion_of_summer.lua;1137;;False;25151;False;30;24;"Summerblade;Royal Star;Ornate Locket;Pomegranate;id 26189;Izcandar's Snow Globe";;True;False;6900;D sem outfit no client
+Izcandar Champion of Winter;bosses;bosses\izcandar_champion_of_winter.lua;1137;;False;25151;False;30;25;"Winterblade;Royal Star;Ornate Locket;Pomegranate;Izcandar's Snow Globe";;True;False;6900;D sem outfit no client
+Koshei the Deathless;bosses;bosses\koshei_the_deathless.lua;99;;True;7538;True;0;0;;;False;True;0;A pronto
+Kraknaknork;bosses;bosses\kraknaknork.lua;6;;True;5978;True;2;2;;"kraknaknork explosion wave;kraknaknork ice wave;kraknaknork poison wave";False;True;300;B parcial (script/magia)
+Kroazur;bosses;bosses\kroazur.lua;842;;True;6324;True;18;11;"fairy wings;small enchanted amethyst;ancient coin;gemmed figurine;small enchanted emerald;small enchanted ruby";;True;False;2700;B parcial (script/magia)
+Lisa;bosses;bosses\lisa.lua;604;;True;20988;True;21;21;;"lisa heal;lisa paralyze;lisa skill reducer;lisa summon;lisa wave";False;False;18000;B parcial (script/magia)
+Mad Mage;bosses;bosses\mad_mage.lua;394;;True;12079;True;18;18;;;False;True;1800;A pronto
+Mitmah Vanguard;bosses;bosses\mitmah_vanguard.lua;1716;;False;44687;False;24;7;"broken mitmah necklace;crystal of the mitmah;white gem;broken mitmah chestplate;giant sapphire;splintered mitmah gem";"boulder ring;root";True;False;300000;D sem outfit no client
+Morshabaal;bosses;bosses\morshabaal.lua;1468;;False;37704;False;21;7;"id 37810;id 33780;id 33779;id 32625;id 30054;id 31323";;False;True;3000000;D sem outfit no client
+Murcion;bosses;bosses\murcion.lua;1664;;False;44015;False;10;8;"amber with a bug;amber with a dragonfly";;True;True;3250000;D sem outfit no client
+Raging mage;bosses;bosses\raging_mage.lua;416;;True;12678;True;22;22;;thunderstorm rune;True;True;3250;B parcial (script/magia)
+Raxias;bosses;bosses\raxias.lua;980;;False;25814;False;2;2;;;False;False;900;D sem outfit no client
+Renegade Orc;bosses;bosses\renegade_orc.lua;59;;True;6001;True;15;15;;;True;False;270;B parcial (script/magia)
+Spider Queen;bosses;bosses\spider_queen.lua;219;;True;6060;True;0;0;;spider queen wrap;False;False;120;B parcial (script/magia)
+Splasher;bosses;bosses\splasher.lua;47;;True;6066;True;0;0;;;True;False;1500;B parcial (script/magia)
+Sugar Daddy;bosses;bosses\sugar_daddy.lua;1764;;False;48416;False;18;3;"small enchanted sapphire;white gem;id 48114;id 45643;id 45644;id 45639";;False;False;15550;D sem outfit no client
+Sugar Mommy;bosses;bosses\sugar_mommy.lua;1764;;False;48414;False;8;5;"id 48250;id 48249;id 48273";;False;False;6800;D sem outfit no client
+The Astral Source;bosses;bosses\the_astral_source.lua;;24228;False;0;True;0;0;;;True;False;3000;D sem outfit no client
+The Book of Death;bosses;bosses\the_book_of_death.lua;1061;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+The Brainstealer;bosses;bosses\the_brainstealer.lua;1412;;False;36843;False;35;5;"id 49271;moonstone;white gem;brainstealer's tissue;brainstealer's brain;brainstealer's brainwave";;False;True;72000;D sem outfit no client
+The First Dragon;bosses;bosses\the_first_dragon.lua;947;;False;25065;False;0;0;;;True;False;9000;D sem outfit no client
+The Flaming Orchid;bosses;bosses\the_flaming_orchid.lua;150;;True;21987;True;18;18;;"Ignite;aggressivelavawave;big death wave";True;False;8500;B parcial (script/magia)
+The Monster;bosses;bosses\the_monster.lua;1600;;False;42247;False;26;12;"id 49271;giant amethyst;giant topaz;giant emerald;id 33778;alchemist's notepad";destroy magic walls;False;False;30000;D sem outfit no client
+The Rootkraken;bosses;bosses\the_rootkraken.lua;1765;;False;49124;False;29;10;"id 32626;id 32769;id 47368;id 47369;id 47370;id 47374";;False;False;600000;D sem outfit no client
+Vemiath;bosses;bosses\vemiath.lua;1668;;False;44021;False;19;13;"giant emerald;giant topaz;giant amethyst;dragon figurine;raw watermelon tourmaline;vemiath's infused basalt";;True;True;3250000;D sem outfit no client
+Mutated Visco;bosses;bosses\visco.lua;554;;True;18949;True;23;23;;;False;False;9800;A pronto
+Weakened Shlorg;bosses;bosses\weakened_shlorg.lua;565;;True;18982;True;20;20;;shlorg paralyze;False;False;6500;B parcial (script/magia)
+Animated Snowman;constructs;constructs\animated_snowman.lua;1159;;False;30335;False;11;10;twig arms;;False;False;400;D sem outfit no client
+Biting Book;constructs;constructs\biting_book.lua;1066;;False;28609;False;5;2;"book page;glowing rune;silken bookmark";;False;False;9350;D sem outfit no client
+Damaged Crystal Golem;constructs;constructs\damaged_crystal_golem.lua;508;;True;16176;True;0;0;;;False;False;0;A pronto
+Diamond Servant;constructs;constructs\diamond_servant.lua;397;;True;12496;True;18;18;;;False;False;700;A pronto
+Diamond Servant Replica;constructs;constructs\diamond_servant_replica.lua;397;;True;12496;True;17;17;;wyrm wave;True;False;1400;B parcial (script/magia)
+Enraged Crystal Golem;constructs;constructs\enraged_crystal_golem.lua;508;;True;16176;True;8;8;;;False;False;550;A pronto
+Eternal Guardian;constructs;constructs\eternal_guardian.lua;345;;True;10383;True;14;12;"clay lump;piece of marble rock";;False;False;1800;A pronto
+Gingerbread Man;constructs;constructs\gingerbread_men.lua;1738;;False;48263;False;0;0;;;False;False;22;D sem outfit no client
+Glooth Golem;constructs;constructs\glooth_golem.lua;600;;True;20972;True;19;19;;"war golem electrify;war golem skill reducer";False;False;1606;B parcial (script/magia)
+Goggle Cake;constructs;constructs\goggle_cake.lua;1740;;False;48271;False;20;15;"small enchanted sapphire;rainbow quartz;gummy rotworm;churro heart;milk chocolate coin";;False;False;2700;D sem outfit no client
+Golden Servant;constructs;constructs\golden_servant.lua;396;;True;12500;True;13;13;;;False;False;450;A pronto
+Golden Servant Replica;constructs;constructs\golden_servant_replica.lua;396;;True;12495;True;12;12;;;True;False;1250;B parcial (script/magia)
+Infected Weeper;constructs;constructs\infected_weeper.lua;489;;True;15906;True;3;3;;;False;True;1200;A pronto
+Iron Servant;constructs;constructs\iron_servant.lua;395;;True;12497;True;5;5;;;False;False;210;A pronto
+Iron Servant Replica;constructs;constructs\iron_servant_replica.lua;395;;True;12494;True;5;5;;;False;False;600;A pronto
+Lava Golem;constructs;constructs\lava_golem.lua;491;;True;15988;True;29;29;;lava golem soulfire;False;False;7900;B parcial (script/magia)
+Magma Crawler;constructs;constructs\magma_crawler.lua;492;;True;15991;True;27;27;;"magma crawler soulfire;magma crawler wave;soulfire rune";False;False;3900;B parcial (script/magia)
+Metal Gargoyle;constructs;constructs\metal_gargoyle.lua;601;;True;20976;True;14;14;;metal gargoyle curse;False;False;1278;B parcial (script/magia)
+Orewalker;constructs;constructs\orewalker.lua;490;;True;15911;True;29;29;;orewalker wave;False;False;5900;B parcial (script/magia)
+Rustheap Golem;constructs;constructs\rustheap_golem.lua;603;;True;20984;True;17;17;;"frazzlemaw paralyze;rustheap golem electrify;rustheap golem wave";False;False;2100;B parcial (script/magia)
+Sandstone Scorpion;constructs;constructs\sandstone_scorpion.lua;398;;True;12512;True;7;6;daramian mace;;False;False;680;A pronto
+Shrieking Cry-Stal;constructs;constructs\shrieking_cry-stal.lua;1560;;False;39331;False;12;10;"Cry-Stal;Rusted Armor";"energy chain;fear";False;False;13560;D sem outfit no client
+Stone Devourer;constructs;constructs\stone_devourer.lua;486;;True;15865;True;22;22;;;False;False;2900;A pronto
+Walker;constructs;constructs\walker.lua;605;;True;20972;True;11;11;;walker skill reducer;False;False;2200;B parcial (script/magia)
+Weeper;constructs;constructs\weeper.lua;489;;True;15907;True;20;20;;;False;False;5800;A pronto
+Dawnfly;dawnport;dawnport\dawnfly.lua;528;;True;21454;True;9;8;id 50166;;False;False;35;A pronto
+Meadow Strider;dawnport;dawnport\meadow_strider.lua;530;;True;21450;True;11;11;;;False;False;50;A pronto
+Mountain Troll;dawnport;dawnport\mountain_troll.lua;15;;True;5960;True;9;9;;;True;False;12;B parcial (script/magia)
+Muglex Clan Footman;dawnport;dawnport\muglex_clan_footman.lua;61;;True;6002;True;12;12;;;True;False;25;B parcial (script/magia)
+Salamander Trainer;dawnport;dawnport\salamander_trainer.lua;15;;True;5960;True;5;5;;salamander trainer summon;False;False;70;B parcial (script/magia)
+Spidris Elite Summon;dawnport;dawnport\spidris_elitesumom.lua;457;;True;13870;True;0;0;;;False;False;4000;A pronto
+Troll-Trained Salamander;dawnport;dawnport\troll-trained_salamander.lua;529;;True;17427;True;12;12;;;False;False;23;A pronto
+Woodling;dawnport;dawnport\woodling.lua;535;;True;21446;True;8;8;;woodling paralyze;False;False;40;B parcial (script/magia)
+Askarak Demon;demons;demons\askarak_demon.lua;420;;True;12659;True;14;14;;askarak wave;False;False;900;B parcial (script/magia)
+Askarak Lord;demons;demons\askarak_lord.lua;410;;True;12821;True;14;14;;askarak wave;False;False;1200;B parcial (script/magia)
+Askarak Prince;demons;demons\askarak_prince.lua;419;;True;12822;True;14;14;;askarak wave;False;False;1700;B parcial (script/magia)
+Brinebrute Inferniarch;demons;demons\brinebrute_inferniarch.lua;1794;;False;49998;False;24;18;"id 36706;bloodstained scythe;demonic matter;brinebrute claw;demonic core essence;mummified demon finger";;False;False;20300;D sem outfit no client
+Broodrider Inferniarch;demons;demons\broodrider_inferniarch.lua;1796;;False;50006;False;11;7;"broodrider saddle;mummified demon finger;demonic core essence;demonic matter";;False;False;7400;D sem outfit no client
+Demon Outcast;demons;demons\demon_outcast.lua;590;;True;20215;True;24;24;;demon outcast skill reducer;False;True;6200;B parcial (script/magia)
+Floating Savant;demons;demons\floating_savant.lua;1063;;False;28598;False;8;5;"small enchanted ruby;flask of demonic blood;sample of monster blood";;False;True;8000;D sem outfit no client
+Gorger Inferniarch;demons;demons\gorger_inferniarch.lua;1797;;False;50010;False;10;6;"demonic core essence;demonic matter;gorger antlers;mummified demon finger";extended fire chain;False;False;7180;D sem outfit no client
+Grimeleech;demons;demons\grimeleech.lua;855;;True;22780;True;31;30;flask of demonic blood;;False;False;7216;A pronto
+Hellflayer;demons;demons\hellflayer.lua;856;;True;22784;True;29;29;;"choking fear drown;warlock skill reducer";False;False;11720;B parcial (script/magia)
+Hellhunter Inferniarch;demons;demons\hellhunter_inferniarch.lua;1793;;False;49994;False;12;8;"demonic core essence;hellhunter eye;demonic matter;mummified demon finger";;False;False;8100;D sem outfit no client
+Nightfiend;demons;demons\nightfiend.lua;556;;True;18952;True;12;12;;;False;False;2100;A pronto
+Shaburak Demon;demons;demons\shaburak_demon.lua;417;;True;12658;True;14;14;;shaburak wave;False;False;900;B parcial (script/magia)
+Shaburak Lord;demons;demons\shaburak_lord.lua;409;;True;12823;True;13;13;;shaburak wave;False;False;1200;B parcial (script/magia)
+Shaburak Prince;demons;demons\shaburak_prince.lua;418;;True;12834;True;15;15;;shaburak wave;False;False;1700;B parcial (script/magia)
+Sineater Inferniarch;demons;demons\sineater_inferniarch.lua;1795;;False;50002;False;11;5;"demonic core essence;demonic matter;id 36706;sineater wing;mummified demon finger;wooden spellbook";big death wave;False;False;6750;D sem outfit no client
+Spellreaper Inferniarch;demons;demons\spellreaper_inferniarch.lua;1792;;False;49990;False;11;6;"spellreaper staff totem;prismatic quartz;demonic matter;demonic core essence;mummified demon finger";;False;False;8350;D sem outfit no client
+True Dawnfire Asura;demons;demons\true_dawnfire_asura.lua;1068;;False;28664;False;27;25;"small enchanted ruby;royal star";;False;False;7475;D sem outfit no client
+True Frost Flower Asura;demons;demons\true_frost_flower_asura.lua;1068;;False;28667;False;32;30;"small enchanted sapphire;royal star";;False;False;7069;D sem outfit no client
+True Midnight Asura;demons;demons\true_midnight_asura.lua;1068;;False;28617;False;33;31;"royal star;small enchanted amethyst";;False;False;7313;D sem outfit no client
+Vexclaw;demons;demons\vexclaw.lua;854;;True;22776;True;35;35;;"choking fear drown;energy strike";False;False;6248;B parcial (script/magia)
+Dragolisk;dragons;dragons\dragolisk.lua;1707;;False;44654;False;8;5;"Dragolisk Poison Gland;Nimmersatt's Seal;Dragolisk Eye";death chain;False;False;5050;D sem outfit no client
+Elder Wyrm;dragons;dragons\elder_wyrm.lua;561;;True;18966;True;21;20;legs of wisdom;elder wyrm wave;False;False;2500;B parcial (script/magia)
+Mega Dragon;dragons;dragons\mega_dragon.lua;1712;;False;44663;False;10;5;"Nimmersatt's Seal;Molten Dragon Essence;Prismatic Quartz;Rainbow Quartz;Mega Dragon Heart";death chain;False;False;7810;D sem outfit no client
+Wardragon;dragons;dragons\war_dragon.lua;1708;;False;44656;False;10;5;"Wardragon Claw;Nimmersatt's Seal;Dragon Tongue;Wardragon Tooth;White Gem";;False;False;5810;D sem outfit no client
+Candy Floss Elemental;elementals;elementals\candy_floss_elemental.lua;1749;;False;48345;False;14;9;"fairy wings;gummy rotworm;rainbow quartz;wad of fairy floss;milk chocolate coin";;False;False;3850;D sem outfit no client
+Cliff Strider;elementals;elementals\cliff_strider.lua;497;;True;16075;True;34;34;;"cliff strider electrify;cliff strider skill reducer";False;False;7100;B parcial (script/magia)
+Foam Stalker;elementals;elementals\foam_stalker.lua;1562;;False;39344;False;22;19;"flotsam;remains of a fish;coral branch";foamsplash;False;False;3120;D sem outfit no client
+Honey Elemental;elementals;elementals\honey_elemental.lua;1733;;False;48112;False;12;10;"id 48253;id 48250";;False;False;2400;D sem outfit no client
+Ironblight;elementals;elementals\ironblight.lua;498;;True;16079;True;24;24;;;False;False;5400;A pronto
+Knowledge Elemental;elementals;elementals\knowledge_elemental.lua;1065;;False;28605;False;15;11;"book page;glowing rune;quill;silken bookmark";;False;False;10603;D sem outfit no client
+Lava Lurker;elementals;elementals\lava_lurker.lua;1041;;False;27586;False;1;1;;;False;False;4000;D sem outfit no client
+Raging Fire;elementals;elementals\raging_fire.lua;242;;True;21815;True;0;0;;massive fire elemental soulfire;False;False;1500;B parcial (script/magia)
+Ravenous Lava Lurker;elementals;elementals\ravenous_lava_lurker.lua;1041;;False;11317;True;0;0;;"ravennouslavalurkertarget;ravennouslavalurkerwave";False;False;4000;D sem outfit no client
+Sulphur Spouter;elementals;elementals\sulphur_spouter.lua;1547;;False;39279;False;12;10;"Sulphur Powder;Slightly Rusted Legs";sulphur spouter wave;False;False;11517;D sem outfit no client
+Eclipse Knight;event_creatures;event_creatures\eclipse_knight.lua;234;;True;6327;True;1;1;;dark torturer skill reducer;False;False;4650;B parcial (script/magia)
+Pinata Dragon;event_creatures;event_creatures\pinata_dragon.lua;;25062;False;0;True;0;0;;;False;True;50;D sem outfit no client
+The Halloween Hare;event_creatures;event_creatures\the_halloween_hare.lua;74;;True;0;True;0;0;;;False;False;0;A pronto
+Memory of an Insectoid;event_creatures;event_creatures\memory_creatures\memory_of_an_insectoid.lua;403;;True;12525;True;6;5;bottle of champagne;;False;False;1610;A pronto
+Memory of an Ogre;event_creatures;event_creatures\memory_creatures\memory_of_an_ogre.lua;857;;True;22143;True;12;10;"id 37531;bottle of champagne";;False;False;1680;A pronto
+Memory of a Book;event_creatures;event_creatures\memory_creatures\memory_of_a_book.lua;1060;;False;28586;False;7;6;bottle of champagne;;False;False;1770;D sem outfit no client
+Memory of a Carnisylvan;event_creatures;event_creatures\memory_creatures\memory_of_a_carnisylvan.lua;1418;;False;36890;False;3;3;;;False;False;1850;D sem outfit no client
+Memory of a Faun;event_creatures;event_creatures\memory_creatures\memory_of_a_faun.lua;980;;False;25815;False;12;7;"prismatic quartz;small enchanted sapphire;cave turnip;id 37531;bottle of champagne";;False;False;1600;D sem outfit no client
+Memory of a Frazzlemaw;event_creatures;event_creatures\memory_creatures\memory_of_a_frazzlemaw.lua;594;;True;20233;True;11;11;;;False;False;1810;A pronto
+Memory of a Fungus;event_creatures;event_creatures\memory_creatures\memory_of_a_fungus.lua;488;;True;15872;True;7;6;id 37531;;False;False;1660;A pronto
+Memory of a Golem;event_creatures;event_creatures\memory_creatures\memory_of_a_golem.lua;600;;True;20972;True;8;6;"id 37531;special fx box";war golem skill reducer;False;False;1620;B parcial (script/magia)
+Memory of a Manticore;event_creatures;event_creatures\memory_creatures\memory_of_a_manticore.lua;1189;;False;31390;False;6;5;prismatic quartz;;False;False;1590;D sem outfit no client
+Memory of a Shaper;event_creatures;event_creatures\memory_creatures\memory_of_a_shaper.lua;932;;False;25068;False;8;7;gemmed figurine;;False;False;1750;D sem outfit no client
+Memory of a Werelion;event_creatures;event_creatures\memory_creatures\memory_of_a_werelion.lua;1301;;False;33825;False;7;5;"special fx box;small enchanted ruby";werelion wave;False;False;1800;D sem outfit no client
+Memory of a Wolf;event_creatures;event_creatures\memory_creatures\memory_of_a_wolf.lua;918;;False;5968;True;0;0;;;False;False;1640;D sem outfit no client
+Breach Brood;extra_dimensional;extra_dimensional\breach_brood.lua;878;;True;23392;True;19;19;;breach brood reducer;False;False;1760;B parcial (script/magia)
+Dread Intruder;extra_dimensional;extra_dimensional\dread_intruder.lua;882;;True;23478;True;23;23;;dread intruder wave;False;False;2400;B parcial (script/magia)
+Instable Breach Brood;extra_dimensional;extra_dimensional\instable_breach_brood.lua;878;;True;23392;True;13;13;;breach brood reducer;False;False;1100;B parcial (script/magia)
+Instable Sparkion;extra_dimensional;extra_dimensional\instable_sparkion.lua;877;;True;23388;True;13;13;;;False;False;1350;A pronto
+Mitmah Scout;extra_dimensional;extra_dimensional\mitmah_scout.lua;1709;;False;44667;False;16;13;"broken mitmah necklace;prismatic quartz;gold-brocaded cloth";;False;False;3230;D sem outfit no client
+Mitmah Seer;extra_dimensional;extra_dimensional\mitmah_seer.lua;1710;;False;44671;False;13;10;"crystal of the mitmah;gold-brocaded cloth;wooden spellbook";mitmahseekwave;False;False;4580;D sem outfit no client
+Reality Reaver;extra_dimensional;extra_dimensional\reality_reaver.lua;879;;True;23412;True;22;22;;reality reaver wave;False;False;2480;B parcial (script/magia)
+Sparkion;extra_dimensional;extra_dimensional\sparkion.lua;877;;True;23388;True;23;23;;;False;False;1520;A pronto
+Stabilizing Dread Intruder;extra_dimensional;extra_dimensional\stabilizing_dread_intruder.lua;882;;True;23478;True;16;16;;dread intruder wave;False;False;1900;B parcial (script/magia)
+Stabilizing Reality Reaver;extra_dimensional;extra_dimensional\stabilizing_reality_reaver.lua;879;;True;23412;True;16;16;;reality reaver wave;False;False;1950;B parcial (script/magia)
+Yielothax;extra_dimensional;extra_dimensional\yielothax.lua;408;;True;12595;True;18;18;;;True;False;1250;B parcial (script/magia)
+Druid familiar;familiars;familiars\druid_familiar.lua;993;;False;0;True;0;0;;summon challenge;False;False;0;D sem outfit no client
+Knight familiar;familiars;familiars\knight_familiar.lua;991;;False;0;True;0;0;;"ice strike;sudden death rune";False;False;0;D sem outfit no client
+Monk familiar;familiars;familiars\monk_familiar.lua;1818;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Paladin familiar;familiars;familiars\paladin_familiar.lua;992;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Sorcerer familiar;familiars;familiars\sorcerer_familiar.lua;994;;False;0;True;0;0;;summon challenge;False;False;0;D sem outfit no client
+Angry Sugar Fairy;fey;fey\angry_sugar_fairy.lua;1747;;False;48340;False;18;10;"small enchanted emerald;wild flowers;small enchanted sapphire;small enchanted ruby;prismatic quartz;wafer paper flower";;False;False;3100;D sem outfit no client
+Arctic Faun;fey;fey\arctic_faun.lua;980;;False;28811;False;17;10;"dandelion seeds;fresh fruit;shimmering beetles;leaf star;rainbow quartz;wood cape";;False;False;300;D sem outfit no client
+Boogy;fey;fey\boogy.lua;981;;False;25819;False;17;11;"id 24390;id 25693;id 24962;fairy wings;wooden spellbook;leaf star";;False;False;950;D sem outfit no client
+Cream Blob;fey;fey\cream_blob.lua;1757;;False;48382;False;0;0;;;False;False;21;D sem outfit no client
+Dark Faun;fey;fey\dark_faun.lua;980;;False;25814;False;17;10;"wood cape;wooden spellbook;small enchanted sapphire;shimmering beetles;cave turnip;prismatic quartz";;False;False;900;D sem outfit no client
+Faun;fey;fey\faun.lua;980;;False;25815;False;19;11;"leaf star;small enchanted sapphire;dandelion seeds;shimmering beetles;wooden spellbook;fresh fruit";;False;False;800;D sem outfit no client
+Fruit Drop;fey;fey\fruit_drop.lua;1754;;False;48366;False;0;0;;;False;False;18;D sem outfit no client
+Nymph;fey;fey\nymph.lua;989;;False;25807;False;17;11;"id 25695;id 25691;id 25696;id 25700;id 25698;id 25692";;False;False;850;D sem outfit no client
+Pixie;fey;fey\pixie.lua;982;;False;25811;False;18;8;"butterfly ring;wooden spellbook;dream blossom staff;small enchanted amethyst;rainbow quartz;colourful snail shell";pixie skill reducer;False;False;700;D sem outfit no client
+Pooka;fey;fey\pooka.lua;977;;False;25823;False;13;9;"dream blossom staff;shimmering beetles;rainbow quartz;small enchanted ruby";;False;False;500;D sem outfit no client
+Sugar Cube;fey;fey\sugar_cube.lua;1753;;False;48362;False;0;0;;;False;False;19;D sem outfit no client
+Sugar Cube Worker;fey;fey\sugar_cube_worker.lua;1756;;False;48378;False;0;0;;;False;False;20;D sem outfit no client
+Tainted Soul;fey;fey\tainted_soul.lua;712;;True;21977;True;1;1;;;False;False;0;A pronto
+Truffle;fey;fey\truffle.lua;1750;;False;48349;False;0;0;;;False;False;15;D sem outfit no client
+Truffle Cook;fey;fey\truffle_cook.lua;1751;;False;48353;False;0;0;;;False;False;13;D sem outfit no client
+Twisted Pooka;fey;fey\twisted_pooka.lua;978;;False;25827;False;13;9;"fairy wings;shimmering beetles;prismatic quartz;small enchanted ruby";;False;False;600;D sem outfit no client
+Beast Hulking Prehemoth;giants;giants\beast_hulking_prehemoth.lua;1553;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Hulking Prehemoth;giants;giants\hulking_prehemoth.lua;1553;;False;39303;False;10;8;"Prehemoth Horns;Prehemoth Claw";;False;False;12690;D sem outfit no client
+Ogre Brute;giants;giants\ogre_brute.lua;857;;True;22143;True;18;17;rusted helmet;;False;False;800;A pronto
+Ogre Rowdy;giants;giants\ogre_rowdy.lua;1213;;False;31531;False;10;10;;;False;False;4200;D sem outfit no client
+Ogre Ruffian;giants;giants\ogre_ruffian.lua;1212;;False;31527;False;10;10;;;False;False;5000;D sem outfit no client
+Ogre Sage;giants;giants\ogre_sage.lua;1214;;False;31535;False;9;9;;;False;True;5500;D sem outfit no client
+Ogre Savage;giants;giants\ogre_savage.lua;858;;True;22147;True;15;15;;;False;False;950;A pronto
+Ogre Shaman;giants;giants\ogre_shaman.lua;859;;True;22139;True;20;20;;;False;True;625;A pronto
+Orclops Doomhauler;giants;giants\orclops_doomhauler.lua;934;;False;25078;False;19;15;"id 24380;id 24381;id 24382;id 23811";;False;False;1450;D sem outfit no client
+Orclops Ravager;giants;giants\orclops_ravager.lua;935;;False;25074;False;20;16;"id 23811;id 24380;id 24381;id 24382";;False;False;1100;D sem outfit no client
+Broken Shaper;humanoids;humanoids\broken_shaper.lua;932;;False;25068;False;22;17;"id 24383;id 24384;id 24385;id 24386;id 24390";;False;False;1800;D sem outfit no client
+Bulltaur Alchemist;humanoids;humanoids\bulltaur_alchemist.lua;1718;;False;44713;False;15;11;"id 44736;id 44739;id 44740;id 32769";bulltaur avalanche;False;False;4500;D sem outfit no client
+Bulltaur Brute;humanoids;humanoids\bulltaur_brute.lua;1717;;False;44709;False;13;9;"id 44736;id 44738;id 44737;id 32769";;False;False;4700;D sem outfit no client
+Bulltaur Forgepriest;humanoids;humanoids\bulltaur_forgepriest.lua;1719;;False;44717;False;15;11;"id 44736;id 44741;id 44742;id 32769";"bulltaur explosion;bulltaurewave";False;False;6400;D sem outfit no client
+Cheese Thief;humanoids;humanoids\cheese_thief.lua;534;;True;17454;True;0;0;;;False;False;0;A pronto
+Corym Charlatan;humanoids;humanoids\corym_charlatan.lua;532;;True;17445;True;12;12;;;False;False;150;A pronto
+Corym Skirmisher;humanoids;humanoids\corym_skirmisher.lua;533;;True;17446;True;13;13;;;False;False;260;A pronto
+Corym Vanguard;humanoids;humanoids\corym_vanguard.lua;534;;True;17454;True;14;14;;corym vanguard wave;False;False;490;B parcial (script/magia)
+Crazed Summer Rearguard;humanoids;humanoids\crazed_summer_rearguard.lua;1136;;False;30081;False;17;11;"small enchanted sapphire;dream essence egg;small enchanted ruby;leaf star;sun fruit;wood cape";;False;False;4700;D sem outfit no client
+Crazed Summer Vanguard;humanoids;humanoids\crazed_summer_vanguard.lua;1137;;False;30077;False;15;13;"dream essence egg;sun fruit";sparks chain;False;False;5000;D sem outfit no client
+Crazed Winter Rearguard;humanoids;humanoids\crazed_winter_rearguard.lua;1136;;False;30127;False;20;17;"id 30058;dream essence egg;small enchanted sapphire";;False;False;4700;D sem outfit no client
+Crazed Winter Vanguard;humanoids;humanoids\crazed_winter_vanguard.lua;1137;;False;30122;False;13;9;"id 30058;small enchanted ruby;dream essence egg;tiger eye";;False;False;5400;D sem outfit no client
+Elite Pirat;humanoids;humanoids\elite_pirat.lua;534;;True;17446;True;14;12;"id 35572;id 35596";;False;False;18000;A pronto
+Enslaved Dwarf;humanoids;humanoids\enslaved_dwarf.lua;494;;True;16063;True;26;26;;"enslaved dwarf skill reducer 1;enslaved dwarf skill reducer 2";False;False;2700;B parcial (script/magia)
+Execowtioner;humanoids;humanoids\execowtioner.lua;609;;True;21004;True;18;18;;;False;False;2400;A pronto
+Furious Troll;humanoids;humanoids\furious_troll.lua;281;;True;5960;True;4;4;;;False;True;185;A pronto
+Glooth Powered Minotaur;humanoids;humanoids\glooth_powered_minotaur.lua;607;;True;20996;True;0;0;;;False;False;2600;A pronto
+Insane Siren;humanoids;humanoids\insane_siren.lua;1136;;False;30133;False;14;12;"dream essence egg;sun fruit";sparks chain;False;False;6000;D sem outfit no client
+Little Corym Charlatan;humanoids;humanoids\little_corym_charlatan.lua;532;;True;17449;True;0;0;;;False;False;40;A pronto
+Lost Basher;humanoids;humanoids\lost_basher.lua;538;;True;17683;True;25;25;;;False;False;2300;A pronto
+Lost Berserker;humanoids;humanoids\lost_berserker.lua;496;;True;16071;True;27;26;clay lump;;False;False;4800;A pronto
+Lost Exile;humanoids;humanoids\lost_exile.lua;537;;True;17684;True;28;26;"clay lump;suspicious device";sudden death rune;True;False;1800;B parcial (script/magia)
+Lost Husher;humanoids;humanoids\lost_husher.lua;537;;True;17684;True;22;21;clay lump;;False;False;1100;A pronto
+Lost Thrower;humanoids;humanoids\lost_thrower.lua;539;;True;17718;True;15;15;;;False;False;1500;A pronto
+Minotaur Amazon;humanoids;humanoids\minotaur_amazon.lua;608;;True;21000;True;24;24;;minotaur amazon paralyze;False;False;2200;B parcial (script/magia)
+Minotaur Bruiser;humanoids;humanoids\minotaur_bruiser.lua;25;;True;5969;True;11;11;;;True;False;50;B parcial (script/magia)
+Minotaur Cult Follower;humanoids;humanoids\minotaur_cult_follower.lua;25;;True;5969;True;23;23;;;True;False;950;B parcial (script/magia)
+Minotaur Cult Prophet;humanoids;humanoids\minotaur_cult_prophet.lua;23;;True;5981;True;21;21;;Minotaur Cult Prophet Mass Healing;True;False;1100;B parcial (script/magia)
+Minotaur Cult Zealot;humanoids;humanoids\minotaur_cult_zealot.lua;29;;True;5983;True;18;18;;;True;False;1350;B parcial (script/magia)
+Minotaur Hunter;humanoids;humanoids\minotaur_hunter.lua;612;;True;21095;True;21;21;;;False;False;1700;A pronto
+Mooh'Tah Warrior;humanoids;humanoids\mooh'tah_warrior.lua;611;;True;21091;True;19;19;;"haste;mooh'tah master skill reducer";False;False;900;B parcial (script/magia)
+Moohtant;humanoids;humanoids\moohtant.lua;607;;True;20996;True;18;18;;;False;False;2600;A pronto
+Pirat Artillerist;humanoids;humanoids\pirat_artillerist.lua;1346;;False;35372;False;14;12;"id 35572;id 35596";corym vanguard wave;False;False;2800;D sem outfit no client
+Pirat Bombardier;humanoids;humanoids\pirat_bombardier.lua;1346;;False;35384;False;9;5;"pirate coin;pirat's tail;mouldy powder;wood cape";"energy beam;energy wave";False;False;1700;D sem outfit no client
+Pirat Cutthroat;humanoids;humanoids\pirat_cutthroat.lua;1346;;False;35372;False;10;7;"pirate coin;pirat's tail;shark fins";;False;False;1800;D sem outfit no client
+Pirat Mate;humanoids;humanoids\pirat_mate.lua;1346;;False;35388;False;15;10;"pirate coin;mouldy powder;pirat's tail;shark fins;small treasure chest";"energy beam;energy wave";False;False;2400;D sem outfit no client
+Pirat Scoundrel;humanoids;humanoids\pirat_scoundrel.lua;1346;;False;35380;False;8;5;"id 35588;pirate coin;pirat's tail";;False;False;1600;D sem outfit no client
+Shaper Matriarch;humanoids;humanoids\shaper_matriarch.lua;933;;False;25071;False;20;13;"id 24390;id 24383;id 24385;id 24392;id 24962;id 24386";;False;False;1650;D sem outfit no client
+Soul-Broken Harbinger;humanoids;humanoids\soul-broken_harbinger.lua;1137;;False;30137;False;14;11;"id 30058;dream essence egg;wood cape";;False;False;5800;D sem outfit no client
+Twisted Shaper;humanoids;humanoids\twisted_shaper.lua;932;;False;25068;False;16;11;"id 24383;id 24387;id 24384;id 24385;id 24390";;False;False;2050;D sem outfit no client
+Worm Priestess;humanoids;humanoids\worm_priestess.lua;613;;True;21099;True;21;21;;"haste;worm priestess paralyze";False;False;1500;B parcial (script/magia)
+Black Sphinx Acolyte;humans;humans\black_sphinx_acolyte.lua;1200;;False;31423;False;9;7;"id 31331;small enchanted emerald";;False;True;7200;D sem outfit no client
+Blood Hand;humans;humans\blood_hand.lua;552;;True;18940;True;17;17;;;False;False;750;A pronto
+Blood Priest;humans;humans\blood_priest.lua;553;;True;18945;True;19;19;;;False;False;900;A pronto
+Burning Gladiator;humans;humans\burning_gladiator.lua;541;;True;31646;False;18;11;"fafnar symbol;id 31433;id 31435;id 31436;id 31331;id 31369";"firering;firex";True;False;7350;C corpo inexistente
+Carnisylvan Sapling;humans;humans\carnisylvan_sapling.lua;1419;;False;36885;False;0;0;;sapling explode;False;False;0;D sem outfit no client
+Cobra Assassin;humans;humans\cobra_assassin.lua;1217;;False;31547;False;10;9;cobra crest;wave t;False;False;6980;D sem outfit no client
+Cobra Scout;humans;humans\cobra_scout.lua;1217;;False;31635;False;15;14;cobra crest;;False;False;7310;D sem outfit no client
+Cobra Vizier;humans;humans\cobra_vizier.lua;1217;;False;31639;False;17;15;"cobra crest;gemmed figurine";"death chain;explosion wave";False;False;7650;D sem outfit no client
+Dark Carnisylvan;humans;humans\dark_carnisylvan.lua;1418;;False;36892;False;14;10;"carnisylvan finger;carnisylvan bark;butterfly ring;human teeth";;False;False;4400;D sem outfit no client
+Feverish Citizen;humans;humans\feverish_citizen.lua;425;;True;18114;True;9;9;;;False;False;30;A pronto
+Hardened Usurper Archer;humans;humans\hardened_usurper_archer.lua;1316;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Hardened Usurper Knight;humans;humans\hardened_usurper_knight.lua;1317;;False;0;True;0;0;;singlecloudchain;False;False;0;D sem outfit no client
+Hardened Usurper Warlock;humans;humans\hardened_usurper_warlock.lua;1316;;False;0;True;0;0;;"singledeathchain;singleicechain";False;False;0;D sem outfit no client
+Hulking Carnisylvan;humans;humans\hulking_carnisylvan.lua;1418;;False;36881;False;14;11;"carnisylvan bark;carnisylvan finger;human teeth";;False;False;4700;D sem outfit no client
+Lion Archer;humans;humans\lion_archer.lua;1316;;False;33961;False;0;0;;;False;False;0;D sem outfit no client
+Lion Knight;humans;humans\lion_knight.lua;1317;;False;33957;False;0;0;;"aiattack;aithinkattacks;aithinkitems";False;False;0;D sem outfit no client
+Lion Warlock;humans;humans\lion_warlock.lua;1316;;False;33965;False;0;0;;;False;False;0;D sem outfit no client
+Necromancer Servant;humans;humans\necromancer_servant.lua;9;;True;18174;True;6;6;;;True;False;590;B parcial (script/magia)
+Nomad Blue;humans;humans\nomad_blue.lua;146;;True;18322;True;10;10;;;True;False;60;B parcial (script/magia)
+Nomad Female;humans;humans\nomad_female.lua;150;;True;18181;True;10;10;;;True;False;60;B parcial (script/magia)
+Poisonous Carnisylvan;humans;humans\poisonous_carnisylvan.lua;1418;;False;36890;False;18;14;"carnisylvan bark;carnisylvan finger;gemmed figurine;human teeth";;False;True;4400;D sem outfit no client
+Priestess of the Wild Sun;humans;humans\priestess_of_the_wild_sun.lua;1199;;False;31419;False;13;6;"fafnar symbol;id 31433;id 31435;id 31436;id 31331;sea horse figurine";targetfirering;True;False;6400;D sem outfit no client
+Shadow Pupil;humans;humans\shadow_pupil.lua;551;;True;18937;True;11;11;;;False;True;410;A pronto
+Usurper Archer;humans;humans\usurper_archer.lua;1316;;False;33981;False;22;16;"broken longbow;lion cloak patch;lion crest;gemmed figurine;coral brooch;wood cape";;False;False;6800;D sem outfit no client
+Usurper Knight;humans;humans\usurper_knight.lua;1316;;False;33977;False;12;10;"lion cloak patch;lion crest";singlecloudchain;False;False;6900;D sem outfit no client
+Usurper Warlock;humans;humans\usurper_warlock.lua;1316;;False;34184;False;16;14;"lion cloak patch;lion crest";"singledeathchain;singleicechain";False;False;7000;D sem outfit no client
+Cunning Werepanther;lycanthropes;lycanthropes\cunning_werepanther.lua;1648;;False;43959;False;14;11;"werepanther claw;gemmed figurine;id 43917";;False;False;3620;D sem outfit no client
+Feral Werecrocodile;lycanthropes;lycanthropes\feral_werecrocodile.lua;1647;;False;43767;False;14;10;"werecrocodile tongue;golden sun coin;sun brooch;id 43916";werecrocodile fire ring;False;False;5430;D sem outfit no client
+Werebadger;lycanthropes;lycanthropes\werebadger.lua;729;;True;22067;True;17;17;;;False;False;1600;A pronto
+Werebear;lycanthropes;lycanthropes\werebear.lua;720;;True;22010;True;21;21;;;False;False;2100;A pronto
+Wereboar;lycanthropes;lycanthropes\wereboar.lua;721;;True;22066;True;17;17;;;False;False;2000;A pronto
+Werecrocodile;lycanthropes;lycanthropes\werecrocodile.lua;1647;;False;43754;False;14;11;"werecrocodile tongue;golden sun coin;id 43916";;False;False;4140;D sem outfit no client
+Werefox;lycanthropes;lycanthropes\werefox.lua;1030;;False;27521;False;16;12;"fox paw;werefox tail;small enchanted emerald;id 27706";;False;True;1600;D sem outfit no client
+Werehyaena;lycanthropes;lycanthropes\werehyaena.lua;1300;;False;33821;False;17;13;"werehyaena nose;small enchanted amethyst;werehyaena talisman;werehyaena trophy";;False;False;2200;D sem outfit no client
+Werehyaena Shaman;lycanthropes;lycanthropes\werehyaena_shaman.lua;1300;;False;34189;False;16;12;"werehyaena nose;small enchanted emerald;werehyaena talisman;werehyaena trophy";;False;False;2200;D sem outfit no client
+Werelion;lycanthropes;lycanthropes\werelion.lua;1301;;False;33825;False;22;15;"small enchanted ruby;lion's mane;coral brooch;ivory carving;rainbow quartz;white silk flower";werelion wave;False;False;2200;D sem outfit no client
+Werelioness;lycanthropes;lycanthropes\werelioness.lua;1301;;False;34185;False;21;16;"small enchanted sapphire;lion's mane;ivory carving;white silk flower;lion figurine";;False;False;2300;D sem outfit no client
+Werepanther;lycanthropes;lycanthropes\werepanther.lua;1648;;False;43758;False;14;11;"werepanther claw;gemmed figurine;id 43917";;False;False;3550;D sem outfit no client
+Weretiger;lycanthropes;lycanthropes\weretiger.lua;1646;;False;43669;False;14;10;"weretiger tooth;gemmed figurine;silver moon coin;id 43915";energy chain;False;False;3920;D sem outfit no client
+White Weretiger;lycanthropes;lycanthropes\white_weretiger.lua;1646;;False;43762;False;12;7;"weretiger tooth;white gem;silver moon coin;moon pin;id 43915";"energy ring;white weretiger ice ring";False;False;5200;D sem outfit no client
+Animated Feather;magicals;magicals\animated_feather.lua;1058;;False;28578;False;15;12;"id 28570;glowing rune;quill";;False;False;9860;D sem outfit no client
+Arachnophobica;magicals;magicals\arachnophobica.lua;1135;;False;30073;False;29;27;"spider fangs;spider silk";"arachnophobicawavedice;arachnophobicawaveenergy";False;False;4700;D sem outfit no client
+Armadile;magicals;magicals\armadile.lua;487;;True;15868;True;22;21;jade conical hat;;False;False;3200;A pronto
+Bashmu;magicals;magicals\bashmu.lua;1408;;False;36804;False;19;15;"bashmu feather;bashmu tongue;bashmu fang;rainbow quartz";;False;False;5000;D sem outfit no client
+Brain Squid;magicals;magicals\brain_squid.lua;1059;;False;28582;False;27;25;"glowing rune;id 28568";;False;False;17672;D sem outfit no client
+Burning Book;magicals;magicals\burning_book.lua;1061;;False;28754;False;15;12;"book page;flask of demonic blood;silken bookmark";;False;False;13200;D sem outfit no client
+Candy Horror;magicals;magicals\candy_horror.lua;1739;;False;48267;False;13;10;"id 48250;id 48116;id 48252";;False;False;3000;D sem outfit no client
+Choking Fear;magicals;magicals\choking_fear.lua;586;;True;20159;True;22;22;;choking fear drown;False;False;4700;B parcial (script/magia)
+Crypt Warden;magicals;magicals\crypt_warden.lua;1190;;False;31650;False;9;7;"lamassu horn;lamassu hoof";"warden ring;warden x";False;False;8400;D sem outfit no client
+Crystalcrusher;magicals;magicals\crystalcrusher.lua;511;;True;16197;True;6;6;;;True;False;500;B parcial (script/magia)
+Cursed Book;magicals;magicals\cursed_book.lua;1061;;False;28590;False;17;15;"id 28569;id 28566";;False;False;13345;D sem outfit no client
+Dragonling;magicals;magicals\dragonling.lua;505;;True;16144;True;6;6;;dragonling wave;False;False;2200;B parcial (script/magia)
+Energetic Book;magicals;magicals\energetic_book.lua;1061;;False;28778;False;15;12;"id 28569;id 28570;id 28566";;False;False;12034;D sem outfit no client
+Energuardian of Tales;magicals;magicals\energuardian_of_tales.lua;1063;;False;28873;False;9;7;"id 28569;id 28570";;False;False;11361;D sem outfit no client
+Enfeebled Silencer;magicals;magicals\enfeebled_silencer.lua;585;;True;20155;True;13;12;fairy wings;silencer skill reducer;True;False;1100;B parcial (script/magia)
+Fahim the Wise;magicals;magicals\fahim_the_wise.lua;104;;True;6033;True;16;16;;djinn electrify;False;True;1500;B parcial (script/magia)
+Feral Sphinx;magicals;magicals\feral_sphinx.lua;1188;;False;31658;False;18;15;"sphinx feather;sphinx tiara;small enchanted emerald";fire wave;False;False;8800;D sem outfit no client
+Feversleep;magicals;magicals\feversleep.lua;593;;True;20163;True;13;13;;feversleep skill reducer;False;False;5060;B parcial (script/magia)
+Flying Book;magicals;magicals\flying_book.lua;1060;;False;28586;False;0;0;;;False;False;200;D sem outfit no client
+Forest Fury;magicals;magicals\forest_fury.lua;569;;True;19042;True;9;9;;forest fury skill reducer;False;False;330;B parcial (script/magia)
+Frazzlemaw;magicals;magicals\frazzlemaw.lua;594;;True;20233;True;29;28;traditional sai;;True;False;3740;B parcial (script/magia)
+Girtablilu Warrior;magicals;magicals\girtablilu_warrior.lua;1407;;False;36800;False;28;26;"girtablilu warrior carapace;scorpion charm";;False;False;5800;D sem outfit no client
+Gryphon;magicals;magicals\gryphon.lua;1220;;False;31398;False;0;0;;;False;False;1000;D sem outfit no client
+Guardian of Tales;magicals;magicals\guardian_of_tales.lua;1063;;False;28770;False;14;12;"book page;glowing rune";;False;False;10600;D sem outfit no client
+Guzzlemaw;magicals;magicals\guzzlemaw.lua;584;;True;20151;True;28;27;traditional sai;;False;False;6050;A pronto
+Icecold Book;magicals;magicals\icecold_book.lua;1061;;False;28774;False;21;18;"book page;quill;silken bookmark";;False;False;12750;D sem outfit no client
+Juvenile Bashmu;magicals;magicals\juvenile_bashmu.lua;1408;;False;36967;False;26;23;"bashmu tongue;bashmu feather;bashmu fang";;False;False;4500;D sem outfit no client
+Lamassu;magicals;magicals\lamassu.lua;1190;;False;31394;False;12;10;"lamassu horn;lamassu hoof";;False;False;9000;D sem outfit no client
+Lumbering Carnivor;magicals;magicals\lumbering_carnivor.lua;1133;;False;30065;False;15;14;blue glass plate;;False;False;1452;D sem outfit no client
+Manticore;magicals;magicals\manticore.lua;1189;;False;31390;False;17;12;"manticore tail;manticore ear;prismatic quartz;rainbow quartz;royal star";;False;False;5100;D sem outfit no client
+Menacing Carnivor;magicals;magicals\menacing_carnivor.lua;1138;;False;30103;False;22;19;"violet glass plate;small enchanted ruby;tiger eye";;False;False;2112;D sem outfit no client
+Midnight Panther;magicals;magicals\midnight_panther.lua;385;;True;12340;True;5;5;;;False;False;900;A pronto
+Nibblemaw;magicals;magicals\nibblemaw.lua;1737;;False;48259;False;12;9;"id 48255;id 48250;id 48116";;False;False;2700;D sem outfit no client
+Rage Squid;magicals;magicals\rage_squid.lua;1059;;False;28782;False;28;26;"id 28570;id 28568";;False;False;16300;D sem outfit no client
+Retching Horror;magicals;magicals\retching_horror.lua;588;;True;20174;True;16;16;;;False;False;4100;A pronto
+Rorc;magicals;magicals\rorc.lua;550;;True;18906;True;8;8;;;False;False;105;A pronto
+Shiversleep;magicals;magicals\shiversleep.lua;592;;True;20163;True;0;0;;;False;False;1900;A pronto
+Shock Head;magicals;magicals\shock_head.lua;579;;True;20058;True;3;3;;"shock head skill reducer 1;shock head skill reducer 2";False;False;2300;B parcial (script/magia)
+Sight of Surrender;magicals;magicals\sight_of_surrender.lua;583;;True;20144;True;25;25;;;False;False;17000;A pronto
+Silencer;magicals;magicals\silencer.lua;585;;True;20155;True;16;16;;silencer skill reducer;True;False;5100;B parcial (script/magia)
+Sphinx;magicals;magicals\sphinx.lua;1188;;False;31386;False;11;9;"sphinx feather;id 31438";;False;False;7500;D sem outfit no client
+Spiky Carnivor;magicals;magicals\spiky_carnivor.lua;1139;;False;30099;False;18;15;"green glass plate;rainbow quartz;prismatic quartz";;False;False;1650;D sem outfit no client
+Squid Warden;magicals;magicals\squid_warden.lua;1059;;False;28786;False;15;13;"glowing rune;id 28568";;False;False;15300;D sem outfit no client
+Terrorsleep;magicals;magicals\terrorsleep.lua;587;;True;20163;True;19;19;;feversleep skill reducer;False;False;6900;B parcial (script/magia)
+Thanatursus;magicals;magicals\thanatursus.lua;1134;;False;30069;False;20;19;bloody pincers;;False;False;6300;D sem outfit no client
+Venerable Girtablilu;magicals;magicals\venerable_girtablilu.lua;1407;;False;36963;False;25;22;"scorpion charm;old girtablilu carapace;wood cape";girtablilu poison wave;False;False;5300;D sem outfit no client
+Weakened Frazzlemaw;magicals;magicals\weakened_frazzlemaw.lua;594;;True;20233;True;18;17;fairy wings;;True;False;1000;B parcial (script/magia)
+Boar;mammals;mammals\boar.lua;380;;True;12321;True;2;2;;;False;False;60;A pronto
+Brown Horse;mammals;mammals\brown_horse.lua;436;;True;0;True;0;0;;;False;False;0;A pronto
+Clomp;mammals;mammals\clomp.lua;860;;True;22742;True;6;6;;;False;False;475;A pronto
+Crystal Wolf;mammals;mammals\crystal_wolf.lua;391;;True;12058;True;6;6;;crystal wolf wave;False;False;275;B parcial (script/magia)
+Desperate White Deer;mammals;mammals\desperate_white_deer.lua;400;;True;12524;True;3;3;;;False;False;35;A pronto
+Donkey;mammals;mammals\donkey.lua;387;;True;12520;True;1;1;;;False;False;0;A pronto
+Dromedary;mammals;mammals\dromedary.lua;404;;True;12539;True;1;1;;;False;False;0;A pronto
+Enraged White Deer;mammals;mammals\enraged_white_deer.lua;400;;True;12524;True;3;3;;;True;False;165;B parcial (script/magia)
+Evil Sheep Lord;mammals;mammals\evil_sheep_lord.lua;13;;True;5994;True;1;1;;;False;True;340;A pronto
+Exotic Bat;mammals;mammals\exotic_bat.lua;1373;;False;35690;False;7;7;;;False;False;1200;D sem outfit no client
+Fox;mammals;mammals\fox.lua;1029;;False;27517;False;2;1;fox paw;;False;False;15;D sem outfit no client
+Ghost Wolf;mammals;mammals\ghost_wolf.lua;730;;True;22078;True;1;1;;;False;False;65;A pronto
+Ghoulish Hyaena;mammals;mammals\ghoulish_hyaena.lua;94;;True;6026;True;5;5;;ghoulish hyaena wave;False;False;195;B parcial (script/magia)
+Giant Beaver;mammals;mammals\giant_beaver.lua;1536;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Gloom Wolf;mammals;mammals\gloom_wolf.lua;716;;True;21983;True;6;6;;;False;False;70;A pronto
+Gorerilla;mammals;mammals\gorerilla.lua;1559;;False;39327;False;10;8;"Gorerilla Mane;Gorerilla Tail";"gorerilla large ring;gorerilla small ring";False;False;13172;D sem outfit no client
+Gore Horn;mammals;mammals\gore_horn.lua;1548;;False;39283;False;9;8;Gore Horn;root;False;False;12595;D sem outfit no client
+Grey Horse;mammals;mammals\grey_horse.lua;434;;True;0;True;0;0;;;False;False;0;A pronto
+Horse;mammals;mammals\horse.lua;435;;True;0;True;0;0;;;False;False;0;A pronto
+Hot Dog;mammals;mammals\hot_dog.lua;32;;True;5971;True;1;1;;hot dog wave;False;False;190;B parcial (script/magia)
+Husky;mammals;mammals\husky.lua;258;;True;7316;True;0;0;;;True;False;0;B parcial (script/magia)
+Killer Rabbit;mammals;mammals\killer_rabbit.lua;74;;True;6017;True;1;1;;;False;True;160;A pronto
+Modified Gnarlhound;mammals;mammals\modified_gnarlhound.lua;515;;True;10333;True;0;0;;;False;False;0;A pronto
+Mole;mammals;mammals\mole.lua;1048;;False;27646;False;1;1;;;False;False;100;D sem outfit no client
+Nighthunter;mammals;mammals\nighthunter.lua;1552;;False;39299;False;11;10;Nighthunter Wing;nighthunter wave;False;False;12647;D sem outfit no client
+Noble Lion;mammals;mammals\noble_lion.lua;570;;True;21863;True;4;4;;;False;False;400;A pronto
+Parder;mammals;mammals\parder.lua;1533;;False;39204;False;8;6;"Parder Fur;Parder Tooth";;False;False;1100;D sem outfit no client
+Poodle;mammals;mammals\poodle.lua;473;;True;5971;True;0;0;;;False;False;0;A pronto
+Roaring Lion;mammals;mammals\roaring_lion.lua;570;;True;19103;True;12;12;;;False;False;800;A pronto
+Sabretooth;mammals;mammals\sabretooth.lua;1549;;False;39287;False;10;9;Sabretooth Fur;sabretooth wave;False;False;11931;D sem outfit no client
+Stone Rhino;mammals;mammals\stone_rhino.lua;936;;False;25082;False;4;2;"id 24388;id 24389";;False;False;1800;D sem outfit no client
+Thornfire Wolf;mammals;mammals\thornfire_wolf.lua;414;;True;12717;True;5;5;;;False;False;200;A pronto
+Vulcongra;mammals;mammals\vulcongra.lua;509;;True;16186;True;17;17;;vulcongra soulfire;False;False;1100;B parcial (script/magia)
+Water Buffalo;mammals;mammals\water_buffalo.lua;523;;True;17421;True;3;3;;;False;False;20;A pronto
+White Deer;mammals;mammals\white_deer.lua;400;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+White Lion;mammals;mammals\white_lion.lua;1290;;False;34245;False;12;11;lion's mane;;False;False;2300;D sem outfit no client
+White Tiger;mammals;mammals\white_tiger.lua;1649;;False;43771;False;2;2;;;False;False;40;D sem outfit no client
+Wild Horse;mammals;mammals\wild_horse.lua;393;;True;0;True;0;0;;;False;False;0;A pronto
+Old Bear;nostalgia;nostalgia\old_bear.lua;919;;False;5975;True;2;2;;;False;False;23;D sem outfit no client
+Old Beholder;nostalgia;nostalgia\old_bonelord.lua;924;;False;5992;True;7;6;bonelord eye;;False;True;170;D sem outfit no client
+Old Bug;nostalgia;nostalgia\old_bug.lua;920;;False;5990;True;2;2;;;False;False;18;D sem outfit no client
+Old Giant Spider;nostalgia;nostalgia\old_giant_spider.lua;910;;False;5977;True;9;9;;;False;False;900;D sem outfit no client
+Old Pig;nostalgia;nostalgia\old_pig.lua;921;;False;6000;True;2;2;;;False;False;0;D sem outfit no client
+Old Spider;nostalgia;nostalgia\old_spider.lua;922;;False;5961;True;2;1;spider fangs;;False;False;12;D sem outfit no client
+Old Wasp;nostalgia;nostalgia\old_wasp.lua;923;;False;5989;True;1;1;;;False;False;24;D sem outfit no client
+Old Wolf;nostalgia;nostalgia\old_wolf.lua;918;;False;5968;True;1;1;;;False;False;18;D sem outfit no client
+Glooth Anemone;plants;plants\glooth_anemone.lua;604;;True;20988;True;18;18;;glooth anemone summon;False;False;1755;B parcial (script/magia)
+Hideous Fungus;plants;plants\hideous_fungus.lua;499;;True;16083;True;20;20;;;False;True;3700;A pronto
+Humongous Fungus;plants;plants\humongous_fungus.lua;488;;True;15872;True;22;22;;;False;False;2900;A pronto
+Leaf Golem;plants;plants\leaf_golem.lua;567;;True;19041;True;6;6;;;False;False;45;A pronto
+Omnivora;plants;plants\omnivora.lua;717;;True;21995;True;14;14;;;False;False;750;A pronto
+Rootthing Amber Shaper;plants;plants\rootthing_amber_shaper.lua;1762;;False;48402;False;17;6;"demon root;amber sickle;resin parasite;wooden spellbook;amber;amber with a bug";"poison chain;rotthingshaper";False;False;12400;D sem outfit no client
+Rootthing Bug Tracker;plants;plants\rootthing_bug_tracker.lua;1763;;False;48406;False;12;6;"resin parasite;demon root;wood cape;Preserved Pink Seed;Preserved Red Seed;Preserved Yellow Seed";"podzillaphyschain;rotthligexplo;rotthligholyulus";False;False;9650;D sem outfit no client
+Rootthing Nutshell;plants;plants\rootthing_nutshell.lua;1760;;False;48397;False;12;6;"demon root;resin parasite;terra helmet;Preserved Pink Seed;Preserved Red Seed;Preserved Yellow Seed";"rotthingwave;rotthligulus";False;False;9200;D sem outfit no client
+Stalking Stalk;plants;plants\stalking_stalk.lua;1554;;False;39307;False;11;10;Stalking Seeds;;False;False;11569;D sem outfit no client
+Swampling;plants;plants\swampling.lua;535;;True;17622;True;6;6;;;False;False;45;A pronto
+Wilting Leaf Golem;plants;plants\wilting_leaf_golem.lua;573;;True;19117;True;6;6;;;False;False;225;A pronto
+Megasylvan Yselda;quests/adventures_of_galthen;quests\adventures_of_galthen\megasylvan_yselda.lua;;36928;False;36929;False;26;20;"id 51302;id 30060;id 36809;id 36811;id 36808;id 32623";"earth beamMY;mana leechMY";False;True;19900;D sem outfit no client
+Katex Blood Tongue;quests/ancient_feud;quests\ancient_feud\katex_blood_tongue.lua;1300;;False;34189;False;27;21;"id 33943;id 34100;id 33944;id 34219;id 34258;id 33778";katex deathT;False;True;5000;D sem outfit no client
+Srezz Yellow Eyes;quests/ancient_feud;quests\ancient_feud\srezz_yellow_eyes.lua;220;;True;6061;True;24;20;"id 24392;id 34103;id 34258;id 33778";lleech waveT;False;False;4800;B parcial (script/magia)
+Utua Stone Sting;quests/ancient_feud;quests\ancient_feud\utua_stone_sting.lua;398;;True;12512;True;29;24;"id 24391;id 34101;id 24392;id 34258;id 33778";;False;False;5100;A pronto
+Yirkas Blue Scales;quests/ancient_feud;quests\ancient_feud\yirkas_blue_scales.lua;1196;;False;31409;False;27;21;"id 31559;id 24392;id 34102;id 31340;id 33778;id 34258";;False;False;4900;D sem outfit no client
+Horestis;quests/ancient_tombs;quests\ancient_tombs\horestis.lua;91;;True;6031;True;13;13;;;False;True;3500;A pronto
+Ratmiral Blackwhiskers;quests/a_pirates_tail_quest;quests\a_pirates_tail_quest\ratmiral_blackwhiskers.lua;1377;;False;35846;False;33;10;"id 51302;id 35572;id 35613;id 35571;id 35578;id 35579";;True;True;50000;D sem outfit no client
+Tentugly's Head;quests/a_pirates_tail_quest;quests\a_pirates_tail_quest\tentuglys_head.lua;;35105;False;35600;False;24;8;"id 51302;id 35572;id 35508;id 32623;id 35571;id 35581";energy waveT;True;False;40000;D sem outfit no client
+Humorless Fungus;quests/bigfoots_burden;quests\bigfoots_burden\humorless_fungus.lua;517;;True;16083;True;0;0;;;False;False;0;A pronto
+Minion of Versperoth;quests/bigfoots_burden;quests\bigfoots_burden\minion_of_versperoth.lua;491;;True;0;True;0;0;;lava golem soulfire;False;False;0;B parcial (script/magia)
+Versperoth;quests/bigfoots_burden;quests\bigfoots_burden\versperoth.lua;295;;True;0;True;0;0;;;True;False;30000;B parcial (script/magia)
+Abyssador;quests/bigfoots_burden;quests\bigfoots_burden\bosses\abyssador.lua;495;;True;16067;True;8;8;;abyssador poison wave;True;False;400000;B parcial (script/magia)
+Deathstrike;quests/bigfoots_burden;quests\bigfoots_burden\bosses\deathstrike.lua;500;;True;16088;True;7;7;;;True;False;40000;B parcial (script/magia)
+Gnomevil;quests/bigfoots_burden;quests\bigfoots_burden\bosses\gnomevil.lua;504;;True;16149;True;8;8;;;True;False;400000;B parcial (script/magia)
+Animated Clomp;quests/cults_of_tibia;quests\cults_of_tibia\animated_clomp.lua;860;;True;22742;True;6;6;;;False;False;475;A pronto
+Animated Guzzlemaw;quests/cults_of_tibia;quests\cults_of_tibia\animated_guzzlemaw.lua;584;;True;20151;True;28;26;"remains of a fish;traditional sai";;False;False;5500;A pronto
+Animated Moohtant;quests/cults_of_tibia;quests\cults_of_tibia\animated_moohtant.lua;607;;True;20996;True;18;18;;;False;False;2600;A pronto
+Animated Ogre Brute;quests/cults_of_tibia;quests\cults_of_tibia\animated_ogre_brute.lua;857;;True;22143;True;18;18;;;False;False;800;A pronto
+Animated Ogre Savage;quests/cults_of_tibia;quests\cults_of_tibia\animated_ogre_savage.lua;858;;True;22147;True;16;16;;;False;False;950;A pronto
+Animated Ogre Shaman;quests/cults_of_tibia;quests\cults_of_tibia\animated_ogre_shaman.lua;859;;True;22139;True;21;21;;;False;True;625;A pronto
+Animated Stone Rhino;quests/cults_of_tibia;quests\cults_of_tibia\animated_rhino.lua;936;;False;25082;False;4;2;"id 24388;id 24389";;False;False;1800;D sem outfit no client
+Barkless Devotee;quests/cults_of_tibia;quests\cults_of_tibia\barkless_devotee.lua;990;;False;6012;True;4;1;"id 25743;id 25742;id 25744";;False;False;2200;D sem outfit no client
+Barkless Fanatic;quests/cults_of_tibia;quests\cults_of_tibia\barkless_fanatic.lua;990;;False;6012;True;4;1;"id 25743;id 25742;id 24961";;False;False;2500;D sem outfit no client
+Cult Believer;quests/cults_of_tibia;quests\cults_of_tibia\cult_believer.lua;132;;True;22017;True;17;17;;;True;False;850;B parcial (script/magia)
+Cult Enforcer;quests/cults_of_tibia;quests\cults_of_tibia\cult_enforcer.lua;134;;True;22017;True;17;17;;;True;False;1000;B parcial (script/magia)
+Cult Scholar;quests/cults_of_tibia;quests\cults_of_tibia\cult_scholar.lua;145;;True;22017;True;17;17;;;True;False;1100;B parcial (script/magia)
+Minotaur Idol;quests/cults_of_tibia;quests\cults_of_tibia\minotaur_idol.lua;1011;;False;25846;False;0;0;;;False;False;0;D sem outfit no client
+Misguided Bully;quests/cults_of_tibia;quests\cults_of_tibia\misguided_bully.lua;159;;True;26125;False;4;3;id 25296;heal monster;True;False;1200;C corpo inexistente
+Misguided Shadow;quests/cults_of_tibia;quests\cults_of_tibia\misguided_shadow.lua;985;;False;26125;False;2;2;;;True;False;1500;D sem outfit no client
+Misguided Thief;quests/cults_of_tibia;quests\cults_of_tibia\misguided_thief.lua;684;;True;26125;False;9;8;id 25296;;True;False;1200;C corpo inexistente
+Orc Cult Priest;quests/cults_of_tibia;quests\cults_of_tibia\orc_cult_priest.lua;6;;True;5978;True;12;11;heavy old tome;heal monster;False;False;1000;B parcial (script/magia)
+Dorokoll the Mystic;quests/cults_of_tibia;quests\cults_of_tibia\bosses\dorokoll_the_mystic.lua;154;;True;0;True;0;0;;;True;False;50000;B parcial (script/magia)
+Eliz the Unyielding;quests/cults_of_tibia;quests\cults_of_tibia\bosses\eliz_the_unyielding.lua;632;;True;0;True;0;0;;cults of tibia armor buff;True;False;50000;B parcial (script/magia)
+Eliz The Unyielding Stop;quests/cults_of_tibia;quests\cults_of_tibia\bosses\eliz_the_unyielding_stop.lua;632;;True;0;True;0;0;;cults of tibia armor buff;False;False;0;B parcial (script/magia)
+Eshtaba the Conjurer;quests/cults_of_tibia;quests\cults_of_tibia\bosses\eshtaba_the_conjurer.lua;149;;True;0;True;0;0;;;True;True;50000;B parcial (script/magia)
+Eshtaba The Conjurer Stop;quests/cults_of_tibia;quests\cults_of_tibia\bosses\eshtaba_the_conjurer_stop.lua;149;;True;0;True;0;0;;;False;True;0;A pronto
+Essence of Malice;quests/cults_of_tibia;quests\cults_of_tibia\bosses\essence_of_malice.lua;351;;True;10445;True;17;17;;ghastly dragon curse;True;False;150000;B parcial (script/magia)
+Last Planegazer;quests/cults_of_tibia;quests\cults_of_tibia\bosses\last_planegazer.lua;1044;;False;27613;False;12;12;;;False;False;10000;D sem outfit no client
+Leiden;quests/cults_of_tibia;quests\cults_of_tibia\bosses\leiden.lua;988;;False;0;True;0;0;;;True;True;0;D sem outfit no client
+Malkhar Deathbringer;quests/cults_of_tibia;quests\cults_of_tibia\bosses\malkhar_deathbringer.lua;134;;True;0;True;0;0;;;True;False;50000;B parcial (script/magia)
+Mezlon the Defiler;quests/cults_of_tibia;quests\cults_of_tibia\bosses\mezlon_the_defiler.lua;144;;True;0;True;0;0;;heal monster 9x9;True;False;50000;B parcial (script/magia)
+Mezlon The Defiler Stop;quests/cults_of_tibia;quests\cults_of_tibia\bosses\mezlon_the_defiler_stop.lua;144;;True;0;True;0;0;;heal monster 9x9;False;False;0;B parcial (script/magia)
+Ravenous Hunger;quests/cults_of_tibia;quests\cults_of_tibia\bosses\ravenous_hunger.lua;556;;True;6323;True;30;24;"bed of nails;wood cape;torn shirt;fig leaf;wooden spellbook;elven mail";;True;True;0;B parcial (script/magia)
+The Armored Voidborn;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_armored_voidborn.lua;987;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+The Corruptor of Souls;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_corruptor_of_souls.lua;875;;True;0;True;0;0;;remorseless wave;True;False;112000;B parcial (script/magia)
+The False God;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_false_god.lua;984;;False;22495;True;32;32;;;True;False;50000;D sem outfit no client
+The Remorseless Corruptor;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_remorseless_corruptor.lua;875;;True;0;True;0;0;;remorseless wave;False;False;0;B parcial (script/magia)
+The Sandking;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_sandking.lua;1013;;False;25866;False;37;36;heart of the mountain;;True;False;0;D sem outfit no client
+The Sandking Fake;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_sandking_fake.lua;1013;;False;25866;False;0;0;;;False;False;0;D sem outfit no client
+The Sinister Hermit;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_sinister_hermit_clean.lua;153;;True;0;True;0;0;;shock head skill reducer 2;False;True;0;B parcial (script/magia)
+The Sinister Hermit Dirty;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_sinister_hermit_dirty.lua;153;;True;0;True;0;0;;shock head skill reducer 2;False;True;0;B parcial (script/magia)
+The Souldespoiler;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_souldespoiler.lua;875;;True;23564;True;37;36;prismatic quartz;;True;True;50000;B parcial (script/magia)
+The Source of Corruption;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_source_of_corruption.lua;979;;False;23567;True;0;0;;source of corruption wave;True;False;0;D sem outfit no client
+The Unarmored Voidborn;quests/cults_of_tibia;quests\cults_of_tibia\bosses\the_unarmored_voidborn.lua;987;;False;26133;False;30;30;;;True;False;15000;D sem outfit no client
+Wine Cask;quests/cults_of_tibia;quests\cults_of_tibia\bosses\wine_cask.lua;;2521;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Pillar of Death;quests/cults_of_tibia;quests\cults_of_tibia\bosses\pillars\pillar_of_death.lua;;11427;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Pillar of Draining;quests/cults_of_tibia;quests\cults_of_tibia\bosses\pillars\pillar_of_draining.lua;;11427;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Pillar of Healing;quests/cults_of_tibia;quests\cults_of_tibia\bosses\pillars\pillar_of_healing.lua;;11427;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Pillar of Protection;quests/cults_of_tibia;quests\cults_of_tibia\bosses\pillars\pillar_of_protection.lua;;11427;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Pillar of Summoning;quests/cults_of_tibia;quests\cults_of_tibia\bosses\pillars\pillar_of_summoning.lua;;11427;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Dark Soul;quests/cults_of_tibia;quests\cults_of_tibia\bosses\summons\dark_soul.lua;714;;True;23729;False;0;0;;;False;False;0;C corpo inexistente
+Dread Minion;quests/cults_of_tibia;quests\cults_of_tibia\bosses\summons\dread_minion.lua;882;;True;23557;True;0;0;;;False;False;0;A pronto
+Freed Soul;quests/cults_of_tibia;quests\cults_of_tibia\bosses\summons\freed_soul.lua;294;;True;0;True;0;0;;freed soul spell;False;False;0;B parcial (script/magia)
+Liquor Spirit;quests/cults_of_tibia;quests\cults_of_tibia\bosses\summons\liquor_spirit.lua;986;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Sand Vortex;quests/cults_of_tibia;quests\cults_of_tibia\bosses\summons\sand_vortex.lua;;23482;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Soul Reaper;quests/cults_of_tibia;quests\cults_of_tibia\bosses\summons\soul_reaper.lua;878;;True;23553;True;0;0;;breach brood reducer;False;False;2200;B parcial (script/magia)
+Sphere of Wrath;quests/cults_of_tibia;quests\cults_of_tibia\bosses\summons\sphere_of_wrath.lua;979;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Voidshard;quests/cults_of_tibia;quests\cults_of_tibia\bosses\summons\voidshard.lua;878;;True;23553;True;0;0;;energy strike;False;False;0;B parcial (script/magia)
+Aggressive Lava;quests/dangerous_depth;quests\dangerous_depth\aggressive_lava.lua;1041;;False;9050;True;0;0;;aggressivelavawave;False;False;0;D sem outfit no client
+Aggressive Matter;quests/dangerous_depth;quests\dangerous_depth\aggressive_matter.lua;615;;True;0;True;0;0;;rot elemental paralyze;False;False;0;B parcial (script/magia)
+Captured Dwarf;quests/dangerous_depth;quests\dangerous_depth\captured_dwarf.lua;538;;True;0;True;0;0;;;False;False;0;A pronto
+Ember Beast;quests/dangerous_depth;quests\dangerous_depth\ember_beast.lua;498;;True;0;True;0;0;;"emberbeastarea;emberbeasthur";False;False;0;B parcial (script/magia)
+Fiery Blood;quests/dangerous_depth;quests\dangerous_depth\fiery_blood.lua;49;;True;8136;True;0;0;;aggressivelavawave;False;False;0;B parcial (script/magia)
+Fiery Heart;quests/dangerous_depth;quests\dangerous_depth\fiery_heart.lua;;391;False;0;True;0;0;;aggressivelavawave;False;False;0;D sem outfit no client
+Gnome Pack Crawler;quests/dangerous_depth;quests\dangerous_depth\gnome_pack_crawler.lua;492;;True;15991;True;1;1;;;False;False;0;A pronto
+Lava Lurker Attendant;quests/dangerous_depth;quests\dangerous_depth\lava_lurker_attendant.lua;1041;;False;27586;False;0;0;;;False;False;0;D sem outfit no client
+Lost Gnome;quests/dangerous_depth;quests\dangerous_depth\lost_gnome.lua;493;;True;0;True;2;1;heavy old tome;;False;False;0;A pronto
+Makeshift Home;quests/dangerous_depth;quests\dangerous_depth\makeshift_home.lua;;27366;False;0;True;0;0;;;True;False;1800;D sem outfit no client
+Organic Matter;quests/dangerous_depth;quests\dangerous_depth\organic_matter.lua;617;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Snail Slime;quests/dangerous_depth;quests\dangerous_depth\snail_slime.lua;19;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Ancient Spawn of Morgathla;quests/dangerous_depth;quests\dangerous_depth\bosses\ancient_spawn_of_morgathla.lua;1055;;False;21004;True;18;18;;;False;False;70000;D sem outfit no client
+The Baron from Below;quests/dangerous_depth;quests\dangerous_depth\bosses\the_baron_from_below.lua;1045;;False;27633;False;40;31;"id 27713;slightly rusted shield;slightly rusted helmet;longing eyes;id 27622;huge shell";;True;False;50000;D sem outfit no client
+The Count of the Core;quests/dangerous_depth;quests\dangerous_depth\bosses\the_count_of_the_core.lua;1046;;False;27637;False;42;32;"id 27713;huge spiky snail shell;slightly rusted helmet;id 27626;slightly rusted shield;harpoon of a giant snail";;True;False;300000;D sem outfit no client
+The Duke of the Depths;quests/dangerous_depth;quests\dangerous_depth\bosses\the_duke_of_the_depths.lua;1047;;False;27641;False;39;30;"id 27713;damaged worm head;slightly rusted helmet;slightly rusted shield;giant tentacle;gnome shield";;True;False;300000;D sem outfit no client
+The Fire Empowered Duke;quests/dangerous_depth;quests\dangerous_depth\bosses\the_duke_of_the_depths_immortal.lua;1047;;False;27641;False;18;18;;;False;False;40000;D sem outfit no client
+The Hungry Baron from Below;quests/dangerous_depth;quests\dangerous_depth\bosses\the_hungry_baron_from_below.lua;1045;;False;27633;False;0;0;;;False;False;40000;D sem outfit no client
+Canopic Jar;quests/dark_trails;quests\dark_trails\canopic_jar.lua;598;;True;0;True;0;0;;;False;False;0;A pronto
+Death Priest Shargon;quests/dark_trails;quests\dark_trails\death_priest_shargon.lua;278;;True;21123;True;8;8;;;True;True;20000;B parcial (script/magia)
+Greater Canopic Jar;quests/dark_trails;quests\dark_trails\greater_canopic_jar.lua;599;;True;0;True;0;0;;;False;True;0;A pronto
+The Ravager;quests/dark_trails;quests\dark_trails\the_ravager.lua;91;;True;6031;True;6;6;;;True;True;14980;B parcial (script/magia)
+Brother Worm;quests/feaster_of_souls;quests\feaster_of_souls\brother_worm.lua;295;;True;8119;True;0;0;;;True;False;30000;B parcial (script/magia)
+Irgix The Flimsy;quests/feaster_of_souls;quests\feaster_of_souls\irgix_the_flimsy.lua;1268;;False;32610;False;13;7;"skull coin;diamond;silver hand mirror;white gem;death toll;pair of nightmare boots";;False;False;18000;D sem outfit no client
+The Dread Maiden;quests/feaster_of_souls;quests\feaster_of_souls\the_dread_maiden.lua;1278;;False;32744;False;24;7;"id 32770;id 32769;id 32771;id 32772;id 32773;id 32626";dread rcircle;True;False;72000;D sem outfit no client
+The Fear Feaster;quests/feaster_of_souls;quests\feaster_of_souls\the_fear_feaster.lua;1276;;False;32737;False;24;7;"white gem;moonstone;silver hand mirror;id 49271;death toll;ivory comb";;True;False;30000;D sem outfit no client
+The Pale Worm;quests/feaster_of_souls;quests\feaster_of_souls\the_pale_worm.lua;1272;;False;32702;False;32;7;"white gem;moonstone;silver hand mirror;id 49271;death toll;ivory comb";;True;False;30000;D sem outfit no client
+The Unwelcome;quests/feaster_of_souls;quests\feaster_of_souls\the_unwelcome.lua;1277;;False;32741;False;25;7;"white gem;moonstone;silver hand mirror;death toll;ivory comb;angel figurine";;True;True;30000;D sem outfit no client
+Unaz the Mean;quests/feaster_of_souls;quests\feaster_of_souls\unaz_the_mean.lua;1268;;False;32610;False;12;5;"ivory comb;skull coin;moonstone;diamond;pair of nightmare boots;death toll";;False;False;22000;D sem outfit no client
+Vok the Freakish;quests/feaster_of_souls;quests\feaster_of_souls\vok_the_freakish.lua;1268;;False;32610;False;10;2;"cursed bone;skull coin;white gem;moonstone;gemmed figurine;silver hand mirror";;False;False;27000;D sem outfit no client
+Wormling;quests/feaster_of_souls;quests\feaster_of_souls\wormling.lua;1275;;False;32733;False;0;0;;;True;False;0;D sem outfit no client
+Disgusting Ooze;quests/ferumbras_ascension;quests\ferumbras_ascension\disgusting_ooze.lua;238;;True;6532;True;15;15;;"defiler paralyze 1;defiler paralyze 2;defiler paralyze 3";True;False;3700;B parcial (script/magia)
+Ferumbras Essence;quests/ferumbras_ascension;quests\ferumbras_ascension\ferumbras_essence.lua;294;;True;9591;True;0;0;;;True;False;0;B parcial (script/magia)
+Rage of Mazoran;quests/ferumbras_ascension;quests\ferumbras_ascension\rage_of_mazoran.lua;243;;True;6323;True;0;0;;hellfire fighter soulfire;False;False;0;B parcial (script/magia)
+Ascending Ferumbras;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\ascending_ferumbras.lua;844;;True;6078;True;0;0;;;False;False;12000;A pronto
+Death Dragon;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\death_dragon.lua;231;;True;0;True;24;24;;undead dragon curse;True;False;350;B parcial (script/magia)
+Destabilized Ferumbras;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\destabilized_ferumbras.lua;844;;True;0;True;0;0;;"ferumbras electrify;ferumbras soulfire";True;True;35000;B parcial (script/magia)
+Enraged Soul;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\enraged_soul.lua;568;;True;19051;True;9;9;;;False;False;120;A pronto
+Ferumbras Mortal Shell;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\ferumbras_mortal_shell.lua;229;;True;6078;True;57;56;id 30146;"ferumbras electrify;ferumbras soulfire";True;True;2000000;B parcial (script/magia)
+Ferumbras Soul Splinter;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\ferumbras_soul_splinter.lua;843;;True;0;True;0;0;;"ferumbras electrify;ferumbras soulfire";True;True;35000;B parcial (script/magia)
+Mazoran;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\mazoran.lua;842;;True;22495;True;29;29;;mazoran fire;True;False;500000;B parcial (script/magia)
+Plagirath;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\plagirath.lua;862;;True;22495;True;23;23;;"plagirath bog;plagirath heal;plagirath summon";True;False;500000;B parcial (script/magia)
+Ragiaz;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\ragiaz.lua;862;;True;22495;True;32;32;;ragiaz transform;True;False;500000;B parcial (script/magia)
+Razzagorn;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\razzagorn.lua;842;;True;22495;True;34;34;;razzagorn summon;True;True;500000;B parcial (script/magia)
+Redeemed Soul;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\redeemed_soul.lua;714;;True;21978;True;0;0;;;False;False;0;A pronto
+Shulgrax;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\shulgrax.lua;842;;True;22495;True;38;38;;shulgrax summon;True;False;500000;B parcial (script/magia)
+Sin Devourer;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\sin_devourer.lua;320;;True;0;True;11;11;;"nightstalker paralyze;silencer skill reducer";False;False;500;B parcial (script/magia)
+Tarbaz;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\tarbaz.lua;842;;True;22495;True;31;31;;;True;False;500000;B parcial (script/magia)
+The Lord of the Lice;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\the_lord_of_the_lice.lua;305;;True;8957;True;9;9;;mutated rat paralyze;True;False;0;B parcial (script/magia)
+The Shatterer;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\the_shatterer.lua;842;;True;6068;True;6;6;;;True;False;58000;B parcial (script/magia)
+Zamulosh;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\zamulosh.lua;862;;True;22495;True;24;24;;"zamulosh invisible;zamulosh tp";True;True;500000;B parcial (script/magia)
+Zamulosh2;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\zamulosh2.lua;862;;True;22495;True;0;0;;;False;False;55000;A pronto
+Zamulosh3;quests/ferumbras_ascension;quests\ferumbras_ascension\bosses\zamulosh3.lua;862;;True;22495;True;0;0;;;True;False;55000;B parcial (script/magia)
+Lovely Frazzlemaw;quests/ferumbras_ascension;quests\ferumbras_ascension\lovely\lovely_frazzlemaw.lua;594;;True;20233;True;30;30;;frazzlemaw paralyze;False;False;3400;B parcial (script/magia)
+Lovely Souleater;quests/ferumbras_ascension;quests\ferumbras_ascension\lovely\lovely_souleater.lua;355;;True;11675;True;11;11;;"souleater drown;souleater wave";False;False;1300;B parcial (script/magia)
+Lovely Yielothax;quests/ferumbras_ascension;quests\ferumbras_ascension\lovely\lovely_yielothax.lua;408;;True;12595;True;16;16;;;False;False;1250;A pronto
+Enthralled Demon;quests/ferumbras_ascension;quests\ferumbras_ascension\summons\enthralled_demon.lua;35;;True;0;True;0;0;;demon paralyze;False;False;100;B parcial (script/magia)
+Rift Invader;quests/ferumbras_ascension;quests\ferumbras_ascension\summons\rift_invader.lua;290;;True;0;True;0;0;;;True;False;100;B parcial (script/magia)
+Bone Capsule;quests/ferumbras_ascension;quests\ferumbras_ascension\traps\bone_capsule.lua;863;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Despair;quests/ferumbras_ascension;quests\ferumbras_ascension\traps\despair.lua;;20052;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Eruption of Destruction;quests/ferumbras_ascension;quests\ferumbras_ascension\traps\eruption_of_destruction.lua;;391;False;0;True;0;0;;eruption of destruction explosion;False;False;0;D sem outfit no client
+Guilt;quests/ferumbras_ascension;quests\ferumbras_ascension\traps\guilt.lua;583;;True;0;True;0;0;;;False;False;320;A pronto
+Void;quests/ferumbras_ascension;quests\ferumbras_ascension\traps\void.lua;;470;False;0;True;0;0;;;False;True;320;D sem outfit no client
+Animated Sword;quests/forgotten_knowledge;quests\forgotten_knowledge\animated_sword.lua;;24227;False;0;True;0;0;;berserk;False;False;0;D sem outfit no client
+Bound Astral Power;quests/forgotten_knowledge;quests\forgotten_knowledge\bound_astral_power.lua;879;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Corrupted Soul;quests/forgotten_knowledge;quests\forgotten_knowledge\corrupted_soul.lua;355;;True;0;True;0;0;;"souleater drown;souleater wave";True;False;1300;B parcial (script/magia)
+Cosmic Energy Prism A;quests/forgotten_knowledge;quests\forgotten_knowledge\cosmic_energy_prism_a.lua;;2187;False;0;True;0;0;;;True;False;840;D sem outfit no client
+Cosmic Energy Prism B;quests/forgotten_knowledge;quests\forgotten_knowledge\cosmic_energy_prism_b.lua;;2187;False;0;True;0;0;;;True;False;840;D sem outfit no client
+Cosmic Energy Prism C;quests/forgotten_knowledge;quests\forgotten_knowledge\cosmic_energy_prism_c.lua;;2187;False;0;True;0;0;;;True;False;840;D sem outfit no client
+Cosmic Energy Prism D;quests/forgotten_knowledge;quests\forgotten_knowledge\cosmic_energy_prism_d.lua;;2187;False;0;True;0;0;;;True;False;840;D sem outfit no client
+Dragon Egg;quests/forgotten_knowledge;quests\forgotten_knowledge\dragon_egg.lua;;25077;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Frozen Minion;quests/forgotten_knowledge;quests\forgotten_knowledge\frozen_minion.lua;53;;True;5998;True;0;0;;"frozen minion beam;frozen minion heal;frozen minion wave";False;False;230;B parcial (script/magia)
+Icicle;quests/forgotten_knowledge;quests\forgotten_knowledge\icicle.lua;904;;False;3138;True;0;0;;icicle heal;False;False;0;D sem outfit no client
+Lost Time;quests/forgotten_knowledge;quests\forgotten_knowledge\lost_time.lua;;24963;False;0;True;0;0;;white shade paralyze;False;False;0;D sem outfit no client
+Possessed Tree;quests/forgotten_knowledge;quests\forgotten_knowledge\possessed_tree.lua;310;;True;0;True;0;0;;haunted treeling paralyze;True;False;1300;B parcial (script/magia)
+Shadow Fiend;quests/forgotten_knowledge;quests\forgotten_knowledge\shadow_fiend.lua;320;;True;24256;False;0;0;;nightstalker paralyze;False;False;500;C corpo inexistente
+Shadow Tentacle;quests/forgotten_knowledge;quests\forgotten_knowledge\shadow_tentacle.lua;681;;True;24256;False;0;0;;blightwalker curse;False;False;0;C corpo inexistente
+Soulcatcher;quests/forgotten_knowledge;quests\forgotten_knowledge\soulcatcher.lua;;11053;False;0;True;0;0;;soulcatcher summon;True;False;320;D sem outfit no client
+Sword of Vengeance;quests/forgotten_knowledge;quests\forgotten_knowledge\sword_of_vengeance.lua;;24227;False;0;True;0;0;;berserk;False;False;0;D sem outfit no client
+The Distorted Astral Source;quests/forgotten_knowledge;quests\forgotten_knowledge\the_distorted_astral_source.lua;;24229;False;0;True;0;0;;;True;False;3000;D sem outfit no client
+Thorn Minion;quests/forgotten_knowledge;quests\forgotten_knowledge\thorn_minion.lua;717;;True;0;True;0;0;;;False;False;1600;A pronto
+Time Keeper;quests/forgotten_knowledge;quests\forgotten_knowledge\time_keeper.lua;560;;True;0;True;0;0;;white shade paralyze;False;False;0;B parcial (script/magia)
+Time Waster;quests/forgotten_knowledge;quests\forgotten_knowledge\time_waster.lua;;23729;False;0;True;0;0;;white shade paralyze;False;False;0;D sem outfit no client
+Unbound Blightwalker;quests/forgotten_knowledge;quests\forgotten_knowledge\unbound_blightwalker.lua;246;;True;6353;True;0;0;;blightwalker curse;False;False;5850;B parcial (script/magia)
+Unbound Demon Outcast;quests/forgotten_knowledge;quests\forgotten_knowledge\unbound_demon_outcast.lua;590;;True;20215;True;0;0;;demon outcast skill reducer;False;True;6200;B parcial (script/magia)
+Dragonking Zyrtarch;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\dragonking_zyrtarch.lua;938;;False;25065;False;0;0;;;False;False;1600;D sem outfit no client
+Lady Tenebris;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\lady_tenebris.lua;433;;True;6560;True;35;32;"id 24973;id 24974;id 24957";"tenebris summon;tenebris ultimate";True;False;50000;B parcial (script/magia)
+Lloyd;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\lloyd.lua;940;;False;24927;False;36;33;"rusted armor;id 24959;pillow backpack";"lloyd wave;lloyd wave2;lloyd wave3";True;False;50000;D sem outfit no client
+Melting Frozen Horror;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\melting_frozen_horror.lua;261;;True;7282;True;23;22;id 24958;"hirintror freeze;hirintror skill reducer;ice golem paralyze";True;False;65000;B parcial (script/magia)
+Mounted Thorn Knight;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\mounted_thorn_knight.lua;512;;True;0;True;0;0;;thorn summon;True;False;15000;B parcial (script/magia)
+Solid Frozen Horror;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\solid_frozen_horror.lua;261;;True;7282;True;0;0;;"hirintror freeze;hirintror skill reducer;ice golem paralyze";False;False;0;B parcial (script/magia)
+Soul of Dragonking Zyrtarch;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\soul_of_dragonking_zyrtarch.lua;938;;False;25065;False;34;33;id 24955;charged energy elemental electrify;True;False;70000;D sem outfit no client
+The Blazing Time Guardian;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\the_blazing_time_guardian.lua;944;;False;25085;False;13;13;;time guardian lost time;True;True;50000;D sem outfit no client
+The Enraged Thorn Knight;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\the_enraged_thorn_knight.lua;512;;True;111;True;34;32;"id 24966;id 24954";;True;False;30000;B parcial (script/magia)
+The Freezing Time Guardian;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\the_freezing_time_guardian.lua;943;;False;25085;False;21;21;;time guardian lost time;True;False;50000;D sem outfit no client
+The Last Lore Keeper;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\the_last_lore_keeper.lua;939;;False;0;True;47;44;"id 24971;id 24972;id 24954";medusa paralyze;True;True;45000;D sem outfit no client
+The Shielded Thorn Knight;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\the_shielded_thorn_knight.lua;512;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+The Time Guardian;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\the_time_guardian.lua;945;;False;25085;False;36;35;id 24956;"time guardian;time guardiann";True;False;50000;D sem outfit no client
+Thorn Steed;quests/forgotten_knowledge;quests\forgotten_knowledge\bosses\thorn_steed.lua;626;;True;0;True;0;0;;;False;False;0;A pronto
+Azaram's Soul;quests/grave_danger;quests\grave_danger\azarams_soul.lua;1219;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Cart Packed with Gold;quests/grave_danger;quests\grave_danger\cart_packed_with_gold.lua;1175;;False;31258;False;1;1;;;False;False;0;D sem outfit no client
+Condensed Sins;quests/grave_danger;quests\grave_danger\condensed_sins.lua;315;;True;11317;True;0;0;;death blob curse;False;False;0;B parcial (script/magia)
+Fetter;quests/grave_danger;quests\grave_danger\fetter.lua;235;;True;0;True;0;0;;spectre drown;True;False;0;B parcial (script/magia)
+Frozen Soul;quests/grave_danger;quests\grave_danger\frozen_soul.lua;560;;True;0;True;0;0;;;False;False;0;A pronto
+Magical Sphere;quests/grave_danger;quests\grave_danger\magical_sphere.lua;979;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Magnor Mournbringer;quests/grave_danger;quests\grave_danger\magnor_mournbringer.lua;1221;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Nargol The Impaler;quests/grave_danger;quests\grave_danger\nargol_the_impaler.lua;1222;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Rewar The Bloody;quests/grave_danger;quests\grave_danger\rewar_the_bloody.lua;1221;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Rewar The Bloody Inv;quests/grave_danger;quests\grave_danger\rewar_the_bloody_inv.lua;633;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Shard of Magnor;quests/grave_danger;quests\grave_danger\shard_of_magnor.lua;1221;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Tainted Soul Splinter;quests/grave_danger;quests\grave_danger\tainted_soul_splinter.lua;1219;;False;35995;False;0;0;;;False;False;0;D sem outfit no client
+The Red Knight;quests/grave_danger;quests\grave_danger\the_red_knight.lua;1223;;False;36434;False;0;0;;;False;False;0;D sem outfit no client
+Vampiric Blood;quests/grave_danger;quests\grave_danger\vampiric_blood.lua;1041;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Count Vlarkorth;quests/grave_danger;quests\grave_danger\bosses\count_vlarkorth.lua;1221;;False;31599;False;31;21;"id 49271;young lich worm;bear skin;embrace of nature;giant emerald;giant ruby";;True;True;55000;D sem outfit no client
+Duke Krule;quests/grave_danger;quests\grave_danger\bosses\duke_krule.lua;1221;;False;31599;False;23;17;"young lich worm;bear skin;noble amulet;rotten heart;terra helmet;final judgement";;True;True;55000;D sem outfit no client
+Earl Osam;quests/grave_danger;quests\grave_danger\bosses\earl_osam.lua;1223;;False;31599;False;25;18;"id 49271;young lich worm;embrace of nature;token of love;rotten heart;terra helmet";ice chain;True;True;55000;D sem outfit no client
+King Zelos;quests/grave_danger;quests\grave_danger\bosses\king_zelos.lua;1224;;False;31611;False;27;19;"giant sapphire;young lich worm;mortal mace;bow of cataclysm;galea mortis;shadow cowl";;True;False;75000;D sem outfit no client
+Lord Azaram;quests/grave_danger;quests\grave_danger\bosses\lord_azaram.lua;1223;;False;31599;False;28;21;"ancient liche bone;giant sapphire;young lich worm;bear skin;noble cape;terra helmet";lord azaram wave;True;True;55000;D sem outfit no client
+Scarlett Etzel;quests/grave_danger;quests\grave_danger\bosses\scarlett_etzel.lua;1201;;False;31453;False;36;24;"royal star;id 49271;giant sapphire;cobra club;cobra axe;cobra crossbow";sudden death rune;True;False;20000;D sem outfit no client
+Sir Baeloc;quests/grave_danger;quests\grave_danger\bosses\sir_baeloc.lua;1222;;False;31599;False;24;19;"young lich worm;embrace of nature;id 31592;terra helmet;final judgement";;True;True;55000;D sem outfit no client
+Sir Nictros;quests/grave_danger;quests\grave_danger\bosses\sir_nictros.lua;1222;;False;31599;False;0;0;;;True;True;55000;D sem outfit no client
+Aftershock;quests/heart_of_destruction;quests\heart_of_destruction\aftershock.lua;875;;True;0;True;0;0;;"aftershock wave;anomaly break";True;False;20000;B parcial (script/magia)
+Anomaly;quests/heart_of_destruction;quests\heart_of_destruction\anomaly.lua;876;;True;23564;True;34;34;;"anomaly break;anomaly wave";True;False;50000;B parcial (script/magia)
+Charged Anomaly;quests/heart_of_destruction;quests\heart_of_destruction\charged_anomaly.lua;876;;True;0;True;0;0;;"anomaly break;charge vortex";True;False;0;B parcial (script/magia)
+Charged Disruption;quests/heart_of_destruction;quests\heart_of_destruction\charged_disruption.lua;;1949;False;0;True;0;0;;;True;False;400;D sem outfit no client
+Charger;quests/heart_of_destruction;quests\heart_of_destruction\charger.lua;293;;True;0;True;0;0;;;True;False;85;B parcial (script/magia)
+Charging Outburst;quests/heart_of_destruction;quests\heart_of_destruction\charging_outburst.lua;876;;True;0;True;0;0;;"anomaly break;outburst explode";True;False;50000;B parcial (script/magia)
+Crackler;quests/heart_of_destruction;quests\heart_of_destruction\crackler.lua;293;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Damage Resonance;quests/heart_of_destruction;quests\heart_of_destruction\damage_resonance.lua;;22761;False;0;True;0;0;;;True;False;560;D sem outfit no client
+Depolarized Crackler;quests/heart_of_destruction;quests\heart_of_destruction\depolarized_crackler.lua;290;;True;0;True;0;0;;;True;False;30000;B parcial (script/magia)
+Disruption;quests/heart_of_destruction;quests\heart_of_destruction\disruption.lua;;22761;False;0;True;0;0;;;True;False;398;D sem outfit no client
+Eradicator;quests/heart_of_destruction;quests\heart_of_destruction\eradicator.lua;875;;True;23564;True;26;26;;"anomaly break;big energy wave";True;False;50000;B parcial (script/magia)
+Eradicator2;quests/heart_of_destruction;quests\heart_of_destruction\eradicator2.lua;875;;True;23564;True;25;25;;"anomaly break;big lifedrain wave";True;False;50000;B parcial (script/magia)
+Foreshock;quests/heart_of_destruction;quests\heart_of_destruction\foreshock.lua;875;;True;0;True;0;0;;anomaly break;True;False;20000;B parcial (script/magia)
+Frenzy;quests/heart_of_destruction;quests\heart_of_destruction\frenzy.lua;290;;True;0;True;0;0;;big energy purple wave2;True;False;1313;B parcial (script/magia)
+Greed;quests/heart_of_destruction;quests\heart_of_destruction\greed.lua;293;;True;0;True;0;0;;anomaly break;False;False;0;B parcial (script/magia)
+Outburst;quests/heart_of_destruction;quests\heart_of_destruction\outburst.lua;876;;True;23564;True;17;17;;"anomaly break;big energy purple wave;big skill reducer";True;False;50000;B parcial (script/magia)
+Overcharge;quests/heart_of_destruction;quests\heart_of_destruction\overcharge.lua;290;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Overcharged Disruption;quests/heart_of_destruction;quests\heart_of_destruction\overcharged_disruption.lua;;1959;False;0;True;0;0;;;True;False;400;D sem outfit no client
+Realityquake;quests/heart_of_destruction;quests\heart_of_destruction\realityquake.lua;;1949;False;23567;True;21;21;;anomaly break;True;False;20000;D sem outfit no client
+Rupture;quests/heart_of_destruction;quests\heart_of_destruction\rupture.lua;875;;True;23564;True;19;19;;"anomaly break;rupture wave";True;False;112000;B parcial (script/magia)
+Spark of Destruction;quests/heart_of_destruction;quests\heart_of_destruction\spark_of_destruction.lua;879;;True;0;True;0;0;;reality reaver wave;False;False;0;B parcial (script/magia)
+The Destruction;quests/heart_of_destruction;quests\heart_of_destruction\the_destruction.lua;876;;True;0;True;0;0;;"anomaly break;destruction summon";True;False;0;B parcial (script/magia)
+The Hunger;quests/heart_of_destruction;quests\heart_of_destruction\the_hunger.lua;876;;True;0;True;0;0;;"anomaly break;hunger summon;practise fire wave";True;False;0;B parcial (script/magia)
+The Rage;quests/heart_of_destruction;quests\heart_of_destruction\the_rage.lua;876;;True;0;True;0;0;;"anomaly break;big death wave;big explosion wave;rage summon";True;False;0;B parcial (script/magia)
+Unstable Spark;quests/heart_of_destruction;quests\heart_of_destruction\unstable_spark.lua;290;;True;0;True;0;0;;;True;False;1500;B parcial (script/magia)
+World Devourer;quests/heart_of_destruction;quests\heart_of_destruction\world_devourer.lua;875;;True;0;True;24;24;;"anomaly break;devourer summon";True;False;77700;B parcial (script/magia)
+Deep Terror;quests/hero_of_rathleton;quests\hero_of_rathleton\deep_terror.lua;676;;True;21900;True;2;1;traditional sai;;True;False;35000;B parcial (script/magia)
+Empowered Glooth Horror;quests/hero_of_rathleton;quests\hero_of_rathleton\empowered_glooth_horror.lua;677;;True;21907;True;1;1;;;True;False;2150;B parcial (script/magia)
+Energy Pulse;quests/hero_of_rathleton;quests\hero_of_rathleton\energy_pulse.lua;294;;True;9591;True;0;0;;energy pulse explosion;False;False;0;B parcial (script/magia)
+Feeble Glooth Horror;quests/hero_of_rathleton;quests\hero_of_rathleton\feeble_glooth_horror.lua;677;;True;0;True;0;0;;;True;False;245;B parcial (script/magia)
+Glooth-Generator;quests/hero_of_rathleton;quests\hero_of_rathleton\glooth-generator.lua;;20710;False;0;True;0;0;;glooth-generator summon;False;False;0;D sem outfit no client
+Glooth Horror;quests/hero_of_rathleton;quests\hero_of_rathleton\glooth_horror.lua;677;;True;0;True;0;0;;;True;False;900;B parcial (script/magia)
+Glooth Masher;quests/hero_of_rathleton;quests\hero_of_rathleton\glooth_masher.lua;600;;True;20972;True;0;0;;"war golem electrify;war golem skill reducer";False;False;2200;B parcial (script/magia)
+Glooth Slasher;quests/hero_of_rathleton;quests\hero_of_rathleton\glooth_slasher.lua;600;;True;20972;True;0;0;;"war golem electrify;war golem skill reducer";False;False;2200;B parcial (script/magia)
+Glooth Trasher;quests/hero_of_rathleton;quests\hero_of_rathleton\glooth_trasher.lua;600;;True;20972;True;0;0;;"war golem electrify;war golem skill reducer";False;False;2200;B parcial (script/magia)
+Professor Maxxen;quests/hero_of_rathleton;quests\hero_of_rathleton\professor_maxxen.lua;679;;True;21910;True;2;2;;"generator;glooth fairy healing;glooth fairy paralyze;glooth fairy skill reducer;maxxenteleport;war golem electrify;war golem skill reducer";True;True;15500;B parcial (script/magia)
+Strong Glooth Horror;quests/hero_of_rathleton;quests\hero_of_rathleton\strong_glooth_horror.lua;677;;True;0;True;0;0;;;True;False;1500;B parcial (script/magia)
+Tentacle of the Deep Terror;quests/hero_of_rathleton;quests\hero_of_rathleton\tentacle_of_the_deep_terror.lua;681;;True;0;True;0;0;;blightwalker curse;True;False;0;B parcial (script/magia)
+Weakened Glooth Horror;quests/hero_of_rathleton;quests\hero_of_rathleton\weakened_glooth_horror.lua;677;;True;0;True;0;0;;;True;False;245;B parcial (script/magia)
+Azerus2;quests/in_service_of_yalahar;quests\in_service_of_yalahar\azerus2.lua;309;;True;0;True;0;0;;;True;True;6000;B parcial (script/magia)
+Inky;quests/in_service_of_yalahar;quests\in_service_of_yalahar\inky.lua;46;;True;6065;True;1;1;;quara constrictor electrify;True;False;700;B parcial (script/magia)
+Rift Brood;quests/in_service_of_yalahar;quests\in_service_of_yalahar\rift_brood.lua;290;;True;2126;True;0;0;;;False;False;1600;A pronto
+Rift Scythe;quests/in_service_of_yalahar;quests\in_service_of_yalahar\rift_scythe.lua;300;;True;0;True;0;0;;;False;False;2000;A pronto
+Rift Worm;quests/in_service_of_yalahar;quests\in_service_of_yalahar\rift_worm.lua;295;;True;0;True;0;0;;;False;False;1195;A pronto
+Sharptooth;quests/in_service_of_yalahar;quests\in_service_of_yalahar\sharptooth.lua;20;;True;6067;True;1;1;;;True;False;3000;B parcial (script/magia)
+Dirtbeard;quests/isle_of_evil;quests\isle_of_evil\dirtbeard.lua;98;;True;18197;True;6;6;;pirate corsair skill reducer;False;True;375;B parcial (script/magia)
+Bruise Payne;quests/killing_in_the_name_of;quests\killing_in_the_name_of\bruise_payne.lua;307;;True;8915;True;10;10;;mutated bat curse;False;False;1000;B parcial (script/magia)
+Ethershreck;quests/killing_in_the_name_of;quests\killing_in_the_name_of\ethershreck.lua;351;;True;10445;True;23;23;;ghastly dragon curse;False;False;5600;B parcial (script/magia)
+Flameborn;quests/killing_in_the_name_of;quests\killing_in_the_name_of\flameborn.lua;322;;True;9009;True;18;18;;"fireball rune;hellspawn soulfire";False;False;2550;B parcial (script/magia)
+Hemming;quests/killing_in_the_name_of;quests\killing_in_the_name_of\hemming.lua;308;;True;18289;True;15;15;;werewolf skill reducer;False;True;2850;B parcial (script/magia)
+Leviathan;quests/killing_in_the_name_of;quests\killing_in_the_name_of\leviathan.lua;275;;True;949;True;10;10;;;False;False;5000;A pronto
+Paiz the Pauperizer;quests/killing_in_the_name_of;quests\killing_in_the_name_of\paiz_the_pauperizer.lua;362;;True;11653;True;25;25;;soulfire rune;False;False;6300;B parcial (script/magia)
+Tromphonyte;quests/killing_in_the_name_of;quests\killing_in_the_name_of\tromphonyte.lua;381;;True;12325;True;9;9;;stampor skill reducer;False;False;1300;B parcial (script/magia)
+Zanakeph;quests/killing_in_the_name_of;quests\killing_in_the_name_of\zanakeph.lua;231;;True;6305;True;23;23;;undead dragon curse;False;False;9900;B parcial (script/magia)
+Amenef the Burning;quests/kilmaresh;quests\kilmaresh\amenef_the_burning.lua;541;;True;31646;False;29;25;"slightly rusted legs;slightly rusted armor;eye-embroidered veil;golden mask";"firering;firex";False;False;21500;C corpo inexistente
+An Astral Glyph;quests/kilmaresh;quests\kilmaresh\an_astral_glyph.lua;;24225;False;0;True;0;0;;;True;False;0;D sem outfit no client
+A Shielded Astral Glyph;quests/kilmaresh;quests\kilmaresh\a_shielded_astral_glyph.lua;;24226;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Bragrumol;quests/kilmaresh;quests\kilmaresh\bragrumol.lua;856;;True;12838;True;10;5;"sea horse figurine;id 31557;id 31369;winged boots;id 30403";;True;False;18000;B parcial (script/magia)
+Mozradek;quests/kilmaresh;quests\kilmaresh\mozradek.lua;240;;True;12838;True;4;1;"id 31369;sea horse figurine;id 31557";;True;False;21000;B parcial (script/magia)
+Sister Hetai;quests/kilmaresh;quests\kilmaresh\sister_hetai.lua;1199;;False;31419;False;32;27;"rainbow quartz;golden mask;eye-embroidered veil;sea horse figurine;tagralt-inlaid scabbard";targetfirering;False;False;20500;D sem outfit no client
+Sun-Marked Goanna;quests/kilmaresh;quests\kilmaresh\sun-marked_goanna.lua;1195;;False;31405;False;5;3;"goanna hide with sun symbol;scared frog";wave t;False;False;7600;D sem outfit no client
+Urmahlullu the Immaculate;quests/kilmaresh;quests\kilmaresh\urmahlullu_the_immaculate.lua;1197;;False;0;True;0;0;;urmahlulluring;True;False;0;D sem outfit no client
+Urmahlullu the Tamed;quests/kilmaresh;quests\kilmaresh\urmahlullu_the_tamed.lua;1197;;False;0;True;0;0;;urmahlulluring;True;False;0;D sem outfit no client
+Urmahlullu the Weakened;quests/kilmaresh;quests\kilmaresh\urmahlullu_the_weakened.lua;1197;;False;31413;False;42;23;"royal star;urmahlullu's paw;tagralt blade;giant sapphire;id 31263;sunray emblem";urmahlulluring;False;False;55000;D sem outfit no client
+Wildness of Urmahlullu;quests/kilmaresh;quests\kilmaresh\wildness_of_urmahlullu.lua;570;;True;0;True;0;0;;urmahlulluring;True;False;0;B parcial (script/magia)
+Wisdom of Urmahlullu;quests/kilmaresh;quests\kilmaresh\wisdom_of_urmahlullu.lua;1200;;False;0;True;0;0;;urmahlulluring;True;False;0;D sem outfit no client
+Xogixath;quests/kilmaresh;quests\kilmaresh\xogixath.lua;842;;True;12838;True;10;6;"sea horse figurine;winged boots;id 31369;id 31557";sudden death rune;True;False;22000;B parcial (script/magia)
+Jaul;quests/liquid_black;quests\liquid_black\jaul.lua;444;;True;13787;True;9;8;depth claws;;True;False;30000;B parcial (script/magia)
+Obujos;quests/liquid_black;quests\liquid_black\obujos.lua;445;;True;13800;True;3;3;;;True;False;20000;B parcial (script/magia)
+Tanjis;quests/liquid_black;quests\liquid_black\tanjis.lua;446;;True;13801;True;3;3;;;True;False;15000;B parcial (script/magia)
+Timira the Many-Headed;quests/marapur;quests\marapur\timira_the_many-headed.lua;1542;;False;39712;False;30;6;"naga basin;id 49271;piece of timira's sensors;giant amethyst;giant ruby;giant emerald";"death chain;mana drain chain;timira explosion;timira fire ring";False;False;45500;D sem outfit no client
+An Observer Eye;quests/mysterious_ornate_chest;quests\mysterious_ornate_chest\an_observer_eye.lua;925;;False;5995;True;1;0;lightsphere;;False;False;0;D sem outfit no client
+An Observer Eye (imune);quests/mysterious_ornate_chest;quests\mysterious_ornate_chest\an_observer_eye_(imune).lua;925;;False;24928;False;0;0;;;False;False;0;D sem outfit no client
+Reflection of Mawhawk;quests/mysterious_ornate_chest;quests\mysterious_ornate_chest\reflection_of_mawhawk.lua;595;;True;21004;True;18;18;;;False;False;14000;A pronto
+Reflection of Obujos;quests/mysterious_ornate_chest;quests\mysterious_ornate_chest\reflection_of_obujos.lua;445;;True;13797;True;3;3;;;False;False;20000;A pronto
+Ugly Monster;quests/mysterious_ornate_chest;quests\mysterious_ornate_chest\ugly_monster.lua;1218;;False;31551;False;8;0;"cobra crossbow;cobra hood;cobra axe;cobra boots;cobra sword;cobra wand";;True;False;1000;D sem outfit no client
+Arbaziloth;quests/no_rest_for_the_wicked;quests\no_rest_for_the_wicked\bosses\arbaziloth.lua;1802;;False;50029;False;63;39;"arbaziloth shoulder piece;giant amethyst;giant emerald;giant ruby;giant sapphire;demon claws";;False;True;500000;D sem outfit no client
+Overcharged Demon;quests/no_rest_for_the_wicked;quests\no_rest_for_the_wicked\summons\overcharged_demon.lua;35;;True;0;True;0;0;;demon paralyze;False;False;0;B parcial (script/magia)
+Countess Sorrow;quests/pits_of_inferno;quests\pits_of_inferno\countess_sorrow.lua;241;;True;6343;True;11;11;;phantasm drown;False;True;13000;B parcial (script/magia)
+Lava Creature;quests/primal_ordeal_quest;quests\primal_ordeal_quest\lava_creature.lua;1414;;False;39230;False;0;0;;;False;False;0;D sem outfit no client
+Magma Bubble;quests/primal_ordeal_quest;quests\primal_ordeal_quest\magma_bubble.lua;1413;;False;36847;False;29;6;"id 49271;giant amethyst;giant ruby;giant emerald;giant sapphire;giant topaz";;True;False;80000;D sem outfit no client
+Magma Crystal;quests/primal_ordeal_quest;quests\primal_ordeal_quest\magma_crystal.lua;;21572;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Plunder Patriarch;quests/primal_ordeal_quest;quests\primal_ordeal_quest\plunder_patriarch.lua;1567;;False;39538;False;28;6;"primal bag;royal almandine;raw watermelon tourmaline;giant amethyst;giant ruby;giant emerald";;False;False;0;D sem outfit no client
+The End of Days;quests/primal_ordeal_quest;quests\primal_ordeal_quest\the_end_of_days.lua;1570;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+The Primal Menace;quests/primal_ordeal_quest;quests\primal_ordeal_quest\the_primal_menace.lua;1566;;False;39530;False;0;0;;big death wave;True;False;0;D sem outfit no client
+Unchained Fire;quests/primal_ordeal_quest;quests\primal_ordeal_quest\unchained_fire.lua;242;;True;0;True;0;0;;"unchained fire beam;unchained fire explosion";False;False;0;B parcial (script/magia)
+Bad Dream;quests/roshamuul;quests\roshamuul\bad_dream.lua;;20110;False;20163;True;0;0;;;False;False;0;D sem outfit no client
+Gaz'Haragoth;quests/roshamuul;quests\roshamuul\gaz'haragoth.lua;591;;True;20228;True;60;57;"id 50163;id 50164;id 50165";"gaz'haragoth death;gaz'haragoth iceball;gaz'haragoth paralyze;gaz'haragoth summon";True;True;1000000;B parcial (script/magia)
+Minion of Gaz'haragoth;quests/roshamuul;quests\roshamuul\minion_of_gaz'haragoth.lua;590;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Nightmare of Gaz'haragoth;quests/roshamuul;quests\roshamuul\nightmare_of_gaz'haragoth.lua;587;;True;20163;True;0;0;;;False;False;0;A pronto
+Omrafir;quests/roshamuul;quests\roshamuul\omrafir.lua;12;;True;6068;True;30;30;;"omrafir beam;omrafir healing 2;omrafir summon;omrafir wave";False;False;50000;B parcial (script/magia)
+Bloated Man-Maggot;quests/rotten_blood;quests\rotten_blood\bloated_man-maggot.lua;1654;;False;43816;False;10;7;"organic acid;rotten roots;bloated maggot";largefirering;False;False;21570;D sem outfit no client
+Converter;quests/rotten_blood;quests\rotten_blood\converter.lua;1623;;False;43567;False;9;5;"darklight obsidian axe;darklight matter;darklight core;white gem";"energy chain;largeholyring";False;False;21425;D sem outfit no client
+Darklight Construct;quests/rotten_blood;quests\rotten_blood\darklight_construct.lua;1622;;False;43840;False;9;6;"dark obsidian splinter;darklight core;darklight obsidian axe";"extended fire chain;largefirering";False;False;22050;D sem outfit no client
+Darklight Emitter;quests/rotten_blood;quests\rotten_blood\darklight_emitter.lua;1627;;False;43583;False;8;5;"darklight core;darklight obsidian axe;basalt crumbs";largefirering;False;False;20600;D sem outfit no client
+Darklight Matter;quests/rotten_blood;quests\rotten_blood\darklight_matter.lua;1624;;False;43571;False;10;7;"unstable darklight matter;darklight core;darklight matter";largeredring;False;False;22250;D sem outfit no client
+Darklight Source;quests/rotten_blood;quests\rotten_blood\darklight_source.lua;1660;;False;43840;False;8;4;"yellow darklight matter;dark obsidian splinter;darklight core;white gem";;False;False;22465;D sem outfit no client
+Darklight Striker;quests/rotten_blood;quests\rotten_blood\darklight_striker.lua;1661;;False;43844;False;9;6;"unstable darklight matter;darklight core;dark obsidian splinter";"extended holy chain;largepinkring";False;False;22200;D sem outfit no client
+Echo Of Chagorz;quests/rotten_blood;quests\rotten_blood\echo_of_chagorz.lua;1670;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Echo Of Ichgahal;quests/rotten_blood;quests\rotten_blood\echo_of_ichgahal.lua;1669;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Echo Of Murcion;quests/rotten_blood;quests\rotten_blood\echo_of_murcion.lua;1669;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Echo Of Vemiath;quests/rotten_blood;quests\rotten_blood\echo_of_vemiath.lua;1670;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Elder Bloodjaw;quests/rotten_blood;quests\rotten_blood\elder_bloodjaw.lua;1628;;False;43669;False;0;0;;blightwalker curse;False;False;0;D sem outfit no client
+Meandering Mushroom;quests/rotten_blood;quests\rotten_blood\meandering_mushroom.lua;1621;;False;43559;False;11;8;"lichen gobbler;rotten roots;worm sponge";largeblackring;False;False;21980;D sem outfit no client
+Mushroom;quests/rotten_blood;quests\rotten_blood\mushroom.lua;1773;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Mycobiontic Beetle;quests/rotten_blood;quests\rotten_blood\mycobiontic_beetle.lua;1620;;False;43555;False;13;10;"organic acid;rotten roots;rotten vermin ichor";largepoisonring;False;False;21175;D sem outfit no client
+Oozing Carcass;quests/rotten_blood;quests\rotten_blood\oozing_carcass.lua;1626;;False;43579;False;12;9;"lichen gobbler;rotten roots;decayed finger bone";"energy chain;largedeathring";False;False;20980;D sem outfit no client
+Oozing Corpus;quests/rotten_blood;quests\rotten_blood\oozing_corpus.lua;1625;;False;43575;False;10;7;"organic acid;rotten roots;worm sponge";death chain;False;False;20600;D sem outfit no client
+Rotten Man-Maggot;quests/rotten_blood;quests\rotten_blood\rotten_man-maggot.lua;1655;;False;43820;False;9;5;"lichen gobbler;rotten roots;wood cape;blooded worm";largeicering;False;False;22625;D sem outfit no client
+Sopping Carcass;quests/rotten_blood;quests\rotten_blood\sopping_carcass.lua;1658;;False;43832;False;0;0;;ice chain;False;False;23425;D sem outfit no client
+Sopping Corpus;quests/rotten_blood;quests\rotten_blood\sopping_corpus.lua;1659;;False;43836;False;13;11;"organic acid;rotten roots";largepoisonring;False;False;22465;D sem outfit no client
+Walking Pillar;quests/rotten_blood;quests\rotten_blood\walking_pillar.lua;1656;;False;43824;False;13;9;"yellow darklight matter;darklight core;darklight basalt chunk;white gem";"extended energy chain;largepinkring";False;False;24300;D sem outfit no client
+Wandering Pillar;quests/rotten_blood;quests\rotten_blood\wandering_pillar.lua;1657;;False;43828;False;15;11;"darklight obsidian axe;basalt crumbs;darklight core;basalt core";largeholyring;False;False;23200;D sem outfit no client
+Aspect of Power;quests/soul_war;quests\soul_war\aspect_of_power.lua;1306;;False;33949;False;0;0;;;True;False;0;D sem outfit no client
+Dreadful Disruptor;quests/soul_war;quests\soul_war\dreadful_disruptor.lua;879;;True;23478;True;20;18;"id 50150;id 50152";dread intruder wave;False;False;14000;B parcial (script/magia)
+Goshnar's Megalomania Blue;quests/soul_war;quests\soul_war\goshnar's_megalomania_blue.lua;1337;;False;33889;False;26;13;"giant sapphire;giant topaz;white gem;dragon figurine;figurine of malice;figurine of cruelty";megalomania blue;True;False;3000000;D sem outfit no client
+Goshnar's Megalomania Green;quests/soul_war;quests\soul_war\goshnar's_megalomania_green.lua;99;;True;33889;False;26;13;"giant sapphire;giant topaz;white gem;dragon figurine;figurine of malice;figurine of cruelty";"megalomania transform elemental;soulwars fear";True;False;3000000;C corpo inexistente
+Goshnar's Megalomania Purple;quests/soul_war;quests\soul_war\goshnar's_megalomania_purple.lua;1308;;False;6028;True;0;0;;"megalomania transform elemental;soulwars fear";True;False;0;D sem outfit no client
+Goshnar's Cruelty;quests/soul_war;quests\soul_war\goshnars_cruelty.lua;1303;;False;33859;False;23;13;"giant sapphire;giant topaz;white gem;dragon figurine;cruelty's chest;cruelty's claw";"cruelty transform elemental;singlecloudchain";True;False;75000;D sem outfit no client
+Goshnar's Greed;quests/soul_war;quests\soul_war\goshnars_greed.lua;1304;;False;33863;False;21;13;"giant sapphire;giant topaz;white gem;dragon figurine;greed's arm;figurine of greed";singlecloudchain;True;True;150000;D sem outfit no client
+Goshnar's Hatred;quests/soul_war;quests\soul_war\goshnars_hatred.lua;1307;;False;33875;False;24;13;"giant sapphire;giant topaz;white gem;dragon figurine;id 49271;vial of hatred";singlecloudchain;True;False;75000;D sem outfit no client
+Goshnar's Malice;quests/soul_war;quests\soul_war\goshnars_malice.lua;1306;;False;33871;False;25;13;"giant sapphire;giant topaz;white gem;dragon figurine;id 49271;malice's spine";;True;False;75000;D sem outfit no client
+Goshnar's Spite;quests/soul_war;quests\soul_war\goshnars_spite.lua;1305;;False;33867;False;21;13;"giant sapphire;giant topaz;white gem;dragon figurine;the skull of a beast;figurine of spite";"singlecloudchain;soulwars fear";True;False;75000;D sem outfit no client
+Greedbeast;quests/soul_war;quests\soul_war\greedbeast.lua;101;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Malicious Soul;quests/soul_war;quests\soul_war\malicious_soul.lua;1268;;False;0;True;0;0;;;False;False;25000;D sem outfit no client
+Mean Maw;quests/soul_war;quests\soul_war\mean_maw.lua;1294;;False;0;True;0;0;;;False;False;32500;D sem outfit no client
+Mirror Image;quests/soul_war;quests\soul_war\mirror_image.lua;136;;True;0;True;0;0;;ice chain;True;False;27000;B parcial (script/magia)
+Powerful Soul;quests/soul_war;quests\soul_war\powerful_soul.lua;568;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Soulsnatcher;quests/soul_war;quests\soul_war\soulsnatcher.lua;1268;;False;0;True;0;0;;"soulsnatcher-lifedrain-beam;soulsnatcher-lifedrain-missile;soulsnatcher-manadrain-ball";True;False;0;D sem outfit no client
+Soul Cage;quests/soul_war;quests\soul_war\soul_cage.lua;863;;True;0;True;0;0;;Heal Malice;True;False;100000;B parcial (script/magia)
+Soul Sphere;quests/soul_war;quests\soul_war\soul_sphere.lua;979;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Spiteful Spitter;quests/soul_war;quests\soul_war\spiteful_spitter.lua;1295;;False;0;True;0;0;;;False;False;24960;D sem outfit no client
+Strong Soul;quests/soul_war;quests\soul_war\strong_soul.lua;566;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Weak Soul;quests/soul_war;quests\soul_war\weak_soul.lua;48;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Bony Sea Devil;quests/soul_war;quests\soul_war\normal_monsters\bony_sea_devil.lua;1294;;False;33797;False;19;14;"jaws;rainbow quartz;id 33929;goblet of gloom;bag you desire";"destroy magic walls;ice chain;soulwars fear";True;False;19470;D sem outfit no client
+Brachiodemon;quests/soul_war;quests\soul_war\normal_monsters\brachiodemon.lua;1299;;False;33817;False;21;17;"id 33936;id 33937;diabolic skull;bag you desire";destroy magic walls;True;False;15770;D sem outfit no client
+Branchy Crawler;quests/soul_war;quests\soul_war\normal_monsters\branchy_crawler.lua;1297;;False;33809;False;16;13;"roots;crawler's essence;bag you desire";root;True;False;17860;D sem outfit no client
+Capricious Phantom;quests/soul_war;quests\soul_war\normal_monsters\capricious_phantom.lua;1298;;False;34121;False;14;10;"capricious heart;capricious robe;wood cape;bag you desire";ice chain;True;False;19360;D sem outfit no client
+Distorted Phantom;quests/soul_war;quests\soul_war\normal_monsters\distorted_phantom.lua;1298;;False;34133;False;14;11;"distorted heart;distorted robe;bag you desire";"extended holy chain;ice chain";True;False;18870;D sem outfit no client
+Druid's Apparition;quests/soul_war;quests\soul_war\normal_monsters\druid's_apparition.lua;148;;True;6081;True;14;13;bag you desire;ice chain;True;False;28600;B parcial (script/magia)
+Hateful Soul;quests/soul_war;quests\soul_war\normal_monsters\hateful_soul.lua;1268;;False;33793;False;0;0;;;False;False;5580;D sem outfit no client
+Infernal Demon;quests/soul_war;quests\soul_war\normal_monsters\infernal_demon.lua;1313;;False;33901;False;17;16;bag you desire;death chain;True;False;17430;D sem outfit no client
+Infernal Phantom;quests/soul_war;quests\soul_war\normal_monsters\infernal_phantom.lua;1298;;False;34125;False;18;15;"infernal heart;infernal robe;bag you desire";extended fire chain;True;False;15770;D sem outfit no client
+Knight's Apparition;quests/soul_war;quests\soul_war\normal_monsters\knight's_apparition.lua;131;;True;111;True;11;10;bag you desire;ice chain;True;False;28600;B parcial (script/magia)
+Many Faces;quests/soul_war;quests\soul_war\normal_monsters\many_faces.lua;1296;;False;33805;False;17;13;"apron;id 33932;gruesome fan;bag you desire";"destroy magic walls;extended holy chain";True;False;18870;D sem outfit no client
+Monk's Apparition;quests/soul_war;quests\soul_war\normal_monsters\monk's_apparition.lua;1824;;False;6081;True;14;13;bag you desire;ice chain;True;False;28600;D sem outfit no client
+Mould Phantom;quests/soul_war;quests\soul_war\normal_monsters\mould_phantom.lua;1298;;False;34133;False;15;12;"mould heart;mould robe;bag you desire";"extended holy chain;poison chain";True;False;18330;D sem outfit no client
+Paladin's Apparition;quests/soul_war;quests\soul_war\normal_monsters\paladin's_apparition.lua;129;;True;111;True;14;12;"wood cape;bag you desire";ice chain;True;False;28600;B parcial (script/magia)
+Rotten Golem;quests/soul_war;quests\soul_war\normal_monsters\rotten_golem.lua;1312;;False;33897;False;16;14;"wood cape;bag you desire";"poison chain;root";True;False;17860;D sem outfit no client
+Sorcerer's Apparition;quests/soul_war;quests\soul_war\normal_monsters\sorcerer's_apparition.lua;138;;True;6081;True;16;14;"giant shimmering pearl;bag you desire";ice chain;True;False;28600;B parcial (script/magia)
+Turbulent Elemental;quests/soul_war;quests\soul_war\normal_monsters\turbulent_elemental.lua;1314;;False;33905;False;16;14;"wood cape;bag you desire";soulwars fear;True;False;19360;D sem outfit no client
+Ashes of Burning Hatred;quests/soul_war;quests\soul_war\normal_monsters\burning_hatred\ashes_of_burning_hatred.lua;;34009;False;5993;True;0;0;;;True;False;0;D sem outfit no client
+Blaze of Burning Hatred;quests/soul_war;quests\soul_war\normal_monsters\burning_hatred\blaze_of_burning_hatred.lua;;34013;False;5993;True;0;0;;;True;False;0;D sem outfit no client
+Flame of Burning Hatred;quests/soul_war;quests\soul_war\normal_monsters\burning_hatred\flame_of_burning_hatred.lua;;34011;False;5993;True;0;0;;;True;False;0;D sem outfit no client
+Spark of Burning Hatred;quests/soul_war;quests\soul_war\normal_monsters\burning_hatred\spark_of_burning_hatred.lua;;34010;False;5993;True;0;0;;;True;False;0;D sem outfit no client
+Symbol of Hatred;quests/soul_war;quests\soul_war\normal_monsters\burning_hatred\symbol_of_hatred.lua;;11427;False;33792;False;0;0;;;False;False;0;D sem outfit no client
+A Greedy Eye;quests/soul_war;quests\soul_war\normal_monsters\furious_crater\a_greedy_eye.lua;925;;False;5995;True;0;0;;greedy eye beam;False;False;0;D sem outfit no client
+Cloak of Terror;quests/soul_war;quests\soul_war\normal_monsters\furious_crater\cloak_of_terror.lua;1295;;False;33801;False;15;11;"telescope eye;id 33935;brooch of embracement;bag you desire";destroy magic walls;True;False;19700;D sem outfit no client
+Courage Leech;quests/soul_war;quests\soul_war\normal_monsters\furious_crater\courage_leech.lua;1315;;False;33909;False;15;14;bag you desire;energy chain;True;False;18900;D sem outfit no client
+Poor Soul;quests/soul_war;quests\soul_war\normal_monsters\furious_crater\poor_soul.lua;1296;;False;33891;False;16;13;"id 33933;id 33932;id 34024";;False;False;0;D sem outfit no client
+Vibrant Phantom;quests/soul_war;quests\soul_war\normal_monsters\furious_crater\vibrant_phantom.lua;1298;;False;33813;False;17;14;"vibrant heart;vibrant robe;bag you desire";"extended energy chain;extended holy chain";True;False;19700;D sem outfit no client
+Greater Splinter of Madness;quests/soul_war;quests\soul_war\normal_monsters\megalomania_room\greater_splinter_of_madness.lua;1268;;False;32610;False;0;0;;;False;False;0;D sem outfit no client
+Lesser Splinter of Madness;quests/soul_war;quests\soul_war\normal_monsters\megalomania_room\lesser_splinter_of_madness.lua;1268;;False;32610;False;0;0;;;False;False;0;D sem outfit no client
+Mighty Splinter of Madness;quests/soul_war;quests\soul_war\normal_monsters\megalomania_room\mighty_splinter_of_madness.lua;1268;;False;32610;False;0;0;;;False;False;0;D sem outfit no client
+Necromantic Focus;quests/soul_war;quests\soul_war\normal_monsters\megalomania_room\necromantic_focus.lua;;7059;False;33984;False;0;0;;;True;False;0;D sem outfit no client
+Black Vixen;quests/the_curse_spreads;quests\the_curse_spreads\black_vixen.lua;1038;;False;27714;False;24;19;"small enchanted emerald;fox paw;werefox tail;traditional sai;id 27706";;False;True;3200;D sem outfit no client
+Bloodback;quests/the_curse_spreads;quests\the_curse_spreads\bloodback.lua;1039;;False;27718;False;19;18;small enchanted ruby;;False;True;4000;D sem outfit no client
+Darkfang;quests/the_curse_spreads;quests\the_curse_spreads\darkfang.lua;308;;True;18099;True;21;19;"small enchanted sapphire;traditional sai";werewolf skill reducer;False;True;4000;B parcial (script/magia)
+Feroxa;quests/the_curse_spreads;quests\the_curse_spreads\feroxa.lua;158;;True;0;True;0;0;;feroxa summon;True;False;0;B parcial (script/magia)
+Feroxa2;quests/the_curse_spreads;quests\the_curse_spreads\feroxa2.lua;731;;True;0;True;0;0;;feroxa summon;True;False;0;B parcial (script/magia)
+Feroxa3;quests/the_curse_spreads;quests\the_curse_spreads\feroxa3.lua;158;;True;0;True;0;0;;feroxa summon;True;False;0;B parcial (script/magia)
+Feroxa4;quests/the_curse_spreads;quests\the_curse_spreads\feroxa4.lua;716;;True;0;True;0;0;;feroxa summon;True;False;0;B parcial (script/magia)
+Feroxa5;quests/the_curse_spreads;quests\the_curse_spreads\feroxa5.lua;731;;True;22089;True;18;18;;feroxa summon;False;False;0;B parcial (script/magia)
+Shadowpelt;quests/the_curse_spreads;quests\the_curse_spreads\shadowpelt.lua;1040;;False;27722;False;22;21;small enchanted sapphire;;False;True;4600;D sem outfit no client
+Sharpclaw;quests/the_curse_spreads;quests\the_curse_spreads\sharpclaw.lua;1031;;False;22067;True;18;17;small enchanted amethyst;ghastly dragon curse;False;True;3000;D sem outfit no client
+Generator;quests/the_dream_courts;quests\the_dream_courts\generator.lua;;20710;False;21940;True;0;0;;;False;False;3000;D sem outfit no client
+Horrible Dream;quests/the_dream_courts;quests\the_dream_courts\horrible_dream.lua;315;;True;11317;True;0;0;;death blob curse;True;True;0;B parcial (script/magia)
+Mind-Wrecking Dream;quests/the_dream_courts;quests\the_dream_courts\mind-wrecking_dream.lua;300;;True;8127;True;0;0;;;True;False;0;B parcial (script/magia)
+Nightmare Tendril;quests/the_dream_courts;quests\the_dream_courts\nightmare_tendril.lua;681;;True;0;True;0;0;;;False;False;0;A pronto
+Nightmarish Dream;quests/the_dream_courts;quests\the_dream_courts\nightmarish_dream.lua;78;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Plant Abomination;quests/the_dream_courts;quests\the_dream_courts\plant_abomination.lua;310;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Plant Attendant;quests/the_dream_courts;quests\the_dream_courts\plant_attendant.lua;567;;True;19041;True;0;0;;;False;False;0;A pronto
+Unpleasant Dream;quests/the_dream_courts;quests\the_dream_courts\unpleasant_dream.lua;349;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Alptramun;quests/the_dream_courts;quests\the_dream_courts\bosses\alptramun.lua;1143;;False;30155;False;41;33;"alptramun's toothbrush;crunor idol;dream shroud;giant ruby;pair of dreamwalkers;pomegranate";stone shower rune;True;False;55000;D sem outfit no client
+Faceless Bane;quests/the_dream_courts;quests\the_dream_courts\bosses\faceless_bane.lua;1119;;False;30013;False;37;31;"book backpack;dream blossom staff;ectoplasmic shield;id 30344;hexagonal ruby;spirit guide";;True;False;20000;D sem outfit no client
+Izcandar the Banished;quests/the_dream_courts;quests\the_dream_courts\bosses\izcandar_the_banished.lua;1137;;False;6068;True;42;35;"giant sapphire;izcandar's snow globe;izcandar's sundial;pomegranate;royal star;summerblade";;True;False;55000;D sem outfit no client
+Malofur Mangrinder;quests/the_dream_courts;quests\the_dream_courts\bosses\malofur_mangrinder.lua;1120;;False;30017;False;35;32;"pomegranate;resizer;royal star";;True;False;55000;D sem outfit no client
+Maxxenius;quests/the_dream_courts;quests\the_dream_courts\bosses\maxxenius.lua;1142;;False;30151;False;43;36;"energized limb;giant ruby;id 49271;maxxenius head;ornate locket;pomegranate";"energy beam;energy wave";True;False;55000;D sem outfit no client
+Plagueroot;quests/the_dream_courts;quests\the_dream_courts\bosses\plagueroot.lua;1121;;False;30022;False;62;51;"royal star;crunor idol;pomegranate;plagueroot offshoot;royal star;pomegranate";;True;False;55000;D sem outfit no client
+The Nightmare Beast;quests/the_dream_courts;quests\the_dream_courts\bosses\the_nightmare_beast.lua;1144;;False;30159;False;48;35;"id 30342;beast's nightmare-cushion;dark whispers;dragon figurine;giant emerald;giant ruby";"big death wave;death beam";True;False;75000;D sem outfit no client
+Flickering Spirit Elemental;quests/the_elemental_spheres;quests\the_elemental_spheres\flickering_spirit_elemental.lua;1840;;False;6003;True;3;2;spirited soil;;False;False;450;D sem outfit no client
+Lord of the Elements;quests/the_elemental_spheres;quests\the_elemental_spheres\lord_of_the_elements.lua;243;;True;8181;True;7;7;;;True;True;8000;B parcial (script/magia)
+Psychic Spirit Elemental;quests/the_elemental_spheres;quests\the_elemental_spheres\psychic_spirit_elemental.lua;1840;;False;6003;True;5;4;spirited soil;;False;False;1300;D sem outfit no client
+Spirit Overlord;quests/the_elemental_spheres;quests\the_elemental_spheres\spirit_overlord.lua;1840;;False;8105;True;7;6;spirited soil;;True;False;2800;D sem outfit no client
+Angry Plant;quests/the_first_dragon;quests\the_first_dragon\angry_plant.lua;120;;True;2983;True;0;0;;;True;False;0;B parcial (script/magia)
+Dragon Essence;quests/the_first_dragon;quests\the_first_dragon\dragon_essence.lua;248;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Dragon Warden;quests/the_first_dragon;quests\the_first_dragon\dragon_warden.lua;947;;False;25186;False;0;0;;;False;False;4600;D sem outfit no client
+Dragon Wrath;quests/the_first_dragon;quests\the_first_dragon\dragon_wrath.lua;351;;True;10445;True;0;0;;"ghastly dragon curse;ghastly dragon paralyze;ghastly dragon wave";False;False;4600;B parcial (script/magia)
+Haunted Dragon;quests/the_first_dragon;quests\the_first_dragon\haunted_dragon.lua;231;;True;6305;True;18;18;;undead dragon curse;False;False;6500;B parcial (script/magia)
+Ice Dragon;quests/the_first_dragon;quests\the_first_dragon\ice_dragon.lua;947;;False;25185;False;16;14;"id 24937;id 24938";;False;False;2300;D sem outfit no client
+Somewhat Beatable;quests/the_first_dragon;quests\the_first_dragon\somewhat_beatable.lua;34;;True;0;True;0;0;;;True;False;0;B parcial (script/magia)
+Fallen Challenger;quests/the_first_dragon;quests\the_first_dragon\bosses\fallen_challenger.lua;231;;True;775;True;0;0;;;True;False;0;B parcial (script/magia)
+Gelidrazah the Frozen;quests/the_first_dragon;quests\the_first_dragon\bosses\gelidrazah_the_frozen.lua;947;;False;25065;False;16;13;"id 24938;id 24937;id 24939";;False;False;9000;D sem outfit no client
+Kalyassa;quests/the_first_dragon;quests\the_first_dragon\bosses\kalyassa.lua;947;;False;5984;True;14;11;"id 24941;id 24937;id 24938";;False;True;9000;D sem outfit no client
+Tazhadur;quests/the_first_dragon;quests\the_first_dragon\bosses\tazhadur.lua;947;;False;25065;False;12;9;"id 24938;id 24937;id 24940";;False;False;9000;D sem outfit no client
+Zorvorax;quests/the_first_dragon;quests\the_first_dragon\bosses\zorvorax.lua;928;;False;6305;True;14;13;id 24942;undead dragon curse;False;False;9000;D sem outfit no client
+Dreadbeast;quests/the_inquisition;quests\the_inquisition\dreadbeast.lua;101;;True;4212;True;10;10;;dreadbeast skill reducer;False;False;250;B parcial (script/magia)
+Dreadwing;quests/the_new_frontier;quests\the_new_frontier\dreadwing.lua;307;;True;8915;True;0;0;;mutated bat curse;False;False;3750;B parcial (script/magia)
+Mooh'Tah Master;quests/the_new_frontier;quests\the_new_frontier\mooh'tah_master.lua;611;;True;21091;True;0;0;;"berserk;energy beam";False;False;0;B parcial (script/magia)
+Shard of Corruption;quests/the_new_frontier;quests\the_new_frontier\shard_of_corruption.lua;67;;True;6005;True;0;0;;;True;False;5;B parcial (script/magia)
+Tirecz;quests/the_new_frontier;quests\the_new_frontier\tirecz.lua;334;;True;0;True;0;0;;;True;False;6000;B parcial (script/magia)
+Lion Commander;quests/the_order_of_lion;quests\the_order_of_lion\lion_commander.lua;1317;;False;0;True;0;0;;"singlecloudchain;singledeathchain";True;True;0;D sem outfit no client
+Usurper Commander;quests/the_order_of_lion;quests\the_order_of_lion\usurper_commander.lua;1317;;False;0;True;0;0;;"singlecloudchain;singledeathchain";True;True;7200;D sem outfit no client
+Ancient Lion Archer;quests/the_order_of_lion;quests\the_order_of_lion\bosses\ancient_lion_archer.lua;1316;;False;33961;False;0;0;;;False;False;0;D sem outfit no client
+Ancient Lion Knight;quests/the_order_of_lion;quests\the_order_of_lion\bosses\ancient_lion_knight.lua;1071;;False;28621;False;30;18;"bug meat;lion spangenhelm;lion plate;lion shield;lion longsword;lion hammer";;False;False;8100;D sem outfit no client
+Ancient Lion Warlock;quests/the_order_of_lion;quests\the_order_of_lion\bosses\ancient_lion_warlock.lua;1316;;False;33965;False;0;0;;;False;False;0;D sem outfit no client
+Drume;quests/the_order_of_lion;quests\the_order_of_lion\bosses\drume.lua;1317;;False;33973;False;42;25;"royal star;id 49271;raw watermelon tourmaline;giant sapphire;giant ruby;lion spangenhelm";singlecloudchain;False;True;25000;D sem outfit no client
+Kesar;quests/the_order_of_lion;quests\the_order_of_lion\bosses\kesar.lua;1317;;False;0;True;0;0;;"singlecloudchain;singledeathchain;singleicechain";True;False;0;D sem outfit no client
+Baleful Bunny;quests/the_percht_queens_island;quests\the_percht_queens_island\baleful_bunny.lua;1157;;False;30308;False;8;6;"leaf star;yetislippers";;False;False;450;D sem outfit no client
+Bonny Bunny;quests/the_percht_queens_island;quests\the_percht_queens_island\bonny_bunny.lua;1158;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Bright Percht Sleigh;quests/the_percht_queens_island;quests\the_percht_queens_island\bright_percht_sleigh.lua;1164;;False;0;True;0;0;;;False;False;500;D sem outfit no client
+Cold Percht Sleigh;quests/the_percht_queens_island;quests\the_percht_queens_island\cold_percht_sleigh.lua;1163;;False;0;True;0;0;;;False;False;500;D sem outfit no client
+Dark Percht Sleigh;quests/the_percht_queens_island;quests\the_percht_queens_island\dark_percht_sleigh.lua;1165;;False;0;True;0;0;;;False;False;500;D sem outfit no client
+Percht;quests/the_percht_queens_island;quests\the_percht_queens_island\percht.lua;1161;;False;30296;False;9;5;"fireworks capsule;percht horns;broken bell;id 30325";;False;False;600;D sem outfit no client
+Schiach;quests/the_percht_queens_island;quests\the_percht_queens_island\schiach.lua;1162;;False;30298;False;6;3;"broken bell;percht horns;bright bell";;False;False;580;D sem outfit no client
+The Percht Queen;quests/the_percht_queens_island;quests\the_percht_queens_island\the_percht_queen.lua;;30340;False;30272;False;49;31;"royal star;id 30279;id 30275;flames of the percht queen;small ladybug;percht queen's frozen heart";;False;False;500;D sem outfit no client
+Bone Jaw;quests/the_secret_library;quests\the_secret_library\bone_jaw.lua;384;;True;12336;True;0;0;;;False;False;0;A pronto
+Concentrated Death;quests/the_secret_library;quests\the_secret_library\concentrated_death.lua;315;;True;28601;False;0;0;;;True;False;0;C corpo inexistente
+Dark Knowledge;quests/the_secret_library;quests\the_secret_library\dark_knowledge.lua;1061;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Dazed Leaf Golem;quests/the_secret_library;quests\the_secret_library\dazed_leaf_golem.lua;573;;True;19117;True;1;1;;;True;False;8000;B parcial (script/magia)
+Demon Blood;quests/the_secret_library;quests\the_secret_library\demon_blood.lua;1041;;False;27586;False;0;0;;;False;False;0;D sem outfit no client
+Furious Scorpion;quests/the_secret_library;quests\the_secret_library\furious_scorpion.lua;398;;True;12512;True;1;1;;;False;False;12000;A pronto
+Ghulosh' Deathgaze;quests/the_secret_library;quests\the_secret_library\ghulosh'_deathgaze.lua;1063;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Knowledge Raider;quests/the_secret_library;quests\the_secret_library\knowledge_raider.lua;878;;True;0;True;0;0;;;False;False;0;A pronto
+Librarian;quests/the_secret_library;quests\the_secret_library\librarian.lua;1067;;False;28613;False;0;0;;;False;False;0;D sem outfit no client
+Lokathmor Stuck;quests/the_secret_library;quests\the_secret_library\lokathmor_stuck.lua;1062;;False;29325;False;0;0;;;False;False;0;D sem outfit no client
+Neutral Deepling Warrior;quests/the_secret_library;quests\the_secret_library\neutral_deepling_warrior.lua;441;;True;13712;True;0;0;;;False;False;1500;A pronto
+Ravenous Beyondling;quests/the_secret_library;quests\the_secret_library\ravenous_beyondling.lua;876;;True;0;True;0;0;;;False;False;0;A pronto
+Rift Breacher;quests/the_secret_library;quests\the_secret_library\rift_breacher.lua;875;;True;28605;False;0;0;;;False;False;0;C corpo inexistente
+Rift Minion;quests/the_secret_library;quests\the_secret_library\rift_minion.lua;882;;True;23478;True;0;0;;;False;False;0;A pronto
+Stolen Knowledge of Armor;quests/the_secret_library;quests\the_secret_library\stolen_knowledge_of_armor.lua;1061;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Stolen Knowledge of Healing;quests/the_secret_library;quests\the_secret_library\stolen_knowledge_of_healing.lua;1061;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Stolen Knowledge of Lifesteal;quests/the_secret_library;quests\the_secret_library\stolen_knowledge_of_lifesteal.lua;1061;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Stolen Knowledge of Spells;quests/the_secret_library;quests\the_secret_library\stolen_knowledge_of_spells.lua;1061;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Stolen Knowledge of Summoning;quests/the_secret_library;quests\the_secret_library\stolen_knowledge_of_summoning.lua;1061;;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Stolen Tome of Portals;quests/the_secret_library;quests\the_secret_library\stolen_tome_of_portals.lua;;23985;False;0;True;0;0;;;True;False;0;D sem outfit no client
+Supercharged Mazzinor;quests/the_secret_library;quests\the_secret_library\supercharged_mazzinor.lua;979;;False;22495;True;0;0;;;False;False;0;D sem outfit no client
+The Blazing Rose;quests/the_secret_library;quests\the_secret_library\the_blazing_rose.lua;1068;;False;28794;False;0;0;;;True;False;10000;D sem outfit no client
+The Book of Secrets;quests/the_secret_library;quests\the_secret_library\the_book_of_secrets.lua;;22755;False;0;True;0;0;;;False;False;0;D sem outfit no client
+The Diamond Blossom;quests/the_secret_library;quests\the_secret_library\the_diamond_blossom.lua;1068;;False;28802;False;0;0;;;True;False;10000;D sem outfit no client
+The Lily of Night;quests/the_secret_library;quests\the_secret_library\the_lily_of_night.lua;1068;;False;28802;False;0;0;;;True;False;10000;D sem outfit no client
+The Scion of Havoc;quests/the_secret_library;quests\the_secret_library\the_scion_of_havoc.lua;875;;True;23564;True;0;0;;;False;False;0;A pronto
+Brokul;quests/the_secret_library;quests\the_secret_library\bosses\brokul.lua;1076;;False;28635;False;11;8;"deepling ceremonial dagger;deepling fork;true book of death";;True;True;23000;D sem outfit no client
+Ghulosh;quests/the_secret_library;quests\the_secret_library\bosses\ghulosh.lua;1062;;False;26133;False;32;26;"id 49271;slightly rusted shield;slightly rusted helmet;epaulette;giant emerald;unliving demonbone";;True;False;45000;D sem outfit no client
+Gorzindel;quests/the_secret_library;quests\the_secret_library\bosses\gorzindel.lua;1062;;False;22495;True;37;33;"knowledgeable book;ominous book;slightly rusted shield;sinister book";;True;False;100000;D sem outfit no client
+Grand Canon Dominus;quests/the_secret_library;quests\the_secret_library\bosses\grand_canon_dominus.lua;1071;;False;28737;False;12;8;"patch of fine cloth;falcon bow;falcon wand;falcon plate";;True;False;11000;D sem outfit no client
+Grand Chaplain Gaunder;quests/the_secret_library;quests\the_secret_library\bosses\grand_chaplain_gaunder.lua;1071;;False;28733;False;17;8;"flask of demonic blood;small enchanted amethyst;damaged armor plates;patch of fine cloth;falcon battleaxe;falcon longsword";;True;False;14000;D sem outfit no client
+Grand Commander Soeren;quests/the_secret_library;quests\the_secret_library\bosses\grand_commander_soeren.lua;1071;;False;28726;False;12;6;"small enchanted amethyst;damaged armor plates;falcon crest;patch of fine cloth;falcon coif;falcon bow";;True;False;12000;D sem outfit no client
+Grand Master Oberon;quests/the_secret_library;quests\the_secret_library\bosses\grand_master_oberon.lua;1072;;False;28625;False;17;3;"spatial warp almanac;falcon battleaxe;falcon longsword;falcon mace;grant of arms;falcon bow";;True;False;20000;D sem outfit no client
+Lokathmor;quests/the_secret_library;quests\the_secret_library\bosses\lokathmor.lua;1062;;False;7893;True;25;23;"slightly rusted shield;sturdy book";;True;True;100000;D sem outfit no client
+Mazzinor;quests/the_secret_library;quests\the_secret_library\bosses\mazzinor.lua;1062;;False;22495;True;22;21;sinister book;"berserk;divine missile";True;False;100000;D sem outfit no client
+Preceptor Lazare;quests/the_secret_library;quests\the_secret_library\bosses\preceptor_lazare.lua;1078;;False;28643;False;23;19;"flask of demonic blood;patch of fine cloth;falcon rod;falcon greaves";;True;False;10000;D sem outfit no client
+Thawing Dragon Lord;quests/the_secret_library;quests\the_secret_library\bosses\thawing_dragon_lord.lua;1077;;False;28639;False;4;4;;"fire wave;ice crystal bomb";False;False;2100;D sem outfit no client
+The Scourge of Oblivion;quests/the_secret_library;quests\the_secret_library\bosses\the_scourge_of_oblivion.lua;875;;True;23561;True;40;36;"royal star;giant emerald;giant sapphire;library ticket";"choking fear drown;energy strike";True;True;75000;B parcial (script/magia)
+Dragon Hoard;quests/twenty_years_a_cook;quests\twenty_years_a_cook\bosses\dragon_hoard.lua;;5674;False;0;True;35;20;"id 32769;id 44603;id 44609;id 44605;id 32622;id 32623";;True;False;0;D sem outfit no client
+Fury of the Emperor;quests/wrath_of_the_emperor;quests\wrath_of_the_emperor\fury_of_the_emperor.lua;351;;True;11361;True;0;0;;;True;True;550;B parcial (script/magia)
+Mutated Zalamon;quests/wrath_of_the_emperor;quests\wrath_of_the_emperor\mutated_zalamon.lua;357;;True;11429;True;0;0;;;True;False;10980;B parcial (script/magia)
+Scorn of the Emperor;quests/wrath_of_the_emperor;quests\wrath_of_the_emperor\scorn_of_the_emperor.lua;351;;True;11361;True;0;0;;;True;True;450;B parcial (script/magia)
+Snake Thing;quests/wrath_of_the_emperor;quests\wrath_of_the_emperor\snake_thing.lua;220;;True;0;True;0;0;;;True;False;8400;B parcial (script/magia)
+Spite of the Emperor;quests/wrath_of_the_emperor;quests\wrath_of_the_emperor\spite_of_the_emperor.lua;351;;True;11361;True;0;0;;;True;True;500;B parcial (script/magia)
+The Keeper;quests/wrath_of_the_emperor;quests\wrath_of_the_emperor\the_keeper.lua;220;;True;11360;True;0;0;;;True;False;3205;B parcial (script/magia)
+Wrath of the Emperor;quests/wrath_of_the_emperor;quests\wrath_of_the_emperor\wrath_of_the_emperor.lua;351;;True;11361;True;0;0;;;True;True;600;B parcial (script/magia)
+Control Tower;raids;raids\control_tower.lua;;20894;False;21940;True;3;3;;;False;False;3000;D sem outfit no client
+Draptor;raids;raids\draptor.lua;382;;True;12329;True;6;6;;;False;False;2400;A pronto
+Egg;raids;raids\egg_the_welter.lua;;4839;False;0;True;0;0;;;True;True;0;D sem outfit no client
+Frost Servant;raids;raids\frost_servant.lua;261;;True;7282;True;0;0;;hirintror summon;False;False;0;B parcial (script/magia)
+Furyosa;raids;raids\furyosa.lua;149;;True;18118;True;13;13;;fury skill reducer;False;True;11500;B parcial (script/magia)
+Giant Spider Wyda;raids;raids\giant_spider_wyda.lua;38;;True;5977;True;2;1;spider fangs;;True;False;12;B parcial (script/magia)
+Glooth Battery;raids;raids\glooth_battery.lua;;20710;False;21940;True;4;4;;;False;False;3000;D sem outfit no client
+Glooth Bomb;raids;raids\glooth_bomb.lua;680;;True;21887;True;14;14;;;False;False;2600;A pronto
+Glooth Fairy;raids;raids\glooth_fairy.lua;600;;True;20972;True;20;20;;"glooth fairy skill reducer;war golem skill reducer";False;False;19000;B parcial (script/magia)
+Grand Mother Foulscale;raids;raids\grand_mother_foulscale.lua;34;;True;5973;True;19;19;;;False;True;1400;A pronto
+Hirintror;raids;raids\hirintror.lua;261;;True;7282;True;16;16;;"hirintror freeze;hirintror skill reducer;hirintror summon;ice golem paralyze";False;False;800;B parcial (script/magia)
+Mawhawk;raids;raids\mawhawk.lua;595;;True;20295;True;17;17;;;False;False;14000;A pronto
+Spawn of the Welter;raids;raids\spawn_of_the_welter.lua;121;;True;6048;True;0;0;;spawn of the welter heal;False;False;0;B parcial (script/magia)
+Spyrat East;raids;raids\spyrat_facing_east.lua;;30375;False;0;True;0;0;;;False;False;3750;D sem outfit no client
+Spyrat North;raids;raids\spyrat_facing_north.lua;;30376;False;0;True;0;0;;;False;False;3750;D sem outfit no client
+Spyrat South;raids;raids\spyrat_facing_south.lua;;30377;False;0;True;0;0;;;False;False;3750;D sem outfit no client
+Spyrat West;raids;raids\spyrat_facing_west.lua;;30378;False;0;True;0;0;;;False;False;3750;D sem outfit no client
+The Pale Count;raids;raids\the_pale_count.lua;557;;True;18953;True;28;28;;;False;True;28000;A pronto
+The Welter;raids;raids\the_welter.lua;563;;True;18974;True;19;19;;"the welter heal;the welter paralyze;the welter summon2";False;True;11000;B parcial (script/magia)
+Tyrn;raids;raids\tyrn.lua;562;;True;18970;True;21;21;;"tyrn electrify;tyrn heal;tyrn skill reducer";False;False;6900;B parcial (script/magia)
+White Pale;raids;raids\white_pale.lua;564;;True;18978;True;11;11;;"white pale paralyze;white pale summon";False;False;390;B parcial (script/magia)
+Zomba;raids;raids\zomba.lua;570;;True;19103;True;4;4;;;False;False;300;A pronto
+Adult Goanna;reptiles;reptiles\adult_goanna.lua;1195;;False;31405;False;30;20;"goanna meat;small enchanted emerald;red goanna scale;goanna claw;scared frog;gemmed figurine";;False;False;6650;D sem outfit no client
+Boar Man;reptiles;reptiles\boar_man.lua;1603;;False;42218;False;10;9;boar man hoof;;False;False;7720;D sem outfit no client
+Carnivostrich;reptiles;reptiles\carnivostrich.lua;1605;;False;42226;False;10;9;carnivostrich feather;"energy chain;thunderstorm ring";False;False;7290;D sem outfit no client
+Corrupt Naga;reptiles;reptiles\corrupt_naga.lua;1538;;False;39217;False;1;0;corrupt naga scales;nagadeathattack;False;False;4380;D sem outfit no client
+Crape Man;reptiles;reptiles\crape_man.lua;1601;;False;42210;False;12;11;crab man claws;;False;False;5040;D sem outfit no client
+Emerald Tortoise;reptiles;reptiles\emerald_tortoise.lua;1550;;False;39291;False;15;14;Emerald Tortoise Shell;"emerald tortoise large ring;emerald tortoise small explosion;emerald tortoise small ring;energy chain";False;False;12129;D sem outfit no client
+Fungosaurus;reptiles;reptiles\fungosaurus.lua;1555;;False;39311;False;0;0;;"fear;root";False;False;0;D sem outfit no client
+Harpy;reptiles;reptiles\harpy.lua;1604;;False;42222;False;12;11;harpy feathers;"energy chain;energy ring";False;False;5720;D sem outfit no client
+Liodile;reptiles;reptiles\liodile.lua;1602;;False;42214;False;10;9;liodile fang;;False;False;6860;D sem outfit no client
+Lizard Magistratus;reptiles;reptiles\lizard_magistratus.lua;115;;True;6041;True;7;7;;lizard magistratus curse;True;False;2000;B parcial (script/magia)
+Lizard Noble;reptiles;reptiles\lizard_noble.lua;115;;True;6041;True;7;7;;;True;False;2000;B parcial (script/magia)
+Mantosaurus;reptiles;reptiles\mantosaurus.lua;1556;;False;39315;False;11;9;"Mantosaurus Jaw;Coral Brooch";mantosaurus ring;False;False;11569;D sem outfit no client
+Mercurial Menace;reptiles;reptiles\mercurial_menace.lua;1561;;False;39335;False;12;7;"Mercurial Wing;Dream Blossom Staff;Coral Brooch;Gemmed Figurine;Butterfly Ring";mercurial menace ring;False;False;12095;D sem outfit no client
+Naga Archer;reptiles;reptiles\naga_archer.lua;1537;;False;39225;False;15;12;"naga archer scales;naga earring;naga armring";"death chain;nagadeath;nagadeathattack";False;False;5150;D sem outfit no client
+Naga Warrior;reptiles;reptiles\naga_warrior.lua;1539;;False;39225;False;15;12;"naga warrior scales;naga earring;naga armring";nagadeathattack;False;False;5890;D sem outfit no client
+Noxious Ripptor;reptiles;reptiles\noxious_ripptor.lua;1558;;False;39323;False;9;6;"Ripptor Scales;Ripptor Claw;Wooden Spellbook";noxious ripptor wave;False;False;13190;D sem outfit no client
+Rhindeer;reptiles;reptiles\rhindeer.lua;1606;;False;42230;False;13;11;"rhindeer antlers;rainbow quartz";;False;False;5600;D sem outfit no client
+Rogue Naga;reptiles;reptiles\rogue_naga.lua;1543;;False;39221;False;1;0;rogue naga scales;"death chain;nagadeath;nagadeathattack";False;False;4510;D sem outfit no client
+Seacrest Serpent;reptiles;reptiles\seacrest_serpent.lua;675;;True;21893;True;20;20;;seacrest serpent wave;False;False;2900;B parcial (script/magia)
+Stampor;reptiles;reptiles\stampor.lua;381;;True;12325;True;11;10;stampor horn;stampor skill reducer;False;False;780;B parcial (script/magia)
+Stonerefiner;reptiles;reptiles\stonerefiner.lua;1032;;False;27536;False;7;4;"rare earth;stonerefiner's skull;half-digested stones";"berserk;stone shower rune";False;False;500;D sem outfit no client
+Two-Headed Turtle;reptiles;reptiles\two-headed_turtle.lua;1535;;False;39212;False;21;15;"two-headed turtle heads;hydrophytes;small tropical fish;coral brooch;gemmed figurine;white gem";;False;False;2930;D sem outfit no client
+Young Goanna;reptiles;reptiles\young_goanna.lua;1196;;False;31409;False;28;18;"goanna meat;blue goanna scale;small enchanted emerald;leaf star;rainbow quartz;goanna claw";;False;False;6100;D sem outfit no client
+Young Sea Serpent;reptiles;reptiles\young_sea_serpent.lua;317;;True;8965;True;13;13;;young sea serpent drown;False;False;1000;B parcial (script/magia)
+Chocolate Blob;slimes;slimes\chocolate_blob.lua;1732;;False;48108;False;0;0;;;False;False;17;D sem outfit no client
+Devourer;slimes;slimes\devourer.lua;617;;True;21113;True;20;20;;"devourer paralyze;devourer wave";False;False;1755;B parcial (script/magia)
+Glooth Blob;slimes;slimes\glooth_blob.lua;614;;True;21108;True;8;8;;;False;True;700;A pronto
+Ink Blob;slimes;slimes\ink_blob.lua;1064;;False;28601;False;18;16;"id 28568;clay lump";;False;False;14450;D sem outfit no client
+Squidgy Slime;slimes;slimes\squidgy_slime.lua;19;;True;2127;True;0;0;;;False;True;55;A pronto
+Training Machine;trainers;trainers\training_machine.lua;1142;;False;0;True;0;0;;;False;True;0;D sem outfit no client
+Deaththrower;traps;traps\deaththrower.lua;;2190;False;0;True;0;0;;dark torturer skill reducer;False;False;0;D sem outfit no client
+Floor Blob;traps;traps\floor_blob.lua;459;;True;0;True;0;0;;;False;False;0;A pronto
+Hell Hole;traps;traps\hell_hole.lua;;391;False;0;True;0;0;;;False;True;0;D sem outfit no client
+Hive Pore;traps;traps\hive_pore.lua;;14064;False;0;True;0;0;;;False;True;0;D sem outfit no client
+Ahau;undeads;undeads\ahau.lua;1591;;False;42069;False;20;10;"the living idol of tukh;rotten feather;ritual tooth;diamond;amber with a bug;amber";boulder ring;False;False;17500;D sem outfit no client
+Blood Beast;undeads;undeads\blood_beast.lua;602;;True;20980;True;12;12;;;False;False;1000;A pronto
+Burster Spectre;undeads;undeads\burster_spectre.lua;1122;;False;30163;False;21;19;"id 30082;hexagonal ruby";;False;False;6000;D sem outfit no client
+Cursed Ape;undeads;undeads\cursed_ape.lua;1592;;False;42073;False;10;10;;;False;False;1860;D sem outfit no client
+Cursed Prospector;undeads;undeads\cursed_prospector.lua;1268;;False;32610;False;12;9;"spectral silver nugget;spectral gold nugget;diamond";;False;False;5250;D sem outfit no client
+Evil Prospector;undeads;undeads\evil_prospector.lua;1268;;False;32610;False;8;7;spectral silver nugget;;False;False;9000;D sem outfit no client
+Falcon Knight;undeads;undeads\falcon_knight.lua;1071;;False;28621;False;26;23;"flask of demonic blood;falcon crest;damaged armor plates";;False;False;6300;D sem outfit no client
+Falcon Paladin;undeads;undeads\falcon_paladin.lua;1071;;False;28861;False;17;15;"damaged armor plates;falcon crest";;False;False;6900;D sem outfit no client
+Flimsy Lost Soul;undeads;undeads\flimsy_lost_soul.lua;1268;;False;32610;False;13;9;"lost soul;death toll;ensouled essence;cursed bone";;False;False;4500;D sem outfit no client
+Freakish Lost Soul;undeads;undeads\freakish_lost_soul.lua;1268;;False;32610;False;10;5;"lost soul;death toll;gemmed figurine;ensouled essence;silver hand mirror";;False;False;7020;D sem outfit no client
+Gazer Spectre;undeads;undeads\gazer_spectre.lua;1122;;False;30167;False;17;11;"small enchanted ruby;id 29299;id 30084;prismatic quartz;small enchanted emerald;hexagonal ruby";;False;False;4200;D sem outfit no client
+Gravedigger;undeads;undeads\gravedigger.lua;558;;True;18962;True;13;12;mysterious voodoo skull;;False;False;950;A pronto
+Hazardous Phantom;undeads;undeads\hazardous_phantom.lua;1298;;False;34125;False;16;12;"gemmed figurine;hazardous robe;hazardous heart;bag you desire";"ice chain;soulwars fear";True;False;66000;D sem outfit no client
+Iks Ahpututu;undeads;undeads\iks_ahpututu.lua;1590;;False;42065;False;13;7;"tiger Eye;daedal chisel;ritual tooth;rotten feather;broken iks faulds;gold-brocaded cloth";;False;False;1700;D sem outfit no client
+Iks Aucar;undeads;undeads\iks_aucar.lua;1587;;False;42053;False;16;11;"small enchanted sapphire;rotten feather;ritual tooth;gold-brocaded cloth;broken iks sandals";;False;False;1150;D sem outfit no client
+Iks Chuka;undeads;undeads\iks_chuka.lua;1588;;False;42057;False;12;7;"rotten feather;ritual tooth;gold-brocaded cloth;broken iks spear;broken iks headpiece";;False;False;1050;D sem outfit no client
+Iks Churrascan;undeads;undeads\iks_churrascan.lua;1587;;False;42061;False;8;7;small enchanted sapphire;;False;False;0;D sem outfit no client
+Iks Pututu;undeads;undeads\iks_pututu.lua;1589;;False;42061;False;11;8;"tiger eye;gold-brocaded cloth;broken iks headpiece";;False;False;980;D sem outfit no client
+Iks Yapunac;undeads;undeads\iks_yapunac.lua;1702;;False;44447;False;13;11;"tiger eye;ritual tooth";iksyapunacwave;False;False;3125;D sem outfit no client
+Mean Lost Soul;undeads;undeads\mean_lost_soul.lua;1268;;False;32610;False;12;8;"lost soul;death toll;ensouled essence;ivory comb";;False;False;5580;D sem outfit no client
+Putrid Mummy;undeads;undeads\putrid_mummy.lua;976;;False;6004;True;9;6;"little bowl of myrrh;single human eye;green bandage";;False;False;900;D sem outfit no client
+Ripper Spectre;undeads;undeads\ripper_spectre.lua;1122;;False;30026;False;15;12;"id 30083;coral brooch;hexagonal ruby";;False;False;3500;D sem outfit no client
+Rot Elemental;undeads;undeads\rot_elemental.lua;615;;True;21110;True;13;13;;rot elemental paralyze;False;False;750;B parcial (script/magia)
+Tarnished Spirit;undeads;undeads\tarnished_spirit.lua;566;;True;19049;True;9;9;;;False;False;120;A pronto
+Undead Cavebear;undeads;undeads\undead_cavebear.lua;384;;True;12336;True;4;4;;;False;False;600;A pronto
+Vampire Viscount;undeads;undeads\vampire_viscount.lua;555;;True;18961;True;13;13;;;False;False;800;A pronto
+Vicious Manbat;undeads;undeads\vicious_manbat.lua;554;;True;18949;True;1;1;;;False;False;1200;A pronto
+White Shade;undeads;undeads\white_shade.lua;560;;True;19059;True;1;1;;;False;False;120;A pronto
+Afflicted Strider;vermins;vermins\afflicted_strider.lua;1403;;False;36719;False;22;20;"afflicted strider worms;afflicted strider head";;False;False;5700;D sem outfit no client
+Blemished Spawn;vermins;vermins\blemished_spawn.lua;1401;;False;36701;False;23;20;"blemished spawn abdomen;blemished spawn head;blemished spawn tail";;False;False;5300;D sem outfit no client
+Cave Chimera;vermins;vermins\cave_chimera.lua;1406;;False;36768;False;20;17;"cave chimera leg;cave chimera head;gemmed figurine";;False;False;6800;D sem outfit no client
+Cave Devourer;vermins;vermins\cave_devourer.lua;1036;;False;27559;False;13;7;"cave devourer eyes;cave devourer maw;small enchanted sapphire;small enchanted ruby;cave devourer legs;suspicious device";"stalagmite rune;stone shower rune";False;False;3380;D sem outfit no client
+Chasm Spawn;vermins;vermins\chasm_spawn.lua;1037;;False;27563;False;14;8;"chasm spawn head;chasm spawn abdomen;chasm spawn tail;small enchanted emerald;small enchanted amethyst;suspicious device";"explosion rune;stone shower rune";False;False;3600;D sem outfit no client
+Crawler;vermins;vermins\crawler.lua;456;;True;13865;True;11;11;;;False;False;1000;A pronto
+Deepworm;vermins;vermins\deepworm.lua;1033;;False;27545;False;16;11;"deepworm jaws;id 27593;deepworm spikes;small enchanted amethyst;suspicious device";;True;False;2520;D sem outfit no client
+Diremaw;vermins;vermins\diremaw.lua;1034;;False;27494;False;15;11;"diremaw brainpan;diremaw legs;small enchanted emerald;suspicious device";;True;False;2770;D sem outfit no client
+Drillworm;vermins;vermins\drillworm.lua;527;;True;17425;True;16;15;clay lump;;True;False;1200;B parcial (script/magia)
+Emerald Damselfly;vermins;vermins\emerald_damselfly.lua;528;;True;17426;True;8;7;id 50166;;False;False;35;A pronto
+Exotic Cave Spider;vermins;vermins\exotic_cave_spider.lua;1344;;False;35358;False;7;6;spider silk;;False;False;1400;D sem outfit no client
+Eyeless Devourer;vermins;vermins\eyeless_devourer.lua;1399;;False;36696;False;23;20;"eyeless devourer maw;eyeless devourer legs;eyeless devourer tongue";;False;False;6000;D sem outfit no client
+Hibernal Moth;vermins;vermins\hibernal_moth.lua;1149;;False;30179;False;0;0;;;False;False;700;D sem outfit no client
+Hive Overseer;vermins;vermins\hive_overseer.lua;458;;True;13937;True;16;16;;;False;True;5500;A pronto
+Insectoid Scout;vermins;vermins\insectoid_scout.lua;403;;True;12525;True;4;4;;;False;False;150;A pronto
+Insectoid Worker;vermins;vermins\insectoid_worker.lua;403;;True;12525;True;6;6;;;False;False;650;A pronto
+Kollos;vermins;vermins\kollos.lua;458;;True;13937;True;17;17;;;False;False;2400;A pronto
+Lacewing Moth;vermins;vermins\lacewing_moth.lua;1148;;False;30175;False;0;0;;;False;False;800;D sem outfit no client
+Ladybug;vermins;vermins\ladybug.lua;448;;True;13845;True;1;1;;;False;False;70;A pronto
+Lavafungus;vermins;vermins\lavafungus.lua;1405;;False;36764;False;24;21;"lavafungus ring;lavafungus head;rainbow quartz";"lavafungus ring;lavafungus x wave";False;False;6200;D sem outfit no client
+Lavaworm;vermins;vermins\lavaworm.lua;1394;;False;36679;False;15;11;"lavaworm spike roots;lavaworm spikes;butterfly ring;lavaworm jaws";;False;False;6500;D sem outfit no client
+Lesser Swarmer;vermins;vermins\lesser_swarmer.lua;460;;True;13973;True;0;0;;;False;False;0;A pronto
+Parasite;vermins;vermins\parasite.lua;82;;True;6023;True;0;0;;;True;False;0;B parcial (script/magia)
+Slug;vermins;vermins\slug.lua;407;;True;12526;True;2;2;;;False;False;70;A pronto
+Spidris;vermins;vermins\spidris.lua;457;;True;13870;True;15;15;;;False;False;2600;A pronto
+Spidris Elite;vermins;vermins\spidris_elite.lua;457;;True;13870;True;15;15;;;False;False;4000;A pronto
+Spitter;vermins;vermins\spitter.lua;461;;True;13979;True;17;17;;;False;False;1100;A pronto
+Streaked Devourer;vermins;vermins\streaked_devourer.lua;1398;;False;36692;False;16;13;"streaked devourer maw;streaked devourer eyes;streaked devourer legs";devourer death wave;False;False;6300;D sem outfit no client
+Sulphider;vermins;vermins\sulphider.lua;1546;;False;39275;False;10;8;"Sulphur Powder;Sulphider Shell";blast ring;False;False;13328;D sem outfit no client
+Swarmer;vermins;vermins\swarmer.lua;460;;True;13973;True;5;5;;;False;False;350;A pronto
+Swarmer Hatchling;vermins;vermins\swarmer_hatchling.lua;460;;True;13973;True;0;0;;;False;False;0;A pronto
+Tremendous Tyrant;vermins;vermins\tremendous_tyrant.lua;1396;;False;36684;False;20;18;"tremendous tyrant shell;tremendous tyrant head";;False;False;6100;D sem outfit no client
+Tunnel Tyrant;vermins;vermins\tunnel_tyrant.lua;1035;;False;27555;False;12;7;"small enchanted sapphire;small enchanted ruby;tunnel tyrant head;tunnel tyrant shell;suspicious device";"stalagmite rune;stone shower rune";False;False;4420;D sem outfit no client
+Undertaker;vermins;vermins\undertaker.lua;1551;;False;39295;False;12;9;"Undertaker Fangs;Spider Silk;Butterfly Ring";"root wave;undertaker square explosion";False;False;13543;D sem outfit no client
+Varnished Diremaw;vermins;vermins\varnished_diremaw.lua;1397;;False;36688;False;25;22;"varnished diremaw legs;varnished diremaw brainpan;wood cape";;False;False;5900;D sem outfit no client
+Waspoid;vermins;vermins\waspoid.lua;462;;True;13983;True;12;12;;;False;False;830;A pronto
+Wiggler;vermins;vermins\wiggler.lua;510;;True;16193;True;14;14;;;True;False;900;B parcial (script/magia)
+Wild Fire Magic;wild_magics;wild_magics\wild_fire_magic.lua;0;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Wild Fury Magic;wild_magics;wild_magics\wild_fury_magic.lua;0;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Wild Nature Magic;wild_magics;wild_magics\wild_nature_magic.lua;0;;False;0;True;0;0;;;False;False;0;D sem outfit no client
+Wild Water Magic;wild_magics;wild_magics\wild_water_magic.lua;0;;False;0;True;0;0;;;False;False;0;D sem outfit no client

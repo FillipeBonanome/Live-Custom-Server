@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Corym Charlatan" nameDescription="a corym charlatan" race="blood" experience="150" speed="190" manacost="490">
+  <health now="250" max="250"/>
+  <look type="532" head="0" body="78" legs="59" feet="0" corpse="20453"/>
+  <targetchange interval="5000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="1"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="1"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-105"/>
+  </attacks>
+  <defenses armor="17" defense="10"/>
+  <elements>
+    <element energyPercent="25"/>
+    <element earthPercent="25"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="15"/>
+  </elements>
+  <voices interval="5000" chance="10">
+    <voice sentence="Mehehe!" yell="0"/>
+    <voice sentence="Beware! Me hexing you!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="35" chance="50000"/>
+    <item id="2696" chance="10000"/>
+    <item id="20817" chance="7692"/>
+    <item id="20818" chance="492"/>
+    <item id="20820" chance="909"/>
+    <item id="20821" chance="854"/>
+    <item id="20825" chance="5882"/>
+    <item id="20826" chance="518"/>
+    <item id="20827" chance="7142"/>
+    <item id="20828" chance="12500"/>
+    <item id="20829" chance="14285"/>
+    <item id="20854" chance="537"/>
+  </loot>
+</monster>

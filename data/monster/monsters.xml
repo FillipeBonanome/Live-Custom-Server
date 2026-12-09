@@ -1473,5 +1473,266 @@
 <monster name="Memory of a Scarab Pet" file="Hunter Pets/memory_of_a_scarab.xml"/>
 <monster name="Sacred Spider Pet" file="Hunter Pets/sacred_spider.xml"/>
 	<!-- HUNTER PETS END -->
+
+	<!--Canary-->
+<monster name="Abyssal Calamary" file="Canary/Abyssal Calamary.xml"/>
+<monster name="Animated Clomp" file="Canary/Animated Clomp.xml"/>
+<monster name="Animated Guzzlemaw" file="Canary/Animated Guzzlemaw.xml"/>
+<monster name="Animated Moohtant" file="Canary/Animated Moohtant.xml"/>
+<monster name="Animated Ogre Brute" file="Canary/Animated Ogre Brute.xml"/>
+<monster name="Animated Ogre Savage" file="Canary/Animated Ogre Savage.xml"/>
+<monster name="Animated Ogre Shaman" file="Canary/Animated Ogre Shaman.xml"/>
+<monster name="Armadile" file="Canary/Armadile.xml"/>
+<monster name="Ascending Ferumbras" file="Canary/Ascending Ferumbras.xml"/>
+<monster name="Askarak Demon" file="Canary/Askarak Demon.xml"/>
+<monster name="Askarak Lord" file="Canary/Askarak Lord.xml"/>
+<monster name="Askarak Prince" file="Canary/Askarak Prince.xml"/>
+<monster name="Blood Beast" file="Canary/Blood Beast.xml"/>
+<monster name="Blood Hand" file="Canary/Blood Hand.xml"/>
+<monster name="Blood Priest" file="Canary/Blood Priest.xml"/>
+<monster name="Boar" file="Canary/Boar.xml"/>
+<monster name="Bog Frog" file="Canary/Bog Frog.xml"/>
+<monster name="Bone Jaw" file="Canary/Bone Jaw.xml"/>
+<monster name="Breach Brood" file="Canary/Breach Brood.xml"/>
+<monster name="Brown Horse" file="Canary/Brown Horse.xml"/>
+<monster name="Calamary" file="Canary/Calamary.xml"/>
+<monster name="Canopic Jar" file="Canary/Canopic Jar.xml"/>
+<monster name="Captured Dwarf" file="Canary/Captured Dwarf.xml"/>
+<monster name="Cheese Thief" file="Canary/Cheese Thief.xml"/>
+<monster name="Choking Fear" file="Canary/Choking Fear.xml"/>
+<monster name="Cliff Strider" file="Canary/Cliff Strider.xml"/>
+<monster name="Clomp" file="Canary/Clomp.xml"/>
+<monster name="Corym Charlatan" file="Canary/Corym Charlatan.xml"/>
+<monster name="Corym Skirmisher" file="Canary/Corym Skirmisher.xml"/>
+<monster name="Corym Vanguard" file="Canary/Corym Vanguard.xml"/>
+<monster name="Crawler" file="Canary/Crawler.xml"/>
+<monster name="Crustacea Gigantica" file="Canary/Crustacea Gigantica.xml"/>
+<monster name="Crystal Wolf" file="Canary/Crystal Wolf.xml"/>
+<monster name="Crystalcrusher" file="Canary/Crystalcrusher.xml"/>
+<monster name="Damaged Crystal Golem" file="Canary/Damaged Crystal Golem.xml"/>
+<monster name="Dawnfly" file="Canary/Dawnfly.xml"/>
+<monster name="Deepling Brawler" file="Canary/Deepling Brawler.xml"/>
+<monster name="Deepling Elite" file="Canary/Deepling Elite.xml"/>
+<monster name="Deepling Guard" file="Canary/Deepling Guard.xml"/>
+<monster name="Deepling Master Librarian" file="Canary/Deepling Master Librarian.xml"/>
+<monster name="Deepling Scout" file="Canary/Deepling Scout.xml"/>
+<monster name="Deepling Spellsinger" file="Canary/Deepling Spellsinger.xml"/>
+<monster name="Deepling Tyrant" file="Canary/Deepling Tyrant.xml"/>
+<monster name="Deepling Warrior" file="Canary/Deepling Warrior.xml"/>
+<monster name="Deepling Worker" file="Canary/Deepling Worker.xml"/>
+<monster name="Demon Outcast" file="Canary/Demon Outcast.xml"/>
+<monster name="Desperate White Deer" file="Canary/Desperate White Deer.xml"/>
+<monster name="Devourer" file="Canary/Devourer.xml"/>
+<monster name="Diamond Servant" file="Canary/Diamond Servant.xml"/>
+<monster name="Diamond Servant Replica" file="Canary/Diamond Servant Replica.xml"/>
+<monster name="Donkey" file="Canary/Donkey.xml"/>
+<monster name="Dragonling" file="Canary/Dragonling.xml"/>
+<monster name="Draptor" file="Canary/Draptor.xml"/>
+<monster name="Dread Intruder" file="Canary/Dread Intruder.xml"/>
+<monster name="Dread Minion" file="Canary/Dread Minion.xml"/>
+<monster name="Drillworm" file="Canary/Drillworm.xml"/>
+<monster name="Dromedary" file="Canary/Dromedary.xml"/>
+<monster name="Eclipse Knight" file="Canary/Eclipse Knight.xml"/>
+<monster name="Elder Wyrm" file="Canary/Elder Wyrm.xml"/>
+<monster name="Elite Pirat" file="Canary/Elite Pirat.xml"/>
+<monster name="Emerald Damselfly" file="Canary/Emerald Damselfly.xml"/>
+<monster name="Enfeebled Silencer" file="Canary/Enfeebled Silencer.xml"/>
+<monster name="Enraged Crystal Golem" file="Canary/Enraged Crystal Golem.xml"/>
+<monster name="Enraged Soul" file="Canary/Enraged Soul.xml"/>
+<monster name="Enraged White Deer" file="Canary/Enraged White Deer.xml"/>
+<monster name="Enslaved Dwarf" file="Canary/Enslaved Dwarf.xml"/>
+<monster name="Eshtaba The Conjurer Stop" file="Canary/Eshtaba The Conjurer Stop.xml"/>
+<monster name="Eternal Guardian" file="Canary/Eternal Guardian.xml"/>
+<monster name="Execowtioner" file="Canary/Execowtioner.xml"/>
+<monster name="Fahim the Wise" file="Canary/Fahim the Wise.xml"/>
+<monster name="Feverish Citizen" file="Canary/Feverish Citizen.xml"/>
+<monster name="Feversleep" file="Canary/Feversleep.xml"/>
+<monster name="Fish" file="Canary/Fish.xml"/>
+<monster name="Fleshslicer" file="Canary/Fleshslicer.xml"/>
+<monster name="Floor Blob" file="Canary/Floor Blob.xml"/>
+<monster name="Forest Fury" file="Canary/Forest Fury.xml"/>
+<monster name="Frazzlemaw" file="Canary/Frazzlemaw.xml"/>
+<monster name="Frozen Soul" file="Canary/Frozen Soul.xml"/>
+<monster name="Furious Scorpion" file="Canary/Furious Scorpion.xml"/>
+<monster name="Furious Troll" file="Canary/Furious Troll.xml"/>
+<monster name="Ghost Wolf" file="Canary/Ghost Wolf.xml"/>
+<monster name="Ghoulish Hyaena" file="Canary/Ghoulish Hyaena.xml"/>
+<monster name="Gloom Wolf" file="Canary/Gloom Wolf.xml"/>
+<monster name="Glooth Anemone" file="Canary/Glooth Anemone.xml"/>
+<monster name="Glooth Blob" file="Canary/Glooth Blob.xml"/>
+<monster name="Glooth Bomb" file="Canary/Glooth Bomb.xml"/>
+<monster name="Glooth Golem" file="Canary/Glooth Golem.xml"/>
+<monster name="Glooth Powered Minotaur" file="Canary/Glooth Powered Minotaur.xml"/>
+<monster name="Gnome Pack Crawler" file="Canary/Gnome Pack Crawler.xml"/>
+<monster name="Golden Servant" file="Canary/Golden Servant.xml"/>
+<monster name="Golden Servant Replica" file="Canary/Golden Servant Replica.xml"/>
+<monster name="Grand Mother Foulscale" file="Canary/Grand Mother Foulscale.xml"/>
+<monster name="Gravedigger" file="Canary/Gravedigger.xml"/>
+<monster name="Greater Canopic Jar" file="Canary/Greater Canopic Jar.xml"/>
+<monster name="Green Frog" file="Canary/Green Frog.xml"/>
+<monster name="Grey Horse" file="Canary/Grey Horse.xml"/>
+<monster name="Grimeleech" file="Canary/Grimeleech.xml"/>
+<monster name="Groam" file="Canary/Groam.xml"/>
+<monster name="Guilt" file="Canary/Guilt.xml"/>
+<monster name="Guzzlemaw" file="Canary/Guzzlemaw.xml"/>
+<monster name="Hellflayer" file="Canary/Hellflayer.xml"/>
+<monster name="Hideous Fungus" file="Canary/Hideous Fungus.xml"/>
+<monster name="Hive Overseer" file="Canary/Hive Overseer.xml"/>
+<monster name="Horestis" file="Canary/Horestis.xml"/>
+<monster name="Horse" file="Canary/Horse.xml"/>
+<monster name="Hot Dog" file="Canary/Hot Dog.xml"/>
+<monster name="Humongous Fungus" file="Canary/Humongous Fungus.xml"/>
+<monster name="Humorless Fungus" file="Canary/Humorless Fungus.xml"/>
+<monster name="Husky" file="Canary/Husky.xml"/>
+<monster name="Infected Weeper" file="Canary/Infected Weeper.xml"/>
+<monster name="Insectoid Scout" file="Canary/Insectoid Scout.xml"/>
+<monster name="Insectoid Worker" file="Canary/Insectoid Worker.xml"/>
+<monster name="Instable Breach Brood" file="Canary/Instable Breach Brood.xml"/>
+<monster name="Instable Sparkion" file="Canary/Instable Sparkion.xml"/>
+<monster name="Iron Servant" file="Canary/Iron Servant.xml"/>
+<monster name="Iron Servant Replica" file="Canary/Iron Servant Replica.xml"/>
+<monster name="Ironblight" file="Canary/Ironblight.xml"/>
+<monster name="Jellyfish" file="Canary/Jellyfish.xml"/>
+<monster name="Killer Rabbit" file="Canary/Killer Rabbit.xml"/>
+<monster name="Knowledge Raider" file="Canary/Knowledge Raider.xml"/>
+<monster name="Kollos" file="Canary/Kollos.xml"/>
+<monster name="Koshei the Deathless" file="Canary/Koshei the Deathless.xml"/>
+<monster name="Ladybug" file="Canary/Ladybug.xml"/>
+<monster name="Lava Golem" file="Canary/Lava Golem.xml"/>
+<monster name="Leaf Golem" file="Canary/Leaf Golem.xml"/>
+<monster name="Lesser Swarmer" file="Canary/Lesser Swarmer.xml"/>
+<monster name="Leviathan" file="Canary/Leviathan.xml"/>
+<monster name="Little Corym Charlatan" file="Canary/Little Corym Charlatan.xml"/>
+<monster name="Lizard Magistratus" file="Canary/Lizard Magistratus.xml"/>
+<monster name="Lizard Noble" file="Canary/Lizard Noble.xml"/>
+<monster name="Lost Basher" file="Canary/Lost Basher.xml"/>
+<monster name="Lost Berserker" file="Canary/Lost Berserker.xml"/>
+<monster name="Lost Exile" file="Canary/Lost Exile.xml"/>
+<monster name="Lost Gnome" file="Canary/Lost Gnome.xml"/>
+<monster name="Lost Husher" file="Canary/Lost Husher.xml"/>
+<monster name="Lost Thrower" file="Canary/Lost Thrower.xml"/>
+<monster name="Lovely Yielothax" file="Canary/Lovely Yielothax.xml"/>
+<monster name="Mad Mage" file="Canary/Mad Mage.xml"/>
+<monster name="Magma Crawler" file="Canary/Magma Crawler.xml"/>
+<monster name="Manta Ray" file="Canary/Manta Ray.xml"/>
+<monster name="Marsh Stalker" file="Canary/Marsh Stalker.xml"/>
+<monster name="Mawhawk" file="Canary/Mawhawk.xml"/>
+<monster name="Meadow Strider" file="Canary/Meadow Strider.xml"/>
+<monster name="Memory of a Frazzlemaw" file="Canary/Memory of a Frazzlemaw.xml"/>
+<monster name="Memory of a Fungus" file="Canary/Memory of a Fungus.xml"/>
+<monster name="Memory of a Golem" file="Canary/Memory of a Golem.xml"/>
+<monster name="Memory of an Insectoid" file="Canary/Memory of an Insectoid.xml"/>
+<monster name="Memory of an Ogre" file="Canary/Memory of an Ogre.xml"/>
+<monster name="Metal Gargoyle" file="Canary/Metal Gargoyle.xml"/>
+<monster name="Midnight Panther" file="Canary/Midnight Panther.xml"/>
+<monster name="Minotaur Amazon" file="Canary/Minotaur Amazon.xml"/>
+<monster name="Minotaur Bruiser" file="Canary/Minotaur Bruiser.xml"/>
+<monster name="Minotaur Cult Follower" file="Canary/Minotaur Cult Follower.xml"/>
+<monster name="Minotaur Cult Prophet" file="Canary/Minotaur Cult Prophet.xml"/>
+<monster name="Minotaur Cult Zealot" file="Canary/Minotaur Cult Zealot.xml"/>
+<monster name="Minotaur Hunter" file="Canary/Minotaur Hunter.xml"/>
+<monster name="Modified Gnarlhound" file="Canary/Modified Gnarlhound.xml"/>
+<monster name="Mooh'Tah Warrior" file="Canary/Mooh'Tah Warrior.xml"/>
+<monster name="Moohtant" file="Canary/Moohtant.xml"/>
+<monster name="Mountain Troll" file="Canary/Mountain Troll.xml"/>
+<monster name="Muglex Clan Footman" file="Canary/Muglex Clan Footman.xml"/>
+<monster name="Mutated Visco" file="Canary/Mutated Visco.xml"/>
+<monster name="Necromancer Servant" file="Canary/Necromancer Servant.xml"/>
+<monster name="Neutral Deepling Warrior" file="Canary/Neutral Deepling Warrior.xml"/>
+<monster name="Nightfiend" file="Canary/Nightfiend.xml"/>
+<monster name="Nightmare Tendril" file="Canary/Nightmare Tendril.xml"/>
+<monster name="Nightmare of Gaz'haragoth" file="Canary/Nightmare of Gaz'haragoth.xml"/>
+<monster name="Noble Lion" file="Canary/Noble Lion.xml"/>
+<monster name="Nomad Blue" file="Canary/Nomad Blue.xml"/>
+<monster name="Nomad Female" file="Canary/Nomad Female.xml"/>
+<monster name="Northern Pike" file="Canary/Northern Pike.xml"/>
+<monster name="Ogre Brute" file="Canary/Ogre Brute.xml"/>
+<monster name="Ogre Savage" file="Canary/Ogre Savage.xml"/>
+<monster name="Ogre Shaman" file="Canary/Ogre Shaman.xml"/>
+<monster name="Omnivora" file="Canary/Omnivora.xml"/>
+<monster name="Orewalker" file="Canary/Orewalker.xml"/>
+<monster name="Parasite" file="Canary/Parasite.xml"/>
+<monster name="Parrot" file="Canary/Parrot.xml"/>
+<monster name="Pigeon" file="Canary/Pigeon.xml"/>
+<monster name="Plant Attendant" file="Canary/Plant Attendant.xml"/>
+<monster name="Poodle" file="Canary/Poodle.xml"/>
+<monster name="Raging Fire" file="Canary/Raging Fire.xml"/>
+<monster name="Ravenous Beyondling" file="Canary/Ravenous Beyondling.xml"/>
+<monster name="Reality Reaver" file="Canary/Reality Reaver.xml"/>
+<monster name="Redeemed Soul" file="Canary/Redeemed Soul.xml"/>
+<monster name="Reflection of Mawhawk" file="Canary/Reflection of Mawhawk.xml"/>
+<monster name="Reflection of Obujos" file="Canary/Reflection of Obujos.xml"/>
+<monster name="Renegade Quara Constrictor" file="Canary/Renegade Quara Constrictor.xml"/>
+<monster name="Retching Horror" file="Canary/Retching Horror.xml"/>
+<monster name="Rift Brood" file="Canary/Rift Brood.xml"/>
+<monster name="Rift Minion" file="Canary/Rift Minion.xml"/>
+<monster name="Rift Scythe" file="Canary/Rift Scythe.xml"/>
+<monster name="Rift Worm" file="Canary/Rift Worm.xml"/>
+<monster name="Roaring Lion" file="Canary/Roaring Lion.xml"/>
+<monster name="Rorc" file="Canary/Rorc.xml"/>
+<monster name="Rot Elemental" file="Canary/Rot Elemental.xml"/>
+<monster name="Rustheap Golem" file="Canary/Rustheap Golem.xml"/>
+<monster name="Salamander" file="Canary/Salamander.xml"/>
+<monster name="Salamander Trainer" file="Canary/Salamander Trainer.xml"/>
+<monster name="Sandstone Scorpion" file="Canary/Sandstone Scorpion.xml"/>
+<monster name="Seacrest Serpent" file="Canary/Seacrest Serpent.xml"/>
+<monster name="Shaburak Demon" file="Canary/Shaburak Demon.xml"/>
+<monster name="Shaburak Lord" file="Canary/Shaburak Lord.xml"/>
+<monster name="Shaburak Prince" file="Canary/Shaburak Prince.xml"/>
+<monster name="Shadow Pupil" file="Canary/Shadow Pupil.xml"/>
+<monster name="Shark" file="Canary/Shark.xml"/>
+<monster name="Shiversleep" file="Canary/Shiversleep.xml"/>
+<monster name="Shock Head" file="Canary/Shock Head.xml"/>
+<monster name="Sight of Surrender" file="Canary/Sight of Surrender.xml"/>
+<monster name="Silencer" file="Canary/Silencer.xml"/>
+<monster name="Slug" file="Canary/Slug.xml"/>
+<monster name="Sparkion" file="Canary/Sparkion.xml"/>
+<monster name="Spidris" file="Canary/Spidris.xml"/>
+<monster name="Spidris Elite" file="Canary/Spidris Elite.xml"/>
+<monster name="Spidris Elite Summon" file="Canary/Spidris Elite Summon.xml"/>
+<monster name="Spitter" file="Canary/Spitter.xml"/>
+<monster name="Squidgy Slime" file="Canary/Squidgy Slime.xml"/>
+<monster name="Stabilizing Dread Intruder" file="Canary/Stabilizing Dread Intruder.xml"/>
+<monster name="Stabilizing Reality Reaver" file="Canary/Stabilizing Reality Reaver.xml"/>
+<monster name="Stampor" file="Canary/Stampor.xml"/>
+<monster name="Stone Devourer" file="Canary/Stone Devourer.xml"/>
+<monster name="Swampling" file="Canary/Swampling.xml"/>
+<monster name="Swarmer" file="Canary/Swarmer.xml"/>
+<monster name="Swarmer Hatchling" file="Canary/Swarmer Hatchling.xml"/>
+<monster name="Tainted Soul" file="Canary/Tainted Soul.xml"/>
+<monster name="Tarnished Spirit" file="Canary/Tarnished Spirit.xml"/>
+<monster name="Terrorsleep" file="Canary/Terrorsleep.xml"/>
+<monster name="The Halloween Hare" file="Canary/The Halloween Hare.xml"/>
+<monster name="The Pale Count" file="Canary/The Pale Count.xml"/>
+<monster name="The Scion of Havoc" file="Canary/The Scion of Havoc.xml"/>
+<monster name="Thorn Minion" file="Canary/Thorn Minion.xml"/>
+<monster name="Thorn Steed" file="Canary/Thorn Steed.xml"/>
+<monster name="Thornfire Wolf" file="Canary/Thornfire Wolf.xml"/>
+<monster name="Troll-Trained Salamander" file="Canary/Troll-Trained Salamander.xml"/>
+<monster name="Undead Cavebear" file="Canary/Undead Cavebear.xml"/>
+<monster name="Utua Stone Sting" file="Canary/Utua Stone Sting.xml"/>
+<monster name="Vampire Viscount" file="Canary/Vampire Viscount.xml"/>
+<monster name="Vexclaw" file="Canary/Vexclaw.xml"/>
+<monster name="Vicious Manbat" file="Canary/Vicious Manbat.xml"/>
+<monster name="Vulcongra" file="Canary/Vulcongra.xml"/>
+<monster name="Walker" file="Canary/Walker.xml"/>
+<monster name="Waspoid" file="Canary/Waspoid.xml"/>
+<monster name="Water Buffalo" file="Canary/Water Buffalo.xml"/>
+<monster name="Weakened Frazzlemaw" file="Canary/Weakened Frazzlemaw.xml"/>
+<monster name="Weeper" file="Canary/Weeper.xml"/>
+<monster name="Werebadger" file="Canary/Werebadger.xml"/>
+<monster name="Werebear" file="Canary/Werebear.xml"/>
+<monster name="Wereboar" file="Canary/Wereboar.xml"/>
+<monster name="White Deer" file="Canary/White Deer.xml"/>
+<monster name="White Shade" file="Canary/White Shade.xml"/>
+<monster name="Wiggler" file="Canary/Wiggler.xml"/>
+<monster name="Wild Horse" file="Canary/Wild Horse.xml"/>
+<monster name="Wilting Leaf Golem" file="Canary/Wilting Leaf Golem.xml"/>
+<monster name="Woodling" file="Canary/Woodling.xml"/>
+<monster name="Worm Priestess" file="Canary/Worm Priestess.xml"/>
+<monster name="Yielothax" file="Canary/Yielothax.xml"/>
+<monster name="Young Sea Serpent" file="Canary/Young Sea Serpent.xml"/>
+<monster name="Zamulosh2" file="Canary/Zamulosh2.xml"/>
+<monster name="Zomba" file="Canary/Zomba.xml"/>
 </monsters>
 

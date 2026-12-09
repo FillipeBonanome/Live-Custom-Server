@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Feverish Citizen" nameDescription="a feverish citizen" race="blood" experience="30" speed="146" manacost="0">
+  <health now="125" max="125"/>
+  <look type="425" head="0" body="0" legs="0" feet="0" corpse="21120"/>
+  <targetchange interval="4000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="1"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-18"/>
+    <attack name="drunk" interval="2000" chance="15" length="3" spread="2" target="0" duration="3000">
+      <attribute key="areaEffect" value="poison"/>
+    </attack>
+  </attacks>
+  <defenses armor="14" defense="15"/>
+  <elements>
+    <element physicalPercent="-15"/>
+    <element energyPercent="-10"/>
+    <element earthPercent="10"/>
+    <element firePercent="-15"/>
+    <element icePercent="10"/>
+    <element holyPercent="75"/>
+    <element deathPercent="10"/>
+  </elements>
+  <voices interval="5000" chance="10">
+    <voice sentence="Arrrgh!" yell="0"/>
+    <voice sentence="I am the king of the world!" yell="0"/>
+    <voice sentence="Die Ferumbras!" yell="0"/>
+    <voice sentence="Tigerblood is running through my veins!" yell="0"/>
+    <voice sentence="You! It's you again!" yell="0"/>
+    <voice sentence="Stand still you tasty morsel!" yell="0"/>
+    <voice sentence="&lt;giggle&gt;" yell="0"/>
+    <voice sentence="Burn heretic! Burn!" yell="0"/>
+    <voice sentence="Harrr!" yell="0"/>
+    <voice sentence="This is Venore!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="35" chance="30300"/>
+    <item id="2230" chance="4920"/>
+    <item id="3976" countmax="3" chance="25730"/>
+    <item id="14591" chance="1660"/>
+    <item id="14592" chance="1720"/>
+    <item id="14593" chance="2290"/>
+    <item id="14594" chance="2006"/>
+    <item id="14595" chance="2060"/>
+    <item id="14596" chance="2290"/>
+  </loot>
+</monster>

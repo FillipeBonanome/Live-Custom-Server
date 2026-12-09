@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Enraged White Deer" nameDescription="an enraged white deer" race="blood" experience="165" speed="210" manacost="0">
+  <health now="255" max="255"/>
+  <look type="400" head="0" body="0" legs="0" feet="0" corpse="14564"/>
+  <targetchange interval="5000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="1"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-45"/>
+  </attacks>
+  <defenses armor="15" defense="15">
+    <defense name="healing" interval="4000" chance="15" target="0" min="10" max="40" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <voices interval="5000" chance="10">
+    <voice sentence="*wheeze*" yell="0"/>
+    <voice sentence="ROOOAAARR!!" yell="0"/>
+    <voice sentence="*sniff*" yell="0"/>
+    <voice sentence="*bell*" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2671" countmax="3" chance="19850"/>
+    <item id="14584" chance="19520"/>
+    <item id="14585" chance="20280"/>
+  </loot>
+</monster>

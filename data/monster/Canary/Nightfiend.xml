@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Nightfiend" nameDescription="a nightfiend" race="blood" experience="2100" speed="224" manacost="0">
+  <health now="2700" max="2700"/>
+  <look type="556" head="0" body="0" legs="0" feet="0" corpse="21904"/>
+  <targetchange interval="5000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-45"/>
+    <attack name="physical" interval="1000" chance="10" range="7" target="0" min="-5" max="-40">
+      <attribute key="shootEffect" value="throwingknife"/>
+    </attack>
+  </attacks>
+  <defenses armor="46" defense="11"/>
+  <elements>
+    <element physicalPercent="10"/>
+    <element energyPercent="10"/>
+    <element earthPercent="100"/>
+    <element firePercent="-5"/>
+    <element icePercent="20"/>
+    <element holyPercent="-8"/>
+    <element deathPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2152" countmax="1" chance="50000"/>
+    <item id="2148" countmax="100" chance="50000"/>
+    <item id="2147" countmax="3" chance="1052"/>
+    <item id="21876" chance="564"/>
+    <item id="13599" chance="1000"/>
+    <item id="2127" chance="120"/>
+    <item id="10601" chance="10000"/>
+    <item id="2534" chance="50"/>
+    <item id="7588" chance="4761"/>
+    <item id="7589" chance="5000"/>
+    <item id="2156" chance="55"/>
+    <item id="2214" chance="1000"/>
+  </loot>
+</monster>

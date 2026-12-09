@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Kollos" nameDescription="a kollos" race="venom" experience="2400" speed="230" manacost="0">
+  <health now="3800" max="3800"/>
+  <look type="458" head="0" body="0" legs="0" feet="0" corpse="16240"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="95"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-315"/>
+    <attack name="physical" interval="2000" chance="15" range="7" radius="3" target="1" min="0" max="-500">
+      <attribute key="shootEffect" value="explosion"/>
+      <attribute key="areaEffect" value="explosion"/>
+    </attack>
+  </attacks>
+  <defenses armor="52" defense="35"/>
+  <elements>
+    <element energyPercent="10"/>
+    <element earthPercent="100"/>
+    <element firePercent="30"/>
+    <element icePercent="-7"/>
+    <element deathPercent="-5"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Kropp!" yell="0"/>
+    <voice sentence="Flzlzlzlzlzlzlz!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2147" countmax="2" chance="8180"/>
+    <item id="2148" countmax="100" chance="49000"/>
+    <item id="2148" countmax="97" chance="50000"/>
+    <item id="2152" countmax="3" chance="66000"/>
+    <item id="2214" chance="3270"/>
+    <item id="2645" chance="130"/>
+    <item id="7590" countmax="4" chance="8950"/>
+    <item id="7632" chance="2600"/>
+    <item id="8473" countmax="3" chance="4000"/>
+    <item id="9971" chance="5160"/>
+    <item id="16366" chance="15390"/>
+    <item id="16372" chance="15720"/>
+    <item id="16375" chance="360"/>
+    <item id="16377" chance="310"/>
+    <item id="16378" chance="700"/>
+    <item id="16532" chance="460"/>
+    <item id="16534" countmax="5" chance="10210"/>
+  </loot>
+</monster>

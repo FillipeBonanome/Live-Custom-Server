@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Manta Ray" nameDescription="a manta ray" race="blood" experience="125" speed="168" manacost="0">
+  <health now="680" max="680"/>
+  <look type="449" head="0" body="0" legs="0" feet="0" corpse="16162"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="95"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-110" poison="12" tick="4000"/>
+    <attack name="energy" interval="2000" chance="10" range="7" target="0" min="-75" max="-90">
+      <attribute key="shootEffect" value="energy"/>
+      <attribute key="areaEffect" value="energy"/>
+    </attack>
+    <attack name="energy" interval="2000" chance="10" length="4" spread="0" target="0" min="-50" max="-110">
+      <attribute key="areaEffect" value="energy"/>
+    </attack>
+  </attacks>
+  <defenses armor="42" defense="15"/>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="-5"/>
+    <element earthPercent="100"/>
+    <element firePercent="100"/>
+    <element drownPercent="100"/>
+    <element icePercent="25"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Flap flap flap!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="39" chance="63000"/>
+  </loot>
+</monster>

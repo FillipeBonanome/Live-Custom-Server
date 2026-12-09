@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Metal Gargoyle" nameDescription="a metal gargoyle" race="venom" experience="1278" speed="190" manacost="0">
+  <health now="2100" max="2100"/>
+  <look type="601" head="0" body="0" legs="0" feet="0" corpse="23940"/>
+  <targetchange interval="2000" chance="5"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+    <attack name="death" interval="2000" chance="10" length="8" spread="0" target="0" min="-125" max="-230">
+      <attribute key="areaEffect" value="yellowenergy"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="9" range="7" radius="3" target="1" min="-85" max="-150">
+      <attribute key="shootEffect" value="suddendeath"/>
+      <attribute key="areaEffect" value="mortarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="60" defense="42"/>
+  <elements>
+    <element physicalPercent="15"/>
+    <element energyPercent="-10"/>
+    <element earthPercent="100"/>
+    <element firePercent="10"/>
+    <element icePercent="-5"/>
+    <element deathPercent="80"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="clonk" yell="0"/>
+    <voice sentence="*stomp*" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="24715" chance="1490"/>
+    <item id="24157" chance="17160"/>
+    <item id="2152" countmax="2" chance="43280"/>
+    <item id="7588" countmax="2" chance="9700"/>
+    <item id="7589" countmax="2" chance="9700"/>
+    <item id="24135" chance="1490"/>
+    <item id="8910" chance="1490"/>
+    <item id="2167" chance="2240"/>
+    <item id="2168" chance="750"/>
+    <item id="11221" chance="2240"/>
+    <item id="24133" chance="1490"/>
+    <item id="24132" chance="1490"/>
+    <item id="9810" chance="2990"/>
+  </loot>
+</monster>

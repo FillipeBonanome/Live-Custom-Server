@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Feversleep" nameDescription="a feversleep" race="blood" experience="5060" speed="360" manacost="0">
+  <health now="5900" max="5900"/>
+  <look type="593" head="0" body="0" legs="0" feet="0" corpse="23107"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-450"/>
+    <attack name="poisoncondition" interval="2000" chance="20" radius="7" target="0" min="-800" max="-1000">
+      <attribute key="areaEffect" value="yellowbubble"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="10" length="6" spread="0" target="1" min="-250" max="-300">
+      <attribute key="areaEffect" value="yellowenergy"/>
+    </attack>
+    <attack name="death" interval="2000" chance="15" radius="1" target="1" min="-150" max="-300">
+      <attribute key="shootEffect" value="suddendeath"/>
+      <attribute key="areaEffect" value="mortarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="73" defense="45">
+    <defense name="healing" interval="2000" chance="20" target="0" min="225" max="350" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+    <defense name="invisible" interval="2000" chance="8" duration="10000">
+      <attribute key="areaEffect" value="blackspark"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="15"/>
+    <element energyPercent="-5"/>
+    <element earthPercent="100"/>
+    <element firePercent="35"/>
+    <element icePercent="5"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="55"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2149" countmax="2" chance="11000"/>
+    <item id="2150" countmax="3" chance="12000"/>
+    <item id="2152" countmax="9" chance="100000"/>
+    <item id="2656" chance="1500"/>
+    <item id="7590" countmax="2" chance="40000"/>
+    <item id="8473" chance="18000"/>
+    <item id="9970" countmax="2" chance="16000"/>
+    <item id="19170" chance="11000"/>
+    <item id="19175" chance="13000"/>
+    <item id="19176" chance="18000"/>
+    <item id="23147" chance="17000"/>
+    <item id="23148" chance="14000"/>
+  </loot>
+</monster>

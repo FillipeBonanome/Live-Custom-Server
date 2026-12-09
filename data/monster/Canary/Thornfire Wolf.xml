@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Thornfire Wolf" nameDescription="a thornfire wolf" race="venom" experience="200" speed="320" manacost="0">
+  <health now="600" max="600"/>
+  <look type="414" head="0" body="0" legs="0" feet="0" corpse="14901"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+    <flag lightlevel="5"/>
+    <flag lightcolor="206"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-68"/>
+    <attack name="physical" interval="2000" chance="15" range="1" target="1" min="-35" max="-70">
+      <attribute key="shootEffect" value="whirlwindsword"/>
+    </attack>
+    <attack name="fire" interval="2000" chance="15" range="7" radius="2" target="1" min="-30" max="-70">
+      <attribute key="shootEffect" value="fire"/>
+      <attribute key="areaEffect" value="explosion"/>
+    </attack>
+    <attack name="firefield" interval="2000" chance="10" range="7" radius="2" target="1"/>
+  </attacks>
+  <defenses armor="18" defense="15">
+    <defense name="healing" interval="1000" chance="20" target="0" min="100" max="220" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="10"/>
+    <element earthPercent="5"/>
+    <element firePercent="100"/>
+    <element icePercent="-5"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Hfffff!" yell="0"/>
+    <voice sentence="Rrrrrr!" yell="0"/>
+    <voice sentence="Graaawwwr!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="53" chance="64000"/>
+    <item id="2666" chance="34000"/>
+    <item id="5897" chance="7900"/>
+    <item id="7840" countmax="8" chance="15000"/>
+    <item id="10552" chance="7900"/>
+  </loot>
+</monster>

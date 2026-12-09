@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Stone Devourer" nameDescription="a stone devourer" race="undead" experience="2900" speed="300" manacost="0">
+  <health now="4200" max="4200"/>
+  <look type="486" head="0" body="0" legs="0" feet="0" corpse="19132"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="80"/>
+    <flag runonhealth="1"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-990"/>
+    <attack name="earth" interval="2000" chance="15" range="7" target="1" min="-230" max="-460">
+      <attribute key="shootEffect" value="smallearth"/>
+      <attribute key="areaEffect" value="stones"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="15" range="7" target="1" min="0" max="-650">
+      <attribute key="shootEffect" value="largerock"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="15" length="5" spread="0" target="0" min="-150" max="-260">
+      <attribute key="areaEffect" value="stones"/>
+    </attack>
+  </attacks>
+  <defenses armor="75" defense="35"/>
+  <elements>
+    <element physicalPercent="10"/>
+    <element energyPercent="30"/>
+    <element earthPercent="100"/>
+    <element firePercent="-5"/>
+    <element icePercent="30"/>
+    <element holyPercent="30"/>
+    <element deathPercent="30"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Rumble!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="7" chance="92000"/>
+    <item id="2197" chance="2270"/>
+    <item id="2213" chance="2840"/>
+    <item id="2393" chance="570"/>
+    <item id="2445" chance="850"/>
+    <item id="2454" chance="920"/>
+    <item id="7437" chance="1490"/>
+    <item id="7452" chance="1490"/>
+    <item id="7454" chance="3340"/>
+    <item id="7588" countmax="2" chance="13840"/>
+    <item id="7589" countmax="2" chance="14900"/>
+    <item id="7590" countmax="2" chance="15610"/>
+    <item id="7620" countmax="2" chance="15050"/>
+    <item id="8473" chance="14410"/>
+    <item id="14799" chance="11360"/>
+    <item id="10548" chance="12850"/>
+    <item id="19061" countmax="10" chance="9940"/>
+    <item id="19173" chance="6960"/>
+    <item id="19176" chance="6810"/>
+    <item id="19188" chance="18679"/>
+    <item id="19189" chance="16320"/>
+  </loot>
+</monster>

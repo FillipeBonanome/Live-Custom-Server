@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="White Shade" nameDescription="a white shade" race="undead" experience="120" speed="160" manacost="0">
+  <health now="260" max="260"/>
+  <look type="560" head="0" body="0" legs="0" feet="0" corpse="22011"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="30"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-8"/>
+    <attack name="lifedrain" interval="2000" chance="20" range="7" target="0" min="-4" max="-6">
+      <attribute key="shootEffect" value="suddendeath"/>
+      <attribute key="areaEffect" value="yalaharighost"/>
+    </attack>
+    <attack name="speed" interval="2000" chance="5" radius="4" target="0" speedchange="-400" duration="3000">
+      <attribute key="areaEffect" value="blackspark"/>
+    </attack>
+  </attacks>
+  <defenses armor="10" defense="15">
+    <defense name="invisible" interval="2000" chance="5" duration="10000">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="95"/>
+    <element earthPercent="100"/>
+    <element lifeDrainPercent="100"/>
+    <element drownPercent="100"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Leave this place... save yourself..." yell="0"/>
+    <voice sentence="The dark ones.. must be stopped... unholy, twisted, EVIL!" yell="0"/>
+    <voice sentence="No... don't go further stranger... danger lies in every step..." yell="0"/>
+  </voices>
+  <loot>
+    <item id="5909" chance="3370"/>
+  </loot>
+</monster>

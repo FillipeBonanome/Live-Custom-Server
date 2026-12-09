@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Minotaur Hunter" nameDescription="a minotaur hunter" race="blood" experience="1700" speed="230" manacost="0">
+  <health now="1400" max="1400"/>
+  <look type="612" head="0" body="0" legs="0" feet="0" corpse="24059"/>
+  <targetchange interval="2000" chance="11"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="300"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+    <attack name="physical" interval="2000" chance="22" range="7" target="0" min="0" max="-150">
+      <attribute key="shootEffect" value="spear"/>
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+    <attack name="fire" interval="2000" chance="15" range="7" radius="2" target="1" min="-160" max="-260">
+      <attribute key="shootEffect" value="burstarrow"/>
+      <attribute key="areaEffect" value="explosion"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="14" radius="4" target="0" min="-35" max="-150">
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="36" defense="30">
+    <defense name="healing" interval="2000" chance="7" target="0" min="95" max="180" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+    <defense name="speed" interval="2000" chance="10" target="0" speedchange="520" duration="5000">
+      <attribute key="areaEffect" value="poff"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element firePercent="10"/>
+    <element icePercent="-5"/>
+    <element holyPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="You are marked for death!" yell="0"/>
+    <voice sentence="This time the prey is you!" yell="0"/>
+    <voice sentence="You are hunted!" yell="0"/>
+    <voice sentence="You'll make a fine trophy!" yell="0"/>
+    <voice sentence="Bullseye!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2260" countmax="2" chance="13600"/>
+    <item id="2148" countmax="100" chance="99500"/>
+    <item id="3965" countmax="5" chance="14880"/>
+    <item id="2152" countmax="3" chance="33890"/>
+    <item id="7378" countmax="5" chance="11410"/>
+    <item id="7588" countmax="2" chance="10350"/>
+    <item id="7589" countmax="2" chance="10620"/>
+    <item id="5944" chance="7430"/>
+    <item id="5878" chance="5030"/>
+    <item id="12389" countmax="2" chance="4720"/>
+    <item id="2147" countmax="3" chance="2640"/>
+    <item id="2150" countmax="3" chance="2580"/>
+    <item id="2165" chance="2220"/>
+    <item id="5912" chance="1670"/>
+    <item id="5910" chance="1420"/>
+    <item id="5911" chance="1360"/>
+    <item id="24139" chance="640"/>
+    <item id="2154" chance="470"/>
+    <item id="2156" chance="400"/>
+    <item id="7401" chance="190"/>
+    <item id="24130" chance="170"/>
+  </loot>
+</monster>

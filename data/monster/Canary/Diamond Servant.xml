@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Diamond Servant" nameDescription="a diamond servant" race="venom" experience="700" speed="172" manacost="0">
+  <health now="1000" max="1000"/>
+  <look type="397" head="0" body="0" legs="0" feet="0" corpse="14536"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="100"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-100"/>
+    <attack name="energy" interval="2000" chance="20" radius="3" target="0" min="-80" max="-120">
+      <attribute key="areaEffect" value="yellowenergy"/>
+    </attack>
+    <attack name="energy" interval="2000" chance="15" length="5" spread="2" target="0" min="-125" max="-170">
+      <attribute key="shootEffect" value="energy"/>
+      <attribute key="areaEffect" value="energy"/>
+    </attack>
+    <attack name="drunk" interval="2000" chance="10" range="7" target="1" duration="3000">
+      <attribute key="shootEffect" value="death"/>
+      <attribute key="areaEffect" value="stun"/>
+    </attack>
+  </attacks>
+  <defenses armor="25" defense="25"/>
+  <elements>
+    <element energyPercent="100"/>
+    <element earthPercent="75"/>
+    <element firePercent="10"/>
+    <element holyPercent="-15"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Error. LOAD 'PROGRAM',8,1" yell="0"/>
+    <voice sentence="Remain. Obedient." yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="44000"/>
+    <item id="2148" countmax="79" chance="50000"/>
+    <item id="2154" chance="550"/>
+    <item id="2164" chance="940"/>
+    <item id="2177" chance="9150"/>
+    <item id="2189" chance="530"/>
+    <item id="5944" chance="45000"/>
+    <item id="7428" chance="10"/>
+    <item id="7440" chance="400"/>
+    <item id="7588" chance="5790"/>
+    <item id="7589" chance="5980"/>
+    <item id="7889" chance="710"/>
+    <item id="8878" chance="20"/>
+    <item id="9690" chance="5000"/>
+    <item id="9976" chance="5320"/>
+    <item id="10221" chance="110"/>
+    <item id="10571" chance="5000"/>
+    <item id="14800" chance="480"/>
+  </loot>
+</monster>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Lost Husher" nameDescription="a lost husher" race="blood" experience="1100" speed="250" manacost="0">
+  <health now="1600" max="1600"/>
+  <look type="537" head="0" body="0" legs="0" feet="0" corpse="20692"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="death" interval="2000" chance="10" length="6" spread="0" target="0" min="-150" max="-300"/>
+    <attack name="death" interval="2000" chance="10" range="7" target="0" min="-150" max="-200">
+      <attribute key="shootEffect" value="suddendeath"/>
+      <attribute key="areaEffect" value="mortarea"/>
+    </attack>
+    <attack name="earth" interval="2000" chance="10" range="7" radius="2" target="1" min="-150" max="-250">
+      <attribute key="shootEffect" value="smallearth"/>
+      <attribute key="areaEffect" value="greenshimmer"/>
+    </attack>
+    <attack name="drunk" interval="2000" chance="10" radius="4" target="0" duration="6000">
+      <attribute key="areaEffect" value="rednote"/>
+    </attack>
+  </attacks>
+  <defenses armor="55" defense="25">
+    <defense name="healing" interval="2000" chance="15" target="0" min="75" max="92" self="1">
+      <attribute key="areaEffect" value="yellowenergy"/>
+    </defense>
+    <defense name="invisible" interval="2000" chance="15" duration="10000">
+      <attribute key="areaEffect" value="teleport"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="10"/>
+    <element earthPercent="100"/>
+    <element firePercent="25"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="20"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Arr far zwar!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="50000"/>
+    <item id="2152" countmax="2" chance="58670"/>
+    <item id="2432" chance="330"/>
+    <item id="2436" chance="280"/>
+    <item id="2515" chance="830"/>
+    <item id="2528" chance="440"/>
+    <item id="2789" countmax="2" chance="14920"/>
+    <item id="7452" chance="50"/>
+    <item id="7588" countmax="3" chance="11050"/>
+    <item id="7590" countmax="2" chance="10770"/>
+    <item id="7885" chance="50"/>
+    <item id="7886" chance="880"/>
+    <item id="9970" chance="9780"/>
+    <item id="14799" chance="10930"/>
+    <item id="20837" chance="8180"/>
+    <item id="20837" chance="770"/>
+    <item id="20838" chance="8510"/>
+    <item id="20855" chance="8950"/>
+    <item id="20857" chance="12320"/>
+    <item id="20863" chance="8510"/>
+    <item id="20865" chance="8560"/>
+  </loot>
+</monster>

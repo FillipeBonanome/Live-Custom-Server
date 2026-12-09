@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Hellflayer" nameDescription="a hellflayer" race="blood" experience="11720" speed="330" manacost="0">
+  <health now="14000" max="14000"/>
+  <look type="856" head="0" body="0" legs="0" feet="0" corpse="26031"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="200" max="-869" fire="1" tick="9000"/>
+    <attack name="fire" interval="2000" chance="15" range="7" target="0" min="-170" max="-300">
+      <attribute key="shootEffect" value="poison"/>
+    </attack>
+    <attack name="death" interval="2000" chance="20" radius="4" target="1" min="-250" max="-500">
+      <attribute key="shootEffect" value="suddendeath"/>
+      <attribute key="areaEffect" value="mortarea"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="10" length="8" spread="0" target="0" min="-50" max="-200">
+      <attribute key="areaEffect" value="purpleenergy"/>
+    </attack>
+    <attack name="fire" interval="2000" chance="10" radius="1" target="1" min="-300" max="-550">
+      <attribute key="shootEffect" value="fire"/>
+      <attribute key="areaEffect" value="fireattack"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="10" radius="1" target="1" min="300" max="-500">
+      <attribute key="shootEffect" value="explosion"/>
+      <attribute key="areaEffect" value="sleep"/>
+    </attack>
+  </attacks>
+  <defenses armor="55" defense="20">
+    <defense name="healing" interval="2000" chance="10" target="0" min="80" max="95" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="-5"/>
+    <element earthPercent="20"/>
+    <element firePercent="70"/>
+    <element lifeDrainPercent="100"/>
+    <element drownPercent="100"/>
+    <element icePercent="5"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="25"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Your tainted soul belongs to us anyway!" yell="0"/>
+    <voice sentence="You should consider bargaining for your life!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="90000"/>
+    <item id="2152" countmax="9" chance="20000"/>
+    <item id="6558" countmax="3" chance="4000"/>
+    <item id="9971" countmax="2" chance="1300"/>
+    <item id="7590" countmax="2" chance="9600"/>
+    <item id="8472" countmax="2" chance="2300"/>
+    <item id="2150" countmax="5" chance="2000"/>
+    <item id="2145" countmax="5" chance="900"/>
+    <item id="2149" countmax="5" chance="900"/>
+    <item id="2147" countmax="5" chance="2000"/>
+    <item id="9970" countmax="5" chance="900"/>
+    <item id="8473" countmax="2" chance="5300"/>
+    <item id="2136" chance="1000"/>
+    <item id="6500" chance="1600"/>
+    <item id="7632" chance="800"/>
+    <item id="2155" chance="800"/>
+    <item id="7891" chance="500"/>
+    <item id="7894" chance="1200"/>
+    <item id="2514" chance="350"/>
+    <item id="25976" chance="800"/>
+    <item id="2156" chance="500"/>
+    <item id="26113" chance="280"/>
+    <item id="26114" chance="180"/>
+    <item id="5741" chance="450"/>
+    <item id="25974" chance="200"/>
+    <item id="7413" chance="900"/>
+    <item id="2466" chance="750"/>
+    <item id="8902" chance="900"/>
+    <item id="2452" chance="400"/>
+  </loot>
+</monster>

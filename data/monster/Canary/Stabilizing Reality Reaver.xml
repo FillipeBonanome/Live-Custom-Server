@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Stabilizing Reality Reaver" nameDescription="a stabilizing reality reaver" race="venom" experience="1950" speed="310" manacost="0">
+  <health now="2500" max="2500"/>
+  <look type="879" head="0" body="0" legs="0" feet="0" corpse="26659"/>
+  <targetchange interval="2000" chance="25"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-300"/>
+    <attack name="energy" interval="2000" chance="20" range="5" radius="5" target="1" min="-180" max="-300">
+      <attribute key="shootEffect" value="energyball"/>
+      <attribute key="areaEffect" value="purpleenergy"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="20" radius="3" target="0" min="-80" max="-200">
+      <attribute key="areaEffect" value="stun"/>
+    </attack>
+  </attacks>
+  <defenses armor="46" defense="45">
+    <defense name="invisible" interval="2000" chance="15" duration="10000">
+      <attribute key="areaEffect" value="poff"/>
+    </defense>
+    <defense name="healing" interval="2000" chance="15" target="0" min="80" max="210" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+    <defense name="speed" interval="2000" chance="10" target="0" speedchange="330" duration="8000">
+      <attribute key="areaEffect" value="blackspark"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="70"/>
+    <element earthPercent="-10"/>
+    <element firePercent="15"/>
+    <element icePercent="20"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Ssshhh!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="4" chance="100000"/>
+    <item id="7591" chance="14200"/>
+    <item id="8472" chance="14000"/>
+    <item id="7590" chance="12700"/>
+    <item id="26792" chance="11200"/>
+    <item id="26782" chance="10900"/>
+    <item id="26748" chance="9900"/>
+    <item id="26771" chance="8300"/>
+    <item id="26753" chance="8000"/>
+    <item id="19177" chance="3400"/>
+    <item id="19171" chance="3400"/>
+    <item id="19175" countmax="2" chance="2700"/>
+    <item id="19170" chance="1900"/>
+    <item id="2156" chance="1500"/>
+    <item id="8920" chance="1100"/>
+  </loot>
+</monster>

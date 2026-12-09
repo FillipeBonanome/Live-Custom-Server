@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Sparkion" nameDescription="a sparkion" race="venom" experience="1520" speed="302" manacost="0">
+  <health now="2700" max="2700"/>
+  <look type="877" head="0" body="0" legs="0" feet="0" corpse="26635"/>
+  <targetchange interval="2000" chance="15"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-400"/>
+    <attack name="physical" interval="2000" chance="20" length="6" spread="0" target="0" min="-250" max="-400">
+      <attribute key="areaEffect" value="groundshaker"/>
+    </attack>
+    <attack name="energy" interval="2000" chance="25" range="5" target="1" min="-200" max="-400">
+      <attribute key="shootEffect" value="energyball"/>
+      <attribute key="areaEffect" value="energy"/>
+    </attack>
+    <attack name="energycondition" interval="2000" chance="20" range="6" radius="4" target="1" min="-300" max="-600">
+      <attribute key="shootEffect" value="energy"/>
+      <attribute key="areaEffect" value="purpleenergy"/>
+    </attack>
+  </attacks>
+  <defenses armor="40" defense="40">
+    <defense name="speed" interval="2000" chance="10" target="0" speedchange="400" duration="6000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+    <defense name="healing" interval="2000" chance="5" target="0" min="50" max="180" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="5"/>
+    <element energyPercent="90"/>
+    <element earthPercent="-15"/>
+    <element firePercent="15"/>
+    <element icePercent="70"/>
+    <element holyPercent="5"/>
+    <element deathPercent="5"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Zzing!" yell="0"/>
+    <voice sentence="Frizzle!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="3" chance="20000"/>
+    <item id="26749" chance="15000"/>
+    <item id="26792" chance="15000"/>
+    <item id="26782" chance="14600"/>
+    <item id="26752" chance="14100"/>
+    <item id="26751" chance="11100"/>
+    <item id="7590" countmax="2" chance="10100"/>
+    <item id="8472" countmax="2" chance="9700"/>
+    <item id="7591" countmax="2" chance="9500"/>
+    <item id="26750" chance="9100"/>
+    <item id="19175" chance="8600"/>
+    <item id="19176" chance="6000"/>
+    <item id="2146" countmax="2" chance="4900"/>
+    <item id="19170" chance="4200"/>
+    <item id="2158" chance="1000"/>
+    <item id="2189" chance="920"/>
+    <item id="26778" chance="370"/>
+    <item id="26780" chance="370"/>
+    <item id="26776" chance="240"/>
+    <item id="26790" chance="240"/>
+    <item id="26789" chance="240"/>
+    <item id="26791" chance="200"/>
+  </loot>
+</monster>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Hive Overseer" nameDescription="a hive overseer" race="venom" experience="5500" speed="230" manacost="0">
+  <health now="7500" max="7500"/>
+  <look type="458" head="0" body="0" legs="0" feet="0" corpse="16240"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="95"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-450"/>
+    <attack name="earth" interval="2000" chance="20" radius="4" target="0" min="-60" max="-80">
+      <attribute key="areaEffect" value="poison"/>
+    </attack>
+    <attack name="poisoncondition" interval="2000" chance="20" radius="4" target="0" min="-600" max="-1000">
+      <attribute key="areaEffect" value="greenbubble"/>
+    </attack>
+  </attacks>
+  <defenses armor="57" defense="45">
+    <defense name="healing" interval="2000" chance="50" target="0" min="50" max="100" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+    <defense name="healing" interval="2000" chance="15" target="0" min="500" max="700" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="30"/>
+    <element energyPercent="20"/>
+    <element earthPercent="100"/>
+    <element firePercent="40"/>
+    <element icePercent="5"/>
+    <element holyPercent="10"/>
+    <element deathPercent="15"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Zopp!" yell="0"/>
+    <voice sentence="Kropp!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2147" countmax="2" chance="16000"/>
+    <item id="2148" countmax="100" chance="40000"/>
+    <item id="2148" countmax="98" chance="58000"/>
+    <item id="2152" countmax="6" chance="84000"/>
+    <item id="2645" chance="550"/>
+    <item id="7590" chance="18000"/>
+    <item id="7632" chance="6000"/>
+    <item id="8473" chance="12000"/>
+    <item id="9971" chance="29000"/>
+    <item id="16366" chance="28000"/>
+    <item id="16372" chance="16000"/>
+    <item id="16375" chance="830"/>
+    <item id="16377" chance="920"/>
+    <item id="16378" chance="1650"/>
+    <item id="16458" countmax="2" chance="13000"/>
+    <item id="16529" chance="830"/>
+  </loot>
+</monster>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Deepling Spellsinger" nameDescription="a deepling spellsinger" race="blood" experience="1000" speed="190" manacost="0">
+  <health now="850" max="850"/>
+  <look type="443" head="0" body="0" legs="0" feet="0" corpse="16094"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="60"/>
+    <flag runonhealth="60"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-152"/>
+    <attack name="ice" interval="2000" chance="10" length="10" spread="3" target="0" min="-180" max="-350">
+      <attribute key="areaEffect" value="icetornado"/>
+    </attack>
+    <attack name="drown" interval="2000" chance="20" radius="4" target="1" min="-90" max="-130">
+      <attribute key="areaEffect" value="bubbles"/>
+    </attack>
+    <attack name="lifedrain" interval="2000" chance="15" range="7" target="0" min="-60" max="-140">
+      <attribute key="areaEffect" value="smallplants"/>
+    </attack>
+    <attack name="manadrain" interval="2000" chance="10" range="7" target="0" min="-60" max="-140">
+      <attribute key="areaEffect" value="smallplants"/>
+    </attack>
+  </attacks>
+  <defenses armor="42" defense="25"/>
+  <elements>
+    <element energyPercent="-10"/>
+    <element earthPercent="-10"/>
+    <element firePercent="100"/>
+    <element drownPercent="100"/>
+    <element icePercent="100"/>
+    <element deathPercent="50"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Jey Obu giotja!!" yell="0"/>
+    <voice sentence="Mmmmmoooaaaaaahaaa!!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2152" chance="80120"/>
+    <item id="2148" countmax="60" chance="75110"/>
+    <item id="16307" chance="15185"/>
+    <item id="16374" chance="14995"/>
+    <item id="16308" chance="10740"/>
+    <item id="2667" chance="3448"/>
+    <item id="2146" chance="2934"/>
+    <item id="14912" chance="2540"/>
+    <item id="2168" chance="2459"/>
+    <item id="16286" chance="2020"/>
+    <item id="16289" chance="790"/>
+    <item id="5895" chance="520"/>
+    <item id="16530" chance="220"/>
+  </loot>
+</monster>

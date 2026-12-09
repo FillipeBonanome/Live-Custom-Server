@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Lovely Yielothax" nameDescription="a lovely yielothax" race="venom" experience="1250" speed="300" manacost="0">
+  <health now="1500" max="1500"/>
+  <look type="408" head="0" body="0" legs="0" feet="0" corpse="14794"/>
+  <targetchange interval="5000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+    <attack name="lifedrain" interval="2000" chance="18" length="4" spread="0" target="0" min="-70" max="-130">
+      <attribute key="areaEffect" value="energyarea"/>
+    </attack>
+    <attack name="manadrain" interval="2000" chance="10" length="5" spread="0" target="0" min="-50" max="-150">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+    <attack name="earth" interval="2000" chance="10" radius="3" target="1" min="-75" max="-120">
+      <attribute key="shootEffect" value="earth"/>
+      <attribute key="areaEffect" value="greenspark"/>
+    </attack>
+    <attack name="earth" interval="2000" chance="10" radius="3" target="0" min="-120" max="-215">
+      <attribute key="areaEffect" value="greenspark"/>
+    </attack>
+    <attack name="poisoncondition" interval="2000" chance="13" range="7" target="1" min="-50" max="-50">
+      <attribute key="shootEffect" value="poison"/>
+      <attribute key="areaEffect" value="greenspark"/>
+    </attack>
+  </attacks>
+  <defenses armor="30" defense="45">
+    <defense name="healing" interval="2000" chance="15" target="0" min="100" max="150" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="100"/>
+    <element energyPercent="100"/>
+    <element earthPercent="100"/>
+    <element firePercent="100"/>
+    <element lifeDrainPercent="100"/>
+    <element icePercent="100"/>
+    <element holyPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="IIEEH!! Iiih iih ih iiih!!!" yell="1"/>
+    <voice sentence="Iiiieeeh iiiieh iiieeh!" yell="1"/>
+    <voice sentence="Bsssmm bssmm bsssmmm" yell="1"/>
+  </voices>
+  <loot>
+    <item id="7440" chance="490"/>
+    <item id="14923" chance="300"/>
+    <item id="14984" chance="320"/>
+    <item id="2148" countmax="100" chance="99800"/>
+    <item id="2789" countmax="3" chance="9930"/>
+    <item id="7588" chance="19910"/>
+    <item id="7589" chance="19920"/>
+    <item id="2145" countmax="5" chance="4860"/>
+    <item id="2151" chance="950"/>
+    <item id="2164" chance="4020"/>
+    <item id="14919" chance="270"/>
+    <item id="2189" chance="510"/>
+    <item id="2438" chance="520"/>
+    <item id="10221" chance="570"/>
+    <item id="7889" chance="830"/>
+    <item id="7895" chance="480"/>
+  </loot>
+</monster>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Eternal Guardian" nameDescription="an eternal guardian" race="undead" experience="1800" speed="204" manacost="0">
+  <health now="2500" max="2500"/>
+  <look type="345" head="0" body="0" legs="0" feet="0" corpse="11294"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-300"/>
+  </attacks>
+  <defenses armor="62" defense="40"/>
+  <elements>
+    <element physicalPercent="20"/>
+    <element energyPercent="10"/>
+    <element earthPercent="100"/>
+    <element firePercent="70"/>
+    <element drownPercent="100"/>
+    <element icePercent="10"/>
+    <element holyPercent="20"/>
+    <element deathPercent="20"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Zzrrkrrch!" yell="0"/>
+    <voice sentence="&lt;crackle&gt;" yell="0"/>
+  </voices>
+  <loot>
+    <item id="1294" countmax="10" chance="30230"/>
+    <item id="2148" countmax="100" chance="99930"/>
+    <item id="2152" countmax="4" chance="99540"/>
+    <item id="2427" chance="560"/>
+    <item id="2528" chance="820"/>
+    <item id="5880" chance="1700"/>
+    <item id="10548" chance="20020"/>
+    <item id="11221" chance="800"/>
+    <item id="11301" chance="100"/>
+    <item id="11317" chance="1860"/>
+    <item id="11319" chance="9960"/>
+    <item id="14799" chance="400"/>
+  </loot>
+</monster>

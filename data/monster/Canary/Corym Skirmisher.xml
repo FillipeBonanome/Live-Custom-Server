@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Corym Skirmisher" nameDescription="a corym skirmisher" race="blood" experience="260" speed="200" manacost="695">
+  <health now="450" max="450"/>
+  <look type="533" head="0" body="76" legs="83" feet="0" corpse="20454"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="1"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-110"/>
+    <attack name="physical" interval="2000" chance="20" range="7" target="0" min="0" max="-90">
+      <attribute key="shootEffect" value="whirlwindclub"/>
+    </attack>
+  </attacks>
+  <defenses armor="25" defense="15"/>
+  <elements>
+    <element energyPercent="15"/>
+    <element earthPercent="25"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="20"/>
+  </elements>
+  <voices interval="5000" chance="10">
+    <voice sentence="Squeak! Squeak!" yell="0"/>
+    <voice sentence="&lt;sniff&gt; &lt;sniff&gt; &lt;sniff&gt;" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="45" chance="50000"/>
+    <item id="2696" chance="20000"/>
+    <item id="20817" chance="7692"/>
+    <item id="20818" chance="645"/>
+    <item id="20820" chance="2702"/>
+    <item id="20821" chance="2941"/>
+    <item id="20825" chance="8333"/>
+    <item id="20826" chance="854"/>
+    <item id="20827" chance="9090"/>
+    <item id="20828" chance="14285"/>
+    <item id="20829" chance="16666"/>
+    <item id="20833" chance="12"/>
+    <item id="20854" chance="561"/>
+  </loot>
+</monster>

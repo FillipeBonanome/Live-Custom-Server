@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Tainted Soul" nameDescription="a tainted soul" race="undead" experience="0" speed="170" manacost="0">
+  <health now="250" max="250"/>
+  <look type="712" head="0" body="0" legs="0" feet="0" corpse="25224"/>
+  <targetchange interval="60000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="7"/>
+    <flag staticattack="15"/>
+    <flag runonhealth="115"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-10"/>
+    <attack name="lifedrain" interval="2000" chance="15" range="1" target="1" min="-15" max="-37">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </attack>
+  </attacks>
+  <defenses armor="10" defense="10">
+    <defense name="speed" interval="2000" chance="15" target="0" speedchange="200" duration="5000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+    <defense name="healing" interval="2000" chance="5" target="0" min="15" max="25" self="1">
+      <attribute key="areaEffect" value="greenshimmer"/>
+    </defense>
+    <defense name="invisible" interval="2000" chance="10" target="0" duration="3000">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="50"/>
+    <element energyPercent="20"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="*Crinkle*" yell="0"/>
+    <voice sentence="*Sizzle*" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2147" chance="1000"/>
+  </loot>
+</monster>

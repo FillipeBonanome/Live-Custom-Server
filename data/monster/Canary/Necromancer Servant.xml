@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Necromancer Servant" nameDescription="a necromancer servant" race="blood" experience="590" speed="210" manacost="0">
+  <health now="600" max="600"/>
+  <look type="9" head="0" body="0" legs="0" feet="0" corpse="21180"/>
+  <targetchange interval="5000" chance="8"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="0"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="10"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-45"/>
+    <attack name="physical" interval="1000" chance="10" range="7" target="0" min="-5" max="-40">
+      <attribute key="shootEffect" value="throwingknife"/>
+    </attack>
+  </attacks>
+  <defenses armor="11" defense="11">
+    <defense name="healing" interval="2000" chance="25" target="0" min="0" max="70" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element physicalPercent="-5"/>
+    <element energyPercent="20"/>
+    <element earthPercent="100"/>
+    <element firePercent="-5"/>
+    <element drownPercent="100"/>
+    <element holyPercent="-5"/>
+    <element deathPercent="50"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2148" countmax="70" chance="74230"/>
+    <item id="2545" countmax="5" chance="74230"/>
+    <item id="11231" chance="74230"/>
+    <item id="21885" chance="100000"/>
+    <item id="13625" chance="54230"/>
+    <item id="2195" chance="5000"/>
+  </loot>
+</monster>

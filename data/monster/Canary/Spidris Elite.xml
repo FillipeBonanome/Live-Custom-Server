@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Spidris Elite" nameDescription="a spidris elite" race="venom" experience="4000" speed="394" manacost="0">
+  <health now="5000" max="5000"/>
+  <look type="457" head="0" body="0" legs="0" feet="0" corpse="16182"/>
+  <targetchange interval="4000" chance="0"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="95"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-349"/>
+  </attacks>
+  <defenses armor="55" defense="30"/>
+  <elements>
+    <element energyPercent="-5"/>
+    <element earthPercent="100"/>
+    <element firePercent="15"/>
+    <element icePercent="-3"/>
+    <element holyPercent="-10"/>
+    <element deathPercent="10"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <loot>
+    <item id="2147" countmax="5" chance="23280"/>
+    <item id="2148" countmax="100" chance="50000"/>
+    <item id="2148" countmax="100" chance="50000"/>
+    <item id="2152" countmax="6" chance="45000"/>
+    <item id="2153" chance="1120"/>
+    <item id="6300" chance="4480"/>
+    <item id="7413" chance="1440"/>
+    <item id="7590" countmax="2" chance="20400"/>
+    <item id="7632" chance="3040"/>
+    <item id="8473" countmax="2" chance="9250"/>
+    <item id="16371" chance="27440"/>
+    <item id="16372" chance="13210"/>
+    <item id="16375" chance="1280"/>
+    <item id="16377" chance="1170"/>
+    <item id="16378" chance="1390"/>
+  </loot>
+</monster>

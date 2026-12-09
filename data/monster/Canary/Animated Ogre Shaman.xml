@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Animated Ogre Shaman" nameDescription="an animated ogre shaman" race="blood" experience="625" speed="240" manacost="0">
+  <health now="800" max="800"/>
+  <look type="859" head="0" body="0" legs="0" feet="0" corpse="25386"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="4"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-269" fire="1" tick="9000"/>
+    <attack name="fire" interval="2000" chance="15" range="7" target="0" min="-70" max="-180">
+      <attribute key="shootEffect" value="poison"/>
+    </attack>
+    <attack name="earth" interval="2000" chance="20" length="8" spread="3" target="0" min="-15" max="-120">
+      <attribute key="areaEffect" value="carniphila"/>
+    </attack>
+  </attacks>
+  <defenses armor="20" defense="20">
+    <defense name="healing" interval="2000" chance="10" target="0" min="80" max="95" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <summons maxSummons="2">
+    <summon name="Dworc Fleshhunter" interval="1000" chance="30" max="1"/>
+    <summon name="Terror Bird" interval="1000" chance="30" max="1"/>
+  </summons>
+  <loot>
+    <item id="2148" countmax="100" chance="92000"/>
+    <item id="25441" countmax="3" chance="1200"/>
+    <item id="25432" countmax="2" chance="6200"/>
+    <item id="2147" countmax="2" chance="2200"/>
+    <item id="2144" countmax="2" chance="1200"/>
+    <item id="20839" chance="3200"/>
+    <item id="12369" chance="1200"/>
+    <item id="8111" countmax="7" chance="2200"/>
+    <item id="2185" chance="800"/>
+    <item id="25435" chance="3200"/>
+    <item id="25436" chance="2200"/>
+    <item id="25431" chance="1200"/>
+    <item id="2229" chance="1200"/>
+    <item id="25438" chance="1200"/>
+    <item id="7589" countmax="3" chance="1000"/>
+    <item id="2188" chance="600"/>
+    <item id="2031" chance="500"/>
+    <item id="25430" chance="300"/>
+    <item id="25439" chance="300"/>
+    <item id="10018" chance="100"/>
+    <item id="3952" countmax="2" chance="100"/>
+  </loot>
+</monster>

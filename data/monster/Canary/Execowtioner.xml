@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Execowtioner" nameDescription="an execowtioner" race="blood" experience="2400" speed="270" manacost="0">
+  <health now="3500" max="3500"/>
+  <look type="609" head="0" body="0" legs="0" feet="0" corpse="23968"/>
+  <targetchange interval="2000" chance="4"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100"/>
+    <attack name="lifedrain" interval="2000" chance="8" range="7" radius="5" target="1" min="-135" max="-280">
+      <attribute key="shootEffect" value="whirlwindaxe"/>
+      <attribute key="areaEffect" value="redspark"/>
+    </attack>
+    <attack name="physical" interval="2000" chance="8" range="7" target="1" min="-90" max="-200">
+      <attribute key="shootEffect" value="whirlwindaxe"/>
+      <attribute key="areaEffect" value="explosionarea"/>
+    </attack>
+  </attacks>
+  <defenses armor="40" defense="40"/>
+  <elements>
+    <element physicalPercent="10"/>
+    <element energyPercent="10"/>
+    <element earthPercent="15"/>
+    <element icePercent="10"/>
+    <element deathPercent="15"/>
+  </elements>
+  <immunities>
+    <immunity paralyze="1"/>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="I'm the one who puts the cute into execute!" yell="0"/>
+    <voice sentence="I'm here to punish!" yell="0"/>
+    <voice sentence="Justice is swift and unavoidable!" yell="0"/>
+    <voice sentence="I'll bring justice!" yell="0"/>
+    <voice sentence="There is excellence in execution!" yell="0"/>
+    <voice sentence="Your sentence is death!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="2152" countmax="3" chance="67610"/>
+    <item id="9971" chance="390"/>
+    <item id="5911" chance="3230"/>
+    <item id="5878" chance="14710"/>
+    <item id="12389" countmax="2" chance="6580"/>
+    <item id="24165" chance="13160"/>
+    <item id="7591" chance="11480"/>
+    <item id="7590" chance="10060"/>
+    <item id="2666" chance="7230"/>
+    <item id="9970" countmax="2" chance="5810"/>
+    <item id="2147" countmax="2" chance="4520"/>
+    <item id="7412" chance="900"/>
+    <item id="2487" chance="770"/>
+    <item id="24140" chance="1420"/>
+    <item id="2430" chance="770"/>
+    <item id="7413" chance="390"/>
+    <item id="7401" chance="520"/>
+  </loot>
+</monster>

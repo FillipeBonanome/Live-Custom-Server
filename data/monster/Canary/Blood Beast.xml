@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Blood Beast" nameDescription="a blood beast" race="venom" experience="1000" speed="220" manacost="0">
+  <health now="1600" max="1600"/>
+  <look type="602" head="0" body="0" legs="0" feet="0" corpse="23944"/>
+  <targetchange interval="2000" chance="4"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="0"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="1"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="90"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" poison="26" tick="4000"/>
+    <attack name="earth" interval="2000" chance="10" range="5" target="1" min="-65" max="-105">
+      <attribute key="shootEffect" value="greenstar"/>
+      <attribute key="areaEffect" value="poison"/>
+    </attack>
+    <attack name="poisoncondition" interval="2000" chance="17" radius="4" target="0" min="-300" max="-400">
+      <attribute key="areaEffect" value="greenshimmer"/>
+    </attack>
+  </attacks>
+  <defenses armor="32" defense="36">
+    <defense name="speed" interval="2000" chance="8" target="0" speedchange="314" duration="6000">
+      <attribute key="areaEffect" value="redshimmer"/>
+    </defense>
+    <defense name="healing" interval="2000" chance="7" target="0" min="80" max="120" self="1">
+      <attribute key="areaEffect" value="blueshimmer"/>
+    </defense>
+  </defenses>
+  <elements>
+    <element energyPercent="10"/>
+    <element earthPercent="100"/>
+    <element firePercent="-10"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Roarr!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="24142" chance="2010"/>
+    <item id="10556" chance="3080"/>
+    <item id="24110" chance="2720"/>
+    <item id="2148" countmax="100" chance="100000"/>
+    <item id="24158" chance="1040"/>
+    <item id="7588" chance="7710"/>
+    <item id="7366" countmax="5" chance="1290"/>
+    <item id="24147" chance="250"/>
+    <item id="24143" chance="210"/>
+    <item id="24142" chance="210"/>
+    <item id="24144" chance="250"/>
+    <item id="24122" chance="280"/>
+  </loot>
+</monster>

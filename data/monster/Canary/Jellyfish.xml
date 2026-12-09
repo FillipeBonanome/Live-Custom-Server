@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Jellyfish" nameDescription="a jellyfish" race="undead" experience="0" speed="168" manacost="0">
+  <health now="55" max="55"/>
+  <look type="452" head="0" body="0" legs="0" feet="0" corpse="16170"/>
+  <targetchange interval="4000" chance="10"/>
+  <strategy attack="100" defense="0"/>
+  <flags>
+    <flag summonable="0"/>
+    <flag attackable="1"/>
+    <flag hostile="1"/>
+    <flag illusionable="1"/>
+    <flag convinceable="0"/>
+    <flag pushable="0"/>
+    <flag canpushitems="0"/>
+    <flag canpushcreatures="1"/>
+    <flag targetdistance="1"/>
+    <flag staticattack="80"/>
+    <flag runonhealth="0"/>
+    <flag hidehealth="0"/>
+    <flag lightlevel="5"/>
+    <flag lightcolor="65"/>
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" chance="100" min="0" max="-10"/>
+  </attacks>
+  <defenses armor="11" defense="10">
+    <defense name="invisible" interval="2000" chance="15" duration="10000"/>
+  </defenses>
+  <elements>
+    <element physicalPercent="-5"/>
+    <element energyPercent="-5"/>
+    <element earthPercent="100"/>
+    <element firePercent="100"/>
+    <element drownPercent="100"/>
+  </elements>
+  <immunities>
+    <immunity invisible="1"/>
+  </immunities>
+  <voices interval="5000" chance="10">
+    <voice sentence="Luuurrrp!" yell="0"/>
+  </voices>
+  <loot>
+    <item id="2670" countmax="2" chance="8333"/>
+  </loot>
+</monster>
